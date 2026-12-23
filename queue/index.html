@@ -1,0 +1,429 @@
+<!DOCTYPE html><html lang="th"><head>
+<meta name="d0507-build" content="7d3e04bdefda"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>งานของฉัน — D-0507 Flight Training</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/app.css?v=e61af4c9">
+<style>
+/* หนึ่งแถวต่อหนึ่งใบ — ชื่อใบและสถานะซ้าย ปุ่มขวา
+   เดิมเป็นการ์ดที่กดได้ทั้งใบ มีทางไปทางเดียว ตอนนี้ต้องมีสามทาง (ทำงาน · ดู · พิมพ์) */
+.qsec{margin-top:24px}
+.qsec:first-of-type{margin-top:4px}
+.qrow{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;
+  background:var(--surface);border:1px solid var(--border-light);border-radius:8px;
+  padding:12px 16px;margin-bottom:8px}
+.qrow.hot{border-left:4px solid var(--amber-500)}
+.qrow .t{font-size:14.5px;font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.qrow .m{font-size:12.5px;color:var(--g-500);margin-top:4px;line-height:1.55}
+.qrow .m .mono{font-size:11.5px}
+.qrow .b{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.qrow .b a{text-decoration:none}
+.qrow .go{background:var(--navy-900);color:#fff;border-color:var(--navy-900)}
+@media(max-width:640px){ .qrow{grid-template-columns:1fr} .qrow .b{justify-content:flex-start} }
+.st{display:inline-flex;font-size:11px;font-weight:600;padding:2px 8px;border-radius:8px}
+.st.wait{background:var(--amber-100);color:var(--amber-600)}
+.st.ok{background:var(--green-100);color:var(--green-600)}
+.st.no{background:var(--red-100);color:var(--red-600)}
+.st.dl{background:var(--sky-100);color:var(--sky-600)}
+.empty{padding:12px 16px;border:1px dashed var(--border-med);border-radius:8px;color:var(--g-500);font-size:13.5px}
+.qsec .sh .cnt{font-family:var(--font-mono);font-size:12px;color:var(--g-500);margin-left:8px}
+.ffind{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.ffind input{flex:1 1 240px;min-height:44px}
+.ffind select{flex:0 1 200px;min-height:44px}
+.fchips{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px}
+.fchips button{min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--border-med);background:var(--surface,#fff);
+  cursor:pointer;font:inherit;font-size:13px;color:var(--fg-2)}
+.fchips button[aria-pressed="true"]{background:var(--navy-900);color:#fff;border-color:var(--navy-900)}
+.fchips .n{font-family:var(--font-mono);font-size:11.5px;margin-left:4px;opacity:.75}
+.kind{font-family:var(--font-mono);font-size:11px;padding:1px 8px;border-radius:4px;background:var(--g-100,#f1f5f9);color:var(--g-600,#475569)}
+.where{color:var(--amber-600);font-weight:600}
+/* รายการค้นหาเอกสาร — หัววันที่ · เวลา · เรื่องของใบ */
+.dgrp{font-size:12.5px;font-weight:600;color:var(--g-600,#475569);margin:16px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--border-soft,#e2e8f0)}
+.dgrp:first-child{margin-top:4px}
+.dgrp .n{font-family:var(--font-mono);font-weight:400;color:var(--g-500);margin-left:6px}
+.qrow.fr{grid-template-columns:52px 1fr auto}
+.qrow.fr .tm{font-family:var(--font-mono);font-size:12.5px;color:var(--g-500);align-self:start;padding-top:2px}
+.qrow .subj{font-weight:600;color:var(--fg-1,#0f172a)}
+.qrow .fn{font-size:12.5px;color:var(--g-500);font-weight:400}
+.qrow .rl{display:inline-flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.qrow .rl span{font-size:11px;padding:1px 6px;border-radius:4px;background:var(--sky-100);color:var(--sky-600)}
+@media(max-width:640px){ .qrow.fr{grid-template-columns:44px 1fr} .qrow.fr .b{grid-column:2} }
+</style>
+<link rel="stylesheet" href="../assets/contrast.css?v=1ab9585c"><script defer src="../assets/sidebar-compact.js?v=1e186422"></script><link rel="stylesheet" href="../assets/tailwind.css?v=1c0afc92"><meta name="d0507-counts" data-fill="40" data-pub="9"><link rel="stylesheet" href="../assets/workspace.css?v=fbd30d2f"><link rel="stylesheet" href="../assets/tabs-consistent.css?v=d60d7ec3"><link rel="stylesheet" href="../assets/look.css?v=1ca561e0"></head><body>
+<div class="topbar ws-top">
+<button class="ws-menu-btn" type="button" data-ws-menu aria-label="เปิดเมนู" aria-expanded="false" aria-controls="workspace-side">☰</button>
+<a class="ws-brand" href="../">D0507<small>FORMS & DOCUMENTS</small></a>
+<nav class="ws-topnav" id="workspace-topnav" aria-label="เมนูหลัก"></nav>
+<div class="tright"><a class="ws-search" href="../all/" aria-label="ค้นหาฟอร์ม" title="ค้นหาฟอร์ม"><svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg></a><div class="langsw" role="group" aria-label="ภาษา"><button type="button" data-lang="th" aria-pressed="true">ไทย</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><div id="authbox" style="display:flex;align-items:center;gap:8px"></div></div>
+</div>
+<div class="body">
+<nav class="rail ws-side" id="workspace-side" aria-label="เมนูตามสิทธิ์ของฉัน"></nav>
+<div class="ws-overlay" id="workspace-overlay" aria-hidden="true"></div>
+  <main class="main">
+    <div class="greet"><div>
+      <p class="eyebrow">งานของฉัน · My queue</p>
+      <h1>งานของฉัน</h1>
+      <p class="sub">ใบที่รอคุณอนุมัติหรือลงนาม และใบที่คุณส่งไปแล้ว — งาน CAR อยู่ที่ระบบตรวจสอบ ต้องเข้าสู่ระบบแยก</p></div></div>
+    <div id="gate"></div>
+    <nav class="ws-work-tabs" id="work-views"></nav><section class="qsec" id="todo"></section>
+    <section class="qsec" id="pool"></section>
+    <section class="qsec" id="find"></section>
+  </main>
+</div>
+<nav class="ws-botnav" id="workspace-bottom" aria-label="เมนูหลักบนมือถือ"></nav>
+<footer>D-0507 Flight Training Co., Ltd. · Controlled Document System</footer>
+<script>window.BASE='../';</script>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
+<script src="../assets/app.js?v=260988b1"></script><script src="../assets/workspace-model.js?v=71c9e009"></script><script src="../assets/publication-model.js?v=8df0929f"></script><script src="../assets/record-model.js?v=4ecbca78"></script><script src="../assets/navigation.js?v=050a220c"></script><script src="../assets/workspace.js?v=71554246"></script>
+<script>D0507.GAS_URL='https://script.google.com/macros/s/AKfycby7rFFVxd92wPImX4m8pv8nHqTrK3Iq0O32A34844DAg1rP8N3RfgKEyGvAUkQu-NXd/exec';</script>
+<script>
+"use strict";
+const REG={"systems":{"here":{"n":"ระบบฟอร์มออนไลน์","en":"This portal","url":"","lg":"52","cl":"d"},"dispatch":{"n":"ระบบ Dispatch","en":"Flight dispatch","url":"https://d0507.361vision.org/d0507-app/dispatch/?v=final","lg":"DSP","cl":"a"},"training":{"n":"ระบบบันทึกการฝึก","en":"Training records","url":"https://d0507.361vision.org/","lg":"TRN","cl":"b"},"fbo":{"n":"AeroFBO","en":"Operations & maintenance","url":"https://indyzz.com/aerofbo/index.php","lg":"FBO","cl":"c"},"audit":{"n":"Audit Portal","en":"Internal audit","url":"https://tistou35.github.io/d0507-audit/","lg":"AUD","cl":"a"}},"forms":[{"doc":"D-0507-APF-001","abbr":"APF","t":"Appeal Form","th":"แบบอุทธรณ์","sys":"here","jot":"243218287458465","assignTo":"ACM","r":{"stu":"ยื่นอุทธรณ์คำวินิจฉัยของ ATO ภายใน 14 วัน"},"chain":"admin","kw":["อุทธรณ์","ไม่เป็นธรรม","ร้องเรียน","appeal","apf"],"public":true,"iss":"01","rev":"00","eff":"14 SEP 2022","hasDef":true},{"doc":"D-0507-APP-001","abbr":"APP","t":"Application Form","th":"ใบสมัคร","sys":"fbo","r":{"stu":"สมัครเข้าเรียน เปลี่ยนหลักสูตร หรือขอ licence / rating"},"chain":"admin","kw":["สมัคร","สมัครเรียน","เข้าเรียน","ใบสมัคร","โปรไฟล์","application","app"],"public":true,"iss":"01","rev":"01","eff":"24 AUG 2026","hasDef":false},{"doc":"D-0507-ARF-001","abbr":"ARF","t":"Attendance Record","th":"บันทึกการเข้าเรียน","sys":"here","jot":"93281549887475","r":{"stu":"สแกน QR ของครูผู้สอนแล้วลงชื่อเข้าเรียนเมื่อจบคาบ"},"chain":"training","kw":["ลงเวลา","เข้าเรียน","เช็กชื่อ","attendance","qr","arf"],"public":false,"unlisted":true,"iss":"01","rev":"01","eff":"10 NOV 2026","hasDef":true,"admin":{"url":"att/","n":{"th":"เปิดคาบเรียน · QR","en":"Open session · QR"}}},{"doc":"D-0507-ASF-001","abbr":"ASF","t":"Authorize Solo Flight Form","th":"ใบอนุญาตบินเดี่ยว","sys":"here","jot":"241828892999078","assignTo":"FI","r":{"stu":"รับทราบเงื่อนไขก่อนออกบินเดี่ยว"},"chain":"preflight","kw":["บินเดี่ยว","solo","เดี่ยวครั้งแรก","นักเรียนบินเดี่ยว","asf"],"public":false,"unlisted":true,"iss":"01","rev":"00","eff":"07 JUL 2022","hasDef":true},{"doc":"D-0507-DRC-001","abbr":"DRC","t":"Document Receipt","th":"ใบรับเอกสารควบคุม","sys":"here","jot":"221830582177053","r":{},"chain":"doccontrol","kw":["รับเอกสาร","ลงนามรับ","receipt","drc"],"anon":true,"public":false,"unlisted":true,"iss":"01","rev":"00","eff":"20 AUG 2020","hasDef":true,"admin":{"url":"admin/drc/","n":{"th":"เตรียมลิงก์แจกจ่าย","en":"Prepare distribution link"}}},{"doc":"D-0507-DRF-001","abbr":"DRF","t":"Document Revision Form","th":"แบบขอแก้ไขเอกสารควบคุม","sys":"here","jot":"193573500355053","r":{},"chain":"doccontrol","kw":["แก้คู่มือ","แก้ไขเอกสาร","ขอแก้","revision","คู่มือ","เอกสาร","drf"],"public":false,"unlisted":true,"iss":"01","rev":"00","eff":"20 AUG 2020","hasDef":true},{"doc":"D-0507-EFM-001","abbr":"EFM","t":"Progress and Evaluation Form","th":"แบบประเมินความคืบหน้า","sys":"training","r":{"ins":"ถูกประเมินก่อนรับเข้าเป็นครู — ทำในระบบบันทึกการฝึก"},"chain":"training","kw":["ผลการฝึก","ดูผล","เกรด","gradeslip","ความคืบหน้า","ประเมินความคืบหน้า","efm"],"public":true,"iss":"01","rev":"00","eff":"20 NOV 2024","hasDef":false,"next":["STR"],"flow":{"th":"ประเมินผู้สมัครก่อนตัดสินใจจ้าง — ผ่านแล้วจึงเข้าสายมาตรฐานครู","en":"Applicant assessment before the hiring decision"}},{"doc":"D-0507-FRAE-001","abbr":"FRAE","t":"Flight Risk Assessment and Evaluation","th":"การประเมินความเสี่ยงก่อนทำการบิน","sys":"here","jot":"210071253532038","assignTo":"FI","r":{"stu":"กรอกฝั่งนักเรียนก่อนบินทุกเที่ยว"},"chain":"preflight","kw":["บิน","จะบิน","ก่อนบิน","พรุ่งนี้","ความเสี่ยง","เสี่ยง","ประเมิน","ครู","fit to fly","frae","risk","preflight"],"public":true,"iss":"01","rev":"01","eff":"27 OCT 2026","hasDef":true},{"doc":"D-0507-GSP-001","abbr":"GSP","t":"Flight Training Evaluation","th":"บันทึกการฝึกภาคอากาศ","sys":"training","r":{"stu":"ดูบันทึกการฝึกและความคืบหน้าของตัวเอง (อ่านเท่านั้น)"},"chain":"training","kw":["ผลการฝึก","ความคืบหน้า","บันทึกการฝึก","gradeslip","training record","ppl","gsp"],"public":true,"iss":"01","rev":"00","eff":"07 JUL 2022","hasDef":false},{"doc":"D-0507-HIF-001","abbr":"HIF","t":"Hazard Identification Form","th":"แบบชี้บ่งอันตราย","sys":"here","jot":"210431245943449","assignTo":"SM","r":{"ins":"แจ้งอันตรายที่พบและเสนอมาตรการลดความเสี่ยง"},"chain":"safety","kw":["อันตราย","ชี้บ่งอันตราย","hazard","hif","ความเสี่ยง"],"public":false,"unlisted":true,"iss":"01","rev":"00","eff":"24 AUG 2021","hasDef":true},{"doc":"D-0507-MOC-001","abbr":"MOC","t":"Management of Change (MoC) Form","th":"แบบบริหารการเปลี่ยนแปลง","sys":"here","jot":"","r":{},"chain":"safety","kw":["เปลี่ยนแปลง","moc","change","บริหารการเปลี่ยนแปลง"],"public":false,"unlisted":true,"iss":"01","rev":"01","eff":"","hasDef":true},{"doc":"D-0507-PWR-001","abbr":"PWR","t":"Passenger Waiver and Release Form","th":"หนังสือสละสิทธิ์เรียกร้องของผู้โดยสาร","sys":"here","jot":"","r":{"stu":"ผู้โดยสาร trial flight อ่านเงื่อนไขและลงนามก่อนขึ้นบิน — กรอกเสร็จคือรับทราบแล้ว"},"chain":"admin","kw":["consent","guardian","minor","pwr","trial flight","waiver","ผู้ปกครอง","ผู้เยาว์","ผู้โดยสาร","พาคนขึ้น","ยินยอม","สละสิทธิ์"],"anon":true,"public":true,"iss":"01","rev":"03","eff":"21 AUG 2026","hasDef":true},{"doc":"D-0507-SDF-001","abbr":"SDF","t":"Self Declaration Form","th":"แบบแจ้งข้อมูลด้วยตนเอง","sys":"here","jot":"210394186308456","assignTo":"HT","r":{"stu":"แจ้งเมื่อหยุดบินเกิน 2 สัปดาห์ หรือมีการบินอื่นนอกหลักสูตร"},"chain":"preflight","kw":["แจ้ง","หยุด","หยุดบิน","ไม่ได้บิน","บินที่อื่น","ประกาศตน","declaration","sdf"],"public":true,"iss":"01","rev":"01","eff":"22 JUN 2026","hasDef":true},{"doc":"D-0507-SEF-001","abbr":"SEF","t":"Student Evaluation Form","th":"แบบประเมินครูผู้สอนโดยนักเรียน","sys":"training","jot":"210063447392452","r":{"stu":"ประเมินครูผู้สอนเมื่อจบแต่ละ Stage (ไม่เปิดเผยชื่อ) — ทำในระบบบันทึกการฝึก"},"chain":"training","kw":["ประเมินครู","ครูผู้สอน","ให้คะแนนครู","ความเห็น","feedback","sef"],"public":true,"iss":"01","rev":"00","eff":"20 AUG 2020","hasDef":false},{"doc":"D-0507-VSR-001","abbr":"VSR","t":"Voluntary Safety Report","th":"รายงานนิรภัยโดยสมัครใจ","sys":"here","jot":"221482584465058","assignTo":"SM","r":{"stu":"แจ้งเหตุหรือความเสี่ยงด้านนิรภัย (ไม่ระบุชื่อได้)"},"chain":"safety","kw":["ไม่ปลอดภัย","อันตราย","เหตุ","แจ้งเหตุ","นิรภัย","รายงาน","safety","vsr","เกือบเกิดเหตุ"],"anon":true,"public":true,"iss":"01","rev":"01","eff":"23 AUG 2026","hasDef":true}],"roles":[{"k":"stu","n":"นักเรียน","d":"นักศึกษาการบิน · ผู้เข้ารับการฝึก","en":"Students","den":"Student pilots · trainees"},{"k":"ins","n":"ครูการบิน / ครูภาคทฤษฎี","d":"FI · TKI · FIE","en":"Instructors","den":"FI · TKI · FIE"},{"k":"mnt","n":"ช่างอากาศยาน","d":"ฝ่ายซ่อมบำรุง (ME)","en":"Maintenance","den":"Maintenance (ME)"},{"k":"ops","n":"ฝ่ายปฏิบัติการ","d":"Operations · Dispatch · ธุรการเอกสาร","en":"Operations","den":"Operations · Dispatch · document control"},{"k":"mgt","n":"ฝ่ายบริหาร","d":"ACM · HT · CMM","en":"Management","den":"ACM · HT · CMM"},{"k":"sms","n":"นิรภัยการบิน (SMS)","d":"Safety Manager · SMS","en":"Safety (SMS)","den":"Safety Manager · SMS"}],"status":{"ok":{"n":"พร้อมใช้","lv":"ok","en":"Ready"},"linkwrong":{"n":"ลิงก์ใน LEF ผิดใบ","lv":"bad","en":"LEF links to the wrong form"},"nolink":{"n":"LEF ยังไม่ใส่ลิงก์","lv":"warn","en":"No link in LEF"},"noform":{"n":"ยังไม่มีฟอร์มออนไลน์","lv":"warn","en":"No online form yet"},"pdfonly":{"n":"เป็น PDF บน Drive","lv":"warn","en":"PDF on Drive"},"notinlef":{"n":"ยังไม่อยู่ใน LEF","lv":"warn","en":"Not in LEF yet"},"shadow":{"n":"ใช้บน Jotform · ไม่มีในคู่มือ","lv":"bad","en":"In use but not registered"},"dupsys":{"n":"มีสองฉบับ — ระบบภายนอกและ Jotform","lv":"bad","en":"Duplicate across systems"}},"lefcount":{"total":53}}, A=D0507;
+A.reg = REG; A.paintFormCount();
+A.initAuth({
+  apiKey: "AIzaSyCVR8EiBJDT4Qr3KZ2DRPhmFzUksHTwAjg",
+  authDomain: "d0507-forms.firebaseapp.com",
+  projectId: "d0507-forms",
+  storageBucket: "d0507-forms.firebasestorage.app",
+  messagingSenderId: "38336897307",
+  appId: "1:38336897307:web:0e423f959e635a07faf3be"
+}, load);
+A.onLang.push(() => load());
+
+const esc=A.esc, L=o=>A.L(o);
+const $=id=>document.getElementById(id);
+const nameOf=code=>{ const f=REG.forms.find(x=>x.abbr===code); return f?A.nm(f):code; };
+const when=v=>{ try{ const d=v&&v.toDate?v.toDate():(v?new Date(v):null);
+  return d?d.toLocaleDateString(A.lang==='en'?'en-GB':'th-TH',{day:'2-digit',month:'short',year:'numeric'}):''; }catch(e){ return ''; } };
+const hhmm=t=>{ try{ return t?new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):''; }catch(e){ return ''; } };
+const dayKey=t=>{ const d=new Date(t); return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate(); };
+const dayLabel=t=>{ if(!t) return L({th:'ไม่ทราบวันที่',en:'No date'});
+  const d=new Date(t), now=new Date(), y=new Date(now.getTime()-864e5);
+  const full=d.toLocaleDateString(A.lang==='en'?'en-GB':'th-TH',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});
+  return dayKey(t)===dayKey(now) ? L({th:'วันนี้',en:'Today'})+' · '+full : dayKey(t)===dayKey(y) ? L({th:'เมื่อวาน',en:'Yesterday'})+' · '+full : full; };
+/* เรื่องของใบ — ดึงจากคำตอบในใบ ใบชนิดเดียวกันจึงแยกกันออก (เดิมทุกใบ DRF ขึ้นแค่ "แบบขอแก้ไขเอกสารควบคุม")
+   VSR ไม่ใช้ชื่อผู้รายงาน เพราะรายงานได้โดยไม่เปิดเผยตัว */
+const SUBJ={APF:['appName','decNature'],ARF:['course','subject','topic'],ASF:['stuName','acReg','soloType'],BCK:['stuName','flightRef'],
+  DAF:['subName','incDate'],DRC:['rcvName','copyNo'],DRF:['docCode','sectionAff'],EFC:['stuName','course','result'],
+  EFM:['stuName','course'],FRAE:[['picFirst','picLast'],'aircraftReg','flightType','decision'],FTR:['acReg','reason'],HIF:['title','location'],
+  MOC:['mocRef','afterState'],MRF:['empName','period'],'PCR-FI':['insName','result'],'PCR-TKI':['insName','result'],PWR:['paxName'],
+  SDF:['name','lastFlightDate'],STR:['insName','strType'],VSR:['evPlace','evAircraft','descr']};
+const sval=v=>{ if(v==null) return ''; if(Array.isArray(v)) return v.filter(x=>typeof x!=='object').join(', ');
+  if(typeof v==='object') return v.th||v.en||''; return String(v).replace(/\s+/g,' ').trim(); };
+const cut=(t,n)=>t.length>n?t.slice(0,n-1)+'…':t;
+const subjOf=x=>{ const d=x.data||{}, keys=SUBJ[x.formCode]||[];
+  const parts=keys.map(k=>Array.isArray(k)?k.map(j=>sval(d[j])).filter(Boolean).join(' '):sval(d[k])).filter(Boolean).map(t=>cut(t,70));
+  let t=parts.join(' · '); if(d.amend==1) t=L({th:'ฉบับแก้ไขของ ',en:'Amendment of '})+(d.amendOf||'')+(t?' · '+t:'');
+  return cut(t,160); };
+const ms=v=>{ try{ return v&&v.toMillis?v.toMillis():(v?new Date(v).getTime():0); }catch(e){ return 0; } };
+const viewUrl=id=>'../view/?id='+encodeURIComponent(id);
+const btnView=id=>id?`<a class="fb" href="${viewUrl(id)}">${esc(L({th:'ดู',en:'View'}))}</a>
+  <a class="fb" href="${viewUrl(id)}&print=1" target="_blank" rel="noopener">${esc(L({th:'พิมพ์',en:'Print'}))}</a>`:'';
+const head=(title,en,n)=>`<div class="sh"><h2>${esc(title)}<span class="cnt">${n}</span></h2><span class="en">${esc(en)}</span></div>`;
+
+let LOAD_RUN=0;
+function load(){
+  ++LOAD_RUN;
+  ['todo','pool','find'].forEach(k=>$(k).innerHTML='');
+  if(!A.signedIn()){
+    A.authGate($('gate'), {why: L({th:'งานของฉันแสดงใบที่ส่งถึงคุณและใบที่คุณส่งไป — เข้าสู่ระบบเพื่อดู',
+                                  en:'My queue shows forms sent to you and forms you submitted — sign in to see them'})});
+    return;
+  }
+  $('gate').innerHTML='';workView();
+  if(A.isStaff()) loadTasks();
+  loadFind();
+}
+
+/* ── ค้นหาเอกสาร — ทุกใบและทุกบันทึกข้อความที่เกี่ยวกับฉัน รวมไว้ที่เดียว ─────────
+   เดิมแยกเป็นสามส่วน (ใบที่ฉันส่ง · บันทึกข้อความ · ที่ฉันดำเนินการแล้ว 20 รายการล่าสุด)
+   ไม่มีช่องค้น ใบที่ผ่านมือไปแล้วเกิน 20 รายการหาไม่เจอ และใบที่รออนุมัติไม่บอกว่าค้างอยู่ที่ใคร
+   ที่มา: ใบที่ฉันส่ง · ใบที่เคยส่งถึงฉัน (tasks) · ใบในกองรอตำแหน่งของฉัน · บันทึกข้อความที่ฉันเกี่ยวข้อง
+   ผู้ดูแลระบบเห็นทุกใบ · นักเรียนเห็นเฉพาะใบที่ตัวเองส่ง (rules อ่านใบคนอื่นไม่ได้) */
+let FIND_NO=0, FIND=[], FST='all';
+const WORK_VIEW=new URLSearchParams(location.search).get('view')||(location.hash==='#find'?'find':'acting');
+function workView(){const labels={aged:{th:'ค้างเกิน 7 วัน',en:'Over 7 days old'},rejected:{th:'ใบที่ไม่อนุมัติ',en:'Rejected submissions'},ack:{th:'รอฉันรับทราบ',en:'Acknowledge'},acting:{th:'รอฉันดำเนินการ',en:'Waiting for me'},review:{th:'รอตรวจ / อนุมัติ',en:'Review / approve'},returned:{th:'บันทึกที่ส่งกลับให้แก้',en:'Returned memos'},drafts:{th:'ร่างบันทึกของฉัน',en:'My memo drafts'},sent:{th:'ใบที่ส่งแล้ว',en:'Submitted'},done:{th:'เสร็จแล้ว',en:'Completed'},find:{th:'คลังเอกสาร',en:'Document library'}};$('work-views').innerHTML=Object.entries(labels).map(([k,v])=>`<a href="?view=${k}" ${k===WORK_VIEW?'aria-current="page"':''}>${esc(L(v))}</a>`).join('');document.querySelector('.greet h1').textContent=L(labels[WORK_VIEW]||labels.acting);
+  const activeTab=$('work-views').querySelector('[aria-current]');
+  if(activeTab)$('work-views').scrollLeft=activeTab.offsetLeft-$('work-views').offsetLeft-50;
+  $('todo').hidden=!['acting','review','ack','aged'].includes(WORK_VIEW);$('pool').hidden=!['acting','review'].includes(WORK_VIEW);$('find').hidden=['acting','review','ack','aged'].includes(WORK_VIEW);}
+
+async function loadFind(){
+  const generation=LOAD_RUN;
+  const me=A.user.uid, staff=A.isStaff(), admin=A.isAdmin(), db=A.db;
+  $('find').innerHTML=head(L({th:'ค้นหาเอกสาร',en:'Find a document'}),'All my forms & memos','…')+`<div class="empty">${esc(L({th:'กำลังโหลดเอกสาร… อาจใช้เวลาสักครู่',en:'Loading documents… this may take a moment'}))}</div>`;
+  if(!A.profile || A.profile.active===false){$('find').innerHTML='<div class="empty">ไม่สามารถตรวจสอบบัญชีหรือบัญชีถูกระงับ</div>';return;}
+  const subs={}, role={}, addRole=(id,r)=>{ (role[id]=role[id]||new Set()).add(r); };
+  const put=(d,r)=>{ subs[d.id]=Object.assign({id:d.id},d.data()); if(r) addRole(d.id,r); };
+  let T=[], myPoolSubs=[];
+  try{
+    (await db.collection('submissions').where('submitterUid','==',me).get()).docs.forEach(d=>put(d,'ผู้ส่ง'));
+    (await db.collection('submissions').where('forUid','==',me).get()).docs.forEach(d=>put(d,'ผู้เบิก'));
+    if(staff){
+      T=(await db.collection('tasks').where('assigneeUid','==',me).get()).docs.map(d=>d.data()).filter(t=>t.subId);
+      T.forEach(t=>addRole(t.subId, t.state==='open'?'รอฉัน':'ผ่านมือฉัน'));
+      let recv=[]; try{ const d=await db.collection('publicDirectory').doc('instructors').get(); const x=((d.exists&&d.data().list)||[]).find(y=>y.id===me); recv=(x&&x.recv)||[]; }catch(e){}
+      myPoolSubs=(await A.poolTasks(recv)).docs.map(d=>d.data()).filter(t=>t.subId&&t.pool&&A.poolHas(recv,t.pool)).map(t=>t.subId);
+      myPoolSubs.forEach(id=>addRole(id,'กองรอของฉัน'));
+      if(admin) (await db.collection('submissions').get()).docs.forEach(d=>put(d,''));
+      const need=[...new Set(T.map(t=>t.subId).concat(myPoolSubs))].filter(id=>!subs[id]);
+      const got=await A.readForms(need);   // ทีละใบ — ใบที่ไม่มีสิทธิ์แล้วต้องไม่ทำให้ทั้งรายการหาย
+      got.docs.forEach(d=>put(d,'')); FIND_NO=got.refused.length;
+    }
+  }catch(e){
+    if(generation!==LOAD_RUN||A.user?.uid!==me)return;
+    $('find').innerHTML=head(L({th:'ค้นหาเอกสาร',en:'Find a document'}),'All my forms & memos','—')+
+      `<div class="fk-gate stop"><span>${esc(L({th:'อ่านไม่ได้: ',en:'Could not read: '}))+esc(e.code||e.message)}</span></div>`;
+    return;
+  }
+  // ใบที่ยังรออนุมัติ — ค้างที่ใคร (งานที่เปิดอยู่ของใบนั้น) · อ่าน tasks ได้เฉพาะเจ้าหน้าที่
+  const at={};
+  if(staff){
+    const pend=Object.values(subs).filter(x=>x.status==='pending').map(x=>x.id);
+    {
+      try{ (await A.tasksOfForms(pend)).docs.map(d=>d.data())
+        .filter(t=>t.state==='open'||t.state==='pool').forEach(t=>{ at[t.subId]= t.state==='pool' ? 'กองรอ '+(t.pool||'—') : (t.assigneeName||'—'); }); }catch(e){}
+    }
+  }
+  const showTest=!!(A.profile&&A.profile.test);   // บัญชีทดสอบเห็นข้อมูลทดสอบ คนจริงไม่เห็น
+  const rows=Object.values(subs).filter(x=>!x.test||showTest).map(x=>{ const st=A.subStatus(x);
+    return { kind:'sub', id:x.id, code:x.formCode||'', title:x.title||nameOf(x.formCode), subj:subjOf(x), no:x.tracking||'', k:st.k, cls:st.cls, label:L(st.label),
+      where: x.status==='pending' ? (at[x.id] ? 'ค้างที่ '+at[x.id] : (x.assignTo?'รอ '+x.assignTo:'ยังไม่มีผู้รับ')) : (x.closedBy?'โดย '+x.closedBy:''),
+      who:x.submitterName||'', role:[...(role[x.id]||[])].join(' · '), t:ms(x.submittedAt), sub:x }; });
+  // บันทึกข้อความ
+  let memoLoadError=false;
+  if(staff){
+    const C=db.collection('memos'), Mm={};
+    try{
+      const qs = admin ? [C.get()] : [C.where('createdBy','==',me).get(), C.where('signers.proposer.uid','==',me).get(), C.where('signers.endorser.uid','==',me).get(),
+        C.where('usignerUids','array-contains',me).get(), C.where('directorUids','array-contains',me).get()];
+      (await Promise.all(qs)).forEach(s=>s.docs.forEach(d=>{ Mm[d.id]=Object.assign({id:d.id},d.data()); }));
+    }catch(e){memoLoadError=true;}
+    const MST={routing:['wait','รอลงนามตามลำดับ'],draft:['wait','ร่าง'],submitted:['wait','รอผู้เสนอลงนาม'],returned:['no','ตีกลับ'],proposed:['wait','รอผู้สั่งการ/กรรมการ'],
+      signed:['wait','ลงนามครบ · รอออกเลข'],issued:['ok','ออกแล้ว'],declined:['no','ไม่อนุมัติ'],cancelled:['no','ยกเลิก'],superseded:['ok','ถูกแทน'],recorded:['ok','ฉบับกระดาษ']};
+    Object.values(Mm).filter(m=>!m.test||showTest).forEach(m=>{ const S=m.signers||{}, st=MST[m.status]||['wait',m.status];
+      const r=[]; if(m.createdBy===me) r.push('ผู้จัดทำ'); if(S.proposer&&S.proposer.uid===me) r.push('ผู้เสนอ'); if(S.endorser&&S.endorser.uid===me) r.push('ผู้สั่งการ');
+      if((m.directorUids||[]).includes(me)) r.push('กรรมการ'); (m.usigners||[]).forEach((u,i)=>{ if(u.uid===me) r.push('ผู้ลงนามลำดับที่ '+(i+1)); });
+      const waitOn = m.status==='submitted' ? (S.proposer&&S.proposer.name) : m.status==='proposed' ? (m.board?'กรรมการ':(S.endorser&&S.endorser.name))
+        : m.status==='signed' ? (m.createdByName||'ผู้จัดทำ')+' (ออกเลข)' : m.status==='routing' ? ((m.usigners||[])[m.cur||0]||{}).name : '';
+      rows.push({ kind:'memo', sub:m, id:m.id, code:'MEMO-'+(m.type||''), title:L({th:'บันทึกข้อความ ',en:'Memo '})+(m.type||''), subj:m.subject||'', no:m.number||m.docNumber||'(ยังไม่ออกเลข)', k:st[0], cls:st[0], label:st[1],
+        where: st[0]==='wait'&&waitOn ? 'ค้างที่ '+waitOn : '', who:m.createdByName||'', role:r.join(' · '), t:ms(m.issuedAt||m.completedAt||m.createdAt), pdf:m.pdf&&m.pdf.url }); });
+  }
+  if(generation!==LOAD_RUN||A.user?.uid!==me)return;
+  let extraErrors=[]; if(WORK_VIEW==='find'){rows.push(...libraryDrafts(me)); const extra=await libraryAdditionalRows(A.user,A.profile);if(generation!==LOAD_RUN||A.user?.uid!==me)return;rows.push(...extra.rows);extraErrors=extra.errors;try{orgArchived=new Set();void (rows,A.user);}catch(e){orgArchived=new Set();extraErrors.push('อ่านสถานะคลังกลางไม่สำเร็จ');}if(generation!==LOAD_RUN||A.user?.uid!==me)return;}
+  FIND=rows.sort((a,b)=>b.t-a.t);
+  const visibleRows=A.workspace.model.workRows(FIND,WORK_VIEW);
+  const codes=[...new Set(visibleRows.map(r=>r.code))].sort();
+  const cnt=k=>visibleRows.filter(r=>k==='all'||(WORK_VIEW==='find'?libStage(r):r.k)===k).length;
+  $('find').innerHTML=head(L({th:'ค้นหาเอกสาร',en:'Find a document'}),'All my forms & memos',visibleRows.length)+
+    `<p class="sub" style="margin:0 0 10px">${esc(L({th: admin?'ผู้ดูแลระบบเห็นทุกใบ · ค้นได้ทั้งชื่อเรื่อง เลขที่ ตัวย่อ และชื่อคน':'ทุกใบที่คุณส่ง ใบที่เคยส่งถึงคุณ ใบในกองรอตำแหน่งของคุณ และบันทึกข้อความที่คุณเกี่ยวข้อง · ค้นได้ทั้งชื่อเรื่อง เลขที่ ตัวย่อ และชื่อคน',
+      en:'Everything you submitted, handled, can claim, or signed — search by title, number, form code or name'}))}</p>
+    <div class="ffind"><input type="search" id="fq" placeholder="${esc(L({th:'ค้นหา เช่น MOC, ERP, เลขที่ หรือชื่อ',en:'Search e.g. MOC, ERP, a number or a name'}))}">
+      <select id="fc"><option value="">${esc(L({th:'ทุกประเภท',en:'All types'}))}</option>${codes.map(c=>`<option value="${esc(c)}">${esc(c.startsWith('MEMO-')?'บันทึกข้อความ '+c.slice(5):c+' · '+nameOf(c))}</option>`).join('')}</select></div>
+    <div class="fchips" id="fst">${(WORK_VIEW==='find'?LIB_FILTERS:[['all','ทั้งหมด'],['wait','รอดำเนินการ'],['ok','อนุมัติแล้ว / ออกแล้ว'],['no','ไม่อนุมัติ / ยกเลิก']]).map(([k,t])=>
+      `<button type="button" data-k="${k}" aria-pressed="${k===FST}">${esc(t)}<span class="n">${cnt(k)}</span></button>`).join('')}</div>
+    ${WORK_VIEW==='find'?'<p class="hint">ร่างฟอร์มแสดงเฉพาะเครื่องนี้ · Archived กลางจัดการโดยผู้ดูแล ไม่เปลี่ยนเอกสารต้นฉบับ</p><p id="lib-message" role="status"></p>':''}<nav id="archive-nav" class="stage-pager" aria-label="หน้าเอกสาร"></nav><div id="flist"></div>`;
+  if($('lib-message')) $('lib-message').textContent=[memoLoadError?'อ่านบันทึกข้อความได้ไม่ครบ':'',...extraErrors].filter(Boolean).join(' · ');
+  $('fq').addEventListener('input',()=>{ paintFind(); }); $('fc').addEventListener('change',()=>{ paintFind(); });
+  $('fst').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ FST=b.dataset.k;
+    $('fst').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); paintFind(); }));
+  paintFind();
+}
+const archive = {page:1, size:matchMedia('(max-width:760px)').matches?5:10, column:0, desc:true, generation:0};
+const collator = new Intl.Collator('th',{numeric:true,sensitivity:'base'});
+function archiveSlice(all,key,render){
+  if(archive.key!==key)archive.page=1;
+  archive.key=key;
+  const pages=Math.max(1,Math.ceil(all.length/archive.size));
+  archive.page=Math.min(archive.page,pages);
+  const start=(archive.page-1)*archive.size;
+
+  const pager=$('archive-nav');
+  pager.innerHTML='<span role="status">'+(all.length?(start+1)+'–'+Math.min(all.length,start+archive.size)+' จาก '+all.length.toLocaleString('th')+' รายการ':'ไม่พบรายการ')+'</span>'+
+    '<select aria-label="จำนวนรายการต่อหน้า">'+[5,10,20,25,50,100].map(n=>'<option value="'+n+'">'+n+' / หน้า</option>').join('')+'</select>'+
+    '<button type="button" class="fb" aria-label="หน้าแรก" data-to="1">«</button><button type="button" class="fb" aria-label="หน้าก่อนหน้า" data-to="'+(archive.page-1)+'">‹</button>'+
+    '<label>หน้า <input aria-label="ไปหน้าที่" type="number" min="1" max="'+pages+'" value="'+archive.page+'"> / '+pages+'</label>'+
+    '<button type="button" class="fb" aria-label="หน้าถัดไป" data-to="'+(archive.page+1)+'">›</button><button type="button" class="fb" aria-label="หน้าสุดท้าย" data-to="'+pages+'">»</button>';
+  const size=pager.querySelector('select');
+  size.value=archive.size;
+  size.onchange=()=>{archive.size=Number(size.value);archive.page=1;render();};
+  function jump(page){
+    archive.page=Math.min(pages,Math.max(1,Math.trunc(page)||1));
+    render();
+    if(pager.getBoundingClientRect().top<120)pager.scrollIntoView({block:'start'});
+  }
+  pager.querySelector('input').onchange=e=>jump(Number(e.target.value));
+  for(const btn of pager.querySelectorAll('button')){
+    const n=Number(btn.dataset.to);
+    btn.disabled=n===archive.page||n<1||n>pages;
+    btn.onclick=()=>jump(n);
+  }
+  return all.slice(start,start+archive.size);
+}
+function archiveHeaders(root,render){
+  [...$(root).querySelectorAll('thead th')].slice(0,6).forEach((th,i)=>{
+    const button=document.createElement('button');
+    button.type='button';button.className='stage-sort';button.textContent=th.textContent;
+    if(archive.column===i)th.setAttribute('aria-sort',archive.desc?'descending':'ascending');
+    button.onclick=()=>{
+      archive.desc=archive.column===i?!archive.desc:i===0;
+      archive.column=i;archive.page=1;render();
+      $(root).querySelectorAll('.stage-sort')[i]?.focus({preventScroll:true});
+    };
+    th.replaceChildren(button);
+  });
+}
+/* Local staging: personal archive flags are separate from controlled records. */
+const LIB_FILTERS=[['all','ทั้งหมด'],['draft','ร่าง'],['progress','กำลังดำเนินการ'],['approval','รออนุมัติ'],['done','แล้วเสร็จ'],['other','ไม่อนุมัติ / ยกเลิก']];
+function libKey(r){ return r.kind+':'+r.id; }
+function libCanArchive(r){ const s=r.sub?.status; return r.kind==='sub'?['complete','rejected'].includes(s):r.kind==='memo'?['issued','declined','cancelled','superseded','recorded'].includes(s):r.kind==='receipt'&&['claimed','posted'].includes(s); }
+let orgArchived = new Set();
+function libArchived(r){ return orgArchived.has(libKey(r)); }
+function libStage(r){
+ const s=r.sub?.status||'';
+ if(libArchived(r) && libCanArchive(r)) return 'archived';
+ if(r.kind==='localdraft'||s==='draft') return 'draft';
+ if(['returned','signed'].includes(s)) return 'progress';
+ if(['pending','submitted','proposed','routing','review'].includes(s)) return 'approval';
+ if(r.k==='ok') return 'done';
+ if(r.k==='no') return 'other';
+ return 'progress';
+}
+function libraryDrafts(uid){
+ const list=[]; const prefix='d0507.draft.';
+ for(let i=0;i<localStorage.length;i++){
+  const key=localStorage.key(i); if(!key?.startsWith(prefix))continue;
+  const parts=key.slice(prefix.length).split(':');
+  if(parts[1]!==uid || !parts[0] || (parts.length>2&&parts[0]!=='ARF'))continue;
+  const data=A.draftLoad(key.slice(prefix.length)); if(!data)continue;
+  const code=parts[0], session=parts[2];
+  list.push({kind:'localdraft',id:key,code,title:nameOf(code),no:'ร่างในเบราว์เซอร์',k:'wait',cls:'wait',label:'ร่าง · เครื่องนี้',where:'ยังไม่ได้ส่ง',who:A.myName(),role:'ผู้จัดทำ',t:data.at,href:'/d0507-companion/fill/?c='+encodeURIComponent(code)+(session&&session!=='manual'?'&s='+encodeURIComponent(session):'')});
+ }
+ return list;
+}
+function libraryCounts(){
+ if(WORK_VIEW!=='find')return;
+ $('fst')?.querySelectorAll('button[data-k]').forEach(b=>{const count=FIND.filter(r=>b.dataset.k==='all'||libStage(r)===b.dataset.k).length; const el=b.querySelector('.n');if(el)el.textContent=count;});
+}
+async function libraryAdditionalRows(user, profile){
+ const result=[],errors=[];
+ if(!user||!profile||profile.active===false)return {rows:result,errors};
+ const staff=A.isStaff();
+ if(staff){
+  try{
+   const C=A.db.collection('receipts'), all=A.isAdmin() || (profile.positions||[]).includes('FA');
+   const qs=all?[C.get()]:[C.where('uid','==',user.uid).get(),C.where('reviewerUid','==',user.uid).get()];
+   const receipts=new Map();(await Promise.all(qs)).forEach(s=>s.docs.forEach(d=>receipts.set(d.id,{id:d.id,...d.data()})));
+   const names={draft:'ร่างใบเสร็จ',review:'รอตรวจใบเสร็จ',returned:'ส่งกลับแก้ไข',ok:'ตรวจผ่าน',claimed:'รวมในใบเบิกแล้ว',posted:'บันทึกบัญชีแล้ว'};
+   for(const r of receipts.values()){
+    if(r.test&&!profile.test)continue;
+    const ok=['ok','claimed','posted'].includes(r.status), no=r.status==='returned';
+    const href='/d0507-companion/receipts/?m='+encodeURIComponent(r.month||'')+(r.uid===user.uid?'':'&u='+encodeURIComponent(r.uid))+(r.reviewerUid===user.uid?'&tab=review':'');
+    result.push({kind:'receipt',id:r.id,code:'RECEIPT',title:r.vendor||r.desc||'ใบเสร็จ',no:r.docNo||r.id,k:ok?'ok':no?'no':'wait',cls:ok?'ok':no?'no':'wait',label:names[r.status]||r.status||'ไม่ระบุ',where:r.status==='review'?(r.reviewerName?'รอ '+r.reviewerName:'รอ FA ตรวจ'):'',who:r.byName||r.uid||'',role:r.uid===user.uid?'เจ้าของ':'ผู้ตรวจ / FA',t:ms(r.createdAt)||ms(r.date),href,sub:r});
+   }
+  }catch(e){errors.push('อ่านใบเสร็จไม่สำเร็จ');}
+ }
+ return {rows:result,errors};
+}
+// FIND contains only rows gathered by the existing role-specific queries.
+function paintFind(){
+  const q=$('fq').value.trim().toLowerCase().normalize(), c=$('fc').value;
+  const columns=r=>[r.t||0,r.code,r.no||r.id,r.who,r.label,r.where||''];
+  const visible=A.workspace.model.workRows(FIND,WORK_VIEW).filter(r=>{
+    if((FST!=='all'&&(WORK_VIEW==='find'?libStage(r):r.k)!==FST)||(c&&r.code!==c))return false;
+    if(!q)return true;
+    const text=[...columns(r),r.id,r.title,r.role,nameOf(r.code),when(r.t)].join(' ').toLowerCase().normalize();
+    return q.split(/\s+/).every(word=>text.includes(word));
+  });
+  const {column,desc}=archive;
+  const sorted=visible.map(r=>({r,v:columns(r)[column]})).sort((a,b)=>
+    (desc?-1:1)*(column===0?a.v-b.v:collator.compare(a.v,b.v))||a.r.id.localeCompare(b.r.id)).map(x=>x.r);
+  const rows=archiveSlice(sorted,JSON.stringify([q,c,FST,WORK_VIEW]),paintFind);
+  if(!rows.length){
+    $('flist').innerHTML='<div class="empty">'+esc(L({th:'ไม่พบเอกสารที่ตรงกับคำค้น',en:'No matches'}))+'</div>';
+    return;
+  }
+  const labels=A.lang==='en'?['Date','Form / subject','Document no.','From','Status','Next']:['วันที่','ประเภท / เรื่อง','เลขที่เอกสาร','ผู้ส่ง','สถานะ','อยู่กับใคร'];
+  $('flist').innerHTML='<table class="archive-table"><thead><tr>'+labels.map(l=>'<th>'+l+'</th>').join('')+'<th></th></tr></thead><tbody>'+
+    rows.map(r=>{
+      const actions=['receipt','qms'].includes(r.kind)?`<a class="fb" href="${esc(r.href)}">เปิด</a>`:r.kind==='localdraft'?`<a class="fb" href="${esc(r.href)}">กรอกต่อ</a>`:r.kind==='memo'?
+        `<a class="fb" href="/d0507-companion/memo/?id=${encodeURIComponent(r.id)}">${esc(L({th:'เปิด',en:'Open'}))}</a>${r.pdf?`<a class="fb" href="${esc(r.pdf)}" target="_blank" rel="noopener">${esc(L({th:'PDF',en:'PDF'}))}</a>`:''}`:btnView(r.id);
+      return `<tr><td>${esc(when(r.t)||'—')}</td><td><strong>${esc(r.code)}</strong><small>${esc(r.title)}</small></td>
+        <td>${esc(r.no||r.id)}</td><td>${esc(r.who||'—')}</td><td><span class="st ${esc(r.cls)}">${esc(WORK_VIEW==='find'&&libStage(r)==='archived'?'Archived · '+r.label:r.label)}</span></td>
+        <td>${esc(r.where||'—')}<small>${esc(r.role)}</small></td><td><div class="b">${actions}</div></td></tr>`;
+    }).join('')+'</tbody></table>';
+  archiveHeaders('flist',paintFind);
+}
+/* ── งานที่ส่งถึงฉัน ─────────────────────────────────────────
+   อ่านทีเดียวด้วย assigneeUid แล้วแยกฝั่งเครื่อง — ค้างอยู่ / ทำไปแล้ว
+   ไม่ใช้ where state in [...] คู่กับ assigneeUid เพราะต้องสร้าง composite index เพิ่ม */
+async function loadTasks(){
+  const generation=LOAD_RUN,me=A.user?.uid;
+  let T=[];
+  try{
+    const s=await A.db.collection('tasks').where('assigneeUid','==',A.user.uid).get();
+    T=s.docs.map(d=>Object.assign({id:d.id},d.data()));
+  }catch(e){
+    if(generation!==LOAD_RUN||A.user?.uid!==me)return;
+    $('todo').innerHTML=head(L({th:'รอฉันดำเนินการ',en:'Waiting for me'}),'To do','—')+
+      `<div class="fk-gate stop"><span>${esc(L({th:'อ่านคิวงานไม่ได้: ',en:'Could not read the queue: '}))+esc(e.code||e.message)}</span></div>`;
+    return;
+  }
+  if(generation!==LOAD_RUN||A.user?.uid!==me)return;
+  const open=T.filter(t=>t.state==='open'&&(WORK_VIEW==='aged'?A.workspace.model.priority(t).rank<4:WORK_VIEW==='ack'?['ack','acmack'].includes(t.kind):WORK_VIEW!=='review'||!['ack','acmack'].includes(t.kind))).sort((a,b)=>ms(b.createdAt)-ms(a.createdAt));
+  document.querySelectorAll('[data-cnt="queue"]').forEach(e=>e.textContent=T.filter(t=>t.state==='open').length);
+
+  $('todo').innerHTML=head(L({th:'รอฉันดำเนินการ',en:'Waiting for me'}),'To do',open.length)+
+    (open.length ? open.map(t=>{
+      const audit=t.app==='audit', memo=t.app==='memo';
+      const go=audit?'https://tistou35.github.io/d0507-audit/':memo?'../memo/?id='+encodeURIComponent(t.memoId):'../approve/?t='+encodeURIComponent(t.id);
+      return `<div class="qrow hot"><div>
+          <div class="t">${esc(t.title||nameOf(t.formCode))}
+            ${t.delegated?`<span class="st dl">${esc(L({th:'มอบหมายต่อมาจาก ',en:'Delegated by '}))+esc(t.fromName||'—')}</span>`:''}</div>
+          <div class="m"><span class="mono">${esc(t.tracking||'')}</span> ·
+            ${esc(L({th:'จาก ',en:'From '}))}${esc(t.fromName||'—')}${t.createdAt?' · '+esc(when(t.createdAt)):''}
+            ${t.note?'<br>'+esc(L({th:'หมายเหตุ: ',en:'Note: '}))+esc(t.note):''}</div></div>
+        <div class="b"><a class="fb go" href="${go}">${esc(audit?L({th:'เปิดงานตรวจสอบ',en:'Open audit task'}):t.kind==='acmack'?L({th:'ลงนามรับทราบเพื่อปฏิบัติ',en:'Sign & acknowledge'}):t.kind==='ack'?L({th:'อ่านและรับทราบ',en:'Read & acknowledge'}):t.kind==='mdate'?L({th:'ออกเลขและลงวันที่',en:'Assign number & date'}):L({th:'อนุมัติ / ลงนาม',en:'Approve / sign'}))} →</a>
+          ${audit||memo?'':`<details class="ws-row-more"><summary aria-label="${esc(L({th:'ตัวเลือกเพิ่มเติม',en:'More options'}))}">⋯</summary>${btnView(t.subId)}</details>`}</div></div>`;
+    }).join('') : `<div class="empty">${esc(L({th:'ไม่มีงานค้าง — ใบที่ส่งถึงคุณหรือมอบหมายต่อมาให้คุณจะขึ้นที่นี่',
+                                              en:'Nothing waiting — forms sent or delegated to you appear here'}))}</div>`);
+
+  loadPool();
+}
+
+/* ── กองรอ — ใบที่ยังไม่มีผู้รับ ใครมีตำแหน่งตรงกดรับได้ ── */
+async function loadPool(){
+  const generation=LOAD_RUN,uid=A.user?.uid;
+  let recv=[];
+  try{
+    const d=await A.db.collection('publicDirectory').doc('instructors').get();
+    const me=((d.exists&&d.data().list)||[]).find(x=>x.id===A.user.uid);
+    recv=(me&&me.recv)||[];
+  }catch(e){}
+  let P=[];
+  try{
+    const ps=await A.poolTasks(recv);
+    if(ps.refused.some(Boolean)) $('pool').innerHTML=`<p class="hint" style="margin-top:8px">${esc(L({th:'อ่านกองรอไม่ได้: '+ps.refused.filter(Boolean).join(', ')+' — ตำแหน่งในบัญชีไม่ตรงกับทะเบียนผู้รับฟอร์ม แจ้งผู้ดูแล',en:'Could not read the queue: '+ps.refused.filter(Boolean).join(', ')+' — account positions differ from the recipient list, tell an administrator'}))}</p>`;
+    P=ps.docs.map(d=>Object.assign({id:d.id},d.data())).filter(t=>!t.pool||A.poolHas(recv,t.pool));
+  }catch(e){ return; }
+  if(generation!==LOAD_RUN||A.user?.uid!==uid||!P.length) return;
+  $('pool').innerHTML=head(A.t('poolTitle'),'Unassigned',P.length)+
+    `<p class="sub" style="margin-bottom:12px">${esc(A.t('poolSub'))}</p>`+
+    P.map(t=>`<div class="qrow"><div>
+        <div class="t">${esc(t.title||nameOf(t.formCode))} <span class="st wait">${esc(t.pool||'')}</span></div>
+        <div class="m"><span class="mono">${esc(t.tracking||'')}</span> · ${esc(A.t('fromWho'))}: ${esc(t.fromName||'—')}</div></div>
+      <div class="b"><button class="fb go" data-claim="${esc(t.id)}">${esc(A.t('claim'))}</button>${btnView(t.subId)}</div></div>`).join('');
+  $('pool').querySelectorAll('[data-claim]').forEach(b=>b.addEventListener('click',async()=>{
+    b.disabled=true; b.textContent=A.t('working');
+    try{
+      await A.db.collection('tasks').doc(b.dataset.claim).update({
+        assigneeUid:A.user.uid, assigneeName:A.myName(),
+        state:'open', claimedAt:firebase.firestore.FieldValue.serverTimestamp() });
+      location.href='../approve/?t='+encodeURIComponent(b.dataset.claim);
+    }catch(e){ b.disabled=false; b.textContent=e.code||e.message; }
+  }));
+}
+
+</script>
+</body></html>

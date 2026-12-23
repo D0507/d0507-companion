@@ -1,0 +1,1231 @@
+{
+ "code": "MRF",
+ "doc": "D-0507-MRF-001",
+ "control": "AD-MRF-301-B",
+ "issue": "01",
+ "rev": "01",
+ "eff": "27 NOV 2026",
+ "title": {
+  "th": "แบบเบิกค่าใช้จ่ายรายเดือน",
+  "en": "Monthly Reimbursement Form"
+ },
+ "retain": "HR / Finance",
+ "ui": {
+  "tabs": [
+   {
+    "k": "T1",
+    "th": "เริ่มต้น",
+    "en": "Start"
+   },
+   {
+    "k": "T2",
+    "th": "ตารางเวลา",
+    "en": "Timesheet"
+   },
+   {
+    "k": "T3",
+    "th": "เงินที่เบิก",
+    "en": "Pay & expenses"
+   },
+   {
+    "k": "T4",
+    "th": "สรุปและลงนาม",
+    "en": "Summary & sign"
+   }
+  ],
+  "proxy": {
+   "positions": [
+    "FA"
+   ],
+   "admin": true,
+   "_why": "ผู้ดูแลระบบหรือผู้ถือตำแหน่ง FA ทำใบเบิกแทนผู้เบิกได้ — เลือกชื่อแล้วระบบดึง Flight Log อัตรา และใบเสร็จของคนนั้น"
+  },
+  "dense": true,
+  "sumbar": {
+   "th": "ยอดเบิก {totalIncome:$} · หัก ณ ที่จ่าย 3% {whtAmt:$} · รับสุทธิ {afterTax:$} บาท",
+   "en": "Claim {totalIncome:$} · 3% withholding {whtAmt:$} · net {afterTax:$} Baht"
+  },
+  "_why_sumbar": "ยอดที่ได้รับค้างอยู่ใต้แถบแท็บทุกแท็บ คนกรอกครั้งแรกเห็นทันทีว่าแก้ช่องไหนแล้วเงินเปลี่ยนเท่าไร ไม่ต้องเลื่อนไปแท็บสรุป · 27 NOV 2026"
+ },
+ "flags": [
+  "rFlt",
+  "rGnd",
+  "rAcc",
+  "rPd",
+  "rLog",
+  "rRc",
+  "rMis",
+  "rDay",
+  "rTrvLock"
+ ],
+ "parties": [
+  {
+   "k": "emp",
+   "n": {
+    "th": "ผู้เบิก",
+    "en": "Employee"
+   },
+   "auth": "role:ins"
+  },
+  {
+   "k": "adm",
+   "n": {
+    "th": "ผู้ตรวจสอบ (ธุรการ)",
+    "en": "Verified by (Admin)"
+   },
+   "auth": "role:ops"
+  },
+  {
+   "k": "apv",
+   "n": {
+    "th": "ผู้อนุมัติ",
+    "en": "Approved by"
+   },
+   "auth": "role:mgt"
+  }
+ ],
+ "sections": [
+  {
+   "k": "S1",
+   "tab": "T1",
+   "party": "emp",
+   "title": {
+    "th": "ส่วนที่ 1 — ผู้เบิก",
+    "en": "Section 1 — Claimant"
+   },
+   "fields": [
+    {
+     "k": "guide",
+     "type": "static",
+     "text": {
+      "th": "① เลือกเดือนที่เบิก  ② กด \"ดึงข้อมูลเดือนนี้\" — ระบบเติมตารางเวลา อัตรา และใบเสร็จที่ FA ตรวจผ่านให้  ③ ตรวจทีละแท็บ เพิ่มแถวงานที่ไม่ได้อยู่ใน Flight Log  ④ ลงนามในแท็บสุดท้ายแล้วส่ง",
+      "en": "① Choose the month  ② Press \"Fetch this month\" — the timesheet, your rates and FA-verified receipts are filled in  ③ Check each tab and add work not in the Flight Log  ④ Sign on the last tab and submit"
+     }
+    },
+    {
+     "k": "empName",
+     "type": "text",
+     "req": true,
+     "half": true,
+     "self": true,
+     "label": {
+      "th": "ชื่อ–นามสกุล",
+      "en": "Claimant Name"
+     }
+    },
+    {
+     "k": "empPos",
+     "type": "text",
+     "half": true,
+     "label": {
+      "th": "ตำแหน่ง",
+      "en": "Position"
+     },
+     "ph": "FI · Flt Ops · Engineer"
+    },
+    {
+     "k": "period",
+     "type": "month",
+     "req": true,
+     "half": true,
+     "label": {
+      "th": "เดือน / ปีที่เบิก",
+      "en": "Month / Year"
+     }
+    },
+    {
+     "k": "empEmail",
+     "type": "email",
+     "req": true,
+     "half": true,
+     "label": {
+      "th": "อีเมล",
+      "en": "Email"
+     }
+    },
+    {
+     "k": "bank",
+     "type": "text",
+     "req": true,
+     "half": false,
+     "label": {
+      "th": "ธนาคารและเลขที่บัญชี",
+      "en": "Bank Name & Account No."
+     }
+    },
+    {
+     "k": "flog",
+     "type": "pull",
+     "action": "mrfAll",
+     "monthFrom": "period",
+     "label": {
+      "th": "ดึงข้อมูลอัตโนมัติ",
+      "en": "Fill in automatically"
+     },
+     "button": {
+      "th": "ดึงข้อมูลเดือนนี้ (Flight Log + ใบเสร็จ)",
+      "en": "Fetch this month (Flight Log + receipts)"
+     },
+     "hint": {
+      "th": "กดซ้ำได้ แถวที่พิมพ์เองไม่หาย",
+      "en": "Safe to press again — rows you typed are kept"
+     }
+    }
+   ]
+  },
+  {
+   "k": "S2",
+   "tab": "T2",
+   "party": "emp",
+   "title": {
+    "th": "ส่วนที่ 2 — ตารางเวลารายเดือน",
+    "en": "Section 2 — Monthly timesheet"
+   },
+   "fields": [
+    {
+     "k": "sheet",
+     "type": "table",
+     "rows": 3,
+     "max": 22,
+     "req": true,
+     "label": {
+      "th": "รายการปฏิบัติงาน",
+      "en": "Work performed"
+     },
+     "hint": {
+      "th": "วันละแถวต่อภารกิจ · ชั่วโมงพิมพ์ 1:30 หรือ 1.5 ก็ได้ · ภารกิจว่างไว้ = ดูจากทะเบียนเครื่อง",
+      "en": "One row per day and mission · hours as 1:30 or 1.5 · mission left blank = taken from the aircraft"
+     },
+     "cols": [
+      {
+       "k": "date",
+       "type": "date",
+       "w": "13%",
+       "label": {
+        "th": "วันที่",
+        "en": "Date"
+       }
+      },
+      {
+       "k": "mis",
+       "type": "select",
+       "w": "9%",
+       "opt": [
+        "",
+        "D0507",
+        "BSC"
+       ],
+       "label": {
+        "th": "ภารกิจ",
+        "en": "Mission"
+       }
+      },
+      {
+       "k": "detail",
+       "type": "text",
+       "w": "22%",
+       "label": {
+        "th": "รายละเอียด / Flight Log ID",
+        "en": "Detail / Flight Log ID"
+       }
+      },
+      {
+       "k": "place",
+       "type": "text",
+       "w": "11%",
+       "label": {
+        "th": "เครื่อง / ห้อง",
+        "en": "Aircraft / Room"
+       }
+      },
+      {
+       "k": "type",
+       "type": "text",
+       "w": "12%",
+       "label": {
+        "th": "ประเภท",
+        "en": "Type"
+       }
+      },
+      {
+       "k": "flt",
+       "type": "text",
+       "w": "8%",
+       "label": {
+        "th": "ชม.บิน",
+        "en": "Flt Hrs"
+       }
+      },
+      {
+       "k": "gnd",
+       "type": "text",
+       "w": "9%",
+       "label": {
+        "th": "ชม.ภาคพื้น/ทำงาน",
+        "en": "Gnd / Sim / Work Hrs"
+       }
+      },
+      {
+       "k": "remark",
+       "type": "text",
+       "w": "16%",
+       "label": {
+        "th": "หมายเหตุ",
+        "en": "Remarks"
+       }
+      }
+     ]
+    },
+    {
+     "k": "note2",
+     "type": "static",
+     "text": {
+      "th": "รวม: บิน {fltHours} ชม. · ภาคพื้น/SIM/ทำงาน {gndHours} ชม.",
+      "en": "Total: flight {fltHours} h · ground / sim / work {gndHours} h"
+     }
+    },
+    {
+     "k": "note1",
+     "type": "static",
+     "fold": {
+      "th": "รหัสประเภทและภารกิจ",
+      "en": "Type and mission codes"
+     },
+     "text": {
+      "th": "ประเภท: FLT บิน · SIM เครื่องฝึกบินจำลอง · GND ภาคพื้น/บรรยาย · GS ภาคทฤษฎี (TKI) · DUTY วันทำงาน (Flt Ops / ช่าง) — แถวจาก Flight Log ใช้ Flight Type ตามที่บันทึก\nภารกิจ = เจ้าของเครื่อง: D0507 เครื่องของโรงเรียน (HS-VVD) · BSC เครื่องลูกค้า (HS-BSC)\nFlt Ops / ช่าง: วันละแถว ใส่ชั่วโมงทำงานในช่อง ชม.ภาคพื้น/ทำงาน และเลือกภารกิจ",
+      "en": "Type: FLT flight · SIM simulator · GND ground / briefing · GS ground school (TKI) · DUTY working day (Flt Ops / engineer) — Flight Log rows keep their Flight Type\nMission = aircraft owner: D0507 school aircraft (HS-VVD) · BSC customer aircraft (HS-BSC)\nFlt Ops / engineers: one row per day, working hours in the Gnd / Sim / Work column, and pick the mission"
+     }
+    },
+    {
+     "k": "flogNote",
+     "type": "textarea",
+     "lockIf": "rLog == true",
+     "showIf": "rLog == true",
+     "label": {
+      "th": "บันทึกการดึงข้อมูล Flight Log",
+      "en": "Flight Log reconciliation"
+     },
+     "hint": {
+      "th": "ระบบเขียนให้ — พิมพ์ใน PDF ให้ผู้ตรวจสอบเห็นแถวที่ไม่นับ",
+      "en": "Written by the system — printed for the verifier"
+     }
+    }
+   ]
+  },
+  {
+   "k": "S3",
+   "tab": "T3",
+   "party": "emp",
+   "title": {
+    "th": "ส่วนที่ 3 — ค่าตอบแทนตามภารกิจ",
+    "en": "Section 3 — Pay by mission"
+   },
+   "fields": [
+    {
+     "k": "payGrid",
+     "type": "grid",
+     "head": [
+      {
+       "th": "รายการ",
+       "en": "Item"
+      },
+      {
+       "th": "D0507 เครื่องโรงเรียน",
+       "en": "D0507 school aircraft"
+      },
+      {
+       "th": "BSC เครื่องลูกค้า",
+       "en": "BSC customer aircraft"
+      },
+      {
+       "th": "รวม (บาท)",
+       "en": "Total (Baht)"
+      }
+     ],
+     "rows": [
+      {
+       "label": {
+        "th": "ค่าบิน",
+        "en": "Flight instruction"
+       },
+       "cells": [
+        "{m1Flt:$}\n{m1FltN} ชม. × {m1FltR:n}",
+        "{m2Flt:$}\n{m2FltN} ชม. × {m2FltR:n}",
+        "{fltPay:$}"
+       ],
+       "cellsEn": [
+        "{m1Flt:$}\n{m1FltN} h × {m1FltR:n}",
+        "{m2Flt:$}\n{m2FltN} h × {m2FltR:n}",
+        "{fltPay:$}"
+       ]
+      },
+      {
+       "label": {
+        "th": "ค่าเดินทาง",
+        "en": "Travel"
+       },
+       "showIf": "rMis == true",
+       "cells": [
+        "{m1Trv:$}\n{m1TrvN} ครั้ง × {m1TrvR:n}",
+        "{m2Trv:$}\n{m2TrvN} ครั้ง × {m2TrvR:n}",
+        "{mTrv:$}"
+       ],
+       "cellsEn": [
+        "{m1Trv:$}\n{m1TrvN} trips × {m1TrvR:n}",
+        "{m2Trv:$}\n{m2TrvN} trips × {m2TrvR:n}",
+        "{mTrv:$}"
+       ]
+      },
+      {
+       "label": {
+        "th": "เบี้ยเลี้ยง",
+        "en": "Allowance"
+       },
+       "showIf": "rMis == true",
+       "cells": [
+        "{m1Alw:$}\n{m1AlwN} วัน × {m1AlwR:n}",
+        "{m2Alw:$}\n{m2AlwN} วัน × {m2AlwR:n}",
+        "{mAlw:$}"
+       ],
+       "cellsEn": [
+        "{m1Alw:$}\n{m1AlwN} days × {m1AlwR:n}",
+        "{m2Alw:$}\n{m2AlwN} days × {m2AlwR:n}",
+        "{mAlw:$}"
+       ]
+      },
+      {
+       "label": {
+        "th": "ค่าแรงรายวัน",
+        "en": "Daily wage"
+       },
+       "showIf": "rDay == true",
+       "cells": [
+        "{m1Day:$}\n{m1DayN} วัน × {m1DayR:n}",
+        "{m2Day:$}\n{m2DayN} วัน × {m2DayR:n}",
+        "{mDay:$}"
+       ],
+       "cellsEn": [
+        "{m1Day:$}\n{m1DayN} days × {m1DayR:n}",
+        "{m2Day:$}\n{m2DayN} days × {m2DayR:n}",
+        "{mDay:$}"
+       ]
+      },
+      {
+       "label": {
+        "th": "รวมตามภารกิจ",
+        "en": "Subtotal by mission"
+       },
+       "cls": "sub",
+       "cells": [
+        "{m1Sub:$}",
+        "{m2Sub:$}",
+        "{misTot:$}"
+       ],
+       "cellsEn": [
+        "{m1Sub:$}",
+        "{m2Sub:$}",
+        "{misTot:$}"
+       ]
+      },
+      {
+       "label": {
+        "th": "ภาคพื้น / SIM (อัตราเดียวทุกภารกิจ)",
+        "en": "Ground / sim (one rate)"
+       },
+       "showIf": "rDay != true",
+       "cells": [
+        "{gndPay:$}\n{gndHours} ชม. × {gndRate:n}",
+        "",
+        "{gndPay:$}"
+       ],
+       "cellsEn": [
+        "{gndPay:$}\n{gndHours} h × {gndRate:n}",
+        "",
+        "{gndPay:$}"
+       ]
+      },
+      {
+       "label": {
+        "th": "รวมค่าตอบแทน",
+        "en": "Total pay"
+       },
+       "cls": "tot",
+       "cells": [
+        "",
+        "",
+        "{payTotal:$}"
+       ],
+       "cellsEn": [
+        "",
+        "",
+        "{payTotal:$}"
+       ]
+      }
+     ]
+    },
+    {
+     "k": "fltRate",
+     "type": "number",
+     "half": true,
+     "min": 0,
+     "label": {
+      "th": "อัตราค่าบิน (บาท/ชม.)",
+      "en": "Flight rate (Baht / hr)"
+     },
+     "lockIf": "rFlt == true",
+     "hint": {
+      "th": "ผู้ดูแลตั้งไว้ = เติมให้และล็อก · ยังไม่ตั้ง = กรอกเอง",
+      "en": "Set by the administrator = filled and locked · not set = type it"
+     },
+     "reqIf": "rMis != true",
+     "showIf": "rMis != true"
+    },
+    {
+     "k": "gndRate",
+     "type": "number",
+     "half": true,
+     "min": 0,
+     "label": {
+      "th": "อัตราภาคพื้น / SIM (บาท/ชม.)",
+      "en": "Ground / sim rate (Baht / hr)"
+     },
+     "lockIf": "rGnd == true",
+     "hint": {
+      "th": "ผู้ดูแลตั้งไว้ = เติมให้และล็อก · ยังไม่ตั้ง = กรอกเอง",
+      "en": "Set by the administrator = filled and locked · not set = type it"
+     },
+     "reqIf": "rDay != true",
+     "showIf": "rDay != true"
+    },
+    {
+     "k": "trvRet",
+     "type": "check",
+     "showIf": "rMis == true",
+     "lockIf": "rTrvLock == true",
+     "label": {
+      "th": "จ่ายค่าเดินทางขากลับด้วย",
+      "en": "Pay the return trip too"
+     },
+     "hint": {
+      "th": "ผู้ดูแลหรือ FA ที่ทำใบแทนเปลี่ยนได้ ผู้เบิกเปลี่ยนเองไม่ได้",
+      "en": "Only an administrator or FA preparing the claim can change this"
+     },
+     "half": true
+    },
+    {
+     "k": "note3d",
+     "type": "static",
+     "showIf": "rMis == true",
+     "fold": {
+      "th": "ดูวิธีคิด",
+      "en": "How it was worked out"
+     },
+     "text": {
+      "th": "{misNote}",
+      "en": "{misNote}"
+     }
+    }
+   ]
+  },
+  {
+   "k": "S4",
+   "tab": "T3",
+   "party": "emp",
+   "title": {
+    "th": "ส่วนที่ 4 — ที่พัก per diem และค่าใช้จ่าย",
+    "en": "Section 4 — Accommodation, per diem & expenses"
+   },
+   "fields": [
+    {
+     "k": "accomNights",
+     "type": "number",
+     "half": true,
+     "min": 0,
+     "label": {
+      "th": "ที่พัก (คืน)",
+      "en": "Accommodation (nights)"
+     },
+     "hint": {
+      "th": "หยุดคั่นไม่เกิน 2 วันนับว่าไม่ได้กลับ",
+      "en": "A break of up to 2 days counts as staying"
+     }
+    },
+    {
+     "k": "accomRate",
+     "type": "number",
+     "half": true,
+     "min": 0,
+     "label": {
+      "th": "อัตราเหมา (บาท/คืน)",
+      "en": "Flat rate (Baht / night)"
+     },
+     "lockIf": "rAcc == true",
+     "showIf": "rAcc == true"
+    },
+    {
+     "k": "accomActual",
+     "type": "number",
+     "showIf": "rAcc != true",
+     "label": {
+      "th": "ค่าที่พักตามใบเสร็จ (บาท)",
+      "en": "Accommodation — actual (Baht)"
+     },
+     "hint": {
+      "th": "ไม่มีอัตราเหมา — เบิกตามใบเสร็จ",
+      "en": "No flat rate — claim the receipted amount"
+     },
+     "half": true
+    },
+    {
+     "k": "perDiemOn",
+     "type": "check",
+     "showIf": "perDiemOn == true",
+     "lockIf": "perDiemOn == true",
+     "label": {
+      "th": "มีสิทธิ์เบิก per diem (ผู้ดูแลกำหนด)",
+      "en": "Entitled to per diem (set by the administrator)"
+     }
+    },
+    {
+     "k": "perDiemDays",
+     "type": "number",
+     "step": "0.5",
+     "showIf": "perDiemOn == true",
+     "lockIf": "rPd == true",
+     "label": {
+      "th": "Per diem (วัน)",
+      "en": "Per diem (days)"
+     },
+     "hint": {
+      "th": "ทำงานตั้งแต่ 6 ชม. = 1 วัน น้อยกว่า = ½",
+      "en": "6 h or more on duty = 1 day, less = ½"
+     },
+     "half": true
+    },
+    {
+     "k": "perDiemRate",
+     "type": "number",
+     "showIf": "perDiemOn == true",
+     "lockIf": "rPd == true",
+     "label": {
+      "th": "อัตรา per diem (บาท/วัน)",
+      "en": "Per diem rate (Baht / day)"
+     },
+     "half": true
+    },
+    {
+     "k": "exp",
+     "type": "table",
+     "rows": 2,
+     "max": 30,
+     "label": {
+      "th": "รายการค่าใช้จ่าย",
+      "en": "Expense detail"
+     },
+     "cols": [
+      {
+       "k": "desc",
+       "type": "text",
+       "w": "40%",
+       "label": {
+        "th": "รายการ",
+        "en": "Description"
+       }
+      },
+      {
+       "k": "qty",
+       "type": "number",
+       "w": "12%",
+       "label": {
+        "th": "จำนวน",
+        "en": "Qty"
+       }
+      },
+      {
+       "k": "unit",
+       "type": "number",
+       "w": "16%",
+       "label": {
+        "th": "ราคา/หน่วย",
+        "en": "Unit (Baht)"
+       }
+      },
+      {
+       "k": "amount",
+       "type": "number",
+       "w": "16%",
+       "label": {
+        "th": "จำนวนเงิน",
+        "en": "Amount (Baht)"
+       }
+      },
+      {
+       "k": "remark",
+       "type": "text",
+       "w": "16%",
+       "label": {
+        "th": "หมายเหตุ",
+        "en": "Remarks"
+       }
+      }
+     ],
+     "hint": {
+      "th": "ใบเสร็จที่ FA ตรวจผ่านถูกเติมให้ใบละแถว (R1, R2 …) · กระดาษมี 5 แถว PDF เพิ่มให้",
+      "en": "FA-verified receipts are added one per row (R1, R2 …) · the paper has 5 rows, the PDF adds more"
+     }
+    },
+    {
+     "k": "rcptNote",
+     "type": "textarea",
+     "lockIf": "rRc == true",
+     "showIf": "rRc == true",
+     "label": {
+      "th": "รายการใบเสร็จที่แนบ",
+      "en": "Receipts attached"
+     },
+     "hint": {
+      "th": "ระบบเขียนให้ — พิมพ์ใน PDF พร้อมลิงก์ดูรูปใบเสร็จ",
+      "en": "Written by the system — printed with a link to the receipt images"
+     }
+    },
+    {
+     "k": "s4Grid",
+     "type": "grid",
+     "head": [
+      {
+       "th": "รายการ",
+       "en": "Item"
+      },
+      {
+       "th": "จำนวน × อัตรา",
+       "en": "Qty × rate"
+      },
+      {
+       "th": "บาท",
+       "en": "Baht"
+      }
+     ],
+     "rows": [
+      {
+       "label": {
+        "th": "ที่พัก — อัตราเหมา",
+        "en": "Accommodation — flat"
+       },
+       "showIf": "rAcc == true",
+       "cells": [
+        "{accomNights} × {accomRate:n}",
+        "{accomFlat:$}"
+       ]
+      },
+      {
+       "label": {
+        "th": "ที่พัก — ตามใบเสร็จ",
+        "en": "Accommodation — actual"
+       },
+       "showIf": "rAcc != true",
+       "cells": [
+        "",
+        "{accomActual:$}"
+       ]
+      },
+      {
+       "label": "Per diem",
+       "showIf": "perDiemOn == true",
+       "cells": [
+        "{perDiemDays} × {perDiemRate:n}",
+        "{perDiemTotal:$}"
+       ]
+      },
+      {
+       "label": {
+        "th": "ค่าใช้จ่ายตามรายการ",
+        "en": "Listed expenses"
+       },
+       "cells": [
+        "",
+        "{expTotal:$}"
+       ]
+      },
+      {
+       "label": {
+        "th": "รวมส่วนที่ 4",
+        "en": "Total — Section 4"
+       },
+       "cls": "tot",
+       "cells": [
+        "",
+        "{reimburse:$}"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "S5",
+   "tab": "T4",
+   "party": "emp",
+   "title": {
+    "th": "ส่วนที่ 5 — สรุปและลงนามผู้เบิก",
+    "en": "Section 5 — Summary & claimant signature"
+   },
+   "fields": [
+    {
+     "k": "sumGrid",
+     "type": "grid",
+     "head": [
+      {
+       "th": "",
+       "en": ""
+      },
+      {
+       "th": "บาท",
+       "en": "Baht"
+      }
+     ],
+     "rows": [
+      {
+       "label": {
+        "th": "A. ถูกหัก ณ ที่จ่าย 3% — ค่าตอบแทน ที่พักเหมาจ่าย per diem ใบเสร็จที่รับเป็นรายได้",
+        "en": "A. Subject to 3% withholding — pay, flat accommodation, per diem, receipts paid as income"
+       },
+       "cells": [
+        "{whtBase:$}"
+       ]
+      },
+      {
+       "label": {
+        "th": "B. ค่าใช้จ่ายตามใบเสร็จ — ไม่หัก",
+        "en": "B. Receipted expenses — not withheld"
+       },
+       "cells": [
+        "{noWht:$}"
+       ]
+      },
+      {
+       "label": {
+        "th": "C. ยอดเบิกรวม (A + B)",
+        "en": "C. Total claim (A + B)"
+       },
+       "cls": "sub",
+       "cells": [
+        "{totalIncome:$}"
+       ]
+      },
+      {
+       "label": {
+        "th": "D. ภาษีหัก ณ ที่จ่าย 3% (A × 3%)",
+        "en": "D. Withholding tax 3% (A × 3%)"
+       },
+       "cells": [
+        "{whtAmt:$}"
+       ]
+      },
+      {
+       "label": {
+        "th": "E. รับสุทธิ (C − D)",
+        "en": "E. Net payment (C − D)"
+       },
+       "cls": "tot",
+       "cells": [
+        "{afterTax:$}"
+       ]
+      }
+     ]
+    },
+    {
+     "k": "cert",
+     "type": "static",
+     "text": {
+      "th": "ข้าพเจ้าขอรับรองว่างานและค่าใช้จ่ายข้างต้นเป็นความจริงและเกิดขึ้นในงานของบริษัท",
+      "en": "I certify that the work and expenses above are true and were incurred on company business."
+     }
+    },
+    {
+     "k": "empSign",
+     "type": "sign",
+     "req": true,
+     "label": {
+      "th": "ลายเซ็นผู้เบิก",
+      "en": "Claimant signature"
+     },
+     "half": false
+    },
+    {
+     "k": "empDate",
+     "type": "date",
+     "req": true,
+     "half": true,
+     "prefill": "today",
+     "label": {
+      "th": "วันที่ยื่น",
+      "en": "Date"
+     }
+    }
+   ]
+  },
+  {
+   "k": "S6",
+   "tab": "T4",
+   "party": "adm",
+   "hideOthers": true,
+   "title": {
+    "th": "ส่วนที่ 6 — การตรวจสอบโดยธุรการ",
+    "en": "Section 6 — Verified by (Admin)"
+   },
+   "fields": [
+    {
+     "k": "admName",
+     "type": "text",
+     "req": true,
+     "half": true,
+     "self": true,
+     "label": {
+      "th": "ผู้ตรวจสอบ",
+      "en": "Verified by"
+     }
+    },
+    {
+     "k": "admDate",
+     "type": "date",
+     "req": true,
+     "half": true,
+     "label": {
+      "th": "วันที่ตรวจสอบ",
+      "en": "Date verified"
+     }
+    },
+    {
+     "k": "admNote",
+     "type": "textarea",
+     "label": {
+      "th": "ความเห็น",
+      "en": "Comment"
+     }
+    },
+    {
+     "k": "admSign",
+     "type": "sign",
+     "req": true,
+     "label": {
+      "th": "ลายเซ็นผู้ตรวจสอบ",
+      "en": "Verifier signature"
+     }
+    }
+   ]
+  },
+  {
+   "k": "S7",
+   "tab": "T4",
+   "party": "apv",
+   "hideOthers": true,
+   "title": {
+    "th": "ส่วนที่ 6 — การอนุมัติ",
+    "en": "Section 6 — Approved by"
+   },
+   "fields": [
+    {
+     "k": "apvName",
+     "type": "text",
+     "req": true,
+     "half": true,
+     "self": true,
+     "label": {
+      "th": "ผู้อนุมัติ",
+      "en": "Approved by"
+     }
+    },
+    {
+     "k": "apvDate",
+     "type": "date",
+     "req": true,
+     "half": true,
+     "label": {
+      "th": "วันที่อนุมัติ",
+      "en": "Date approved"
+     }
+    },
+    {
+     "k": "apvSign",
+     "type": "sign",
+     "req": true,
+     "label": {
+      "th": "ลายเซ็นผู้อนุมัติ",
+      "en": "Approver signature"
+     }
+    }
+   ]
+  }
+ ],
+ "compute": [
+  {
+   "k": "fltHours",
+   "op": "sumCol",
+   "of": "sheet",
+   "col": "flt",
+   "round": 2
+  },
+  {
+   "k": "gndHours",
+   "op": "sumCol",
+   "of": "sheet",
+   "col": "gnd",
+   "round": 2
+  },
+  {
+   "k": "mis",
+   "op": "fn",
+   "fn": "mrfMission",
+   "_why": "คืนตัวเลขของตารางส่วนที่ 3 ทุกช่อง (m1* = D0507 · m2* = BSC · Qty/Rate/Amount) และ fltPay mTrv mAlw mDay misTot — ไม่มี misCfg = ค่าบินทั้งหมดลงคอลัมน์ D0507 ด้วยอัตรา fltRate · 27 NOV 2026",
+   "out": [
+    "misOn",
+    "m1Code",
+    "m2Code",
+    "mFlt",
+    "mTrv",
+    "mAlw",
+    "mDay",
+    "misPay",
+    "misTot",
+    "fltPay",
+    "misNote",
+    "payBasis",
+    "trvRetTxt",
+    "m1Sub",
+    "m2Sub",
+    "m1FltN",
+    "m1FltR",
+    "m1Flt",
+    "m1TrvN",
+    "m1TrvR",
+    "m1Trv",
+    "m1AlwN",
+    "m1AlwR",
+    "m1Alw",
+    "m1DayN",
+    "m1DayR",
+    "m1Day",
+    "m2FltN",
+    "m2FltR",
+    "m2Flt",
+    "m2TrvN",
+    "m2TrvR",
+    "m2Trv",
+    "m2AlwN",
+    "m2AlwR",
+    "m2Alw",
+    "m2DayN",
+    "m2DayR",
+    "m2Day"
+   ]
+  },
+  {
+   "k": "gndPay",
+   "op": "mul",
+   "of": [
+    "gndRate",
+    "gndHours"
+   ],
+   "round": 2
+  },
+  {
+   "k": "gndHours2",
+   "op": "copy",
+   "of": "gndHours",
+   "_why": "ชั่วโมงภาคพื้นพิมพ์สองที่บนกระดาษ (แถว TOTAL HOURS และตารางภาคพื้น) — token ตัวเดียววางได้ที่เดียว"
+  },
+  {
+   "k": "payTotal",
+   "op": "sum",
+   "of": [
+    "misTot",
+    "gndPay"
+   ],
+   "round": 2
+  },
+  {
+   "k": "accomFlat",
+   "op": "mul",
+   "of": [
+    "accomNights",
+    "accomRate"
+   ],
+   "round": 2
+  },
+  {
+   "k": "accomTotal",
+   "op": "sum",
+   "of": [
+    "accomFlat",
+    "accomActual"
+   ]
+  },
+  {
+   "k": "perDiemTotal",
+   "op": "mul",
+   "of": [
+    "perDiemDays",
+    "perDiemRate"
+   ],
+   "round": 2
+  },
+  {
+   "k": "expTotal",
+   "op": "sumCol",
+   "of": "exp",
+   "col": "amount",
+   "round": 2
+  },
+  {
+   "k": "reimburse",
+   "op": "sum",
+   "of": [
+    "accomTotal",
+    "expTotal",
+    "perDiemTotal"
+   ],
+   "round": 2
+  },
+  {
+   "k": "totalIncome",
+   "op": "sum",
+   "of": [
+    "payTotal",
+    "reimburse"
+   ],
+   "round": 2
+  },
+  {
+   "k": "rcptIncome",
+   "op": "sumCol",
+   "of": "exp",
+   "col": "amount",
+   "where": {
+    "col": "remark",
+    "re": "INCOME \\(WHT 3%\\)"
+   },
+   "round": 2,
+   "_why": "ใบเสร็จที่ผู้เบิกเลือกรับเป็นรายได้ — นับเข้าฐานหัก ณ ที่จ่าย 3% · 26 NOV 2026"
+  },
+  {
+   "k": "whtBase",
+   "op": "sum",
+   "of": [
+    "payTotal",
+    "accomFlat",
+    "perDiemTotal",
+    "rcptIncome"
+   ],
+   "round": 2,
+   "_why": "ส่วนที่ไม่มีใบเสร็จ (ค่าตอบแทน ค่าเดินทาง เบี้ยเลี้ยง ค่าแรงรายวัน ที่พักเหมาจ่าย per diem) + ใบเสร็จที่รับเป็นรายได้ — ค่าใช้จ่ายตามใบเสร็จไม่หัก (ผู้ควบคุมเอกสาร 25 NOV 2026)"
+  },
+  {
+   "k": "whtNegBase",
+   "op": "mul",
+   "of": [
+    "whtBase",
+    "-1"
+   ]
+  },
+  {
+   "k": "noWht",
+   "op": "sum",
+   "of": [
+    "totalIncome",
+    "whtNegBase"
+   ],
+   "round": 2
+  },
+  {
+   "k": "whtAmt",
+   "op": "mul",
+   "of": [
+    "whtBase",
+    "0.03"
+   ],
+   "round": 2
+  },
+  {
+   "k": "whtNeg",
+   "op": "mul",
+   "of": [
+    "whtAmt",
+    "-1"
+   ]
+  },
+  {
+   "k": "afterTax",
+   "op": "sum",
+   "of": [
+    "totalIncome",
+    "whtNeg"
+   ],
+   "round": 2
+  },
+  {
+   "k": "empName2",
+   "op": "copy",
+   "of": "empName",
+   "_why": "ชื่อผู้เบิกพิมพ์สองที่ (ส่วนที่ 1 และแถวลงนาม)"
+  }
+ ],
+ "route": [
+  {
+   "step": 1,
+   "party": "emp",
+   "sign": true
+  },
+  {
+   "step": 2,
+   "party": "adm",
+   "sign": true,
+   "assignedBy": "submitter",
+   "slaDays": 7
+  },
+  {
+   "step": 3,
+   "party": "apv",
+   "sign": true,
+   "assignedBy": "later",
+   "pool": "ACM",
+   "slaDays": 7
+  }
+ ],
+ "export": {
+  "docx": "D-0507-MRF-001.docx",
+  "lockUntilComplete": true
+ },
+ "_flags": "rFlt · rGnd · rAcc · rPd = อัตราที่ผู้ดูแลตั้งไว้ (payRates) ปุ่มดึงจาก Flight Log เติมแล้วล็อกช่องนั้น — ไม่ใช่ช่องของใบ ไม่ถูกบันทึกตอนส่ง",
+ "passthrough": [
+  {
+   "k": "forUid",
+   "from": "fill (ui.proxy)",
+   "note": "uid ของผู้เบิกตัวจริงเมื่อผู้ดูแลหรือ FA ทำใบแทน — ไม่ขึ้น PDF"
+  },
+  {
+   "k": "forName",
+   "from": "fill (ui.proxy)",
+   "note": "ชื่อผู้เบิกตัวจริง"
+  },
+  {
+   "k": "forEmail",
+   "from": "fill (ui.proxy)",
+   "note": "อีเมลผู้เบิกตัวจริง"
+  },
+  {
+   "k": "proxyNote",
+   "from": "fill (ui.proxy)",
+   "note": "Prepared on behalf of … by … — พิมพ์ในบล็อก ADDITIONAL"
+  },
+  {
+   "k": "rcptIds",
+   "from": "fill (rcptPull)",
+   "note": "id ของใบเสร็จ (receipts) ที่ดึงเข้าใบนี้ — ใช้ผูกใบเสร็จกับใบตอนส่ง ไม่ขึ้น PDF"
+  },
+  {
+   "k": "misCfg",
+   "from": "fill (mrfPull)",
+   "note": "ภารกิจ (ทะเบียนเครื่อง) และอัตราแยกภารกิจของผู้เบิก ณ วันที่ดึง — FormKit.fns.mrfMission คิดค่าบิน ค่าเดินทาง เบี้ยเลี้ยง ค่าแรงรายวันจากนี้ · เก็บไว้ในใบให้ผู้ตรวจเห็นอัตราที่ใช้ ไม่ขึ้น PDF"
+  }
+ ]
+}

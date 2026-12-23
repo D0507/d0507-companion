@@ -1,0 +1,135 @@
+(function (root, factory) {
+  const navigation = factory();
+  if (typeof module === 'object' && module.exports) module.exports = navigation;
+  else root.D0507StagingNavigation = navigation;
+})(typeof window === 'undefined' ? globalThis : window, function () {
+  const active = profile => profile.active !== false;
+  const mainGroups = [
+    {
+      id: 'home', name: 'งานของฉัน', icon: 'home', href: '', access: 'user',
+      items: [
+        ['คิวงานรวม', ''],
+        ['รอฉันลงนาม', '?work=sign'],
+        ['รอตรวจ / อนุมัติ', '?work=review', 'staff'],
+        ['ส่งกลับให้แก้', '?work=returned', 'staff'],
+        ['รอรับทราบ', '?work=ack'],
+        ['คิวรับงาน Forms', 'queue/', 'staff'],
+        ['ร่างและใบที่ส่งแล้ว', 'queue/?view=sent'],
+      ],
+    },
+    {
+      id: 'start', name: 'เริ่มงานใหม่', icon: 'forms', href: 'all/',
+      items: [
+        ['เลือกฟอร์ม', 'all/'],
+        ['สร้างบันทึกข้อความ', 'memo/?new', 'staff'],
+        ['PDF ให้ลงนาม', 'memo/?upload', 'staff'],
+        ['คาบเรียน · QR', 'att/', 'staff'],
+        ['ใบเสร็จและใบเบิก', 'receipts/', 'staff'],
+      ],
+    },
+    {
+      id: 'docs', name: 'เอกสาร', icon: 'book', href: 'pubs/',
+      items: [
+        ['Publication ฉบับปัจจุบัน', 'pubs/?tab=all'],
+        ['Normal Checklist', 'pubs/?tab=normal'],
+        ['Emergency Checklist', 'pubs/?tab=emerg'],
+        ['Aerodrome Chart', 'pubs/?tab=chart'],
+        ['คลังเอกสาร', 'queue/#find', 'user'],
+        ['รายการบันทึกข้อความ', 'memo/', 'staff'],
+        ['แจกจ่ายเอกสาร', 'admin/drc/', 'staff'],
+        ['จัดการเช็กลิสต์', 'admin/checklists/', 'staff'],
+      ],
+    },
+  ];
+  const adminSections = [
+    ['ผู้ใช้และสิทธิ์', [
+      ['รหัสผ่านของผู้ใช้', 'admin/setup/#accounts', 'อีเมลเข้าใช้ · รหัสชั่วคราว · ตั้งรหัสใหม่'],
+      ['ผู้ใช้งานและตำแหน่ง', 'admin/setup/#users', 'เพิ่มผู้ใช้ · แก้ข้อมูลและตำแหน่ง · ระงับบัญชี'],
+      ['บทบาทและสิทธิ์', 'admin/setup/#roles', 'ฟอร์มที่มองเห็น · ตรวจเมนูตามผู้ใช้และตำแหน่ง'],
+      ['โปรไฟล์ของฉัน', 'account/', 'ข้อมูลผู้ดูแล · เปลี่ยนรหัสผ่าน · ลายเซ็น'],
+    ]],
+    ['งานและการแจ้งเตือน', [
+      ['งานค้าง', 'admin/setup/#pending', 'เตือนผู้รับ · มอบหมายฟอร์มให้คนอื่น'],
+      ['ทะเบียนใบรับเอกสาร', 'admin/drc/?t=reg', 'ดูใบรับที่ลงนามแล้ว · พิมพ์ทะเบียน'],
+      ['แจ้งเตือน LINE', 'admin/setup/#notification', 'การเชื่อมต่อ · LINE user ID · ข้อความและนัดหมาย'],
+      ['ผังผู้อนุมัติ', 'admin/approvals/', 'ตำแหน่ง · วิธีจ่ายงาน · เงื่อนไขส่งต่อ'],
+      ['อัตราค่าตอบแทน', 'admin/setup/#pay', 'เลือกตำแหน่ง · ตั้งอัตรารายคนและภารกิจ'],
+    ]],
+    ['เอกสารและระบบ', [
+      ['ควบคุมเอกสาร', 'admin/setup/#control', 'ทะเบียนฟอร์มและเช็กลิสต์ · ฉบับ · วันที่มีผล'],
+      ['ออกแบบฟอร์มและเช็กลิสต์', 'admin/setup/#design', 'สร้างหรือแก้ไขเอง · เปิดคำขอ DRF'],
+      ['คลังรายการที่ส่งแล้ว', 'admin/subs/', 'ค้นหาเอกสารที่กรอกแล้วทุกแผนก'],
+      ['ระบบและทะเบียน', 'admin/setup/#system', 'ตรวจการเชื่อมต่อ · นำเข้าทะเบียน'],
+    ]],
+  ];
+  const adminMenu = {id:'admin', name:'Admin Setup', icon:'settings', access:'admin', href:'admin/setup/#overview',
+    items:[['ตั้งค่าระบบ','admin/setup/#overview'], ...adminSections.flatMap(([, rows])=>rows.map(([label, url])=>[label,url]))]};
+  const EN = {
+    'ผู้ใช้งานและตำแหน่ง':'Users and positions','ติดตามและเตือนใบรับ':'Receipt reminders','ตั้งค่าระบบ':'Admin setup', 'รหัสผ่านของผู้ใช้':'User passwords', 'บทบาทและสิทธิ์':'Roles and permissions',
+    'แจ้งเตือน LINE':'LINE notifications', 'ผังผู้อนุมัติ':'Approval workflow', 'อัตราค่าตอบแทน':'Pay rates',
+    'ออกแบบฟอร์มและเช็กลิสต์':'Design forms and checklists', 'โปรไฟล์ของฉัน':'My profile',
+    'ระบบและทะเบียน':'System and register', 'คลังรายการที่ส่งแล้ว':'Submitted records',
+    'เริ่มงานใหม่': 'Start new',
+    'คิวงานรวม': 'Unified inbox',
+    'รอฉันลงนาม': 'To sign',
+    'คิวรับงาน Forms': 'Forms claim queue',
+    'ร่างและใบที่ส่งแล้ว': 'Drafts and submitted',
+    'เลือกฟอร์ม': 'Choose a form',
+    'สร้างบันทึกข้อความ': 'New memo',
+    'Publication ฉบับปัจจุบัน': 'Current publications',
+    'คลังเอกสาร': 'My document archive',
+    'รายการบันทึกข้อความ': 'Memos',
+    'งานและนัดหมาย': 'Tasks and meetings',
+    'ทะเบียนวันหมดอายุ': 'Expiry register',
+    'เครื่องบินและ CAMO': 'Fleet and CAMO',
+  };
+
+  function visible(access, profile) {
+    switch (access) {
+      case 'user': return active(profile) && profile.signedIn;
+      case 'staff': return active(profile) && profile.staff;
+      case 'admin': return active(profile) && profile.admin;
+      default: return true;
+    }
+  }
+
+  function groupsFor(profile, legacyAdmin = adminMenu) {
+    return [...mainGroups, ...(legacyAdmin ? [legacyAdmin] : [])]
+      .filter(group => visible(group.access, profile))
+      .map(group => ({...group, items: group.items.filter(([, , access]) => visible(access, profile))}));
+  }
+
+  function route(path, hash = '', search = '') {
+    const page = path.replace(/^\/+|\/+$/g, '');
+    const query = new URLSearchParams(search);
+    if (page === 'account' || (page === 'admin/setup' && hash === '#me')) return 'account';
+    if (page === 'admin/drc' || page === 'admin/checklists') return 'docs';
+    if (page.startsWith('admin/')) return 'admin';
+    if (page === 'memo') {
+      if (query.has('sig')) return 'account';
+      return query.has('new') || query.has('upload') || query.has('edit') ? 'start' : 'docs';
+    }
+    if (page === 'queue' && (hash === '#find' || query.get('view') === 'find')) return 'docs';
+    if (['pubs', 'cl', 'flow', 'view'].includes(page)) return 'docs';
+    if (['all', 'fill', 'submit', 'att', 'receipts'].includes(page) || page.startsWith('f/')) return 'start';
+    return 'home';
+  }
+
+  if (typeof window !== 'undefined' && window.D0507WorkspaceModel) {
+    const model = window.D0507WorkspaceModel;
+    const oldAdmin = adminMenu;
+    const oldSetup = model.setupTab;
+    model.setupTab = hash => !hash || hash==='#' ? 'overview' :
+      ['#overview','#control','#design','#accounts'].includes(hash) ? hash.slice(1) : oldSetup(hash);
+    model.bindSetupNavigation = (win, choose) => {
+      const handler = () => choose(model.setupTab(win.location.hash));
+      win.addEventListener('hashchange',handler);
+      return () => win.removeEventListener('hashchange',handler);
+    };
+    model.GROUPS = [...mainGroups, oldAdmin];
+    model.menu = profile => groupsFor(profile, oldAdmin);
+    model.route = route;
+    Object.assign(model.EN, EN);
+  }
+  return {groupsFor, adminSections, mainGroups, route};
+});

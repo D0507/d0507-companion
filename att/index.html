@@ -1,0 +1,372 @@
+<!DOCTYPE html><html lang="th"><head>
+<meta name="d0507-build" content="d9643a2c0554"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ลงเวลาเรียน — D-0507 Flight Training</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/app.css?v=e61af4c9">
+<style>
+.dtabs{display:flex;gap:8px;margin:12px 0 4px;flex-wrap:wrap}
+.dtabs button{padding:8px 16px;border-radius:8px;border:1px solid var(--border-light);
+  background:var(--surface);font-size:13.5px;cursor:pointer;color:var(--fg-2)}
+.dtabs button[aria-selected="true"]{background:var(--navy-900);color:#fff;border-color:var(--navy-900)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px 12px}
+.g label{display:block;font-size:13px;font-weight:600}
+.g .full{grid-column:1/-1}
+.g input,.g select{width:100%;margin-top:4px;min-height:40px;padding:0 12px;border-radius:8px;
+  border:1px solid var(--border-med);background:var(--surface);font-size:14px;font-family:inherit}
+.g input[readonly]{background:var(--g-50);color:var(--g-600)}
+.rq{color:var(--red-600)}
+.msg{font-size:12.5px;color:var(--g-500)} .msg.bad{color:var(--red-600)} .msg.ok{color:var(--green-600)}
+.hide{display:none!important}
+.twrap{overflow-x:auto;border:1px solid var(--border-light);border-radius:8px;background:var(--surface)}
+table.ml{width:100%;border-collapse:collapse;font-size:13.5px}
+table.ml th{text-align:left;font-size:11px;color:var(--g-500);
+  padding:8px 12px;border-bottom:1px solid var(--border-light);white-space:nowrap;background:var(--g-50)}
+table.ml td{padding:8px 12px;border-bottom:1px solid var(--g-100);vertical-align:middle}
+table.ml tr:last-child td{border-bottom:0}
+table.ml tbody tr.go{cursor:pointer} table.ml tbody tr.go:hover{background:var(--sky-100)}
+table.ml tr.x td{color:var(--g-500);text-decoration:line-through}
+.mono{font-family:var(--font-mono);font-size:11.5px;white-space:nowrap}
+.st{display:inline-flex;font-size:11px;font-weight:600;padding:2px 8px;border-radius:8px;white-space:nowrap}
+.st.open{background:var(--green-100);color:var(--green-600)} .st.closed{background:var(--g-100);color:var(--g-600)}
+.sig img{max-height:30px;max-width:120px}
+.empty{padding:16px;border:1px dashed var(--border-med);border-radius:8px;color:var(--g-500);font-size:13.5px}
+/* ── คาบเรียน ── */
+.ses{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:start}
+@media(max-width:860px){ .ses{grid-template-columns:1fr} }
+.qrbox{text-align:center}
+.qrbox #qr{display:inline-block;padding:12px;background:#fff;border-radius:8px;border:1px solid var(--border-light)}
+.qrbox #qr img,.qrbox #qr canvas{display:block;width:200px;height:200px}
+.qrbox .cnt{font-size:34px;font-weight:600;font-family:var(--font-display);margin-top:8px}
+.det{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px 16px;margin-bottom:12px}
+.det div span{display:block;font-size:11px;color:var(--g-500)}
+.det div b{font-size:14px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pad{border:1px dashed var(--border-med);border-radius:8px;background:#fff;touch-action:none;width:100%;max-width:420px;height:150px}
+/* เต็มจอ — ให้ทั้งห้องสแกนได้จากโปรเจกเตอร์ */
+#full{position:fixed;inset:0;background:#fff;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center}
+#full .qr2 img,#full .qr2 canvas{width:min(70vh,80vw);height:min(70vh,80vw)}
+#full h2{font-size:24px;font-family:var(--font-display)} #full p{color:var(--g-600)}
+#full .n{font-size:42px;font-weight:600}
+.gtag{display:inline-block;font-size:10.5px;font-weight:600;color:#9a6700;background:#fff4d6;border:1px solid #f0d28a;border-radius:8px;padding:0 8px;margin-left:4px;vertical-align:1px}
+.dtabs{border-bottom:1px solid var(--border-light);gap:20px;margin:0 0 14px}
+.dtabs button{border:0;border-radius:0;background:none;padding:9px 0;font-size:13px}
+.dtabs button[aria-selected="true"]{background:none;color:var(--navy-900);border-bottom:2px solid var(--navy-900)}
+.g input,.g select{min-height:34px;border-radius:5px;padding:5px 9px;font-size:13px}.g label{font-size:12px}.g{gap:10px 14px}
+#pnew{max-width:900px}.ses .card{padding:16px}.ses h3{font-size:15px}.ses .det{background:#eef5fb;padding:10px 12px;border-radius:5px}.ses .det b{font-size:13px}.ses .det div span{font-size:11px}
+.ses details{margin:10px 0}.ses summary{cursor:pointer;font-size:12px;color:#36516c}.ses .cnt{font-size:26px}.ses .pad{height:110px}
+.ses .qrbox{position:sticky;top:110px}.ses .qrbox p{font-size:12px}.ses .acts{gap:6px}.ses .fb,.ses .obtn{font-size:12px;padding:7px 10px;min-height:34px;border-radius:5px}
+.att-link{font-size:11px;overflow-wrap:anywhere;display:block;margin:10px 0;color:#596b7b}
+@media(max-width:860px){.ses .qrbox{position:static;grid-row:1;display:flex;flex-wrap:wrap;text-align:left;align-items:center;gap:8px}.ses .qrbox details{flex-basis:100%;margin:0}.ses .qrbox>p{display:none}.ses .qrbox .cnt{margin:0 0 0 auto}.ses .qrbox .acts{margin:0}.ses .qrbox .att-link{margin:0}.ses .qrbox details[open]{text-align:center}.ses .qrbox:has(details:not([open])) #qr{display:none}.ses .card{padding:12px}.ses .qrbox .cnt{display:inline-block;margin-right:6px}.ses .det{grid-template-columns:1fr 1fr}.ses table.ml{font-size:12px}.ses table.ml td,.ses table.ml th{padding:7px}.ses .sig{display:none}.g{grid-template-columns:repeat(2,minmax(0,1fr))}.g label{min-width:0}.g input{min-width:0}.ses .acts{margin-top:8px}}
+
+.att-session-link{display:block;flex:1;min-width:0;text-decoration:none;color:inherit}.att-session-link span,.att-session-link small{display:block;font-size:11px;color:#697b8c;margin-top:4px}.att-session{max-width:1000px}.att-status{display:flex;gap:8px;align-items:center;margin:4px 0 12px}.att-status .st{gap:4px;border-radius:4px;padding:3px 7px;font-size:11px}.att-session-actions{margin:0 0 16px}.att-session .fb,.att-session .obtn{min-height:34px;font-size:12px;border-radius:5px;padding:7px 10px}.att-rows{border-top:1px solid #dbe5ec}.att-person{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #e6ecf1}.att-person-data{flex:1;min-width:0}.att-person strong{font-size:13px;font-weight:500}.att-person .hint{font-size:11px;margin:4px 0 0}.att-include{display:flex;gap:7px;align-items:center;font-size:12px;white-space:nowrap;min-height:36px}.att-include input{width:16px;height:16px}.att-person.x strong{text-decoration:line-through;color:#8b95a0}.att-sign{display:inline-block;margin-top:5px;font-size:11px;color:#6b7b8a}.att-sign summary{cursor:pointer}.att-sign img{display:block;max-height:40px;max-width:180px}.att-info{margin-top:16px;padding:12px;background:#eef5fb;border-radius:5px;font-size:12px}.att-info>summary{cursor:pointer;font-weight:500}.att-info .det{margin-top:12px}.att-info #qr{background:#fff;padding:10px;display:inline-block;margin-top:10px}.att-info #qr img,.att-info #qr canvas{width:200px;height:200px}.att-info .pad{height:110px}.dtabs{border:0;gap:8px;margin:10px 0 16px}.dtabs button{border:1px solid #dbe5ec;border-radius:5px;padding:7px 11px;min-height:34px;background:#fff}.dtabs .obtn{background:#173e63;color:white}.dtabs button[hidden]{display:none}
+@media(max-width:760px){.att-session-actions{gap:6px}.att-session-actions .fb,.att-session-actions .obtn{flex:1 1 42%;text-align:center;justify-content:center}.att-info .det{grid-template-columns:1fr}.att-person{padding:10px 0}.att-session .hint{line-height:1.5}}
+</style>
+<link rel="stylesheet" href="../assets/contrast.css?v=1ab9585c"><script defer src="../assets/sidebar-compact.js?v=1e186422"></script><link rel="stylesheet" href="../assets/tailwind.css?v=1c0afc92"><meta name="d0507-counts" data-fill="40" data-pub="9"><link rel="stylesheet" href="../assets/workspace.css?v=fbd30d2f"><link rel="stylesheet" href="../assets/tabs-consistent.css?v=d60d7ec3"><link rel="stylesheet" href="../assets/look.css?v=1ca561e0"></head><body>
+<div class="topbar ws-top">
+<button class="ws-menu-btn" type="button" data-ws-menu aria-label="เปิดเมนู" aria-expanded="false" aria-controls="workspace-side">☰</button>
+<a class="ws-brand" href="../">D0507<small>FORMS & DOCUMENTS</small></a>
+<nav class="ws-topnav" id="workspace-topnav" aria-label="เมนูหลัก"></nav>
+<div class="tright"><a class="ws-search" href="../all/" aria-label="ค้นหาฟอร์ม" title="ค้นหาฟอร์ม"><svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg></a><div class="langsw" role="group" aria-label="ภาษา"><button type="button" data-lang="th" aria-pressed="true">ไทย</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><div id="authbox" style="display:flex;align-items:center;gap:8px"></div></div>
+</div>
+<div class="body">
+<nav class="rail ws-side" id="workspace-side" aria-label="เมนูตามสิทธิ์ของฉัน"></nav>
+<div class="ws-overlay" id="workspace-overlay" aria-hidden="true"></div>
+  <main class="main">
+    <div class="greet">
+      <div><p class="eyebrow"><span>บันทึกการเข้าเรียน</span> · <span>ATTENDANCE RECORD · ARF</span></p>
+        <h1 id="attTitle">คาบเรียน · QR</h1>
+        <p class="sub" id="attSub">เปิดคาบ → ผู้เรียนสแกน QR ลงชื่อ → ตรวจรายชื่อและปิดคาบ</p></div>
+    </div>
+    <div id="gate"></div>
+    <div class="dtabs hide" id="tabs">
+      <button class="obtn" data-tab="new">เปิดคาบใหม่</button>
+      <button class="fb" data-tab="list">← คาบเรียน</button>
+    </div>
+
+    <!-- ── เปิดคาบใหม่ ── -->
+    <section id="pnew" class="card hide">
+      <h3>ข้อมูลคาบเรียน</h3>
+      <p class="hint" style="margin:-6px 0 12px">ผู้เข้าเรียนเห็นข้อมูลนี้บนใบของตัวเองแต่แก้ไม่ได้ · ครูผู้สอนคือบัญชีที่เปิดคาบ</p>
+      <div class="g">
+        <label>หลักสูตร <span class="rq">*</span><input id="course" list="dlCourse" autocomplete="off"></label>
+        <label>วิชา / บทเรียน <span class="rq">*</span><input id="subject" list="dlSubject" autocomplete="off"></label>
+        <label class="full">หัวข้อ / เนื้อหาที่สอน<input id="topic" autocomplete="off"></label>
+        <label>วันที่เรียน <span class="rq">*</span><input id="sesDate" type="date"></label>
+        <label>เริ่มเรียน<input id="sesStart" type="time"></label>
+        <label>เลิกเรียน<input id="sesEnd" type="time"></label>
+        <label>ชั่วโมงเรียน<input id="hours" type="number" min="0" step="0.25"></label>
+        <label>รูปแบบการสอน <span class="rq">*</span><select id="mode">
+          <option value="classroom">ห้องเรียน · Classroom</option>
+          <option value="video">วิดีโอคอล · Video call</option>
+          <option value="elearning">E-learning</option></select></label>
+        <label>สถานที่ / ช่องทาง<input id="location" placeholder="เช่น ห้องเรียน 1 · Zoom" autocomplete="off"></label>
+        <label>ครูผู้สอน<input id="insName" readonly></label>
+        <label>ตำแหน่งครูผู้สอน<input id="insPos" autocomplete="off"></label>
+      </div>
+      <datalist id="dlCourse"></datalist><datalist id="dlSubject"></datalist>
+      <div class="acts"><button class="obtn" id="open">เปิดคาบและแสดง QR</button><span class="msg" id="nMsg"></span></div>
+    </section>
+
+    <!-- ── รายการคาบ ── -->
+    <section id="plist" class="hide"><div id="lst">—</div></section>
+
+    <!-- ── คาบเรียนที่เลือก ── -->
+    <section id="pses" class="hide"><div id="sesBody"></div></section>
+  </main>
+</div>
+<nav class="ws-botnav" id="workspace-bottom" aria-label="เมนูหลักบนมือถือ"></nav>
+<div id="full" class="hide"></div>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
+<script src="../assets/vendor/qrcode.min.js"></script>
+<script src="../assets/app.js?v=260988b1"></script><script src="../assets/workspace-model.js?v=71c9e009"></script><script src="../assets/publication-model.js?v=8df0929f"></script><script src="../assets/record-model.js?v=4ecbca78"></script><script src="../assets/navigation.js?v=050a220c"></script><script src="../assets/workspace.js?v=71554246"></script>
+<script>D0507.GAS_URL='https://script.google.com/macros/s/AKfycby7rFFVxd92wPImX4m8pv8nHqTrK3Iq0O32A34844DAg1rP8N3RfgKEyGvAUkQu-NXd/exec';</script>
+<script>
+"use strict";
+const A = D0507, REG = {"systems":{"here":{"n":"ระบบฟอร์มออนไลน์","en":"This portal","url":"","lg":"52","cl":"d"},"dispatch":{"n":"ระบบ Dispatch","en":"Flight dispatch","url":"https://d0507.361vision.org/d0507-app/dispatch/?v=final","lg":"DSP","cl":"a"},"training":{"n":"ระบบบันทึกการฝึก","en":"Training records","url":"https://d0507.361vision.org/","lg":"TRN","cl":"b"},"fbo":{"n":"AeroFBO","en":"Operations & maintenance","url":"https://indyzz.com/aerofbo/index.php","lg":"FBO","cl":"c"},"audit":{"n":"Audit Portal","en":"Internal audit","url":"https://tistou35.github.io/d0507-audit/","lg":"AUD","cl":"a"}},"forms":[{"doc":"D-0507-APF-001","abbr":"APF","t":"Appeal Form","th":"แบบอุทธรณ์","sys":"here","jot":"243218287458465","assignTo":"ACM","r":{"stu":"ยื่นอุทธรณ์คำวินิจฉัยของ ATO ภายใน 14 วัน"},"chain":"admin","kw":["อุทธรณ์","ไม่เป็นธรรม","ร้องเรียน","appeal","apf"],"public":true,"iss":"01","rev":"00","eff":"14 SEP 2022","hasDef":true},{"doc":"D-0507-APP-001","abbr":"APP","t":"Application Form","th":"ใบสมัคร","sys":"fbo","r":{"stu":"สมัครเข้าเรียน เปลี่ยนหลักสูตร หรือขอ licence / rating"},"chain":"admin","kw":["สมัคร","สมัครเรียน","เข้าเรียน","ใบสมัคร","โปรไฟล์","application","app"],"public":true,"iss":"01","rev":"01","eff":"24 AUG 2026","hasDef":false},{"doc":"D-0507-ARF-001","abbr":"ARF","t":"Attendance Record","th":"บันทึกการเข้าเรียน","sys":"here","jot":"93281549887475","r":{"stu":"สแกน QR ของครูผู้สอนแล้วลงชื่อเข้าเรียนเมื่อจบคาบ"},"chain":"training","kw":["ลงเวลา","เข้าเรียน","เช็กชื่อ","attendance","qr","arf"],"public":false,"unlisted":true,"iss":"01","rev":"01","eff":"10 NOV 2026","hasDef":true,"admin":{"url":"att/","n":{"th":"เปิดคาบเรียน · QR","en":"Open session · QR"}}},{"doc":"D-0507-ASF-001","abbr":"ASF","t":"Authorize Solo Flight Form","th":"ใบอนุญาตบินเดี่ยว","sys":"here","jot":"241828892999078","assignTo":"FI","r":{"stu":"รับทราบเงื่อนไขก่อนออกบินเดี่ยว"},"chain":"preflight","kw":["บินเดี่ยว","solo","เดี่ยวครั้งแรก","นักเรียนบินเดี่ยว","asf"],"public":false,"unlisted":true,"iss":"01","rev":"00","eff":"07 JUL 2022","hasDef":true},{"doc":"D-0507-DRC-001","abbr":"DRC","t":"Document Receipt","th":"ใบรับเอกสารควบคุม","sys":"here","jot":"221830582177053","r":{},"chain":"doccontrol","kw":["รับเอกสาร","ลงนามรับ","receipt","drc"],"anon":true,"public":false,"unlisted":true,"iss":"01","rev":"00","eff":"20 AUG 2020","hasDef":true,"admin":{"url":"admin/drc/","n":{"th":"เตรียมลิงก์แจกจ่าย","en":"Prepare distribution link"}}},{"doc":"D-0507-DRF-001","abbr":"DRF","t":"Document Revision Form","th":"แบบขอแก้ไขเอกสารควบคุม","sys":"here","jot":"193573500355053","r":{},"chain":"doccontrol","kw":["แก้คู่มือ","แก้ไขเอกสาร","ขอแก้","revision","คู่มือ","เอกสาร","drf"],"public":false,"unlisted":true,"iss":"01","rev":"00","eff":"20 AUG 2020","hasDef":true},{"doc":"D-0507-EFM-001","abbr":"EFM","t":"Progress and Evaluation Form","th":"แบบประเมินความคืบหน้า","sys":"training","r":{"ins":"ถูกประเมินก่อนรับเข้าเป็นครู — ทำในระบบบันทึกการฝึก"},"chain":"training","kw":["ผลการฝึก","ดูผล","เกรด","gradeslip","ความคืบหน้า","ประเมินความคืบหน้า","efm"],"public":true,"iss":"01","rev":"00","eff":"20 NOV 2024","hasDef":false,"next":["STR"],"flow":{"th":"ประเมินผู้สมัครก่อนตัดสินใจจ้าง — ผ่านแล้วจึงเข้าสายมาตรฐานครู","en":"Applicant assessment before the hiring decision"}},{"doc":"D-0507-FRAE-001","abbr":"FRAE","t":"Flight Risk Assessment and Evaluation","th":"การประเมินความเสี่ยงก่อนทำการบิน","sys":"here","jot":"210071253532038","assignTo":"FI","r":{"stu":"กรอกฝั่งนักเรียนก่อนบินทุกเที่ยว"},"chain":"preflight","kw":["บิน","จะบิน","ก่อนบิน","พรุ่งนี้","ความเสี่ยง","เสี่ยง","ประเมิน","ครู","fit to fly","frae","risk","preflight"],"public":true,"iss":"01","rev":"01","eff":"27 OCT 2026","hasDef":true},{"doc":"D-0507-GSP-001","abbr":"GSP","t":"Flight Training Evaluation","th":"บันทึกการฝึกภาคอากาศ","sys":"training","r":{"stu":"ดูบันทึกการฝึกและความคืบหน้าของตัวเอง (อ่านเท่านั้น)"},"chain":"training","kw":["ผลการฝึก","ความคืบหน้า","บันทึกการฝึก","gradeslip","training record","ppl","gsp"],"public":true,"iss":"01","rev":"00","eff":"07 JUL 2022","hasDef":false},{"doc":"D-0507-HIF-001","abbr":"HIF","t":"Hazard Identification Form","th":"แบบชี้บ่งอันตราย","sys":"here","jot":"210431245943449","assignTo":"SM","r":{"ins":"แจ้งอันตรายที่พบและเสนอมาตรการลดความเสี่ยง"},"chain":"safety","kw":["อันตราย","ชี้บ่งอันตราย","hazard","hif","ความเสี่ยง"],"public":false,"unlisted":true,"iss":"01","rev":"00","eff":"24 AUG 2021","hasDef":true},{"doc":"D-0507-MOC-001","abbr":"MOC","t":"Management of Change (MoC) Form","th":"แบบบริหารการเปลี่ยนแปลง","sys":"here","jot":"","r":{},"chain":"safety","kw":["เปลี่ยนแปลง","moc","change","บริหารการเปลี่ยนแปลง"],"public":false,"unlisted":true,"iss":"01","rev":"01","eff":"","hasDef":true},{"doc":"D-0507-PWR-001","abbr":"PWR","t":"Passenger Waiver and Release Form","th":"หนังสือสละสิทธิ์เรียกร้องของผู้โดยสาร","sys":"here","jot":"","r":{"stu":"ผู้โดยสาร trial flight อ่านเงื่อนไขและลงนามก่อนขึ้นบิน — กรอกเสร็จคือรับทราบแล้ว"},"chain":"admin","kw":["consent","guardian","minor","pwr","trial flight","waiver","ผู้ปกครอง","ผู้เยาว์","ผู้โดยสาร","พาคนขึ้น","ยินยอม","สละสิทธิ์"],"anon":true,"public":true,"iss":"01","rev":"03","eff":"21 AUG 2026","hasDef":true},{"doc":"D-0507-SDF-001","abbr":"SDF","t":"Self Declaration Form","th":"แบบแจ้งข้อมูลด้วยตนเอง","sys":"here","jot":"210394186308456","assignTo":"HT","r":{"stu":"แจ้งเมื่อหยุดบินเกิน 2 สัปดาห์ หรือมีการบินอื่นนอกหลักสูตร"},"chain":"preflight","kw":["แจ้ง","หยุด","หยุดบิน","ไม่ได้บิน","บินที่อื่น","ประกาศตน","declaration","sdf"],"public":true,"iss":"01","rev":"01","eff":"22 JUN 2026","hasDef":true},{"doc":"D-0507-SEF-001","abbr":"SEF","t":"Student Evaluation Form","th":"แบบประเมินครูผู้สอนโดยนักเรียน","sys":"training","jot":"210063447392452","r":{"stu":"ประเมินครูผู้สอนเมื่อจบแต่ละ Stage (ไม่เปิดเผยชื่อ) — ทำในระบบบันทึกการฝึก"},"chain":"training","kw":["ประเมินครู","ครูผู้สอน","ให้คะแนนครู","ความเห็น","feedback","sef"],"public":true,"iss":"01","rev":"00","eff":"20 AUG 2020","hasDef":false},{"doc":"D-0507-VSR-001","abbr":"VSR","t":"Voluntary Safety Report","th":"รายงานนิรภัยโดยสมัครใจ","sys":"here","jot":"221482584465058","assignTo":"SM","r":{"stu":"แจ้งเหตุหรือความเสี่ยงด้านนิรภัย (ไม่ระบุชื่อได้)"},"chain":"safety","kw":["ไม่ปลอดภัย","อันตราย","เหตุ","แจ้งเหตุ","นิรภัย","รายงาน","safety","vsr","เกือบเกิดเหตุ"],"anon":true,"public":true,"iss":"01","rev":"01","eff":"23 AUG 2026","hasDef":true}],"roles":[{"k":"stu","n":"นักเรียน","d":"นักศึกษาการบิน · ผู้เข้ารับการฝึก","en":"Students","den":"Student pilots · trainees"},{"k":"ins","n":"ครูการบิน / ครูภาคทฤษฎี","d":"FI · TKI · FIE","en":"Instructors","den":"FI · TKI · FIE"},{"k":"mnt","n":"ช่างอากาศยาน","d":"ฝ่ายซ่อมบำรุง (ME)","en":"Maintenance","den":"Maintenance (ME)"},{"k":"ops","n":"ฝ่ายปฏิบัติการ","d":"Operations · Dispatch · ธุรการเอกสาร","en":"Operations","den":"Operations · Dispatch · document control"},{"k":"mgt","n":"ฝ่ายบริหาร","d":"ACM · HT · CMM","en":"Management","den":"ACM · HT · CMM"},{"k":"sms","n":"นิรภัยการบิน (SMS)","d":"Safety Manager · SMS","en":"Safety (SMS)","den":"Safety Manager · SMS"}],"status":{"ok":{"n":"พร้อมใช้","lv":"ok","en":"Ready"},"linkwrong":{"n":"ลิงก์ใน LEF ผิดใบ","lv":"bad","en":"LEF links to the wrong form"},"nolink":{"n":"LEF ยังไม่ใส่ลิงก์","lv":"warn","en":"No link in LEF"},"noform":{"n":"ยังไม่มีฟอร์มออนไลน์","lv":"warn","en":"No online form yet"},"pdfonly":{"n":"เป็น PDF บน Drive","lv":"warn","en":"PDF on Drive"},"notinlef":{"n":"ยังไม่อยู่ใน LEF","lv":"warn","en":"Not in LEF yet"},"shadow":{"n":"ใช้บน Jotform · ไม่มีในคู่มือ","lv":"bad","en":"In use but not registered"},"dupsys":{"n":"มีสองฉบับ — ระบบภายนอกและ Jotform","lv":"bad","en":"Duplicate across systems"}},"lefcount":{"total":53}}, $ = id => document.getElementById(id), esc = s => A.esc(s);
+A.reg = REG;
+/* ตัวเลือกช่วยพิมพ์ — มาจากค่าที่ใช้จริงใน Jotform "D0507 record" (IM-ARF-301-A) และหลักสูตรใน TrainHub
+   ยังพิมพ์ค่าอื่นได้ · วิชา PPL ใช้รหัสตามที่ Jotform เคยบันทึก (020 · 030 · 060 · 090) */
+const COURSES = ['PPL Ground School','PPL','CPL','IR','Operation / procedure','Quality','Teaching Procedure',
+  'Newcomer','Staff Training','Safety Management Manual','D-0507 Flight Instructor Standardisation Programme',
+  'D-0507 Theoretical Knowledge Instructor Programme','D-0507 Maintenance Personnel Training','Cessna T206H Familiarization'];
+const SUBJECTS = ['010 Air Law','020 Aircraft General Knowledge','030 Flight Performance and Planning',
+  '040 Human Performance and Limitations','050 Meteorology','060 Navigation','070 Operational Procedures',
+  '080 Principles of Flight','090 Communications','Document control process','Flight plan submission procedure',
+  'Instructor training guide — digital tools for teaching','SOP','Orientation'];
+const MODE = { classroom:'ห้องเรียน', video:'วิดีโอคอล', elearning:'E-learning' };
+const TYPE = { STUDENT:'นักเรียน', STAFF:'เจ้าหน้าที่', OTHER:'อื่น ๆ' };
+const POSN = { FI:'Flight Instructor', CFI:'Chief Flight Instructor', TKI:'Theoretical Knowledge Instructor',
+  CTKI:'Chief Theoretical Knowledge Instructor', HT:'Head of Training' };
+const Q = new URLSearchParams(location.search);
+let UNSUB = null, ROWS = [], SES = null, SID = '', LOAD = 0, EXCLUDED = new Set();
+
+A.initAuth({
+  apiKey: "AIzaSyCVR8EiBJDT4Qr3KZ2DRPhmFzUksHTwAjg",
+  authDomain: "d0507-forms.firebaseapp.com",
+  projectId: "d0507-forms",
+  storageBucket: "d0507-forms.firebasestorage.app",
+  messagingSenderId: "38336897307",
+  appId: "1:38336897307:web:0e423f959e635a07faf3be"
+}, boot);
+boot();
+
+const ms = v => { try { return v && v.toMillis ? v.toMillis() : (v ? new Date(v).getTime() : 0); } catch (e) { return 0; } };
+const hm = t => t ? new Date(t).toLocaleTimeString('th-TH', { hour:'2-digit', minute:'2-digit' }) : '';
+const dmy = v => v ? new Date(v + 'T00:00:00').toLocaleDateString('en-GB', {day:'2-digit',month:'short',year:'numeric'}).toUpperCase() : '—';
+const fillUrl = id => new URL('../fill/?c=ARF&s=' + encodeURIComponent(id), location.href).href;
+
+function boot(){
+  ++LOAD;
+  if (UNSUB) { UNSUB(); UNSUB = null; }
+  ROWS = []; SES = null; SID = ''; $('sesBody').innerHTML=''; $('full').classList.add('hide');
+  const gate = $('gate');
+  if (!A.isStaff()){
+    ['tabs','pnew','plist','pses'].forEach(k => $(k).classList.add('hide'));
+    gate.innerHTML = A.signedIn()
+      ? `<div class="card"><p>ผู้เข้าเรียน — <b>สแกน QR ที่ครูผู้สอนแสดงตอนจบคาบ</b> แล้วลงชื่อในหน้าที่เปิดขึ้นมา</p></div>`
+      : `<div class="card"><p>หน้านี้สำหรับครูผู้สอนเปิดคาบเรียน —
+          <a href="../staff-login/?next=${encodeURIComponent(location.pathname + location.search)}">เข้าสู่ระบบ</a></p></div>`;
+    return;
+  }
+  gate.innerHTML = '';
+  $('tabs').classList.remove('hide');
+  $('dlCourse').innerHTML = COURSES.map(c => `<option value="${esc(c)}">`).join('');
+  $('dlSubject').innerHTML = SUBJECTS.map(c => `<option value="${esc(c)}">`).join('');
+  if (!$('sesDate').value) $('sesDate').value = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
+  $('insName').value = A.myName() || '';
+  const pos = ((A.profile && A.profile.positions) || []).find(p => POSN[p]);
+  if (!$('insPos').value && pos) $('insPos').value = POSN[pos];
+  document.querySelectorAll('#tabs [data-tab]').forEach(b => b.onclick = () => show(b.dataset.tab));
+  ['sesStart','sesEnd'].forEach(k => $(k).onchange = autoHours);
+  $('open').onclick = openSession;
+  const id = new URLSearchParams(location.search).get('id');
+  if (id) session(id); else show('list');
+}
+function show(t){
+  ++LOAD;
+  $('attTitle').textContent=t==='new'?'เปิดคาบใหม่':'คาบเรียน · QR';
+  $('attSub').textContent=t==='new'?'กรอกข้อมูลคาบ แล้วเปิดรับลงชื่อด้วย QR':'คาบเรียนของฉัน · เปิดคาบ ตรวจรายชื่อ และออกใบสรุป';
+  document.querySelector('[data-tab=new]').hidden=t==='new';document.querySelector('[data-tab=list]').hidden=t==='list';
+  document.querySelectorAll('#tabs [data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t));
+  $('pnew').classList.toggle('hide', t !== 'new');
+  $('plist').classList.toggle('hide', t !== 'list');
+  $('pses').classList.add('hide');
+  if (UNSUB) { UNSUB(); UNSUB = null; }
+  if (Q.get('id')) history.replaceState(null, '', location.pathname);
+  if (t === 'list') list();
+}
+function autoHours(){
+  const a = $('sesStart').value, b = $('sesEnd').value;
+  if (!a || !b) return;
+  const m = (+b.slice(0,2) * 60 + +b.slice(3)) - (+a.slice(0,2) * 60 + +a.slice(3));
+  if (m > 0) $('hours').value = Math.round(m / 15) / 4;
+}
+
+async function openSession(){
+  const v = k => $(k).value.trim(), say = (t, c) => { $('nMsg').className = 'msg ' + (c || ''); $('nMsg').textContent = t; };
+  if (!v('course') || !v('subject') || !v('sesDate')) { say('กรอกหลักสูตร วิชา และวันที่เรียนก่อน', 'bad'); return; }
+  $('open').disabled = true; say('กำลังเปิดคาบ…');
+  try {
+    const ref = await A.db.collection('attSessions').add({
+      course: v('course'), subject: v('subject'), topic: v('topic'), sesDate: v('sesDate'),
+      sesStart: v('sesStart'), sesEnd: v('sesEnd'), hours: v('hours') ? Number(v('hours')) : '',
+      mode: $('mode').value, location: v('location'), insName: v('insName') || A.myName() || A.user.email,
+      insPos: v('insPos'), insUid: A.user.uid, status: 'open',
+      test: Q.get('test') === '1' && (A.isAdmin() || (A.profile && A.profile.test === true)),
+      createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+    say('');
+    ['topic','sesStart','sesEnd','hours'].forEach(k => $(k).value = '');
+    session(ref.id);
+  } catch (e) { say('เปิดคาบไม่สำเร็จ: ' + (e.code || e.message), 'bad'); }
+  $('open').disabled = false;
+}
+
+/* ── รายการคาบ — ของฉัน · ผู้ดูแลระบบเห็นทุกคาบ ── */
+async function list(){
+  const load = ++LOAD, uid = A.user.uid;
+  $('lst').innerHTML = '<p class="hint">กำลังโหลด…</p>';
+  try {
+    const col = A.db.collection('attSessions');
+    const s = await (A.isAdmin() ? col.orderBy('createdAt', 'desc').limit(200) : col.where('insUid', '==', A.user.uid)).get();
+    if (load !== LOAD || uid !== A.user?.uid) return;
+    const L = s.docs.map(d => Object.assign({ id: d.id }, d.data()))
+      .sort((a, b) => (b.sesDate || '').localeCompare(a.sesDate || '') || ms(b.createdAt) - ms(a.createdAt));
+    $('lst').innerHTML=L.length?`<div class="att-rows">${L.map(x=>`<article class="att-person"><a class="att-session-link" href="?id=${encodeURIComponent(x.id)}"><strong>${esc(x.subject)}</strong><span>${esc(x.course)} · ${esc(dmy(x.sesDate))}${x.test?' · TEST':''}</span><small>${esc(x.insName)}${x.status==='closed'?' · '+esc(String(x.count||0))+' ผู้เรียนที่รับรอง':''}</small></a><span class="st ${esc(x.status)}">${x.status==='open'?'เปิดรับลงชื่อ':'ปิดคาบแล้ว'}</span>${x.pdf?.url?`<a class="fb" href="${esc(x.pdf.url)}" target="_blank" rel="noopener">PDF ↗</a>`:''}</article>`).join('')}</div>`:'<div class="empty">ยังไม่มีคาบเรียน · เริ่มด้วยปุ่มเปิดคาบใหม่</div>';
+  } catch (e) { $('lst').innerHTML = `<p class="hint">อ่านไม่ได้: ${esc(e.code || e.message)}</p>`; }
+}
+
+/* ── คาบเรียน: QR · ผู้ลงชื่อแบบสด · ปิดคาบ ── */
+async function session(id){
+  const load = ++LOAD, uid = A.user.uid;
+  if (UNSUB) { UNSUB(); UNSUB = null; }
+  SID = id; EXCLUDED = new Set();
+  history.replaceState(null, '', location.pathname + '?id=' + encodeURIComponent(id));
+  ['pnew','plist'].forEach(k => $(k).classList.add('hide'));
+  document.querySelectorAll('#tabs [data-tab]').forEach(b => b.setAttribute('aria-selected', 'false'));
+  $('pses').classList.remove('hide');
+  $('sesBody').innerHTML = '<p class="hint">กำลังโหลด…</p>';
+  try {
+    const s = await A.db.collection('attSessions').doc(id).get();
+    if (load !== LOAD || uid !== A.user?.uid) return;
+    if (!s.exists) { $('sesBody').innerHTML = '<div class="empty">ไม่พบคาบเรียนนี้</div>'; return; }
+    SES = Object.assign({ id }, s.data()); EXCLUDED = new Set((SES.excluded || []).map(x=>x.uid));
+  } catch (e) { $('sesBody').innerHTML = `<p class="hint">อ่านไม่ได้: ${esc(e.code || e.message)}</p>`; return; }
+  const mine = SES.insUid === A.user.uid || A.isAdmin(), open = SES.status === 'open';
+  $('attTitle').textContent=SES.subject || 'คาบเรียน';
+  $('attSub').textContent=SES.course+' · '+dmy(SES.sesDate)+(SES.sesStart?' · '+SES.sesStart+'–'+(SES.sesEnd||'—'):'');
+  document.querySelector('[data-tab=new]').hidden=true;document.querySelector('[data-tab=list]').hidden=false;
+  $('sesBody').innerHTML = `<div class="att-session">
+    <div class="att-status"><span class="st ${esc(SES.status)}">${open?'เปิดรับลงชื่อ':'ปิดคาบแล้ว · แก้ไขไม่ได้'}</span><span class="st closed"><span id="cnt">0</span> ผู้เรียนที่รับรอง</span></div>
+    ${open?`<div class="acts att-session-actions"><button class="obtn" id="bFull">แสดง QR เต็มจอ</button><a class="fb" href="${esc(fillUrl(id))}" target="_blank" rel="noopener">เปิดหน้าผู้เรียน ↗</a><button class="fb" id="bCopy">คัดลอกลิงก์คาบ</button>${mine?'<button class="fb" id="showClose">ปิดคาบและรับรอง</button>':''}</div>`:''}
+    <h3 style="font-size:14px;margin:16px 0 6px">รายชื่อระหว่างคาบ</h3>
+    <p class="hint">${open?'รายชื่อขึ้นสด · เอาเครื่องหมายออกจากผู้ที่ไม่ได้อยู่จริงก่อนปิดคาบ':'คาบปิดแล้ว · รายชื่อและการรับรองถูกล็อก'}</p>
+    <div id="roster"></div>
+    <details class="att-info"><summary>ข้อมูลคาบและ QR</summary><div class="det">
+      <div><span>ผู้สอน</span><b>${esc(SES.insName)} · ${esc(SES.insPos||'—')}</b></div>
+      <div><span>รูปแบบ / สถานที่</span><b>${esc(MODE[SES.mode]||SES.mode)} · ${esc(SES.location||'—')}</b></div>
+      <div><span>หัวข้อ / ชั่วโมงเรียน</span><b>${esc(SES.topic||'—')} · ${esc(SES.hours||'—')} ชม.</b></div>
+    </div>${open?'<div id="qr" role="img" aria-label="QR ลงชื่อเข้าเรียน"></div>':'<p class="hint">คาบปิดแล้ว QR ใช้ไม่ได้</p>'}</details>
+    ${mine&&open?'<details class="att-info" id="closeDetails"><summary>ปิดคาบและลงนามรับรอง</summary><div id="closeBox"></div></details>':'<div id="closeBox"></div>'}
+    <div class="acts" id="pdfBox"></div></div>`;
+  if (open) {
+    new QRCode($('qr'), { text: fillUrl(id), width: 480, height: 480, correctLevel: QRCode.CorrectLevel.M });
+    $('bCopy').onclick = async () => { try { await navigator.clipboard.writeText(fillUrl(id)); $('bCopy').textContent = 'คัดลอกแล้ว ✓'; } catch (e) { prompt('คัดลอกลิงก์นี้', fillUrl(id)); } };
+    $('bFull').onclick = full;
+    if($('showClose'))$('showClose').onclick=()=>{$('closeDetails').open=true;$('closeDetails').scrollIntoView({behavior:'smooth',block:'start'});};
+  }
+  paintPdf();
+  if (UNSUB) UNSUB();
+  UNSUB = A.db.collection('submissions').where('sessionId', '==', id).onSnapshot(q => {
+    if (load !== LOAD || uid !== A.user?.uid) return;
+    ROWS = q.docs.map(d => Object.assign({ id: d.id }, d.data())).sort((a, b) => ms(a.submittedAt) - ms(b.submittedAt));
+    roster(mine && open);
+  }, e => { $('roster').innerHTML = `<p class="hint">อ่านไม่ได้: ${esc(e.code || e.message)}</p>`; });
+  if (mine && open) closeBox(load, uid);
+}
+function roster(editable){
+  const ex = EXCLUDED;
+  const keep = ROWS.filter(r => !ex.has(r.submitterUid));
+  $('cnt').textContent = keep.length;
+  const f = $('full'); if (!f.classList.contains('hide')) { const n = f.querySelector('.n'); if (n) n.textContent = keep.length + ' คน'; }
+  $('roster').innerHTML = ROWS.length ? `<div class="att-rows">${ROWS.map((r,i)=>{const d=r.data||{},off=ex.has(r.submitterUid);return `<article class="att-person ${off?'x':''}"><div class="att-person-data"><strong>${esc(d.attName||r.submitterName)}</strong><div class="hint">${r.guest?'<span class="gtag">ไม่ได้เข้าสู่ระบบ</span> ':''}${esc(TYPE[d.attType]||d.attType||'')} · ลงชื่อ ${esc(hm(ms(r.submittedAt)))}${off?' · <b>ไม่รับรอง</b>':''}</div>${/^data:image\//.test(d.attSign||'')?`<details class="att-sign"><summary>ลายเซ็น</summary><img src="${esc(d.attSign)}" alt="ลายเซ็น ${esc(d.attName||r.submitterName)}"></details>`:''}</div>${editable?`<label class="att-include"><input type="checkbox" aria-label="รับรอง ${esc(d.attName||r.submitterName)}" data-u="${esc(r.submitterUid)}" ${off?'':'checked'}> อยู่จริง</label>`:''}</article>`;}).join('')}</div>`:'<div class="empty">ยังไม่มีผู้ลงชื่อ · แสดง QR ให้ผู้เรียนเมื่อจบคาบ</div>';
+  document.querySelectorAll('#roster [data-u]').forEach(c=>c.onchange=()=>{
+    if(c.checked)EXCLUDED.delete(c.dataset.u);else EXCLUDED.add(c.dataset.u);
+    c.closest('.att-person').classList.toggle('x',!c.checked);
+    const kept=ROWS.filter(r=>!EXCLUDED.has(r.submitterUid)).length;
+    $('cnt').textContent=kept;const n=$('full').querySelector('.n');if(n)n.textContent=kept+' คน';
+  });
+}
+
+/* ปิดคาบ — ลายเซ็นที่บันทึกไว้ (signatures/<uid> ของตัวเอง) หรือเซ็นใหม่ · หลังปิดลงชื่อไม่ได้ และรายชื่อไม่เปลี่ยน */
+async function closeBox(load, uid){
+  let saved = null;
+  try { const s = await A.db.collection('signatures').doc(A.user.uid).get(); saved = s.exists ? s.data().png : null; } catch (e) {}
+  if (load !== LOAD || uid !== A.user?.uid) return;
+  $('closeBox').innerHTML = `<h3 style="margin-top:12px">ตรวจรายชื่อก่อนลงนาม</h3>
+    <p class="hint" style="margin:-6px 0 8px">${esc(A.L({th:'ข้าพเจ้ารับรองว่ารายชื่อที่เลือกอยู่ในคาบเรียนครบตามเวลา ยกเว้นผู้ที่ทำเครื่องหมายไม่รับรอง',en:'I certify that the persons listed above attended this session in full, except any entry marked as not certified.'}))}</p>
+    ${saved ? `<label style="display:flex;gap:8px;align-items:center;font-size:13.5px"><input type="checkbox" id="useSaved" checked> ใช้ลายเซ็นที่บันทึกไว้
+      <img src="${esc(saved)}" alt="" style="max-height:36px"></label>` : ''}
+    <div id="padWrap"${saved ? ' class="hide"' : ''}><canvas class="pad" id="pad" width="840" height="300"></canvas>
+      <div><button class="fb" id="padClr" type="button">ล้าง</button></div></div>
+    <div class="acts"><button class="obtn" id="bClose">ปิดคาบและออกใบสรุป</button><span class="msg" id="cMsg"></span></div>`;
+  const pad = makePad($('pad'), $('padClr'));
+  if (saved) $('useSaved').onchange = e => $('padWrap').classList.toggle('hide', e.target.checked);
+  $('bClose').onclick = async () => {
+    const say = (t, c) => { $('cMsg').className = 'msg ' + (c || ''); $('cMsg').textContent = t; };
+    const sig = saved && $('useSaved').checked ? saved : (pad.dirty() ? pad.png() : null);
+    if (!sig) { say('ยังไม่ได้ลงนาม', 'bad'); return; }
+    const off = [...document.querySelectorAll('#roster [data-u]')].filter(c => !c.checked).map(c => c.dataset.u);
+    const kept = ROWS.filter(r => !off.includes(r.submitterUid)).length;
+    if (!confirm(`ปิดคาบนี้และรับรองผู้เข้าเรียน ${kept} คน?` + (off.length ? `\nไม่รับรอง ${off.length} คน` : '') + '\nหลังปิดแล้วลงชื่อเพิ่มไม่ได้ และแก้รายชื่อไม่ได้')) return;
+    $('bClose').disabled = true; say('กำลังปิดคาบ…');
+    try {
+      await A.db.collection('attSessions').doc(SID).update({
+        status: 'closed', closedAt: firebase.firestore.FieldValue.serverTimestamp(), closedByName: A.myName() || A.user.email,
+        insSign: sig, count: kept,
+        excluded: ROWS.filter(r => off.includes(r.submitterUid)).map(r => ({ uid: r.submitterUid, name: (r.data || {}).attName || r.submitterName || '' })) });
+    } catch (e) { $('bClose').disabled = false; say('ปิดไม่สำเร็จ: ' + (e.code || e.message), 'bad'); return; }
+    say('ปิดแล้ว — กำลังขอใบสรุป PDF…');
+    await makePdf();
+    session(SID);
+  };
+}
+async function makePdf(){
+  const r = await A.gas('attPdf', { sessionId: SID }, { timeout: 90000 });
+  if (!r.ok) { alert('ปิดคาบและบันทึกรายชื่อแล้ว · ยังไม่ได้ใบสรุป PDF\n' + r.error + '\nกด "ออกใบสรุป PDF" อีกครั้งได้เมื่อเชื่อมบริการ'); return; }
+  try { await A.db.collection('attSessions').doc(SID).update({ pdf: { id: r.result.id, url: r.result.url, name: r.result.name } }); } catch (e) {}
+}
+function paintPdf(){
+  const box = $('pdfBox'); if (!box) return;
+  const mine = SES.insUid === A.user.uid || A.isAdmin();
+  box.innerHTML = SES.status !== 'closed' ? ''
+    : (SES.pdf && SES.pdf.url ? `<a class="fb" href="${esc(SES.pdf.url)}" target="_blank" rel="noopener">ใบสรุป PDF ↗</a>` : '')
+      + (mine ? `<button class="fb" id="bPdf">${SES.pdf ? 'ออกใบสรุปใหม่' : 'ออกใบสรุป PDF'}</button>` : '');
+  const b = $('bPdf'); if (b) b.onclick = async () => { b.disabled = true; b.textContent = 'กำลังออก…'; await makePdf(); session(SID); };
+}
+function full(){
+  const f = $('full');
+  f.innerHTML = `<h2>${esc(SES.course)} · ${esc(SES.subject)}</h2><div class="qr2" id="qr2"></div>
+    <p>สแกนเพื่อลงชื่อเข้าเรียน · Scan to sign attendance</p><div class="n">${esc($('cnt').textContent)} คน</div>
+    <button class="fb" id="bExit">ปิดเต็มจอ</button>`;
+  new QRCode($('qr2'), { text: fillUrl(SID), width: 720, height: 720, correctLevel: QRCode.CorrectLevel.M });
+  f.classList.remove('hide');
+  $('bExit').onclick = () => f.classList.add('hide');
+  $('bExit').focus();
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('full').classList.add('hide'); });
+/* แผ่นลงนาม — เส้นดำบนพื้นโปร่ง ส่งออกเป็น PNG (แบบเดียวกับหน้าบันทึกข้อความ) */
+function makePad(cv, clr){
+  const x = cv.getContext('2d'); x.lineWidth = 3.2; x.lineCap = 'round'; x.lineJoin = 'round'; x.strokeStyle = '#111';
+  let on = false, dirty = false;
+  const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
+  cv.addEventListener('pointerdown', e => { on = true; cv.setPointerCapture(e.pointerId); const [a, b] = pt(e); x.beginPath(); x.moveTo(a, b); });
+  cv.addEventListener('pointermove', e => { if (!on) return; const [a, b] = pt(e); x.lineTo(a, b); x.stroke(); dirty = true; });
+  cv.addEventListener('pointerup', () => { on = false; });
+  if (clr) clr.addEventListener('click', () => { x.clearRect(0, 0, cv.width, cv.height); dirty = false; });
+  return { dirty: () => dirty, png: () => cv.toDataURL('image/png') };
+}
+</script>
+</body></html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html><html lang="th"><head>
+<meta name="d0507-build" content="686e6274bf41"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>เข้าสู่ระบบเจ้าหน้าที่ — D-0507</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/app.css?v=e61af4c9">
+<style>
+#loginui button#g{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--surface);color:var(--fg-1);border:1px solid var(--border-med)}
+#loginui button#g:hover{border-color:var(--navy-900)}
+#loginui .sep{display:flex;align-items:center;gap:8px;margin:16px 0 2px;color:var(--g-400);font-size:12px}
+#loginui .sep::before,#loginui .sep::after{content:'';flex:1;height:1px;background:var(--border-light)}
+#loginui .err{margin-top:12px;font-size:13px;color:var(--red-600);background:var(--red-100);
+  border-radius:8px;padding:8px 12px;text-align:left;line-height:1.5}
+#loginui .ok2{color:var(--green-600);background:var(--green-100)}
+#loginui button[disabled]{opacity:.55;cursor:progress}
+</style>
+<link rel="stylesheet" href="../assets/contrast.css?v=1ab9585c"><script defer src="../assets/sidebar-compact.js?v=1e186422"></script><link rel="stylesheet" href="../assets/tailwind.css?v=1c0afc92"><meta name="d0507-counts" data-fill="40" data-pub="9"><link rel="stylesheet" href="../assets/workspace.css?v=fbd30d2f"><link rel="stylesheet" href="../assets/tabs-consistent.css?v=d60d7ec3"><link rel="stylesheet" href="../assets/look.css?v=1ca561e0"></head><body>
+<div class="topbar ws-top">
+<button class="ws-menu-btn" type="button" data-ws-menu aria-label="เปิดเมนู" aria-expanded="false" aria-controls="workspace-side">☰</button>
+<a class="ws-brand" href="../">D0507<small>FORMS & DOCUMENTS</small></a>
+<nav class="ws-topnav" id="workspace-topnav" aria-label="เมนูหลัก"></nav>
+<div class="tright"><a class="ws-search" href="../all/" aria-label="ค้นหาฟอร์ม" title="ค้นหาฟอร์ม"><svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg></a><div class="langsw" role="group" aria-label="ภาษา"><button type="button" data-lang="th" aria-pressed="true">ไทย</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><div id="authbox" style="display:flex;align-items:center;gap:8px"></div></div>
+</div>
+<div class="body"><nav class="rail ws-side" id="workspace-side" aria-label="เมนูตามสิทธิ์ของฉัน"></nav>
+<div class="ws-overlay" id="workspace-overlay" aria-hidden="true"></div><main class="main"><section class="ws-login-panel">
+  <div id="loginui">
+    <h2>เข้าสู่ระบบ</h2><span class="en">Sign in</span>
+    <button id="g"></button>
+    <div class="sep"><span>หรือใช้อีเมล · or use email</span></div>
+    <input id="em" type="email" placeholder="อีเมล · Email" autocomplete="username" inputmode="email">
+    <input id="pw" type="password" placeholder="รหัสผ่าน · Password" autocomplete="current-password">
+    <input id="nm" type="text" placeholder="ชื่อ–นามสกุล · Full name" autocomplete="name" hidden>
+    <button class="alt" id="in">เข้าสู่ระบบด้วยอีเมล</button>
+    <button class="alt" id="up">สมัครใหม่ (ครั้งแรกของอีเมลนี้)</button>
+    <p class="err" id="err" hidden></p>
+    <p class="hint" id="note">บัญชีที่สมัครเองได้สิทธิ์ผู้ใช้ทั่วไป — ผู้ดูแลระบบกำหนดบทบาทให้ทีหลัง<br>
+      ระบบนี้ใช้บัญชีแยกจาก D-0507 Audit — เข้าที่นี่แล้วยังต้องเข้าระบบตรวจสอบอีกรอบ</p>
+    <p class="hint"><a href="../">← กลับหน้าหลัก</a></p>
+  </div>
+</section></main></div>
+<footer>D-0507 Flight Training Co., Ltd.</footer>
+<script>window.BASE='../';</script>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
+<script src="../assets/app.js?v=260988b1"></script><script src="../assets/workspace-model.js?v=71c9e009"></script><script src="../assets/publication-model.js?v=8df0929f"></script><script src="../assets/record-model.js?v=4ecbca78"></script><script src="../assets/navigation.js?v=050a220c"></script><script src="../assets/workspace.js?v=71554246"></script>
+<script>D0507.GAS_URL='https://script.google.com/macros/s/AKfycby7rFFVxd92wPImX4m8pv8nHqTrK3Iq0O32A34844DAg1rP8N3RfgKEyGvAUkQu-NXd/exec';</script>
+<script>
+/* พากลับหน้าที่ส่งมา ไม่ใช่เด้งหน้าหลักเสมอ
+   ลิงก์จาก TrainHub พาข้อมูลมาใน query string ถ้าเด้งหน้าหลัก ข้อมูลหายทั้งหมด
+   ผู้ใช้จะเห็นหน้าหลักแล้วไม่รู้ว่าเสียอะไรไป
+
+   รับเฉพาะเส้นทางภายในเว็บนี้ — ห้าม scheme ห้ามขึ้นต้นด้วย // ห้ามมี :
+   ไม่งั้นกลายเป็นช่องให้พาไปเว็บอื่นโดยอ้างชื่อเราเป็นทางผ่าน */
+function safeNext() {
+  const raw = new URLSearchParams(location.search).get('next') || '';
+  if (!raw) return '../';
+  let v;
+  try { v = decodeURIComponent(raw); } catch (e) { return '../'; }
+  if (/^[a-z][a-z0-9+.-]*:/i.test(v) || v.startsWith('//') || v.includes('\\')) return '../';
+  return v.startsWith('/') ? v : '../' + v.replace(/^\.?\//, '');
+}
+const A = D0507, $ = id => document.getElementById(id);
+const say = (msg, ok) => { const e = $('err'); e.hidden = !msg; e.textContent = msg || '';
+  e.className = 'err' + (ok ? ' ok2' : ''); };
+const busy = on => ['g','in','up'].forEach(k => { $(k).disabled = on; });
+
+$('g').innerHTML = A.googleMark(18) + '<span>เข้าสู่ระบบด้วย Google</span>';
+/* เข้าสู่ระบบค้างไม่จบ (Safari ที่ IndexedDB ไม่ตอบ — เซิร์ฟเวอร์รับรหัสแล้วแต่หน้าไม่ได้คำตอบ)
+   เกิน 15 วินาที: ถ้ามีผู้ใช้แล้วไปหน้าถัดไป ไม่งั้นเปลี่ยนที่เก็บการเข้าสู่ระบบแล้วโหลดใหม่ ให้ใส่รหัสอีกครั้ง
+   อีเมลจำไว้ในแท็บนี้ให้ (ไม่เก็บรหัสผ่าน) */
+const guard = p => new Promise((res, rej) => {
+  const tm = setTimeout(() => {
+    if (firebase.auth().currentUser) { location.href = safeNext(); return; }
+    try { sessionStorage.setItem('d0507-login-em', $('em').value.trim()); } catch (e) {}
+    if (A.authHung && A.authHung()) {
+      say('เบราว์เซอร์นี้ตอบช้าที่ที่เก็บข้อมูลในเครื่อง — กำลังโหลดหน้าใหม่ กรุณาใส่รหัสผ่านอีกครั้ง', true); return; }
+    say('เข้าสู่ระบบไม่สำเร็จ — เบราว์เซอร์นี้ไม่ตอบ ลองปิด Safari ทั้งหมด (Cmd+Q) แล้วเปิดใหม่ หรือใช้ Chrome'); busy(false);
+  }, 15000);
+  p.then(v => { clearTimeout(tm); res(v); }, e => { clearTimeout(tm); rej(e); });
+});
+try { const em = sessionStorage.getItem('d0507-login-em'); if (em) { $('em').value = em; sessionStorage.removeItem('d0507-login-em'); $('pw').focus(); } } catch (e) {}
+
+$('g').onclick = async () => { say(''); busy(true);
+  try { await guard(A.login()); } catch (e) { say(A.authError(e)); busy(false); } };
+
+$('in').onclick = async () => {
+  say(''); busy(true);
+  try { await guard(A.loginEmail($('em').value.trim(), $('pw').value)); }
+  catch (e) { say(A.authError(e)); busy(false); return; }
+  /* เข้าสู่ระบบสำเร็จแล้ว — ปกติ initAuth พาไปหน้าถัดไปเอง ถ้าเกิน 8 วินาทียังอยู่หน้านี้
+     (เน็ตช้า หรือมีอะไรล้มระหว่างโหลดโปรไฟล์) พาไปเองและบอกผู้ใช้ ไม่ปล่อยให้หน้าค้าง */
+  say('เข้าสู่ระบบแล้ว กำลังเปิดหน้าถัดไป…', true);
+  setTimeout(() => { location.href = safeNext(); }, 8000);
+};
+
+/* สมัครใหม่ต้องมีชื่อด้วย — โปรไฟล์ที่ไม่มีชื่อจะไปโผล่ในรายชื่อผู้ใช้เป็น "(ยังไม่ตั้งชื่อ)"
+   และช่อง "ชื่อผู้กรอก" ในฟอร์มจะเติมให้อัตโนมัติไม่ได้
+   กดครั้งแรกจึงเปิดช่องชื่อก่อน ไม่ใช่สมัครทันที */
+let signup = false;
+$('up').onclick = async () => {
+  say('');
+  if (!signup) { signup = true; $('nm').hidden = false; $('nm').focus();
+    $('up').textContent = 'สมัครและเข้าสู่ระบบ';
+    say('ใส่ชื่อ–นามสกุลที่จะใช้ในเอกสาร แล้วกดอีกครั้ง', true); return; }
+  const nm = $('nm').value.trim();
+  if (!nm) return say('ยังไม่ได้ใส่ชื่อ–นามสกุล');
+  if (($('pw').value || '').length < 6) return say('รหัสผ่านอย่างน้อย 6 ตัว');
+  busy(true);
+  try { await A.signupEmail($('em').value.trim(), $('pw').value, nm); }
+  catch (e) { say(A.authError(e)); busy(false); }
+};
+
+A.initAuth({
+  apiKey: "AIzaSyCVR8EiBJDT4Qr3KZ2DRPhmFzUksHTwAjg",
+  authDomain: "d0507-forms.firebaseapp.com",
+  projectId: "d0507-forms",
+  storageBucket: "d0507-forms.firebasestorage.app",
+  messagingSenderId: "38336897307",
+  appId: "1:38336897307:web:0e423f959e635a07faf3be"
+}, u => { if (u) location.href = safeNext(); });
+</script>
+</body></html>

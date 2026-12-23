@@ -1,0 +1,673 @@
+{
+ "_README": [
+  "แก้การจับคู่ token ที่เครื่องมือเดาเองไม่ได้ — ใช้เมื่อกระดาษกับนิยามฟอร์มไม่ตรงกัน 1:1",
+  "",
+  "boxes   รายชื่อ token ที่จะแทน ☐ ในเอกสาร เรียงตามลำดับที่ ☐ ปรากฏจริง",
+  "        ใส่เมื่อจำนวนช่องติ๊กในนิยามฟอร์มไม่เท่ากับ ☐ ในเอกสาร",
+  "        (เช่น กระดาษไม่มีช่องติ๊กให้ข้อตกลงที่ระบบทำเป็น checkbox)",
+  "labels  ป้ายในเอกสาร -> token  บังคับจับคู่เอง ทับผลที่เครื่องมือเดา",
+  "skip    token ที่ไม่ต้องขึ้น PDF เลย ไม่ต้องเตือนว่ายังไม่ได้วาง",
+  "",
+  "ตรวจจำนวน ☐ จริงได้ด้วย: python3 tools/make_tokenmap.py <ABBR>",
+  "cells   เซลล์ที่มีป้าย+ตัวยึดตำแหน่งในตัวเอง -> { tok, head } · head คือข้อความที่เก็บไว้หน้า token",
+  "manual  token ที่บังคับให้ต่อท้ายเอกสารในบล็อก ADDITIONAL ไม่ต้องจับคู่กับป้าย",
+  "approval token ที่บังคับให้อยู่ในบล็อก APPROVAL ท้ายเอกสาร (ปกติมาจากฝ่ายของขั้นที่ 2 ใน route)",
+  "rowFill  แถวลงนาม { ป้ายช่องแรก: [token ช่องที่ 2, ช่องที่ 3, …] } — \"\" = เว้นช่องนั้น",
+  "tableRows { ตาราง: จำนวนแถว } — กระดาษมีแถวน้อยกว่า ตัววางเพิ่มแถวให้ (แถวที่ไม่ได้กรอกถูกลบตอนออกเอกสาร)"
+ ],
+ "PWR": {
+  "_why": "กระดาษมี ☐ สองช่อง — ผู้โดยสารเป็นผู้เยาว์ กับความยินยอมของผู้ปกครอง ส่วนข้อตกลง 4 ข้อเป็นความเรียง ไม่มีช่องติ๊ก การลงนามถือเป็นการยอมรับอยู่แล้ว · ป้าย \"Signature:\" และ \"Name (Print):\" มีอยู่สามชุด (ผู้ปกครอง ผู้โดยสาร หัวหน้าครูฝึก) ตัวจับคู่แยกไม่ออกว่าชุดไหนของใคร จึงวาง token ลงในเอกสารเองแทน · ช่อง Age ไม่ใช่ฟิลด์ให้กรอกแล้ว เป็นค่าที่คำนวณจากวันเกิด ตัวสร้างแผนที่เดินจากรายการฟิลด์จึงไม่เห็น ต้องผูกป้ายเอง",
+  "boxes": [
+   "{{k_isMinor}}",
+   {
+    "tok": "{{k_gConsent}}",
+    "ord": "GUARDIAN CONSENT — I am the parent or legal guardian of the passenger named in Section A."
+   }
+  ],
+  "labels": {
+   "ID / Passport No. (Guardian)": "{{gId}}",
+   "Age": "{{paxAge}}"
+  },
+  "skip": [
+   "{{k_t1}}",
+   "{{k_t2}}",
+   "{{k_t3}}",
+   "{{k_t4}}"
+  ]
+ },
+ "ASF": {
+  "_why": "กระดาษวาง Night Hours & Landings ไว้ตำแหน่งที่ 5 ต่อจาก Flight Hours แต่ในนิยามฟอร์มข้อนี้ย้ายไปอยู่กลุ่มบินกลางคืน (เพื่อไม่บังคับติ๊กตอนบินกลางวัน) ลำดับ token จึงเลื่อนจากช่องที่ 5 ลงไปทั้งหมด — ต้องเรียงตามกระดาษเอง",
+  "boxes": [
+   "{{k_soloType_initial}}",
+   "{{k_soloType_localxc}}",
+   "{{k_soloType_night}}",
+   "{{k_preHours_hours_Y}}",
+   "{{k_nightKnow_nightHours_Y}}",
+   "{{k_knowledge_systems_Y}}",
+   "{{k_knowledge_aero_Y}}",
+   "{{k_knowledge_emerg_Y}}",
+   "{{k_knowledge_law_Y}}",
+   "{{k_knowledge_wx_Y}}",
+   "{{k_knowledge_preflight_Y}}",
+   "{{k_knowledge_radio_Y}}",
+   "{{k_nightKnow_vision_Y}}",
+   "{{k_nightKnow_lighting_Y}}",
+   "{{k_nightKnow_disorient_Y}}",
+   "{{k_nightKnow_nav_Y}}"
+  ],
+  "_cellsWhy": "กระดาษพิมพ์ 'Aircraft Reg.:  HS-___' แต่ค่าที่กรอกมี HS- อยู่แล้ว จึงตัด HS- ที่พิมพ์ไว้ออก ไม่งั้นได้ HS-HS-DAB",
+  "cells": {
+   "Aircraft Reg.:  HS-___": {
+    "tok": "{{acReg}}",
+    "head": "Aircraft Reg.:  "
+   },
+   "Instructor Signature:": {
+    "tok": "{{sig_insSign}}",
+    "head": "Instructor Signature:  "
+   }
+  },
+  "_sigWhy": "ช่อง Instructor Signature: บนกระดาษมีแต่ป้าย ไม่มีเส้นว่าง ตัวจับคู่จึงไม่เห็นว่าเป็นช่องกรอก — ลายเซ็นครูวางต่อท้ายป้ายในเซลล์เดียวกัน"
+ },
+ "APF": {
+  "_why": "คำรับรองในกระดาษเป็นความเรียง ไม่มีช่องติ๊ก — การลงนามคือการรับรอง ระบบทำเป็น checkbox เพื่อบังคับให้อ่านก่อนส่ง",
+  "skip": [
+   "{{k_declare}}"
+  ],
+  "cells": {
+   "Appellant Signature:\n___________________________": {
+    "tok": "{{sig_appSign}}",
+    "head": "Appellant Signature:\n"
+   },
+   "Date Submitted:\n___________________________": {
+    "tok": "{{submitDate}}",
+    "head": "Date Submitted:\n"
+   },
+   "Received by (Admin):\n___________________________": {
+    "tok": "{{recvBy}}",
+    "head": "Received by (Admin):\n"
+   }
+  },
+  "_why_cells": "ป้ายลายเซ็น/วันที่ยื่น/ผู้รับเรื่อง อยู่เซลล์เดียวกับเส้นว่าง ไม่มีเซลล์ว่างข้าง ๆ ให้ตัววางหาเจอ"
+ },
+ "DRC": {
+  "_why": "เหตุผลเดียวกับ APF — ข้อความรับรองการรับเอกสารเป็นความเรียง ช่องติ๊กในกระดาษมีแค่ Hard Copy / Digital",
+  "skip": [
+   "{{k_confirm}}"
+  ],
+  "labels": {
+   "Distributed to (Name):": "{{rcvName}}",
+   "Position / Role:": "{{rcvRole}}",
+   "Date Issued:": "{{issDate}}",
+   "Issued by:": "{{issBy}}",
+   "Copy No.:": "{{copyNo}}"
+  },
+  "cells": {
+   "Recipient Name:\n___________________________": {
+    "tok": "{{rcvSignName}}",
+    "head": "Recipient Name:\n"
+   },
+   "Date:\n___________________________": {
+    "tok": "{{rcvDate}}",
+    "head": "Date:\n"
+   }
+  },
+  "approval": [
+   "{{sig_rcvSign}}"
+  ],
+  "_why_receipt": "ผูกให้ตรงกับแม่แบบที่ใช้อยู่ (ตรวจด้วย tplText 08 NOV 2026) — กระดาษเรียกผู้รับว่า \"Distributed to (Name)\" แต่ฟอร์มเรียก \"Recipient name\" ตัวจับคู่จึงเอา {{rcvName}} ไปวางที่ \"Recipient Name:\" ใต้ข้อความรับรอง ซึ่งเป็นที่ของชื่อใต้ลายเซ็น ({{rcvSignName}} คัดจาก rcvName ด้วย compute copy ไม่ได้อยู่ในรายการฟิลด์ ตัวสร้างจึงไม่เห็น) · \"Position / function\" ห่างจาก \"Position / Role\" เกินกว่าจะเดา · ลำดับป้ายทั้งห้าเรียงตามแม่แบบเดิมไว้ให้แผนที่สร้างซ้ำได้ตรงทุกตัวอักษร · ลายเซ็นผู้รับอยู่ในบล็อก APPROVAL ท้ายเอกสาร เพราะแม่แบบสร้างตอน DRC ยังมีสองขั้น และช่อง \"Signature:\" บนกระดาษเป็นป้ายกับเส้นว่างคนละบรรทัดในเซลล์เดียว ตัวจับคู่ไม่เห็น — ย้ายลงช่องนั้นได้ด้วย cells แต่ต้องสร้างแม่แบบ DRC ใหม่และทดสอบส่งใบจริง ยังไม่ได้ทำ"
+ },
+ "FTR": {
+  "_why": "กระดาษมีสองคอลัมน์ Satisfactory / Unsatisfactory ต่อหนึ่งรายการ ไม่มีคอลัมน์ N/A — ระบบเพิ่มให้เลือกได้ แต่ในเอกสารไม่มีช่องให้ติ๊ก",
+  "skip": [
+   "{{k_checks_E1_NA}}",
+   "{{k_checks_E2_NA}}",
+   "{{k_checks_T1_NA}}",
+   "{{k_checks_T2_NA}}",
+   "{{k_checks_C1_NA}}",
+   "{{k_checks_C2_NA}}",
+   "{{k_checks_H1_NA}}",
+   "{{k_checks_H2_NA}}",
+   "{{k_checks_A1_NA}}",
+   "{{k_checks_A2_NA}}",
+   "{{k_checks_P1_NA}}",
+   "{{k_checks_P2_NA}}"
+  ],
+  "cells": {
+   "Licence No.:\n___________________________": {
+    "tok": "{{tpLicence}}",
+    "head": "Licence No.:\n"
+   },
+   "HS-": {
+    "tok": "{{acReg}}",
+    "head": ""
+   }
+  },
+  "_why_cells": "ช่องเลขใบอนุญาตอยู่เซลล์เดียวกับเส้นว่าง · ช่องทะเบียนใต้ป้ายมี HS- พิมพ์ไว้แล้ว ตัววางจึงถือว่าไม่ว่าง ค่าที่กรอกมี HS- อยู่แล้วจึงแทนทั้งเซลล์"
+ },
+ "HIF": {
+  "_why": "☐ 5 ช่องในกระดาษคือ High/Medium/Low แล้วตามด้วย Yes/No ของ residual risk — ระดับความเสี่ยงมาจากตารางเมทริกซ์ (riskLevel) ไม่ใช่ช่องที่ผู้กรอกเลือก ส่วน lik กับ sev เป็นช่องกรอกตัวเลข กระดาษไม่มีช่องติ๊กให้",
+  "boxes": [
+   "{{k_riskLevel_H}}",
+   "{{k_riskLevel_A}}",
+   "{{k_riskLevel_L}}",
+   "{{k_residualOk_yes}}",
+   "{{k_residualOk_no}}"
+  ],
+  "skip": [
+   "{{k_lik_1}}",
+   "{{k_lik_2}}",
+   "{{k_lik_3}}",
+   "{{k_lik_4}}",
+   "{{k_lik_5}}",
+   "{{k_sev_1}}",
+   "{{k_sev_2}}",
+   "{{k_sev_3}}",
+   "{{k_sev_4}}",
+   "{{k_sev_5}}"
+  ],
+  "_labels_why": "lik/sev เป็น select จึงถูกจัดเป็นช่องติ๊กไปแล้ว ส่วน riskScore/riskLevel เป็นค่าคำนวณ ไม่ใช่ฟิลด์ในนิยามฟอร์ม ทั้งสี่ช่องนี้จึงต้องผูกกับป้ายเอง มิฉะนั้นแถวสรุปความเสี่ยงจะว่างทั้งแถว",
+  "labels": {
+   "Likelihood (1–5):": "{{lik}}",
+   "Severity (1–5):": "{{sev}}",
+   "Risk Score (L×S):": "{{riskScore}}",
+   "Risk Level:": "{{riskLevel}}"
+  },
+  "cells": {
+   "Prepared by:\n___________________________": {
+    "tok": "{{sig_prepSign}}",
+    "head": "Prepared by:\n"
+   }
+  },
+  "_why_cells": "ป้ายผู้จัดทำอยู่เซลล์เดียวกับเส้นว่าง"
+ },
+ "EFM": {
+  "_why": "ป้าย \"Signature:\" ในกระดาษสั้นเกินกว่าจะจับคู่อัตโนมัติกับ \"Evaluator signature\" ในนิยามฟอร์ม (คำว่า signature กว้างเกินไป ตัวจับคู่จึงไม่กล้าเดา) ระบุเองให้ชัด",
+  "labels": {
+   "Signature:": "{{sig_evSign}}"
+  }
+ },
+ "EFC": {
+  "_why": "ช่อง \"Course Attended\" ของกระดาษมีป้ายซ้ำคำกับหัวตารางรายวิชา (\"Subject / Course Content\") ตัวจับคู่จึงเอา {{course}} ไปวางในตารางรายวิชาแทนช่องบนหัวเอกสาร · \"Percentile\" เป็นค่าที่คำนวณจากคะแนน ไม่ใช่ฟิลด์ให้กรอก ตัวสร้างแผนที่เดินจากรายการฟิลด์จึงไม่เห็น ทั้งสองช่องเคยถูกวาง token ด้วยมือในไดรฟ์ แล้วหายไปตอนสร้างแม่แบบใหม่ จึงผูกไว้ที่นี่ให้สร้างซ้ำได้",
+  "labels": {
+   "Learning / Flight Hours": "{{learningHours}}",
+   "Course Attended": "{{course}}",
+   "Percentile": "{{pct}}",
+   "Reporter / Evaluator Name:": "{{htName}} — {{htPos}}",
+   "Signature:": "{{sig_htSign}}"
+  },
+  "strip": [
+   "\\s*Date: _+ / _+ / _+"
+  ],
+  "_why_strip": "ชื่อเอกสารมี tab แล้วต่อด้วย \"Date: ___ / ___ / ______\" ตัวแปลงทิ้ง tab จึงติดชื่อเอกสาร และไม่มีฟิลด์ใดเติม ผู้ควบคุมเอกสารสั่งให้ตัดออกจากเอกสารที่ระบบออก (08 OCT 2026)",
+  "_why_signer": "กระดาษเขียนว่า Reporter / Evaluator Name / Signature อยู่แล้ว แต่ระบบเคยติดป้ายหัวหน้าครูฝึกและพิมพ์ชื่อกับลายเซ็นไว้ท้ายเอกสาร ผู้ควบคุมเอกสารสั่งให้ครูผู้รายงานลงนามได้ (08 NOV 2026) จึงผูกชื่อ ตำแหน่ง และลายเซ็นลงสองช่องนั้น",
+  "_why_hours": "ป้ายบนจอ \"Learning hours credited\" ห่างจาก \"Learning / Flight Hours\" ในกระดาษเกินกว่าตัวจับคู่จะกล้าเดา สร้างใหม่แล้วช่องนี้หลุดไปท้ายเอกสาร จึงผูกเอง (08 NOV 2026)"
+ },
+ "VSR": {
+  "_why": "ฉบับแก้ไข 01 วาง token ลงในเอกสารเองแล้ว — หัวข้อบรรยายทั้งสามเป็นหัวข้อเปล่า ไม่มีป้ายคู่ช่องให้ตัวจับคู่ทำงาน จึงต้องระบุตำแหน่งในเอกสารโดยตรง"
+ },
+ "BCK": {
+  "_why": "กระดาษมีช่องลงนามสองช่อง แต่ละช่องเป็นเซลล์เดียวที่รวมชื่อ ลายเซ็น และวันที่ไว้ด้วยกัน (\"Name / Signature / Date\") ตัวจับคู่วาง token ได้ทีละหนึ่งต่อหนึ่งเซลล์ จึงเขียนเนื้อเซลล์เองทั้งก้อน · ช่อง \"บทเรียน / เที่ยวบิน\" ไม่มีที่บนกระดาษ ปล่อยให้ไปอยู่ท้ายเอกสาร",
+  "cells": {
+   "Flight Instructor:\n_______________________________________\nName / Signature / Date": {
+    "head": "Flight Instructor:\n",
+    "tok": "{{sig_insSign}}\n{{insName}}  ·  {{briefDate}}"
+   },
+   "Trainee Acknowledged:\n_______________________________________\nName / Signature / Date": {
+    "head": "Trainee Acknowledged:\n",
+    "tok": "{{sig_stuSign}}\n{{stuName}}"
+   }
+  },
+  "skip": [
+   "{{sig_insSign}}",
+   "{{insName}}",
+   "{{briefDate}}",
+   "{{sig_stuSign}}",
+   "{{stuName}}"
+  ],
+  "_whyBoxes": "ลำดับช่องติ๊กถูกต้องแล้ว แต่ตัวตรวจอ่านข้อความข้าง ☐ จากเซลล์กลุ่มที่ merge ข้ามแถว (\"Aircraft Status\" ครอบสามข้อแรก) จึงเตือนทุกแถวที่ขึ้นกลุ่มใหม่ ยืนยันลำดับไว้เองพร้อมข้อความที่อยู่จริง ถ้ากระดาษถูกแก้จนข้อความเปลี่ยน ตัวตรวจจะเตือนอีกครั้ง",
+  "boxes": [
+   {
+    "tok": "{{k_c1_A1_done}}",
+    "ord": "Aircraft Status"
+   },
+   {
+    "tok": "{{k_c1_A2_done}}",
+    "ord": "Confirmed"
+   },
+   {
+    "tok": "{{k_c1_A3_done}}",
+    "ord": "Confirmed"
+   },
+   {
+    "tok": "{{k_c1_A4_done}}",
+    "ord": "Fuel & Oil"
+   },
+   {
+    "tok": "{{k_c1_A5_done}}",
+    "ord": "Confirmed"
+   },
+   {
+    "tok": "{{k_c1_A6_done}}",
+    "ord": "Weight & Balance"
+   },
+   {
+    "tok": "{{k_c2_B1_done}}",
+    "ord": "Weather"
+   },
+   {
+    "tok": "{{k_c2_B2_done}}",
+    "ord": "Confirmed"
+   },
+   {
+    "tok": "{{k_c2_B3_done}}",
+    "ord": "Confirmed"
+   },
+   {
+    "tok": "{{k_c2_B4_done}}",
+    "ord": "Confirmed"
+   },
+   {
+    "tok": "{{k_c2_B5_done}}",
+    "ord": "Confirmed"
+   },
+   {
+    "tok": "{{k_c3_C1_done}}",
+    "ord": "Confirmed"
+   },
+   {
+    "tok": "{{k_c3_C2_done}}",
+    "ord": "Confirmed"
+   },
+   {
+    "tok": "{{k_c3_C3_done}}",
+    "ord": "Confirmed"
+   },
+   {
+    "tok": "{{k_c3_C4_done}}",
+    "ord": "Confirmed"
+   },
+   {
+    "tok": "{{k_c3_C5_done}}",
+    "ord": "Confirmed"
+   },
+   {
+    "tok": "{{k_c4_D1_done}}",
+    "ord": "Confirmed"
+   },
+   {
+    "tok": "{{k_c4_D2_done}}",
+    "ord": "Confirmed"
+   },
+   {
+    "tok": "{{k_c4_D3_done}}",
+    "ord": "Confirmed"
+   },
+   {
+    "tok": "{{k_c5_E1_done}}",
+    "ord": "Lesson Plan"
+   },
+   {
+    "tok": "{{k_c5_E2_done}}",
+    "ord": "Confirmed"
+   },
+   {
+    "tok": "{{k_c5_E3_done}}",
+    "ord": "Confirmed"
+   },
+   {
+    "tok": "{{k_c5_E4_done}}",
+    "ord": "Confirmed"
+   },
+   {
+    "tok": "{{k_c6_F1_done}}",
+    "ord": "Confirmed"
+   },
+   {
+    "tok": "{{k_c6_F2_done}}",
+    "ord": "Confirmed"
+   },
+   {
+    "tok": "{{k_c6_F3_done}}",
+    "ord": "Confirmed"
+   },
+   {
+    "tok": "{{k_c6_F4_done}}",
+    "ord": "Confirmed"
+   },
+   {
+    "tok": "{{k_c7_G1_done}}",
+    "ord": "Student"
+   },
+   {
+    "tok": "{{k_c7_G2_done}}",
+    "ord": "Confirmed"
+   },
+   {
+    "tok": "{{k_c7_G3_done}}",
+    "ord": "Confirmed"
+   },
+   {
+    "tok": "{{k_c7_G4_done}}",
+    "ord": "Authorisation"
+   }
+  ]
+ },
+ "MRF": {
+  "_why": "กระดาษ Rev 01 (27 NOV 2026 · tools/build_mrf.py) — ตารางส่วนที่ 3 ไม่มีป้ายในช่องตัวเลข จึงใช้ rowFill (ป้ายช่องแรก ค่าเรียงไปทางขวา '' = ข้ามช่อง) · ส่วนที่ 1 และ 5 ป้ายอยู่ช่องซ้าย ค่าอยู่ช่องขวา (labels) · ลงนามเป็นแถว บทบาท | ชื่อ | ลายเซ็น | วันที่ · ไม่มี ☐ บนกระดาษ — Pay Basis และ Return Trip Paid พิมพ์เป็นข้อความจาก mrfMission",
+  "labels": {
+   "Claimant Name": "{{empName}}",
+   "Position": "{{empPos}}",
+   "Month / Year": "{{period}}",
+   "Email": "{{empEmail}}",
+   "Bank Name & Account No.": "{{bank}}",
+   "Prepared on behalf by": "{{proxyNote}}",
+   "Pay Basis": "{{payBasis}}",
+   "Return Trip Paid": "{{trvRetTxt}}",
+   "TOTAL PAY — Section 3  (subtotal by mission + ground / simulator)": "{{payTotal}}",
+   "TOTAL — Section 4  (accommodation + per diem + expenses)": "{{reimburse}}",
+   "A.  Pay subject to 3% withholding tax  —  Section 3 + flat accommodation + per diem + receipts paid as income": "{{whtBase}}",
+   "B.  Receipted expenses  —  not subject to withholding tax": "{{noWht}}",
+   "C.  TOTAL CLAIM  (A + B)": "{{totalIncome}}",
+   "D.  Withholding tax 3%  (A × 3%)": "{{whtAmt}}",
+   "E.  NET PAYMENT  (C − D)": "{{afterTax}}"
+  },
+  "rowFill": {
+   "TOTAL HOURS": [
+    "{{fltHours}}",
+    "{{gndHours}}"
+   ],
+   "Flight instruction": [
+    "",
+    "{{m1FltN}}",
+    "{{m1FltR}}",
+    "{{m1Flt}}",
+    "{{m2FltN}}",
+    "{{m2FltR}}",
+    "{{m2Flt}}",
+    "{{fltPay}}"
+   ],
+   "Travel": [
+    "",
+    "{{m1TrvN}}",
+    "{{m1TrvR}}",
+    "{{m1Trv}}",
+    "{{m2TrvN}}",
+    "{{m2TrvR}}",
+    "{{m2Trv}}",
+    "{{mTrv}}"
+   ],
+   "Allowance": [
+    "",
+    "{{m1AlwN}}",
+    "{{m1AlwR}}",
+    "{{m1Alw}}",
+    "{{m2AlwN}}",
+    "{{m2AlwR}}",
+    "{{m2Alw}}",
+    "{{mAlw}}"
+   ],
+   "Daily wage (Flt Ops / engineer)": [
+    "",
+    "{{m1DayN}}",
+    "{{m1DayR}}",
+    "{{m1Day}}",
+    "{{m2DayN}}",
+    "{{m2DayR}}",
+    "{{m2Day}}",
+    "{{mDay}}"
+   ],
+   "Subtotal by mission": [
+    "",
+    "",
+    "",
+    "{{m1Sub}}",
+    "",
+    "",
+    "{{m2Sub}}",
+    "{{misTot}}"
+   ],
+   "Ground / Simulator instruction (one rate for all missions)": [
+    "{{gndHours2}}",
+    "{{gndRate}}",
+    "{{gndPay}}"
+   ],
+   "Accommodation — flat rate": [
+    "{{accomNights}}",
+    "{{accomRate}}",
+    "{{accomFlat}}"
+   ],
+   "Accommodation — actual (receipted)": [
+    "",
+    "",
+    "{{accomActual}}"
+   ],
+   "Per diem": [
+    "{{perDiemDays}}",
+    "{{perDiemRate}}",
+    "{{perDiemTotal}}"
+   ],
+   "Total Expenses": [
+    "{{expTotal}}"
+   ],
+   "Claimant": [
+    "{{empName2}}",
+    "{{sig_empSign}}",
+    "{{empDate}}"
+   ],
+   "Verified by (Admin)": [
+    "{{admName}}",
+    "{{sig_admSign}}",
+    "{{admDate}}"
+   ],
+   "Approved by": [
+    "{{apvName}}",
+    "{{sig_apvSign}}",
+    "{{apvDate}}"
+   ]
+  },
+  "_why_rowFill_dup": "token ตัวเดียววางได้ที่เดียว — ชั่วโมงภาคพื้นพิมพ์ทั้งแถว TOTAL HOURS และตารางภาคพื้น ชื่อผู้เบิกพิมพ์ทั้งส่วนที่ 1 และแถวลงนาม จึงมีคีย์คู่ขนาน gndHours2 / empName2 (compute copy)",
+  "skip": [
+   "{{k_perDiemOn}}",
+   "{{k_trvRet}}",
+   "{{sig_empSign}}",
+   "{{empDate}}",
+   "{{admName}}",
+   "{{admDate}}",
+   "{{sig_admSign}}",
+   "{{apvName}}",
+   "{{apvDate}}",
+   "{{sig_apvSign}}",
+   "{{fltRate}}"
+  ],
+  "manual": [
+   "{{flogNote}}",
+   "{{rcptNote}}",
+   {
+    "tok": "{{misNote}}",
+    "label": "Pay by mission — travel dates and days with more than one mission",
+    "labelTh": "ค่าตอบแทนตามภารกิจ — วันที่จ่ายค่าเดินทาง และวันที่มีมากกว่าหนึ่งภารกิจ"
+   }
+  ],
+  "tableFont": {
+   "sheet": {
+    "size": 7.5,
+    "family": "Arial",
+    "pad": 2
+   },
+   "exp": {
+    "size": 7.5,
+    "family": "Arial",
+    "pad": 2
+   }
+  },
+  "tableRows": {
+   "exp": 30
+  },
+  "_why_wht": "ภาษีหัก ณ ที่จ่ายคิด 3% เฉพาะส่วนที่ไม่มีใบเสร็จ (ผู้ควบคุมเอกสาร 25 NOV 2026) — กระดาษ Rev 01 แยกเป็นบรรทัด A–E แล้ว ไม่ต้องอธิบายในบล็อก ADDITIONAL อีก",
+  "dropAuto": [
+   "{{fltRate}}",
+   "{{accomActual}}",
+   "{{perDiemDays}}",
+   "{{sig_empSign}}",
+   "{{empDate}}",
+   "{{admName}}",
+   "{{apvName}}"
+  ]
+ },
+ "DAF": {
+  "cells": {
+   "Subject Signature:\n___________________________": {
+    "tok": "{{sig_subSign}}",
+    "head": "Subject Signature:\n"
+   },
+   "Issued by (Manager):\n___________________________": {
+    "tok": "{{mgrName}}",
+    "head": "Issued by (Manager):\n"
+   },
+   "Date:\n___________________________": {
+    "tok": "{{mgrDate}}",
+    "head": "Date:\n"
+   }
+  },
+  "_why_cells": "ป้ายลายเซ็นผู้ถูกลงโทษ/ผู้ออกคำสั่ง/วันที่ อยู่เซลล์เดียวกับเส้นว่าง"
+ },
+ "DRF": {
+  "cells": {
+   "Reviewed by (QM):\n___________________________": {
+    "tok": "{{sig_qmSign}}\n{{qmName}}\nDate: {{qmDate}}",
+    "head": "Reviewed by (QM):\n"
+   },
+   "Approved by:\n___________________________": {
+    "tok": "{{sig_acmSign}}\n{{approvedBy}}\nDate: {{acmDate}}",
+    "head": "Approved by:\n"
+   },
+   "Effective Date:\n___________________________": {
+    "tok": "{{newEff}}",
+    "head": "Effective Date:\n"
+   }
+  },
+  "_why_cells": "ป้ายผู้ทบทวน (QM)/ผู้อนุมัติ/วันมีผล อยู่เซลล์เดียวกับเส้นว่าง",
+  "labels": {
+   "Requested by:": "{{sig_reqSign}}\n{{reqBy}}"
+  },
+  "_why_sigs": "ลายเซ็นผู้ขอ ผู้ทบทวน ผู้อนุมัติ ต้องอยู่ในช่องของกระดาษ (Requested by · Reviewed by (QM) · Approved by) ไม่ใช่บล็อก APPROVAL ท้ายเอกสาร — ผู้ควบคุมเอกสารสั่ง 04 DEC 2026 · บล็อกท้ายเหลือเฉพาะความเห็น",
+  "dropAuto": [
+   "{{qmName}}",
+   "{{approvedBy}}"
+  ]
+ },
+ "PCR-TKI": {
+  "cells": {
+   "Conductor Remarks / Areas for Improvement:": {
+    "tok": "{{remarks}}",
+    "head": "Conductor Remarks / Areas for Improvement:\n"
+   },
+   "Follow-up Action Required:": {
+    "tok": "{{followup}}",
+    "head": "Follow-up Action Required:\n"
+   },
+   "Re-check Due Date (if applicable):": {
+    "tok": "{{recheckDue}}",
+    "head": "Re-check Due Date (if applicable):\n"
+   },
+   "Theoretical Knowledge Instructor (TKI)\nSignature:    ____________________________\nName (Print): ____________________________\nDate:         ____________________________": {
+    "head": "Theoretical Knowledge Instructor (TKI)\nSignature:    ",
+    "tok": "{{sig_tkiSign}}\nName (Print): {{tkiAckName}}\nDate:         {{tkiAckDate}}"
+   },
+   "Conductor (HT / CFI/CTKI)\nSignature:    ____________________________\nName (Print): ____________________________\nDate:         ____________________________": {
+    "head": "Conductor (HT / CFI/CTKI)\nSignature:    ",
+    "tok": "{{sig_conSign}}\nName (Print): {{conName}}\nDate:         {{conDate}}"
+   },
+   "Head of Training (HT)\nSignature:    ____________________________\nName (Print): ____________________________\nDate:         ____________________________": {
+    "head": "Head of Training (HT)\nSignature:    ",
+    "tok": "{{sig_htSign}}\nName (Print): {{htName}}\nDate:         {{htDate}}"
+   }
+  },
+  "_why_cells": "ช่องบรรยายสามช่องเป็นเซลล์เดียวที่มีป้ายแล้วเว้นบรรทัดว่างไว้เขียน ไม่มีเซลล์ว่างแยก",
+  "_why_sig": "SECTION D มีสามช่อง แต่ละช่องมี Signature · Name (Print) · Date อยู่ในเซลล์เดียว — วางทั้งเซลล์ เดิมชื่อกับลายเซ็นตกไปบล็อกท้ายเอกสาร และวันที่สามช่องลงตามลำดับที่เจอในกระดาษ วันที่ของผู้ตรวจจึงไปอยู่ช่องของครู"
+ },
+ "FRAE": {
+  "_why": "ช่องติ๊กวางตามลำดับ ☐ บนกระดาษ ต้องมีจำนวนเท่ากันพอดี ไม่งั้นไม่วางเลยสักช่อง — PDF ของ FRAE จึงไม่มีช่องไหนถูกติ๊ก (พบตอนออก Rev 01 · 27 OCT 2026) · กระดาษไม่มีช่อง PIC/Student (ผู้ทำการประเมิน) และไม่มี HS-BSC ในรายการทะเบียนอากาศยาน จึงข้ามสามช่องนี้ ค่ายังเก็บในใบและตารางบันทึกตามปกติ · ป้าย PIC Name — First Name ผูกเองเพราะป้ายในนิยามฟอร์มเปลี่ยนตามผู้ประเมิน (labelIf) ตัวจับคู่จึงหาไม่เจอ",
+  "skip": [
+   "{{k_role_PIC}}",
+   "{{k_role_Student}}",
+   "{{k_aircraftReg_HS-BSC}}"
+  ],
+  "labels": {
+   "PIC Name — First Name": "{{picFirst}}",
+   "TOTAL RISK SCORE": "{{score}}"
+  },
+  "_why_score": "คะแนนรวมเป็นค่าคำนวณ ไม่ใช่ช่องในนิยามฟอร์ม ตัวจับคู่จึงไม่เคยวาง — PDF ของ FRAE ไม่เคยพิมพ์คะแนนรวมเลย (พบตอนออก Rev 01 · 27 OCT 2026)"
+ },
+ "MOC": {
+  "_note": "กระดาษ MOC เป็นตารางเดียวทั้งใบ · SECTION 8 มีแถวลงนามครบสี่ฝ่าย (Role | Name & Position | Signature | Date) · ตารางความเสี่ยงใช้ Risk Tolerability Matrix ของ OMM — ค่าที่ลงช่องคือ 1–5 · A–E · รหัสช่อง เช่น 4C · Rev 01 (05 DEC 2026): แผนการดำเนินการมีคอลัมน์ที่หก Closure Evidence (ref.) / Date Closed และ SECTION 8 มีแถวปิดงานสองแถว (SM ยืนยัน · CMM ตรวจรับ)",
+  "rowFill": {
+   "Prepared by": [
+    "{{subBy}}",
+    "{{sig_subSign}}",
+    "{{subDate}}"
+   ],
+   "Reviewed by (Content / Compliance)": [
+    "{{cmmName}}",
+    "{{sig_cmmSign}}",
+    "{{cmmDate}}"
+   ],
+   "Reviewed by (Safety)": [
+    "{{smName}}",
+    "{{sig_smSign}}",
+    "{{smDate}}"
+   ],
+   "Approved by (Accountable Manager)": [
+    "{{acmName}}",
+    "{{sig_acmSign}}",
+    "{{acmDate}}"
+   ],
+   "Closure confirmed by (Safety Manager)": [
+    "{{smcName}}",
+    "{{sig_smcSign}}",
+    "{{smcDate}}"
+   ],
+   "Closure verified by (Compliance Monitoring Manager)": [
+    "{{cmmcName}}",
+    "{{sig_cmmcSign}}",
+    "{{cmmcDate}}"
+   ]
+  },
+  "tableRows": {
+   "hazards": 15,
+   "regs": 10,
+   "docsAffected": 20,
+   "plan": 20
+  }
+ },
+ "PCR-FI": {
+  "cells": {
+   "Conductor Remarks / Areas for Improvement:": {
+    "tok": "{{remarks}}",
+    "head": "Conductor Remarks / Areas for Improvement:\n"
+   },
+   "Follow-up Action Required:": {
+    "tok": "{{followup}}",
+    "head": "Follow-up Action Required:\n"
+   },
+   "Re-check Due Date (if applicable):": {
+    "tok": "{{recheckDue}}",
+    "head": "Re-check Due Date (if applicable):\n"
+   },
+   "Flight Instructor (FI)\nSignature:    ____________________________\nName (Print): ____________________________\nDate:         ____________________________": {
+    "head": "Flight Instructor (FI)\nSignature:    ",
+    "tok": "{{sig_fiSign}}\nName (Print): {{fiAckName}}\nDate:         {{fiAckDate}}"
+   },
+   "Conductor (HT / CFI/CTKI)\nSignature:    ____________________________\nName (Print): ____________________________\nDate:         ____________________________": {
+    "head": "Conductor (HT / CFI/CTKI)\nSignature:    ",
+    "tok": "{{sig_conSign}}\nName (Print): {{conName}}\nDate:         {{conDate}}"
+   },
+   "Head of Training (HT)\nSignature:    ____________________________\nName (Print): ____________________________\nDate:         ____________________________": {
+    "head": "Head of Training (HT)\nSignature:    ",
+    "tok": "{{sig_htSign}}\nName (Print): {{htName}}\nDate:         {{htDate}}"
+   }
+  },
+  "_why_cells": "ช่องบรรยายสามช่องเป็นเซลล์เดียวที่มีป้ายแล้วเว้นบรรทัดว่างไว้เขียน ไม่มีเซลล์ว่างแยก",
+  "_why_sig": "SECTION D มีสามช่อง แต่ละช่องมี Signature · Name (Print) · Date อยู่ในเซลล์เดียว — วางทั้งเซลล์ เดิมชื่อกับลายเซ็นตกไปบล็อกท้ายเอกสาร และวันที่สามช่องลงตามลำดับที่เจอในกระดาษ วันที่ของผู้ตรวจจึงไปอยู่ช่องของครู"
+ }
+}

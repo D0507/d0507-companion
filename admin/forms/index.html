@@ -1,0 +1,445 @@
+<!DOCTYPE html><html lang="th"><head>
+<meta name="d0507-build" content="9e6c5afa45bd"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../../";</script><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>จัดการฟอร์ม — D-0507 Flight Training</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../assets/app.css?v=e61af4c9">
+<style>
+.fmrow{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;
+  background:var(--surface);border:1px solid var(--border-light);border-radius:8px;
+  padding:12px 16px;margin-bottom:8px}
+.fmrow .hd{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.fmrow .ab{font-family:var(--font-mono);font-size:13px;font-weight:600;color:var(--navy-900);
+  background:var(--g-100);border-radius:4px;padding:1px 8px;letter-spacing:.02em}
+.fmrow .cd{font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--sky-600)}
+.fmrow .rc{font-family:var(--font-mono);font-size:11px;color:var(--g-500)}
+.fmrow .mt{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.fmrow .vr{font-size:12px;color:var(--g-500)}
+.tag.dep{background:var(--sky-50,#eaf2fb);color:var(--sky-600);border:1px solid rgba(42,111,190,.25)}
+.tag.man{background:var(--g-50);color:var(--fg-2);border:1px solid var(--border-light);
+  font-family:var(--font-mono);font-size:10.5px}
+.fmrow .nm{font-size:15px;font-weight:600;font-family:var(--font-sans);line-height:1.3}
+.fmrow .mt{font-size:12.5px;color:var(--g-500);margin-top:4px}
+.fmrow .act{display:flex;gap:8px;flex-wrap:wrap}
+.fb.sm{min-height:36px;font-size:12.5px;padding:0 12px}
+.filters select{min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--border-med);
+  background:var(--surface);font-size:13.5px;font-family:inherit;color:var(--fg-1)}
+.filters .cnt{font-size:12.5px;color:var(--g-500);margin-left:auto}
+dialog{border:0;border-radius:12px;padding:0;max-width:640px;width:calc(100% - 32px);
+  box-shadow:var(--sh-lg);background:var(--surface);color:var(--fg-1)}
+dialog::backdrop{background:rgba(13,27,42,.5)}
+dialog .dh{background:var(--navy-900);color:#fff;padding:16px 20px}
+dialog .dh h3{font-size:18px;font-weight:600;color:#fff}
+dialog .dh p{font-size:12.5px;color:rgba(255,255,255,.7);margin-top:4px}
+dialog .db{padding:20px 20px;max-height:60vh;overflow:auto}
+dialog .df{padding:12px 20px;border-top:1px solid var(--g-100);display:flex;gap:8px;
+  justify-content:flex-end;flex-wrap:wrap}
+.ver{border-left:2px solid var(--g-150);padding:0 0 12px 16px;margin-left:4px;position:relative}
+.ver::before{content:"";position:absolute;left:-5px;top:5px;width:8px;height:8px;border-radius:50%;
+  background:var(--sky-500)}
+.ver .h{font-size:13.5px;font-weight:600;font-family:var(--font-sans)}
+.ver .m{font-size:12.5px;color:var(--g-500);line-height:1.6}
+.ver pre{font-family:var(--font-mono);font-size:11.5px;background:var(--g-50);border-radius:4px;
+  padding:8px 12px;margin-top:8px;white-space:pre-wrap;line-height:1.6}
+</style>
+<link rel="stylesheet" href="../../assets/contrast.css?v=1ab9585c"><script defer src="../../assets/sidebar-compact.js?v=1e186422"></script><script src="../../assets/table-tools.js?v=73281cce"></script><style>
+.fm-compact .greet{margin-bottom:12px}.fm-compact .greet h1{font-size:22px}.fm-compact .greet .sub{font-size:12px;margin-top:3px}
+.fm-summary{margin:0 0 12px;border:1px solid #d9e4ec;border-radius:6px;background:#f8fbfd}.fm-summary summary{padding:7px 10px;cursor:pointer;font-size:13px;font-weight:600;color:#24516e}.fm-summary .stats{padding:0 10px 10px}
+.fm-compact section{margin-top:0}.fm-compact .sh{margin-bottom:7px}.fm-compact .sh h2{font-size:15px}.fm-compact .filters{gap:5px;margin-bottom:6px}.fm-compact .filters select,.fm-compact .filters input,.fm-compact .filters .fb{min-height:32px;padding:4px 8px;font-size:12px}.fm-compact .hint{font-size:11.5px;margin:5px 0}
+.fm-head,.fm-compact .fmrow{display:grid;grid-template-columns:minmax(200px,2fr) minmax(175px,1fr) minmax(160px,1fr) auto;gap:10px;align-items:center}
+.fm-head{padding:6px 10px;font-size:11px;font-weight:600;color:#526b7c;background:#eaf3f9;border:1px solid #d8e6f0;border-radius:6px 6px 0 0}
+.fm-compact .fmrow{padding:6px 10px;margin:0;border-radius:0;border-top:0;min-height:53px}.fm-compact .fmrow .nm{font-size:13px;line-height:1.3}.fm-compact .fmrow .hd{gap:5px}.fm-compact .fmrow .ab{font-size:11px;padding:1px 5px}.fm-compact .fmrow .cd,.fm-compact .fmrow .rc{font-size:10.5px}.fm-version,.fm-status{font-size:12px;line-height:1.3}.fm-version small,.fm-status small{display:block;font-size:11px;color:#5c7180}.fm-status .tag{font-size:10.5px;padding:1px 5px;margin:1px}.fm-compact .fmrow .act{gap:4px;justify-content:flex-end}.fm-compact .fmrow .fb.sm{min-height:30px;font-size:11.5px;padding:3px 8px}
+@media(max-width:800px){.fm-head{display:none}.fm-compact .fmrow{grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;padding:8px 9px}.fm-info{grid-column:1}.fm-version{grid-column:1}.fm-status{grid-column:1}.fm-compact .fmrow .act{grid-column:2;grid-row:1 / span 3;align-self:center}.fm-compact .fmrow .rc{display:none}}
+</style><link rel="stylesheet" href="../../assets/tailwind.css?v=1c0afc92"><meta name="d0507-counts" data-fill="40" data-pub="9"><link rel="stylesheet" href="../../assets/workspace.css?v=fbd30d2f"><link rel="stylesheet" href="../../assets/tabs-consistent.css?v=d60d7ec3"><link rel="stylesheet" href="../../assets/look.css?v=1ca561e0"></head><body>
+<div class="topbar ws-top">
+<button class="ws-menu-btn" type="button" data-ws-menu aria-label="เปิดเมนู" aria-expanded="false" aria-controls="workspace-side">☰</button>
+<a class="ws-brand" href="../../">D0507<small>FORMS & DOCUMENTS</small></a>
+<nav class="ws-topnav" id="workspace-topnav" aria-label="เมนูหลัก"></nav>
+<div class="tright"><a class="ws-search" href="../../all/" aria-label="ค้นหาฟอร์ม" title="ค้นหาฟอร์ม"><svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg></a><div class="langsw" role="group" aria-label="ภาษา"><button type="button" data-lang="th" aria-pressed="true">ไทย</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><div id="authbox" style="display:flex;align-items:center;gap:8px"></div></div>
+</div>
+<div class="body">
+<nav class="rail ws-side" id="workspace-side" aria-label="เมนูตามสิทธิ์ของฉัน"></nav>
+<div class="ws-overlay" id="workspace-overlay" aria-hidden="true"></div>
+  <main class="main fm-compact">
+    <div class="greet"><div>
+      <p class="eyebrow">ผู้ดูแลระบบ · Form management</p>
+      <h1>จัดการฟอร์ม</h1>
+      <p class="sub">เพิ่มฟอร์ม · ออกเวอร์ชันใหม่ · เปิด-ปิดใช้งาน · ดูประวัติการแก้ไข</p></div>
+      <button class="obtn" id="add">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        เพิ่มนิยามฟอร์ม</button>
+    </div>
+
+    <div id="gate"></div>
+
+    <div id="body" class="hide">
+      <details class="fm-summary"><summary>สรุปสถานะฟอร์ม</summary><div class="stats" id="sum"></div></details>
+
+      <section>
+        <div class="sh"><h2>นิยามฟอร์ม</h2><span class="en">Form definitions</span>
+          <span class="rt"><button class="fb sm" id="report-download" type="button">ส่งออกตารางสำหรับคู่มือ (.html)</button> <button class="fb sm" id="dl">ดาวน์โหลดทั้งหมดเป็น JSON</button></span></div>
+        <div class="filters">
+          <button class="fb" data-f="all" aria-pressed="true">ทั้งหมด</button>
+          <button class="fb" data-f="published" aria-pressed="false">ใช้งานอยู่</button>
+          <button class="fb" data-f="draft" aria-pressed="false">ร่าง</button>
+          <button class="fb" data-f="disabled" aria-pressed="false">ปิดใช้งาน</button>
+          <button class="fb" data-f="none" aria-pressed="false">ยังไม่มีนิยาม</button>
+          <button class="fb" data-f="repo" aria-pressed="false">ยังไม่ publish</button>
+          <button class="fb" data-f="nosrc" aria-pressed="false">ยังไม่มีต้นฉบับ</button>
+          <button class="fb" data-f="ext" aria-pressed="false">กรอกที่ระบบอื่น</button>
+          <button class="fb" data-f="ref" aria-pressed="false">เอกสารอ้างอิง</button>
+        </div>
+        <div class="filters">
+          <select id="fdep"><option value="">ทุกแผนก</option></select>
+          <select id="fman"><option value="">ทุกคู่มือ</option></select>
+          <input id="q" type="search" placeholder="ค้นหาด้วยตัวย่อ · เลขเอกสาร · ชื่อ">
+          <span class="cnt" id="cnt"></span>
+        </div>
+        <p class="hint">Issue / Rev และ Effective date อ้างอิงทะเบียนเอกสาร · ส่งออกเฉพาะฟอร์ม ไม่รวมเอกสารอ้างอิง · ตัวกรองมีผลกับไฟล์ส่งออกทุกหน้า · เปิดไฟล์ที่ดาวน์โหลดด้วย Word หรือเบราว์เซอร์เพื่อคัดลอกตารางหรือพิมพ์เป็น PDF</p><div class="fm-head" aria-hidden="true"><span>รหัส / ชื่อฟอร์ม</span><span>ฉบับในทะเบียน</span><span>คู่มือ / สถานะ</span><span>จัดการ</span></div><div id="list"></div>
+      </section>
+    </div>
+  </main>
+</div>
+<nav class="ws-botnav" id="workspace-bottom" aria-label="เมนูหลักบนมือถือ"></nav>
+<footer>D-0507 Flight Training Co., Ltd. · Controlled Document System</footer>
+
+<dialog id="dlg"><form method="dialog">
+  <div class="dh"><h3 id="dt">—</h3><p id="ds"></p></div>
+  <div class="db" id="dbody"></div>
+  <div class="df" id="dfoot"></div>
+</form></dialog>
+
+<script>window.BASE='../../';</script>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
+<script src="../../assets/app.js?v=260988b1"></script><script src="../../assets/workspace-model.js?v=71c9e009"></script><script src="../../assets/publication-model.js?v=8df0929f"></script><script src="../../assets/record-model.js?v=4ecbca78"></script><script src="../../assets/navigation.js?v=050a220c"></script><script src="../../assets/workspace.js?v=71554246"></script>
+<script>D0507.GAS_URL='https://script.google.com/macros/s/AKfycby7rFFVxd92wPImX4m8pv8nHqTrK3Iq0O32A34844DAg1rP8N3RfgKEyGvAUkQu-NXd/exec';</script>
+<script src="../../assets/formmgr.js?v=d1ace91e"></script>
+<script>
+"use strict";
+const REG = {"systems":{"here":{"n":"ระบบฟอร์มออนไลน์","en":"This portal","url":"","lg":"52","cl":"d"},"dispatch":{"n":"ระบบ Dispatch","en":"Flight dispatch","url":"https://d0507.361vision.org/d0507-app/dispatch/?v=final","lg":"DSP","cl":"a"},"training":{"n":"ระบบบันทึกการฝึก","en":"Training records","url":"https://d0507.361vision.org/","lg":"TRN","cl":"b"},"fbo":{"n":"AeroFBO","en":"Operations & maintenance","url":"https://indyzz.com/aerofbo/index.php","lg":"FBO","cl":"c"},"audit":{"n":"Audit Portal","en":"Internal audit","url":"https://tistou35.github.io/d0507-audit/","lg":"AUD","cl":"a"}},"forms":[{"doc":"D-0507-APF-001","abbr":"APF","t":"Appeal Form","th":"แบบอุทธรณ์","sys":"here","jot":"243218287458465","assignTo":"ACM","r":{"stu":"ยื่นอุทธรณ์คำวินิจฉัยของ ATO ภายใน 14 วัน"},"chain":"admin","kw":["อุทธรณ์","ไม่เป็นธรรม","ร้องเรียน","appeal","apf"],"public":true,"iss":"01","rev":"00","eff":"14 SEP 2022","hasDef":true},{"doc":"D-0507-APP-001","abbr":"APP","t":"Application Form","th":"ใบสมัคร","sys":"fbo","r":{"stu":"สมัครเข้าเรียน เปลี่ยนหลักสูตร หรือขอ licence / rating"},"chain":"admin","kw":["สมัคร","สมัครเรียน","เข้าเรียน","ใบสมัคร","โปรไฟล์","application","app"],"public":true,"iss":"01","rev":"01","eff":"24 AUG 2026","hasDef":false},{"doc":"D-0507-ARF-001","abbr":"ARF","t":"Attendance Record","th":"บันทึกการเข้าเรียน","sys":"here","jot":"93281549887475","r":{"stu":"สแกน QR ของครูผู้สอนแล้วลงชื่อเข้าเรียนเมื่อจบคาบ"},"chain":"training","kw":["ลงเวลา","เข้าเรียน","เช็กชื่อ","attendance","qr","arf"],"public":false,"unlisted":true,"iss":"01","rev":"01","eff":"10 NOV 2026","hasDef":true,"admin":{"url":"att/","n":{"th":"เปิดคาบเรียน · QR","en":"Open session · QR"}}},{"doc":"D-0507-ASF-001","abbr":"ASF","t":"Authorize Solo Flight Form","th":"ใบอนุญาตบินเดี่ยว","sys":"here","jot":"241828892999078","assignTo":"FI","r":{"stu":"รับทราบเงื่อนไขก่อนออกบินเดี่ยว"},"chain":"preflight","kw":["บินเดี่ยว","solo","เดี่ยวครั้งแรก","นักเรียนบินเดี่ยว","asf"],"public":false,"unlisted":true,"iss":"01","rev":"00","eff":"07 JUL 2022","hasDef":true},{"doc":"D-0507-DRC-001","abbr":"DRC","t":"Document Receipt","th":"ใบรับเอกสารควบคุม","sys":"here","jot":"221830582177053","r":{},"chain":"doccontrol","kw":["รับเอกสาร","ลงนามรับ","receipt","drc"],"anon":true,"public":false,"unlisted":true,"iss":"01","rev":"00","eff":"20 AUG 2020","hasDef":true,"admin":{"url":"admin/drc/","n":{"th":"เตรียมลิงก์แจกจ่าย","en":"Prepare distribution link"}}},{"doc":"D-0507-DRF-001","abbr":"DRF","t":"Document Revision Form","th":"แบบขอแก้ไขเอกสารควบคุม","sys":"here","jot":"193573500355053","r":{},"chain":"doccontrol","kw":["แก้คู่มือ","แก้ไขเอกสาร","ขอแก้","revision","คู่มือ","เอกสาร","drf"],"public":false,"unlisted":true,"iss":"01","rev":"00","eff":"20 AUG 2020","hasDef":true},{"doc":"D-0507-EFM-001","abbr":"EFM","t":"Progress and Evaluation Form","th":"แบบประเมินความคืบหน้า","sys":"training","r":{"ins":"ถูกประเมินก่อนรับเข้าเป็นครู — ทำในระบบบันทึกการฝึก"},"chain":"training","kw":["ผลการฝึก","ดูผล","เกรด","gradeslip","ความคืบหน้า","ประเมินความคืบหน้า","efm"],"public":true,"iss":"01","rev":"00","eff":"20 NOV 2024","hasDef":false,"next":["STR"],"flow":{"th":"ประเมินผู้สมัครก่อนตัดสินใจจ้าง — ผ่านแล้วจึงเข้าสายมาตรฐานครู","en":"Applicant assessment before the hiring decision"}},{"doc":"D-0507-FRAE-001","abbr":"FRAE","t":"Flight Risk Assessment and Evaluation","th":"การประเมินความเสี่ยงก่อนทำการบิน","sys":"here","jot":"210071253532038","assignTo":"FI","r":{"stu":"กรอกฝั่งนักเรียนก่อนบินทุกเที่ยว"},"chain":"preflight","kw":["บิน","จะบิน","ก่อนบิน","พรุ่งนี้","ความเสี่ยง","เสี่ยง","ประเมิน","ครู","fit to fly","frae","risk","preflight"],"public":true,"iss":"01","rev":"01","eff":"27 OCT 2026","hasDef":true},{"doc":"D-0507-GSP-001","abbr":"GSP","t":"Flight Training Evaluation","th":"บันทึกการฝึกภาคอากาศ","sys":"training","r":{"stu":"ดูบันทึกการฝึกและความคืบหน้าของตัวเอง (อ่านเท่านั้น)"},"chain":"training","kw":["ผลการฝึก","ความคืบหน้า","บันทึกการฝึก","gradeslip","training record","ppl","gsp"],"public":true,"iss":"01","rev":"00","eff":"07 JUL 2022","hasDef":false},{"doc":"D-0507-HIF-001","abbr":"HIF","t":"Hazard Identification Form","th":"แบบชี้บ่งอันตราย","sys":"here","jot":"210431245943449","assignTo":"SM","r":{"ins":"แจ้งอันตรายที่พบและเสนอมาตรการลดความเสี่ยง"},"chain":"safety","kw":["อันตราย","ชี้บ่งอันตราย","hazard","hif","ความเสี่ยง"],"public":false,"unlisted":true,"iss":"01","rev":"00","eff":"24 AUG 2021","hasDef":true},{"doc":"D-0507-MOC-001","abbr":"MOC","t":"Management of Change (MoC) Form","th":"แบบบริหารการเปลี่ยนแปลง","sys":"here","jot":"","r":{},"chain":"safety","kw":["เปลี่ยนแปลง","moc","change","บริหารการเปลี่ยนแปลง"],"public":false,"unlisted":true,"iss":"01","rev":"01","eff":"","hasDef":true},{"doc":"D-0507-PWR-001","abbr":"PWR","t":"Passenger Waiver and Release Form","th":"หนังสือสละสิทธิ์เรียกร้องของผู้โดยสาร","sys":"here","jot":"","r":{"stu":"ผู้โดยสาร trial flight อ่านเงื่อนไขและลงนามก่อนขึ้นบิน — กรอกเสร็จคือรับทราบแล้ว"},"chain":"admin","kw":["consent","guardian","minor","pwr","trial flight","waiver","ผู้ปกครอง","ผู้เยาว์","ผู้โดยสาร","พาคนขึ้น","ยินยอม","สละสิทธิ์"],"anon":true,"public":true,"iss":"01","rev":"03","eff":"21 AUG 2026","hasDef":true},{"doc":"D-0507-SDF-001","abbr":"SDF","t":"Self Declaration Form","th":"แบบแจ้งข้อมูลด้วยตนเอง","sys":"here","jot":"210394186308456","assignTo":"HT","r":{"stu":"แจ้งเมื่อหยุดบินเกิน 2 สัปดาห์ หรือมีการบินอื่นนอกหลักสูตร"},"chain":"preflight","kw":["แจ้ง","หยุด","หยุดบิน","ไม่ได้บิน","บินที่อื่น","ประกาศตน","declaration","sdf"],"public":true,"iss":"01","rev":"01","eff":"22 JUN 2026","hasDef":true},{"doc":"D-0507-SEF-001","abbr":"SEF","t":"Student Evaluation Form","th":"แบบประเมินครูผู้สอนโดยนักเรียน","sys":"training","jot":"210063447392452","r":{"stu":"ประเมินครูผู้สอนเมื่อจบแต่ละ Stage (ไม่เปิดเผยชื่อ) — ทำในระบบบันทึกการฝึก"},"chain":"training","kw":["ประเมินครู","ครูผู้สอน","ให้คะแนนครู","ความเห็น","feedback","sef"],"public":true,"iss":"01","rev":"00","eff":"20 AUG 2020","hasDef":false},{"doc":"D-0507-VSR-001","abbr":"VSR","t":"Voluntary Safety Report","th":"รายงานนิรภัยโดยสมัครใจ","sys":"here","jot":"221482584465058","assignTo":"SM","r":{"stu":"แจ้งเหตุหรือความเสี่ยงด้านนิรภัย (ไม่ระบุชื่อได้)"},"chain":"safety","kw":["ไม่ปลอดภัย","อันตราย","เหตุ","แจ้งเหตุ","นิรภัย","รายงาน","safety","vsr","เกือบเกิดเหตุ"],"anon":true,"public":true,"iss":"01","rev":"01","eff":"23 AUG 2026","hasDef":true}],"roles":[{"k":"stu","n":"นักเรียน","d":"นักศึกษาการบิน · ผู้เข้ารับการฝึก","en":"Students","den":"Student pilots · trainees"},{"k":"ins","n":"ครูการบิน / ครูภาคทฤษฎี","d":"FI · TKI · FIE","en":"Instructors","den":"FI · TKI · FIE"},{"k":"mnt","n":"ช่างอากาศยาน","d":"ฝ่ายซ่อมบำรุง (ME)","en":"Maintenance","den":"Maintenance (ME)"},{"k":"ops","n":"ฝ่ายปฏิบัติการ","d":"Operations · Dispatch · ธุรการเอกสาร","en":"Operations","den":"Operations · Dispatch · document control"},{"k":"mgt","n":"ฝ่ายบริหาร","d":"ACM · HT · CMM","en":"Management","den":"ACM · HT · CMM"},{"k":"sms","n":"นิรภัยการบิน (SMS)","d":"Safety Manager · SMS","en":"Safety (SMS)","den":"Safety Manager · SMS"}],"status":{"ok":{"n":"พร้อมใช้","lv":"ok","en":"Ready"},"linkwrong":{"n":"ลิงก์ใน LEF ผิดใบ","lv":"bad","en":"LEF links to the wrong form"},"nolink":{"n":"LEF ยังไม่ใส่ลิงก์","lv":"warn","en":"No link in LEF"},"noform":{"n":"ยังไม่มีฟอร์มออนไลน์","lv":"warn","en":"No online form yet"},"pdfonly":{"n":"เป็น PDF บน Drive","lv":"warn","en":"PDF on Drive"},"notinlef":{"n":"ยังไม่อยู่ใน LEF","lv":"warn","en":"Not in LEF yet"},"shadow":{"n":"ใช้บน Jotform · ไม่มีในคู่มือ","lv":"bad","en":"In use but not registered"},"dupsys":{"n":"มีสองฉบับ — ระบบภายนอกและ Jotform","lv":"bad","en":"Duplicate across systems"}},"lefcount":{"total":53}}, REPO_CODES=new Set(["APF","ARF","ASF","BCK","DAF","DRC","DRF","EFC","FRAE","FTR","HIF","MOC","MRF","PCR-FI","PCR-TKI","PWR","SDF","STR","VSR"]);
+const A = D0507, M = FormMgr;
+let DEFS = {}, FILTER = 'all';
+
+/* ตัวเลือกแผนกและคู่มือสร้างจากทะเบียนจริง ไม่ได้พิมพ์ทิ้งไว้
+   วันหนึ่งมีแผนกใหม่ในทะเบียน ตัวกรองจะมีให้เองโดยไม่ต้องแก้หน้านี้
+
+   ต้องสร้างหลัง A.hydrate() — ชุดที่ฝังมากับหน้าเว็บไม่มี own และ lef
+   (เป็นข้อมูลภายใน) สร้างตอนโหลดหน้าจะได้รายการว่าง แล้วตัวกรองจะเงียบ
+   คือเลือกแล้วไม่กรองอะไรเลย ซึ่งแย่กว่าไม่มีตัวกรอง */
+function fillPickers(){
+  const dep = document.getElementById('fdep'), man = document.getElementById('fman');
+  dep.length = 1; man.length = 1;
+  [...new Set(REG.forms.map(f => f.own).filter(Boolean))].sort().forEach(k =>
+    dep.add(new Option(k + ' · ' + A.deptName(k), k)));
+  [...new Set(REG.forms.flatMap(f => f.lef || []))].sort().forEach(k =>
+    man.add(new Option(k + ' · ' + A.manualName(k), k)));
+  man.add(new Option('ยังไม่อยู่ใน LEF', '__none__'));
+  if (dep.dataset.wired) return;
+  dep.dataset.wired = '1';
+  [dep, man].forEach(el => el.addEventListener('change', render));
+  document.getElementById('q').addEventListener('input', render);
+}
+
+A.reg = REG;
+A.initAuth({
+  apiKey: "AIzaSyCVR8EiBJDT4Qr3KZ2DRPhmFzUksHTwAjg",
+  authDomain: "d0507-forms.firebaseapp.com",
+  projectId: "d0507-forms",
+  storageBucket: "d0507-forms.firebasestorage.app",
+  messagingSenderId: "38336897307",
+  appId: "1:38336897307:web:0e423f959e635a07faf3be"
+}, boot);
+
+const dlg = document.getElementById('dlg');
+function modal(title, sub, body, foot){
+  document.getElementById('dt').textContent = title;
+  document.getElementById('ds').textContent = sub || '';
+  document.getElementById('dbody').innerHTML = body;
+  document.getElementById('dfoot').innerHTML = foot;
+  dlg.showModal();
+}
+const codes = () => REG.forms.map(f => f.abbr);
+const meta  = c => REG.forms.find(f => f.abbr === c) || {};
+
+async function boot(){
+  const ok = A.isStaff();
+  document.getElementById('body').classList.toggle('hide', !ok);
+  document.getElementById('add').style.display = ok ? '' : 'none';
+  document.getElementById('gate').innerHTML = ok ? '' :
+    `<div class="note"><b>ต้องเข้าสู่ระบบก่อน</b> — หน้านี้แก้ไขนิยามฟอร์มของระบบ
+     <br><a class="big pri" style="margin-top:12px;display:inline-flex" href="../../staff-login/">เข้าสู่ระบบ</a></div>`;
+  if (!ok) return;
+  if (!A.isAdmin()){
+    document.getElementById('body').classList.add('hide');
+    document.getElementById('gate').innerHTML =
+      `<div class="warn"><b>${A.esc(A.t('adminOnly'))}</b><br>${A.esc(A.t('adminOnlySub'))}
+       <br><a class="big sec" style="margin-top:12px;display:inline-flex" href="../../queue/">${A.esc(A.t('backToQueue'))}</a></div>`;
+    return;
+  }
+  await refresh();
+}
+
+async function refresh(){
+  try {
+    DEFS = {};
+    (await M.list(A.db)).forEach(d => DEFS[d.code] = d);
+  } catch(e){
+    document.getElementById('list').innerHTML =
+      `<div class="warn">อ่านนิยามฟอร์มไม่ได้: ${A.esc(e.code || e.message)}</div>`;
+    return;
+  }
+  const n = s => Object.values(DEFS).filter(d => d.status === s).length;
+  const c = k => REG.forms.filter(f => stateOf(f, DEFS[f.abbr]) === k).length;
+  document.getElementById('sum').innerHTML = [
+    ['grn', n('published'), 'Published ในทะเบียนนิยาม'],
+    ['sky', n('draft'),     'ร่าง — ยังไม่ publish'],
+    ['', n('disabled'),     'ปิดใช้งาน'],
+    ['sh2', c('repo'),      'มีนิยาม — ยังไม่ publish'],
+    ['amb', c('none'),      'ยังไม่มีนิยาม — ควรมี'],
+    ['', c('ref') + c('ext') + c('nosrc'), 'ไม่ต้องมีนิยามที่นี่'],
+  ].map(b => `<div class="stat ${b[0]}"><div class="top"><span class="ti">${A.esc(b[2])}</span>
+      <span class="n">${b[1]}</span></div></div>`).join('');
+  fillPickers();
+  render();
+}
+
+/* ใบไหน "ควรมี" นิยามฟอร์มกันแน่ — เดิมนับทุกแถวที่ยังไม่มีนิยามเป็นงานค้างเหมือนกันหมด
+   ทั้งที่ส่วนใหญ่ไม่ควรมีตั้งแต่แรก: เอกสารอ้างอิงไม่ใช่ใบให้กรอก · ใบที่กรอกในระบบอื่น
+   ถ้าทำซ้ำที่นี่จะได้บันทึกสองที่ที่ไม่ตรงกัน · ใบที่ยังไม่มี .docx ต้นฉบับ ถอดเป็นนิยามไม่ได้
+   ตัวเลขที่บอกว่าค้าง 33 ใบทั้งที่จริง ๆ ทำได้แค่ไม่กี่ใบ ทำให้ไล่งานไม่ถูก */
+const STATE_N = { none:'ยังไม่มีนิยาม', nosrc:'ยังไม่มีต้นฉบับ .docx',
+                  ext:'กรอกที่ระบบอื่น', ref:'เอกสารอ้างอิง — ไม่ต้องมีนิยาม',
+                  repo:'มีนิยามแล้ว — ยังไม่ publish ขึ้นระบบ' };
+function stateOf(f, d){
+  if (d) return d.status;
+  /* นิยามที่อยู่ในรีโปแล้วแต่ยังไม่ได้ publish ขึ้น formDefs — ฟอร์มใช้งานได้จริงบนเว็บ
+     (หน้ากรอกอ่านนิยามที่ฝังมากับหน้า) แต่ยังไม่มีเลขรุ่นในระบบจัดการฟอร์ม */
+  if (f.hasDef||REPO_CODES.has(f.abbr)) return 'repo';
+  if (f.kind === 'ref') return 'ref';
+  if (f.sys && f.sys !== 'here') return 'ext';
+  if (!f.docx) return 'nosrc';
+  return 'none';
+}
+
+/* Local staging report: exports the controlled-register fields as recorded,
+   without changing the register or implying that an export is an approved issue. */
+let reportForms = [];
+const reportValue = value => value == null || value === '' ? 'ไม่ระบุ' : String(value);
+function formRegisterReport() {
+  const esc = A.esc;
+  const date = new Intl.DateTimeFormat('th-TH', {dateStyle:'medium',timeStyle:'short'}).format(new Date());
+  const manual = document.getElementById('fman');
+  const department = document.getElementById('fdep');
+  const scope = [manual.options[manual.selectedIndex]?.text, department.options[department.selectedIndex]?.text,
+    document.getElementById('q').value.trim() ? 'ค้นหา: '+document.getElementById('q').value.trim() : '',
+    'สถานะนิยาม: '+(document.querySelector('[data-f][aria-pressed="true"]')?.textContent||'ทั้งหมด')].filter(Boolean).join(' · ');
+  const rows = reportForms.map((f,i) => `<tr><td>${i+1}</td><td>${esc(reportValue(f.abbr))}</td><td>${esc(reportValue(f.doc))}</td><td>${esc(reportValue(f.th||f.t))}</td><td>${esc(reportValue(f.iss))}</td><td>${esc(reportValue(f.rev))}</td><td>${esc(reportValue(f.eff))}</td><td>${esc((f.lef||[]).join(', ')||'ไม่ระบุ')}</td></tr>`).join('');
+  return `<!doctype html><html lang="th"><head><meta charset="utf-8"><title>ทะเบียนฟอร์มตามคู่มือ</title><style>@page{size:A4 landscape;margin:14mm}body{font-family:Arial,"Noto Sans Thai",sans-serif;color:#162d3d;font-size:11px}h1{font-size:18px;margin:0 0 5px}p{margin:4px 0 10px;line-height:1.4}table{width:100%;border-collapse:collapse;table-layout:auto}th,td{border:1px solid #84939d;padding:6px;text-align:left;vertical-align:top}th{background:#e8f1f6}tr{break-inside:avoid}thead{display:table-header-group}.note{color:#465c6c;font-size:10px}@media print{button{display:none}}</style></head><body><h1>ทะเบียนฟอร์มตามคู่มือ</h1><p>${esc(scope)} · ${reportForms.length} รายการ · จัดทำ ${esc(date)}</p><p class="note">ข้อมูลจากทะเบียนใน ระบบ ณ เวลาส่งออก · “ไม่ระบุ” หมายถึงทะเบียนไม่มีข้อมูล · ตรวจสอบและอนุมัติตามกระบวนการควบคุมเอกสารก่อนนำเข้าคู่มือ</p><table><thead><tr><th>ลำดับ</th><th>รหัสย่อ</th><th>เลขเอกสาร</th><th>ชื่อฟอร์ม</th><th>Issue</th><th>Rev.</th><th>Effective date</th><th>คู่มือ / LEF</th></tr></thead><tbody>${rows}</tbody></table></body></html>`;
+}
+function downloadFormRegister(){
+  if (!A.isAdmin() || !reportForms.length) return;
+  const blob = new Blob([formRegisterReport()], {type:'text/html;charset=utf-8'});
+  const url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href=url; a.download='D0507-form-register-staging.html'; document.body.append(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+
+function render(){
+  reportForms = [];
+  const dep = document.getElementById('fdep').value;
+  const man = document.getElementById('fman').value;
+  const q = (document.getElementById('q').value || '').trim().toLowerCase();
+  let shown = 0;
+  const rows = REG.forms.map(f => {
+    const d = DEFS[f.abbr];
+    const st = stateOf(f, d);
+    if (FILTER !== 'all' && FILTER !== st) return '';
+    if (dep && f.own !== dep) return '';
+    if (man === '__none__' && (f.lef || []).length) return '';
+    if (man && man !== '__none__' && !(f.lef || []).includes(man)) return '';
+    if (q && ![f.abbr, f.doc, f.code, f.t, f.th].join(' ').toLowerCase().includes(q)) return '';
+    shown++;
+    if (f.kind !== "ref") reportForms.push(f);
+    const lv = { published:'ok', draft:'sh2', disabled:'', none:'warn', nosrc:'warn', ext:'', ref:'', repo:'sh2' }[st];
+    const label = d ? M.STATUS[st] : STATE_N[st];
+    const ver = d && d.defRev ? `Issue ${d.issue}/Rev ${d.rev} · defRev ${d.defRev}` :
+                d ? 'ยังไม่เคย publish' : '—';
+    const act = [];
+    if (d) {
+      act.push(`<button class="fb sm" data-hist="${A.esc(f.abbr)}">ประวัติ</button>`);
+      act.push(`<button class="fb sm" data-pub="${A.esc(f.abbr)}">ออกเวอร์ชันใหม่</button>`);
+      if (st === 'disabled') act.push(`<button class="fb sm" data-on="${A.esc(f.abbr)}">เปิดใช้งาน</button>`);
+      else if (d.defRev) act.push(`<button class="fb sm" data-off="${A.esc(f.abbr)}">ปิดใช้งาน</button>`);
+    } else {
+      act.push(`<button class="fb sm" data-new="${A.esc(f.abbr)}">เพิ่มนิยาม</button>`);
+    }
+    /* ตัวย่อมาก่อนชื่อไทย — คนที่ทำงานกับเอกสารพวกนี้จำ ADF · NPC · FRAE
+       ได้ก่อนชื่อเต็มเสมอ เห็นชื่อไทยอย่างเดียวแล้วนึกไม่ออกว่าใบไหน */
+    return `<div class="fmrow">
+      <div class="fm-info"><div class="hd"><span class="ab">${A.esc(f.abbr)}</span><span class="cd">${A.esc(f.doc || '—')}</span></div>
+        <div class="nm">${A.esc(f.th || f.t)}</div>${f.code ? `<small class="rc">${A.esc(f.code)}</small>` : ''}</div>
+      <div class="fm-version"><b>Issue ${A.esc(reportValue(f.iss))} / Rev ${A.esc(reportValue(f.rev))}</b><small>Effective ${A.esc(reportValue(f.eff))}</small><small>${A.esc(ver)}</small></div>
+      <div class="fm-status"><div>${(f.lef || []).map(m => `<span class="tag man" title="${A.esc(A.manualName(m))}">${A.esc(m)}</span>`).join('') || '<span class="tag warn">ยังไม่อยู่ใน LEF</span>'}</div><span class="tag ${lv}">${A.esc(label)}</span><small>${A.esc(A.deptName(f.own))}</small></div>
+      <div class="act">${act.join('')}</div></div>`;
+  }).join('');
+  document.getElementById('list').innerHTML = rows ||
+    '<p class="note">ไม่มีฟอร์มที่ตรงเงื่อนไข</p>';
+  document.getElementById('report-download').disabled = !reportForms.length;
+  document.getElementById('report-download').onclick = downloadFormRegister;
+  document.getElementById('cnt').textContent =
+    (shown === REG.forms.length ? REG.forms.length + ' ใบ'
+                                : shown + ' จาก ' + REG.forms.length + ' ใบ') +
+    ' (ใบให้กรอก ' + A.fillForms(REG).length + ' · เอกสารอ้างอิง ' + (REG.forms.length - A.fillForms(REG).length) + ')';
+
+  stagePages('list','.fmrow',{filter:JSON.stringify([FILTER,q,dep,man])});
+  document.querySelectorAll('[data-hist]').forEach(b => b.onclick = () => history(b.dataset.hist));
+  document.querySelectorAll('[data-pub]').forEach(b => b.onclick = () => publishDlg(b.dataset.pub));
+  document.querySelectorAll('[data-off]').forEach(b => b.onclick = () => toggle(b.dataset.off, 'disabled'));
+  document.querySelectorAll('[data-on]').forEach(b => b.onclick = () => toggle(b.dataset.on, 'published'));
+  document.querySelectorAll('[data-new]').forEach(b => b.onclick = () => importDlg(b.dataset.new));
+}
+
+document.querySelectorAll('.fb[data-f]').forEach(b => b.onclick = () => {
+  FILTER = b.dataset.f;
+  document.querySelectorAll('.fb[data-f]').forEach(x => x.setAttribute('aria-pressed', x.dataset.f === FILTER));
+  render();
+});
+
+/* ── เพิ่ม / นำเข้านิยาม ── */
+document.getElementById('add').onclick = () => importDlg(null);
+
+function importDlg(code){
+  modal('เพิ่มนิยามฟอร์ม', code ? 'สำหรับ ' + code : 'เลือกไฟล์ JSON ตามแบบใน _SCHEMA.md',
+    `<div class="fk-f"><label for="fj">ไฟล์นิยามฟอร์ม (.json)</label>
+       <p class="hint">ระบบจะตรวจตามสเปกก่อนบันทึก และบันทึกเป็น <b>ร่าง</b> — ยังไม่มีผลกับผู้ใช้
+         จนกว่าจะกด “ออกเวอร์ชันใหม่”</p>
+       <input id="fj" type="file" accept=".json,application/json"></div>
+     <div id="vres"></div>`,
+    `<button class="fb" value="cancel">ยกเลิก</button>
+     <button class="fb" id="doImport" disabled style="background:var(--navy-900);color:#fff;border-color:var(--navy-900)">บันทึกเป็นร่าง</button>`);
+
+  let DEF = null;
+  document.getElementById('fj').onchange = async ev => {
+    const f = ev.target.files[0];
+    const box = document.getElementById('vres');
+    document.getElementById('doImport').disabled = true; DEF = null;
+    if (!f) { box.innerHTML = ''; return; }
+    try {
+      const raw = JSON.parse(await f.text());
+      if (code && raw.code !== code)
+        throw new Error(`ไฟล์นี้เป็นของ "${raw.code}" ไม่ใช่ "${code}"`);
+      const errs = M.validate(raw, codes());
+      if (errs.length) {
+        box.innerHTML = `<div class="warn"><b>ยังไม่ผ่านการตรวจ ${errs.length} ข้อ</b><br>· ${errs.map(A.esc).join('<br>· ')}</div>`;
+        return;
+      }
+      DEF = raw;
+      const nf = (raw.sections || []).reduce((a, s) => a + (s.fields || []).length, 0);
+      box.innerHTML = `<div class="note"><b>${A.esc(raw.code)}</b> —
+        ${(raw.parties || []).length} ฝ่าย · ${(raw.sections || []).length} ส่วน · ${nf} ฟิลด์ ·
+        ${(raw.gates || []).length} gate · ${(raw.route || []).length} ขั้นอนุมัติ<br>ตรวจผ่านทั้งหมด</div>`;
+      document.getElementById('doImport').disabled = false;
+    } catch(e){ box.innerHTML = `<div class="warn">อ่านไฟล์ไม่ได้: ${A.esc(e.message)}</div>`; }
+  };
+  document.getElementById('doImport').onclick = async e => {
+    e.preventDefault();
+    if (!DEF) return;
+    try { await M.saveDraft(A.db, A.user, DEF); dlg.close(); await refresh(); }
+    catch(err){ alert('บันทึกไม่สำเร็จ: ' + err.message); }
+  };
+}
+
+/* ── ออกเวอร์ชันใหม่ ── */
+function publishDlg(code){
+  const d = DEFS[code];
+  const nextRev   = String(Number(d.rev) + 1).padStart(2, '0');
+  const nextIssue = String(Number(d.issue) + 1).padStart(2, '0');
+  modal('ออกเวอร์ชันใหม่ — ' + code, `ปัจจุบัน Issue ${d.issue}/Rev ${d.rev} · defRev ${d.defRev || 0}`,
+    `<div class="fk-f"><label>ระดับการเปลี่ยนแปลงของเอกสารควบคุม</label>
+       <div class="fk-opts" id="bump">
+         <button type="button" class="fk-opt" data-v="none" aria-pressed="true">คงเลขเดิม ${A.esc(d.issue)}/${A.esc(d.rev)}</button>
+         <button type="button" class="fk-opt" data-v="rev" aria-pressed="false">แก้ไข → ${A.esc(d.issue)}/${nextRev}</button>
+         <button type="button" class="fk-opt" data-v="issue" aria-pressed="false">ออกฉบับใหม่ → ${nextIssue}/00</button>
+       </div>
+       <p class="hint" id="bhint">ใช้เมื่อแก้เรื่องที่ไม่กระทบเนื้อหาควบคุม เช่น คำอธิบายหรือคำค้น</p></div>
+     <div class="fk-f"><label for="cn">แก้อะไร <span style="color:var(--red-500)">*</span></label>
+       <textarea id="cn" placeholder="เช่น เพิ่มช่องชั่วโมงพักผ่อน 24 ชม. และปรับเกณฑ์คะแนนเป็น 3 ระดับ"></textarea></div>
+     <div class="fk-f"><label>เหตุผล <span style="color:var(--red-500)">*</span></label>
+       <div class="fk-opts" id="reason">${M.REASONS.map((r, i) =>
+         `<button type="button" class="fk-opt" data-v="${r}" aria-pressed="${i === 0}">${r}</button>`).join('')}</div></div>
+     <div class="warn">รุ่นที่ publish แล้วจะถูกแช่แข็งไว้ แก้ไม่ได้ลบไม่ได้ ·
+       ใบที่กรอกด้วยรุ่นเก่ายังผูกกับรุ่นเดิมเสมอ</div>`,
+    `<button class="fb" value="cancel">ยกเลิก</button>
+     <button class="fb" id="doPub" style="background:var(--navy-900);color:#fff;border-color:var(--navy-900)">publish</button>`);
+
+  let bump = 'none', reason = M.REASONS[0];
+  const HINT = { none:'ใช้เมื่อแก้เรื่องที่ไม่กระทบเนื้อหาควบคุม เช่น คำอธิบายหรือคำค้น',
+                 rev:'ต้องอัปเดต LEF ในคู่มือให้ตรงกับเลข Revision ใหม่',
+                 issue:'ต้องอัปเดต LEF และแจ้ง Distribution List ตามขั้นตอนเอกสารควบคุม' };
+  const pick = (sel, set) => document.querySelectorAll(sel).forEach(b => b.onclick = () => {
+    document.querySelectorAll(sel).forEach(x => x.setAttribute('aria-pressed', x === b));
+    set(b.dataset.v);
+  });
+  pick('#bump .fk-opt', v => { bump = v; document.getElementById('bhint').textContent = HINT[v]; });
+  pick('#reason .fk-opt', v => reason = v);
+
+  document.getElementById('doPub').onclick = async e => {
+    e.preventDefault();
+    try {
+      const v = await M.publish(A.db, A.user, code, {
+        bump, reason, changeNote: document.getElementById('cn').value, knownCodes: codes() });
+      dlg.close(); await refresh();
+      alert('publish แล้ว — Issue ' + v.issue + '/Rev ' + v.rev + ' · defRev ' + v.defRev);
+    } catch(err){ alert(err.message); }
+  };
+}
+
+/* ── เปิด / ปิด ── */
+async function toggle(code, status){
+  const msg = status === 'disabled'
+    ? 'ปิดใช้งานฟอร์มนี้?\n\nผู้ใช้จะเริ่มกรอกใบใหม่ไม่ได้ แต่ใบที่ค้างอยู่ยังเดินต่อจนจบได้'
+    : 'เปิดใช้งานฟอร์มนี้?';
+  if (!confirm(msg)) return;
+  try { await M.setStatus(A.db, A.user, code, status); await refresh(); }
+  catch(e){ alert(e.message); }
+}
+
+/* ── ประวัติ ── */
+async function history(code){
+  modal('ประวัติการแก้ไข — ' + code, 'log แก้ไขไม่ได้ ลบไม่ได้', '<p class="hint">กำลังโหลด…</p>',
+    `<button class="fb" value="cancel">ปิด</button>`);
+  try {
+    const [vers, evs] = await Promise.all([M.versions(A.db, code), M.events(A.db, code)]);
+    const fmt = t => t && t.toDate ? t.toDate().toLocaleString('th-TH') : '—';
+    document.getElementById('dbody').innerHTML =
+      `<h4 style="font-family:var(--font-display);font-size:15px;margin-bottom:10px">รุ่นที่ publish (${vers.length})</h4>` +
+      (vers.length ? vers.map(v => `<div class="ver">
+          <div class="h">Issue ${A.esc(v.issue)}/Rev ${A.esc(v.rev)} · defRev ${v.defRev}</div>
+          <div class="m">${A.esc(v.changeNote || '—')}<br>
+            ${A.esc(v.reason || '')} · ${A.esc(v.publishedBy || '')} · ${A.esc(fmt(v.publishedAt))}</div>
+        </div>`).join('') : '<p class="hint">ยังไม่เคย publish</p>') +
+      `<h4 style="font-family:var(--font-display);font-size:15px;margin:18px 0 10px">log ทั้งหมด (${evs.length})</h4>` +
+      evs.map(e => `<div class="ver">
+          <div class="h">${A.esc(e.action)}${e.toDefRev != null ? ' → defRev ' + e.toDefRev : ''}</div>
+          <div class="m">${A.esc(e.changeNote || '—')}
+            ${e.diff ? '<br>' + A.esc(M.diffText(e.diff)) : ''}<br>
+            ${A.esc(e.by || '')} · ${A.esc(fmt(e.at))}</div>
+          ${e.action === 'published' ? `<pre>${A.esc(M.editorNote(code, e))}</pre>` : ''}
+        </div>`).join('');
+  } catch(e){
+    document.getElementById('dbody').innerHTML = `<div class="warn">อ่านประวัติไม่ได้: ${A.esc(e.code || e.message)}</div>`;
+  }
+}
+
+/* ── สำรองลงเครื่อง ── */
+document.getElementById('dl').onclick = () => {
+  const blob = new Blob([JSON.stringify(Object.values(DEFS), null, 1)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'formdefs-backup.json';
+  a.click();
+};
+</script>
+</body></html>

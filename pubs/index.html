@@ -1,0 +1,610 @@
+<!DOCTYPE html><html lang="th"><head>
+<meta name="d0507-build" content="c8d1d7d99362"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>เช็กลิสต์และเอกสารเผยแพร่ — D-0507 Flight Training</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/app.css?v=e61af4c9">
+<style>
+/* แท็บ — หน้าตาเดียวกับแท็บในฟอร์ม จะได้ไม่ต้องเรียนรู้ใหม่ */
+.ptabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.ptab{min-height:42px;padding:0 16px;border-radius:8px;cursor:pointer;border:1px solid var(--border-med);
+  background:var(--surface);font-family:var(--font-sans);font-size:13.5px;color:var(--fg-2);
+  display:flex;align-items:center;gap:8px}
+.ptab[aria-selected="true"]{background:var(--navy-900);border-color:var(--navy-900);color:#fff}
+.ptab .b{font-family:var(--font-mono);font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:4px;
+  background:var(--g-100);color:var(--g-600)}
+.ptab[aria-selected="true"] .b{background:rgba(255,255,255,.18);color:#fff}
+.ptab .b.warn{background:var(--red-500);color:#fff}
+
+/* แถวเครื่องบิน: แบบเครื่อง | ปกติ | ฉุกเฉิน — เห็นครบในบรรทัดเดียว */
+.acrow{display:grid;grid-template-columns:112px 1fr 1fr;gap:8px;align-items:stretch;margin-bottom:8px}
+.acrow .mdl{display:flex;flex-direction:column;justify-content:center;padding:0 12px;
+  background:var(--navy-900);color:#fff;border-radius:8px}
+.acrow .mdl b{font-family:var(--font-display);font-size:15px}
+.acrow .mdl span{font-size:10.5px;color:rgba(255,255,255,.55);font-family:var(--font-mono)}
+.cell{display:grid;grid-template-columns:1fr auto auto auto;gap:8px;align-items:center;
+  padding:8px 12px;border:1px solid var(--border-light);border-radius:8px;background:var(--surface)}
+.cell .k{font-size:11.5px;color:var(--g-500);font-family:var(--font-mono)}
+.cell .k b{display:block;font-size:13px;color:var(--fg-1);font-weight:600;font-family:var(--font-sans)}
+
+/* แถวสนามบิน: ICAO | วันมีผล | ผังสนามบิน | แผนภูมิปฏิบัติการ
+   หนึ่งแถวต่อหนึ่งสนามบิน ไม่ใช่ต่อหนึ่งแผนภูมิ — 12 สนามบินมี 185 ชุด
+   สิ่งที่คนเปิดหน้านี้อยากรู้คือ "ของสนามบินนี้เป็นรอบปัจจุบันไหม" ไม่ใช่รายชื่อทุกใบ */
+/* คอลัมน์ป้ายตรึงความกว้างไว้ ไม่ใช้ auto — ป้าย "หมดรอบแล้ว" ยาวกว่า "ใช้อยู่"
+   ถ้าปล่อยให้ยืดตามข้อความ ปุ่มของแถวที่หมดรอบจะเยื้องไปแถวเดียว อ่านแล้วสะดุด */
+/* คอลัมน์แรกกว้างพอให้ ICAO กับป้าย "อัปเดตแล้ว" อยู่บรรทัดเดียวกัน
+   แคบกว่านี้ป้ายจะตกบรรทัด แล้วแถวสูงขึ้นทั้งตาราง */
+.adrow{display:grid;grid-template-columns:172px 122px 96px 1fr 1fr;gap:8px;align-items:center;
+  padding:8px 12px;border:1px solid var(--border-light);border-radius:8px;
+  background:var(--surface);margin-bottom:4px}
+.adrow .badge{text-align:center}
+.adrow .ad b{font-family:var(--font-mono);font-size:15px;font-weight:600;letter-spacing:.4px}
+.adrow .ad span{display:block;font-size:11.5px;color:var(--g-500);line-height:1.3}
+.adrow .eff{font-family:var(--font-mono);font-size:12px;color:var(--fg-1);white-space:nowrap}
+.adrow .eff span{display:block;font-size:10.5px;color:var(--g-500)}
+.adrow .eff.no{color:var(--g-400)}
+a.gof,span.gof{justify-items:center;gap:8px;grid-auto-flow:column;font-size:12px}
+a.gof i,span.gof i{font-style:normal;font-family:var(--font-mono);font-size:10.5px;font-weight:600;
+  padding:1px 4px;border-radius:8px;background:rgba(255,255,255,.2)}
+span.gof i{background:var(--g-200);color:var(--g-500)}
+/* จอแคบ: ชื่อกับวันที่อยู่บรรทัดเดียว ป้ายไปมุมขวา ปุ่มสองอันเรียงล่าง
+   ไม่ปล่อยให้ป้ายกินทั้งบรรทัด เพราะสิบสองสนามบินจะยาวเกินหน้าจอไปมาก */
+@media(max-width:820px){
+  .adrow{grid-template-columns:1fr auto;gap:4px 8px;padding:8px 12px}
+  .adrow .ad {grid-area:1/1}
+  .adrow .eff{grid-area:1/2;text-align:right}
+  .adrow .badge{grid-area:2/2;justify-self:end}
+  .adrow .go:nth-of-type(1){grid-area:2/1}
+  .adrow .go:nth-of-type(2){grid-area:3/1/auto/-1}
+}
+
+/* แถบควบคุมเหนือรายการสนามบิน */
+.cbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:8px 12px;margin-bottom:8px;border:1px solid var(--border-light);border-radius:8px;
+  background:var(--g-50)}
+.cbar .nx b{display:block;font-size:13px}
+.cbar .nx span{font-size:11.5px;color:var(--g-500)}
+.cbar .prog{min-width:230px}
+.cbar .prog span{display:block;margin-top:4px;font-size:11.5px;color:var(--g-500);
+  font-family:var(--font-mono)}
+.cbar .bar{height:7px;border-radius:8px;background:var(--g-200);overflow:hidden}
+.cbar .bar i{display:block;height:100%;background:var(--navy-900);border-radius:8px;
+  transition:width .4s ease}
+.adrow .ad{white-space:nowrap}
+/* ต้องประกาศ display เอง — กฎชื่อสนามบิน (.ad span) ทำให้ span ทุกตัวเป็น block */
+.adrow .ad .fresh{display:inline-block;margin-left:8px;font-size:10px;font-weight:600;
+  padding:1px 4px;border-radius:8px;
+  background:var(--green-100);color:var(--green-600);vertical-align:2px}
+.adrow .ad .fresh.busy{background:var(--amber-100);color:var(--amber-600)}
+
+/* แถวทั่วไป (ปฏิบัติการ · แผนภูมิ) */
+.prow{display:grid;grid-template-columns:1fr auto auto auto auto;gap:12px;align-items:center;
+  padding:8px 12px;border:1px solid var(--border-light);border-radius:8px;
+  background:var(--surface);margin-bottom:8px}
+.prow .nm{font-size:13.5px;line-height:1.35}
+.prow .nm b{font-weight:600}
+.prow .nm span{display:block;font-size:11px;color:var(--g-500);font-family:var(--font-mono)}
+.prow .ed{font-family:var(--font-mono);font-size:11.5px;color:var(--fg-2);white-space:nowrap;text-align:right}
+/* เช็กลิสต์ที่สร้างในระบบ — บอกโครงของใบ (กี่หัวข้อ กี่รายการ กี่คอลัมน์)
+   ให้เห็นจากรายการเลย ไม่ต้องเปิดเข้าไปดูทีละใบ */
+.prow > div > b{font-weight:600;font-size:13.5px}
+.prow .cd{display:block;font-size:11px;color:var(--g-500);font-family:var(--font-mono);
+  line-height:1.5;margin-top:2px}
+.prow .ops{display:flex;gap:8px;white-space:nowrap}
+.prow .op{font-size:12.5px;text-decoration:none;color:var(--sky-600);
+  border:1px solid var(--border-light);border-radius:8px;padding:4px 8px}
+.prow .op:hover{border-color:var(--navy-900);color:var(--navy-900)}
+.prow .op.ed2{color:var(--fg-2)}
+/* ลิงก์ต้นฉบับที่แก้ไขได้ — เห็นเฉพาะเจ้าหน้าที่ ต่างจากปุ่มเปิดที่ทุกคนเห็น
+   ไฟล์นี้คือตัวที่เอกสารควบคุมงอกมาจาก แก้แล้วต้องเลื่อนเลขกำกับและทำ PDF ใหม่ */
+.go.ed3{background:var(--surface);color:var(--fg-2);cursor:pointer;font-family:var(--font-sans);
+  border:1px dashed var(--border-med);white-space:nowrap}
+.go.ed3:hover{color:var(--navy-900);border-color:var(--navy-900)}
+
+.badge{font-size:11px;font-weight:600;padding:4px 8px;border-radius:8px;white-space:nowrap}
+.b-ok{background:var(--green-100);color:var(--green-600)}
+.b-soon{background:var(--amber-100);color:var(--amber-600)}
+.b-out{background:var(--red-100);color:var(--red-600)}
+.b-next{background:var(--sky-100);color:var(--sky-600)}
+.b-none{background:var(--g-100);color:var(--g-600)}
+a.go,span.go,button.go{min-height:34px;padding:0 12px;border-radius:8px;display:grid;place-items:center;
+  font-size:12.5px;text-decoration:none;white-space:nowrap}
+a.go{background:var(--navy-900);color:#fff}
+span.go{background:var(--g-100);color:var(--g-400)}
+@media(max-width:820px){
+  .acrow{grid-template-columns:1fr}
+  .acrow .mdl{flex-direction:row;align-items:baseline;gap:8px;padding:8px 12px}
+}
+
+h2.psec{font-family:var(--font-display);font-size:15px;margin:20px 0 8px}
+h2.psec .d{font-family:var(--font-sans);font-size:12.5px;color:var(--fg-2);font-weight:400;display:block;margin-top:2px}
+.printhead{display:none}
+
+/* พิมพ์ = ได้สารบัญฉบับปัจจุบันครบทุกแท็บในใบเดียว ใช้เป็นเอกสารควบคุมได้ */
+.go.cl2{background:var(--navy-900);color:#fff;border-color:var(--navy-900)}
+@media print{
+  .topbar,.rail,.botnav,footer,.noprint{display:none !important}
+  .body{display:block}.main{padding:0;max-width:none}
+  .acrow,.prow,.cell{break-inside:avoid}
+  .acrow .mdl{background:none;color:#000;border:1px solid #999}
+  .acrow .mdl span{color:#555}
+  a.go,span.go{display:none}
+  .printhead{display:block !important;margin-bottom:14px;border-bottom:2px solid #0D1B2A;padding-bottom:7px}
+  .badge{border:1px solid #999;background:none !important;color:#000 !important}
+  h2.psec{font-size:14px;margin:14px 0 7px;border-bottom:1px solid #ccc}
+}
+</style>
+<link rel="stylesheet" href="../assets/contrast.css?v=1ab9585c"><script defer src="../assets/sidebar-compact.js?v=1e186422"></script><link rel="stylesheet" href="../assets/tailwind.css?v=1c0afc92"><meta name="d0507-counts" data-fill="40" data-pub="9"><link rel="stylesheet" href="../assets/workspace.css?v=fbd30d2f"><link rel="stylesheet" href="../assets/tabs-consistent.css?v=d60d7ec3"><link rel="stylesheet" href="../assets/look.css?v=1ca561e0"></head><body>
+<div class="topbar ws-top">
+<button class="ws-menu-btn" type="button" data-ws-menu aria-label="เปิดเมนู" aria-expanded="false" aria-controls="workspace-side">☰</button>
+<a class="ws-brand" href="../">D0507<small>FORMS & DOCUMENTS</small></a>
+<nav class="ws-topnav" id="workspace-topnav" aria-label="เมนูหลัก"></nav>
+<div class="tright"><a class="ws-search" href="../all/" aria-label="ค้นหาฟอร์ม" title="ค้นหาฟอร์ม"><svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg></a><div class="langsw" role="group" aria-label="ภาษา"><button type="button" data-lang="th" aria-pressed="true">ไทย</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><div id="authbox" style="display:flex;align-items:center;gap:8px"></div></div>
+</div>
+<div class="body">
+<nav class="rail ws-side" id="workspace-side" aria-label="เมนูตามสิทธิ์ของฉัน"></nav>
+<div class="ws-overlay" id="workspace-overlay" aria-hidden="true"></div>
+  <main class="main ws-publications">
+    <div class="printhead">
+      <h1 style="font-size:18px">D-0507 Flight Training Co., Ltd. — รายการเช็กลิสต์และเอกสารเผยแพร่ที่ใช้อยู่</h1>
+      <p class="sub" id="phead"></p>
+    </div>
+
+    <div class="greet noprint">
+      <div><p class="eyebrow"><span data-t="pubs">เช็กลิสต์และเอกสาร</span> · <span data-t2="pubs">CHECKLISTS &amp; PUBLICATIONS</span></p>
+        <h1 id="hd">—</h1><p id="catalog-access" class="hint"></p></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="fb hide" id="build" href="../admin/checklists/">✎ สร้างเช็กลิสต์</a>
+        <button class="fb" id="prt"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span data-t="printList">พิมพ์รายการ</span></button>
+      </div>
+    </div>
+
+    <div class="ws-catalog-tools noprint"><input type="search" id="pub-search" aria-label="ค้นหา Publication" placeholder="ค้นหาเอกสาร / Search publications">
+      <div id="pub-layout" role="group" aria-label="มุมมองเอกสาร">
+        <button type="button" id="pub-view" data-layout="row"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14M1 8h14M1 13h14"/></svg><span>แถว</span></button>
+        <button type="button" data-layout="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 10h5v5h-5z"/></svg><span>กล่อง</span></button>
+      </div></div><div id="warn"></div>
+    <div class="ptabs noprint flight-tabs" aria-label="Flight documents" id="tabs" role="tablist"></div>
+    <nav class="other-pubs noprint" aria-label="เอกสารอื่น" id="other-pubs"></nav>
+    <div id="out"></div>
+  </main>
+</div>
+<nav class="ws-botnav" id="workspace-bottom" aria-label="เมนูหลักบนมือถือ"></nav>
+<footer>D-0507 Flight Training Co., Ltd. · Controlled Document System</footer>
+<script>window.BASE='../';</script>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
+<script src="../assets/app.js?v=260988b1"></script><script src="../assets/workspace-model.js?v=71c9e009"></script><script src="../assets/publication-model.js?v=8df0929f"></script><script src="../assets/record-model.js?v=4ecbca78"></script><script src="../assets/navigation.js?v=050a220c"></script><script src="../assets/workspace.js?v=71554246"></script>
+<script>D0507.GAS_URL='https://script.google.com/macros/s/AKfycby7rFFVxd92wPImX4m8pv8nHqTrK3Iq0O32A34844DAg1rP8N3RfgKEyGvAUkQu-NXd/exec';</script>
+<script>
+"use strict";
+const PUB = {"cats":{"normal":{"n":"เช็กลิสต์ปกติ","en":"Normal","cl":"b","d":"ใช้ประจำทุกเที่ยวบิน — ต้องเป็นฉบับที่ตรงกับแบบเครื่อง","tab":"ac","short":"ปกติ"},"emerg":{"n":"เช็กลิสต์ฉุกเฉิน","en":"Emergency","cl":"r","d":"ต้องอยู่บนเครื่องทุกเที่ยวบิน และตรงกับแบบเครื่อง","tab":"ac","short":"ฉุกเฉิน"},"brief":{"n":"เช็กลิสต์การบรีฟ","en":"Briefing checklist","cl":"a","d":"ใช้บรีฟก่อนและหลังบิน","tab":"ops"},"chart":{"n":"แผนภูมิการบิน","en":"Aeronautical chart","cl":"c","d":"ดาวน์โหลดจาก AIP Thailand — มีอายุตามรอบ AIRAC","tab":"chart"},"maint":{"n":"เช็กลิสต์งานช่าง","en":"Maintenance checklist","cl":"a","d":"ใช้ก่อนและระหว่างการตรวจอากาศยาน","tab":"ops"},"audit":{"n":"เช็กลิสต์ตรวจสอบ","en":"Audit checklist","cl":"c","d":"ใช้ในการตรวจสอบภายในและการตรวจผู้ให้บริการ · กรอกจริงในระบบตรวจสอบภายใน","tab":"ops"}},"fleet":[{"model":"C172M","regs":[]},{"model":"C172N","regs":[]},{"model":"C172S","regs":[]},{"model":"C182T","regs":[]},{"model":"T206H","regs":[],"note":"เทอร์โบ TIO-540 — คนละเครื่องกับ 206H ธรรมดา เช็กลิสต์ที่ใช้ถอดจาก Cessna Pilot's Checklist T206H Rev 4"}],"pubs":[{"id":"CL-NORM-C172M","cat":"normal","model":"C172M","src":"inhouse","th":"เช็กลิสต์ปกติ C172M","en":"Normal Checklist C172M","ed":"01","rev":"01","eff":"2026-08-25","file":"blank/NPC-M.pdf","by":"HT","doc":"D-0507-NPC-M-001","code":"NP-CHK-303-B","note":"ตัดรายการปั๊มน้ำมันไฟฟ้าที่ C172M ไม่มีติดตั้ง · runup 1,700 RPM · เปลี่ยนชื่อหมวดเป็น RUNUP [Completed Before Takeoff] · ทุกค่าต้องทวนกับ POH ของเครื่องแต่ละลำก่อนอนุมัติ","edit":"1UGmFHS6eoWXKHTH53e30hZhM2YEO1BSndnU-iZthW1Q"},{"id":"CL-NORM-C172N","cat":"normal","model":"C172N","src":"inhouse","th":"เช็กลิสต์ปกติ C172N","en":"Normal Checklist C172N","ed":"01","rev":"01","eff":"2026-08-25","file":"blank/NPC-N.pdf","by":"HT","doc":"D-0507-NPC-N-001","code":"NP-CHK-304-B","note":"ตัดรายการปั๊มน้ำมันไฟฟ้าที่ C172N ไม่มีติดตั้ง · runup 1,700 RPM · เปลี่ยนชื่อหมวดเป็น RUNUP [Completed Before Takeoff] · ทุกค่าต้องทวนกับ POH ของเครื่องแต่ละลำก่อนอนุมัติ","edit":"1jkfLxaY-4xZfKUSpcRh0K6jFZYLkRSMnHpWOz9jKrmI"},{"id":"CL-NORM-C172S","cat":"normal","model":"C172S","src":"inhouse","th":"เช็กลิสต์ปกติ C172S","en":"Normal Checklist C172S","ed":"01","rev":"01","eff":"2026-08-25","file":"blank/NPC-S.pdf","by":"HT","doc":"D-0507-NPC-S-001","code":"NP-CHK-305-B","note":"ตัด carb heat และ primer ที่เครื่องหัวฉีดไม่มี · mag drop 150 RPM · แฟลป 30° · เปลี่ยนชื่อหมวดเป็น RUNUP [Completed Before Takeoff] · ทุกค่าต้องทวนกับ POH ของเครื่องแต่ละลำก่อนอนุมัติ","edit":"1Iet-verf2FrprTgwBwPx87Hd80MvrWKxREn3Co9IzJU"},{"id":"CL-NORM-C182T","cat":"normal","model":"C182T","src":"inhouse","th":"เช็กลิสต์ปกติ C182T","en":"Normal Checklist C182T","ed":"","rev":"","eff":"","file":"","by":"HT"},{"id":"CL-NORM-T206H","cat":"normal","model":"T206H","src":"inhouse","th":"เช็กลิสต์ปกติ T206H","en":"Normal Checklist T206H","ed":"01","rev":"00","eff":"2026-08-25","file":"blank/NPC-T206H.pdf","by":"HT","doc":"D-0507-NPC-T206H-001","code":"NP-CHK-306-A","note":"ฉบับร่าง — ถอดจาก Cessna Pilot's Checklist T206H (Rev 4 · 13 May 2002) ภาพถ่ายต้นฉบับถูกตัดท้ายหน้า ยังขาดรายการที่ทำแถบแดงไว้ในตัวเอกสาร ต้องเติมจาก POH และให้หัวหน้าครูการบินรับรองก่อนใช้บิน","edit":"1JoaOojLYXNfB8nXvY9U8r6sPLVJEKZP1-76kaHgPjpU"},{"id":"CL-EMER-C172M","cat":"emerg","model":"C172M","src":"inhouse","th":"เช็กลิสต์ฉุกเฉิน C172M","en":"Emergency Checklist C172M","ed":"01","rev":"01","eff":"2026-08-25","file":"blank/EPC-M.pdf","by":"HT","doc":"D-0507-EPC-M-001","code":"EP-CHK-303-B","note":"ตัดรายการปั๊มน้ำมันไฟฟ้าที่ C172M ไม่มีติดตั้ง · ทุกค่าต้องทวนกับ POH ของเครื่องแต่ละลำก่อนอนุมัติ","edit":"175T-SN9nKxPmoqDQ9EIzDe0_cJufrp4ZVq5Vty6GsUE"},{"id":"CL-EMER-C172N","cat":"emerg","model":"C172N","src":"inhouse","th":"เช็กลิสต์ฉุกเฉิน C172N","en":"Emergency Checklist C172N","ed":"01","rev":"01","eff":"2026-08-25","file":"blank/EPC-N.pdf","by":"HT","doc":"D-0507-EPC-N-001","code":"EP-CHK-304-B","note":"ตัดรายการปั๊มน้ำมันไฟฟ้าที่ C172N ไม่มีติดตั้ง · ทุกค่าต้องทวนกับ POH ของเครื่องแต่ละลำก่อนอนุมัติ","edit":"1LdZCvqdULFMUjymNHOzD1GaPD8I1Dok3yuMqTwJFu4k"},{"id":"CL-EMER-C172S","cat":"emerg","model":"C172S","src":"inhouse","th":"เช็กลิสต์ฉุกเฉิน C172S","en":"Emergency Checklist C172S","ed":"01","rev":"01","eff":"2026-08-25","file":"blank/EPC-S.pdf","by":"HT","doc":"D-0507-EPC-S-001","code":"EP-CHK-305-B","note":"ตัด carb heat และ primer ที่เครื่องหัวฉีดไม่มี · best glide 68 KIAS · ทุกค่าต้องทวนกับ POH ของเครื่องแต่ละลำก่อนอนุมัติ","edit":"1lavso8k7P4LsiJt0uMxJmngMOjN7yMKn70O5hyrfeLE"},{"id":"CL-EMER-C182T","cat":"emerg","model":"C182T","src":"inhouse","th":"เช็กลิสต์ฉุกเฉิน C182T","en":"Emergency Checklist C182T","ed":"","rev":"","eff":"","file":"","by":"HT"},{"id":"CL-EMER-T206H","cat":"emerg","model":"T206H","src":"inhouse","th":"เช็กลิสต์ฉุกเฉิน T206H","en":"Emergency Checklist T206H","ed":"01","rev":"00","eff":"2026-08-25","file":"blank/EPC-T206H.pdf","by":"HT","doc":"D-0507-EPC-T206H-001","code":"EP-CHK-306-A","note":"ฉบับร่าง — ถอดจาก Cessna Pilot's Checklist T206H (Rev 4 · 13 May 2002) ภาพถ่ายต้นฉบับถูกตัดท้ายหน้า ยังขาดรายการที่ทำแถบแดงไว้ในตัวเอกสาร ต้องเติมจาก POH และให้หัวหน้าครูการบินรับรองก่อนใช้บิน","edit":"1Q_lj8731p3ScIIEqRmuFYfuUruJfpKEspU0rEiRX7fw"},{"id":"CL-BRIEF","cat":"brief","src":"inhouse","th":"เช็กลิสต์การบรีฟก่อนและหลังบิน","en":"Pre/Post-Flight Briefing Checklist","ed":"01","rev":"00","eff":"2024-07-18","file":"blank/BCK.pdf","by":"HT","cl":"D-0507-BCK-001","doc":"D-0507-BCK-001","code":"IM-BCK-303-A"},{"id":"AD-VTBD","cat":"chart","src":"aip","icao":"VTBD","th":"ดอนเมือง","en":"Bangkok/Don Mueang Intl","airac":"2608","eff":"2026-08-06","ap":"1UKihoZsxuPgb5bvnEPq9mF3rnHM-J6lQ","op":"1jYPj90uKgk7U0rCDQtkAI-9d6D-ST9W3","nap":6,"nop":29},{"id":"AD-VTBU","cat":"chart","src":"aip","icao":"VTBU","th":"อู่ตะเภา","en":"Rayong/U-Tapao Pattaya Intl","airac":"2608","eff":"2026-08-06","ap":"1PwB6mRdclsCx0SyjD6qPlbzrazQHydQe","op":"1pGTUStrRp1LWHQ7v7ba4NNNUi25JHPaa","nap":3,"nop":9},{"id":"AD-VTPP","cat":"chart","src":"aip","icao":"VTPP","th":"พิษณุโลก","en":"Phitsanulok","airac":"2608","eff":"2026-08-06","ap":"1lmHNgtzMkezafA0mDGGhKe86ldda4eFr","op":"1n__zdivcQld_phN-FlfGiCTl2AbbYfqC","nap":3,"nop":11},{"id":"AD-VTPH","cat":"chart","src":"aip","icao":"VTPH","th":"หัวหิน","en":"Prachuap Khiri Khan/Hua Hin","airac":"2608","eff":"2026-08-06","ap":"1TsFHYKqHrEsoWnEWMN0jgZY2KkoiXgNq","op":"1VrelmKFxT2cxQaXrOmZYb0tuCczQKy4C","nap":1,"nop":9},{"id":"AD-VTUK","cat":"chart","src":"aip","icao":"VTUK","th":"ขอนแก่น","en":"Khon Kaen","airac":"2608","eff":"2026-08-06","ap":"1M0OALS_-KhDjhEvljahhVwHLiO1WXyN3","op":"1lNtHvRNAWxjEHSCdCXgnqi_TOfTREVWM","nap":2,"nop":14},{"id":"AD-VTUD","cat":"chart","src":"aip","icao":"VTUD","th":"อุดรธานี","en":"Udon Thani","airac":"2608","eff":"2026-08-06","ap":"1x434vPR-8OYA7aEJlwOzDewARcq4vBwA","op":"1AmBrgQyOetg_9Icr7uSRiq4spU-zjHHi","nap":2,"nop":10},{"id":"AD-VTUU","cat":"chart","src":"aip","icao":"VTUU","th":"อุบลราชธานี","en":"Ubon Ratchathani","airac":"2608","eff":"2026-08-06","ap":"1id-XUKRSs8BMHcApPn54jk01ipKZYti9","op":"1uVnklRxR4xeaqL4dqxsXWz9qApjFSzqm","nap":1,"nop":10},{"id":"AD-VTUQ","cat":"chart","src":"aip","icao":"VTUQ","th":"นครราชสีมา","en":"Nakhon Ratchasima","airac":"2608","eff":"2026-08-06","ap":"1hh9eYBGhh21G36NdhMSQh_kTpCc_0rvc","op":"1gXfVL37F-I_y-FAKk77RcfR5MkQCiQau","nap":1,"nop":10},{"id":"AD-VTUW","cat":"chart","src":"aip","icao":"VTUW","th":"นครพนม","en":"Nakhon Phanom","airac":"2608","eff":"2026-08-06","ap":"1sDRpCFupTZP1iyoQck5H_hip20Tzv0Cn","op":"1g4EsA0HiZB2lQcvMMxpwTaFX-BxBLz5e","nap":1,"nop":5},{"id":"AD-VTUI","cat":"chart","src":"aip","icao":"VTUI","th":"สกลนคร","en":"Sakon Nakhon","airac":"2608","eff":"2026-08-06","ap":"1dNRR9xOFg-m8L5NPaPVSyb-FDflxilDF","op":"1_6GJN-SFgLnBkBIkfEPq7KgWuNTqRLFH","nap":1,"nop":6},{"id":"AD-VTUV","cat":"chart","src":"aip","icao":"VTUV","th":"ร้อยเอ็ด","en":"Roi Et","airac":"2608","eff":"2026-08-06","ap":"1XP11tiVYogysPZNMifuxoF5ajMyf1OyB","op":"1HpyESWwlkc7T2WZPnAgNa_3Ibxha7iQM","nap":1,"nop":10},{"id":"AD-VTUL","cat":"chart","src":"aip","icao":"VTUL","th":"เลย","en":"Loei","airac":"2608","eff":"2026-08-06","ap":"15eqnRyhzY78LswYa4fX4tf0w5bmA1-az","op":"16q4elje-d18NmAr7P4zFuzUfiIyl1CqC","nap":1,"nop":4},{"id":"CL-PCK","cat":"maint","src":"inhouse","th":"เช็กลิสต์ก่อนการตรวจ","en":"Pre-Inspection Checklist","doc":"D-0507-PCK-001","code":"ME-PCK-303-A","ed":"01","rev":"00","eff":"","file":"blank/PCK.pdf","by":"QA","edit":"1IXGvvxpApxJSwWI-bp5QUI2zW_jDm8L9SLHvgOCn6MY","cl":"D-0507-PCK-001"},{"id":"CL-VAC","cat":"audit","src":"inhouse","th":"เช็กลิสต์ตรวจผู้ให้บริการ","en":"Vendor / Contracted Services Audit Checklist","doc":"D-0507-VAC-001","code":"","ed":"01","rev":"00","eff":"","file":"blank/VAC.pdf","by":"QA","edit":"1SJ7taMEE_b7OP-hRjOeTSsi-gAZAeGAoWwrleZCYHhE"},{"id":"CL-SAC","cat":"audit","src":"inhouse","th":"เช็กลิสต์ตรวจความปลอดภัยของสถาบัน","en":"School Safety Audit Checklist","doc":"D-0507-SAC-001","code":"","ed":"01","rev":"00","eff":"","file":"blank/SAC.pdf","by":"QA","edit":"1VfqJGjMSqG-lPMCMwhl4wpJwCUoskAmDQfxt8Ht9Ums"},{"id":"CL-SSC","cat":"audit","src":"inhouse","th":"เช็กลิสต์เฝ้าระวังความปลอดภัย","en":"Safety Surveillance Checklist","doc":"D-0507-SSC-001","code":"","ed":"01","rev":"00","eff":"","file":"blank/SSC.pdf","by":"QA","edit":"1cAQdDH5JfXpWqwxhwE4h7fnux9i6r4slJOzZyXAyljE"}],"tabs":[{"k":"ac","n":"เช็กลิสต์ประจำเครื่อง","en":"A/C checklist"},{"k":"ops","n":"เช็กลิสต์ปฏิบัติการ","en":"Operation checklist"},{"k":"chart","n":"สนามบินและแผนภูมิ","en":"Airport & approach chart"}]}, AIRAC = [{"c":"2612","from":"2026-11-26","to":"2026-12-23"},{"c":"2613","from":"2026-12-24","to":"2027-01-20"},{"c":"2701","from":"2027-01-21","to":"2027-02-17"},{"c":"2702","from":"2027-02-18","to":"2027-03-17"},{"c":"2703","from":"2027-03-18","to":"2027-04-14"},{"c":"2704","from":"2027-04-15","to":"2027-05-12"},{"c":"2705","from":"2027-05-13","to":"2027-06-09"},{"c":"2706","from":"2027-06-10","to":"2027-07-07"},{"c":"2707","from":"2027-07-08","to":"2027-08-04"},{"c":"2708","from":"2027-08-05","to":"2027-09-01"},{"c":"2709","from":"2027-09-02","to":"2027-09-29"}], A = D0507;
+let PUBS = PUB.pubs.slice(), TAB = new URLSearchParams(location.search).get('tab')||'normal', PRINTALL = false;
+const flightTabs = ['Normal Checklist','Emergency Checklist','Aerodrome Chart'].map((n,i)=>({k:['normal','emerg','chart'][i],n,en:n}));
+const otherTabs = [{k:'all',n:'เอกสารทั้งหมด',en:'All publications'},{k:'ops',n:'เช็กลิสต์อื่น ๆ',en:'Other checklists'}];
+const allTabs = [...flightTabs, ...otherTabs];
+function currentTab(){
+  const q = new URLSearchParams(location.search);
+  const key = q.get('tab');
+  return key==='ac' && q.get('cat')==='emerg' ? 'emerg' : allTabs.some(tb=>tb.k===key) ? key : 'normal';
+}
+TAB=currentTab();
+window.addEventListener('popstate',()=>{ TAB=currentTab();paint(); });
+function selectTab(k){
+  const url=new URL(location.href);
+  url.searchParams.delete('cat'); url.searchParams.set('tab',k);
+  if (url.href!==location.href) history.pushState(null,'',url);
+  TAB=k;
+  paint();
+  document.querySelector('[data-k="'+k+'"]')?.focus({preventScroll:true});
+  A.workspace?.renderMenus();
+}
+
+
+/* สถานะการดึงแผนภูมิมาจาก Apps Script โดยตรง ไม่ได้เก็บซ้ำใน Firestore
+   ฝั่งนั้นเป็นเจ้าของงานอยู่แล้ว เก็บสองที่เมื่อไรก็ไม่ตรงกันเมื่อนั้น
+   ค่าที่ฝังมากับไฟล์ (publications.json) เป็นตัวสำรองให้คนที่ยังไม่ล็อกอิน */
+let SYNC = null, BUSY = null, POLL = 0, SYNC_SOURCE='loading';
+const FRESH_DAYS = 3;                    // ติดป้าย "อัปเดตแล้ว" กี่วันหลังดึงเสร็จ
+
+const daysSince = iso => {
+  const t = Date.parse(iso||''); if (!t) return null;
+  return Math.floor((Date.now() - t) / 86400000);
+};
+
+A.reg = { forms: [], status: {}, lefcount: {} };
+
+/* ทะเบียนฉบับเต็มอยู่ Firestore เหมือนทะเบียนฟอร์ม — แก้ที่เดียวเห็นทุกเครื่อง
+   ไฟล์ในรีโปเป็นโครงตั้งต้น ถ้ายังไม่เคยอัปโหลดก็ใช้โครงนั้นไปก่อน */
+let SYNC_RUN=0;
+async function hydrate(){
+  const generation=++SYNC_RUN;clearTimeout(POLL);SYNC=null;BUSY=null;SYNC_SOURCE='loading';PUBS=PUB.pubs.slice();
+  try{
+    const d = await A.db.collection('publications').doc('current').get();
+    if(generation!==SYNC_RUN)return;
+    if (d.exists && (d.data().pubs||[]).length) PUBS = d.data().pubs;
+  }catch(e){ /* rule ไม่อนุญาต หรือยังไม่ได้อัปโหลด — ใช้ของในไฟล์ */ }
+  if(generation!==SYNC_RUN)return;
+  paint();
+  loadSync();          // สถานะการดึงแผนภูมิ — เฉพาะเจ้าหน้าที่ที่ล็อกอินแล้ว
+}
+
+// ทะเบียนเอกสารใช้คีย์ th/en ส่วนหมวดกับแท็บใช้ n/en — รับทั้งสองแบบ
+const LL = o => !o ? '' : (A.lang==='en' ? (o.en || o.th || o.n) : (o.th || o.n || o.en));
+const dmy = s => dmmm(s);
+/* วันที่แบบคู่มือ: DD MMM YYYY — แผนภูมิใช้แบบนี้เพราะตรงกับที่ AIP พิมพ์บนใบ
+   เทียบกันได้ทันทีโดยไม่ต้องแปลงในหัว */
+const MON = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+const dmmm = s => { const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');
+  return m ? m[3]+' '+MON[+m[2]-1]+' '+m[1] : ''; };
+const today = () => { const d=new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+
+/* ช่วงวันของรอบ AIRAC ใด ๆ จากหมุดเดียวกับ tools/airac.py
+   ต้องคำนวณเอง ไม่ใช่เปิดตารางที่ฝังมา เพราะตารางมีแต่รอบปัจจุบันกับอนาคต
+   ถ้าใช้ตารางอย่างเดียว chart รอบเก่าจะกลายเป็น "ไม่รู้จักรอบ" แทนที่จะเป็น
+   "หมดรอบแล้ว" ซึ่งกลบความเสี่ยงที่ระบบนี้ตั้งใจจะจับพอดี */
+function state(p){return A.publicationState(p,{today:today(),source:SYNC_SOURCE});}
+
+
+/* file รับได้สามแบบ — URL เต็ม · ไฟล์ในรีโปนี้ · id ของไฟล์ใน Drive
+   เอกสารที่ทำเองแล้วเก็บในรีโปดีกว่าฝาก Drive เพราะเวอร์ชันเดินคู่กับทะเบียน
+   และไม่ต้องพึ่งสิทธิ์การแชร์ของ Drive ซึ่งบัญชีนี้ถูกนโยบายปิดไว้บางส่วน
+   id ของ Drive ไม่มีทั้ง / และ . จึงแยกจากพาธในรีโปได้ด้วยตัวอักษรสองตัวนี้ */
+/* เช็กลิสต์ที่สร้างในระบบนี้อยู่ใน Firestore ไม่ใช่ publications.json
+   ผู้ดูแลสร้างเองได้ตลอด ไฟล์ทะเบียนแบบ static จึงตามไม่ทัน */
+let MADE = [];
+async function loadMade(){
+  try {
+    const s = await A.db.collection('checklists').orderBy('doc').get();
+    MADE = s.docs.map(d => Object.assign({ id:d.id }, d.data()));
+  } catch(e){ MADE = []; }
+  if (MADE.length) paintMade();
+  if (A.isStaff()) document.getElementById('build').classList.remove('hide');
+}
+function paintMade(){
+  const host = document.getElementById('out');
+  if (!host || document.getElementById('madewrap') || (!PRINTALL && !['ops','all'].includes(TAB))) return;
+  const q = document.getElementById('pub-search').value.trim().toLowerCase();
+  const visible = MADE.filter(c=>PRINTALL || !q || [c.title?.th,c.title?.en,c.doc,c.code].join(' ').toLowerCase().includes(q));
+  if (!visible.filter(c => !PUBS.some(p => p.cl === c.id)).length) return;
+  const box = document.createElement('section');
+  box.id = 'madewrap';
+  box.innerHTML = '<h3 class="ph">เช็กลิสต์ที่สร้างในระบบ</h3>'
+    + '<p class="pd">เปิดอ่านบนเครื่อง แตะช่องขวาเพื่อทำเครื่องหมาย หรือพิมพ์ไปใช้</p>'
+    /* ใบที่มีแถวของตัวเองอยู่แล้วในหมวดข้างบน (ผูกด้วยช่อง cl) ไม่ต้องขึ้นซ้ำ
+       — คนอ่านจะนึกว่าเป็นคนละใบกัน */
+    + visible.filter(c => !PUBS.some(p => p.cl === c.id)).map(c => {
+        const secs = (c.items||[]).filter(i => i.sec).length;
+        const items = (c.items||[]).filter(i => !i.sec).length;
+        return `<div class="prow">
+        <div><b>${A.esc((c.title&&c.title.th)||c.doc)}</b>
+          <span class="cd">${A.esc(c.doc||'')} · ${A.esc(c.code||'')}
+            · ${secs ? secs + ' หัวข้อ · ' : ''}${items} รายการ
+            · ${c.layout==='three'?'สามคอลัมน์':c.layout==='two'?'สองคอลัมน์':'แถวเดียว'}</span></div>
+        <span class="ed">${A.esc(c.issue||'01')}/${A.esc(c.rev||'00')}</span>
+        <span class="ops">
+          <a class="op" href="../cl/?id=${encodeURIComponent(c.id)}">เปิด ↗</a>
+          ${A.isStaff() ? `<a class="op ed2"
+             href="../admin/checklists/?id=${encodeURIComponent(c.id)}">แก้ไข ✎</a>` : ''}
+        </span>
+      </div>`; }).join('');
+  host.appendChild(box);
+}
+
+const fileUrl = f => !f ? '' :
+  /^https?:/.test(f) ? f :
+  /[\/.]/.test(f)    ? '../' + f :
+                       'https://drive.google.com/file/d/' + f + '/view';
+
+/* ที่อยู่ของปุ่ม "เปิด" — ต้นฉบับมาก่อน PDF เสมอ
+
+   ต้นฉบับบน Google Docs เป็นแฟ้มเดียวกับที่ปุ่ม "แก้ต้นฉบับ" พาไป เปิดด้วย
+   /preview จึงเป็นหน้าอ่านอย่างเดียว ไม่มีเครื่องมือแก้ไข แก้ที่ต้นฉบับแล้ว
+   สิ่งที่คนเปิดอ่านเปลี่ยนตามทันที ไม่ต้องทำ PDF ใหม่ให้ตรงกันอีกฉบับ
+
+   ⚠️ ต้นฉบับเป็นเอกสารเป็น ๆ ไม่ใช่ฉบับแช่แข็งตามเลขแก้ไข ถ้าวันหนึ่งต้อง
+   เก็บหลักฐานว่า "ฉบับแก้ไข 01 หน้าตาอย่างไร" ยังต้องทำ PDF เก็บไว้อยู่ดี
+   ตอนนี้ PDF ใน blank/ ทำหน้าที่นั้น และยังเป็นตัวสำรองเมื่อไม่มีต้นฉบับ */
+const openUrl = p => !p ? '' :
+  p.edit ? 'https://docs.google.com/document/d/' + p.edit + '/preview'
+         : fileUrl(p.file);
+const catsOf = tab => Object.entries(PUB.cats).filter(([k,c]) => (tab==='all'?k!=='chart':tab==='ops'?c.tab==='ops':k===tab)&&(tab!=='ops'||!new URLSearchParams(location.search).get('cat')||k===new URLSearchParams(location.search).get('cat'))).map(([k])=>k);
+const inTab = (p, tab) => tab==='all'||catsOf(tab).includes(p.cat);
+const T = k => A.L({
+  pubs:{th:'เช็กลิสต์และเอกสารเผยแพร่',en:'Checklists & publications'},
+  open:{th:'เปิดอ่าน',en:'Read'},
+  nofile:{th:'ยังไม่มีไฟล์',en:'No file'},
+  editSrc:{th:'แก้ต้นฉบับ',en:'Edit source'},
+  tick:{th:'กรอกในระบบ',en:'Fill in app'},
+  blank:{th:'ดาวน์โหลด PDF',en:'Download PDF'},
+  eff:{th:'มีผล',en:'Eff'},
+  until:{th:'ถึง',en:'until'},
+  none:{th:'ยังไม่มีรายการในหมวดนี้ — เพิ่มได้ที่ publications.json',
+        en:'Nothing here yet — add entries in publications.json'},
+}[k]);
+
+/* หนึ่งช่อง = หนึ่งฉบับ ใช้ในแถวเครื่องบิน */
+function cell(p, label){
+  const s = state(p), u = openUrl(p);
+  const ed = !p ? '—' : p.cat==='chart'
+    ? 'AIRAC ' + A.esc(p.airac||'—')
+    : (p.ed ? A.esc(p.ed+'/'+(p.rev||'00')) : '—');
+  return `<div class="cell">
+    <span class="k"><b>${A.esc(label)}</b>${ed}</span>
+    <span class="badge b-${s.k}">${A.esc(A.L(s.t))}</span>
+    ${u ? `<a class="go" href="${A.esc(u)}" target="_blank" rel="noopener">${A.esc(T('open'))} ↗</a>`
+        : `<span class="go">${A.esc(T('nofile'))}</span>`}
+    ${p && p.edit && A.isAdmin()
+        ? `<button type="button" class="go ed3" data-edit="${A.esc(p.id)}"
+             title="แก้เล็กน้อยในฉบับเดิม หรือแก้ในฉบับร่างเพื่อออก Revision / Issue ใหม่"
+             >${A.esc(T('editSrc'))} ✎</button>` : ''}</div></div>`;
+}
+
+/* แท็บเครื่องบิน — หนึ่งแถวต่อหนึ่งแบบ ปกติกับฉุกเฉินอยู่ข้างกัน
+   คนใช้จริงคิดว่า "วันนี้บินแบบไหน" ไม่ได้คิดว่า "เช็กลิสต์ประเภทไหน" */
+function acHtml(){
+  const find = (cat, m) => PUBS.find(p => p.cat===cat && p.model===m);
+  return PUB.fleet.filter(f=>PRINTALL||matchesPub(f)).map(f => `<div class="acrow">
+      <div class="mdl"><b>${A.esc(f.model)}</b><span>${A.esc((f.regs||[]).join(' · ') || '—')}</span></div>
+      ${cell(find('normal', f.model), LL(PUB.cats.normal))}
+      ${cell(find('emerg',  f.model), LL(PUB.cats.emerg))}</div>`).join('');
+}
+
+/* แท็บสนามบิน — หนึ่งแถวต่อหนึ่งสนามบิน
+   ลิงก์ชี้ไปที่ "โฟลเดอร์" ไม่ใช่ไฟล์ เพราะแผนภูมิของสนามบินหนึ่งแห่งมีเป็นสิบใบ
+   และ AipSync เปลี่ยนแค่ชื่อโฟลเดอร์ทุกรอบ ลิงก์จึงไม่ตายเมื่อเปลี่ยนรอบ */
+/* แถบควบคุมเหนือรายการสนามบิน — รอบถัดไป + ปุ่มอัปเดต + ความคืบหน้า
+   ปุ่มมีไว้เผื่อกรณีเร่งด่วน ระบบดึงเองอยู่แล้วเมื่อถึงวันมีผล
+   จึงต้องเขียนให้ชัดว่าไม่ต้องกด ไม่งั้นคนจะกดทุกวันเพราะไม่แน่ใจ */
+function chartBar(){
+  const s = SYNC;
+  const nextEff = (s && s.next && s.next.date) || (AIRAC[1]||{}).from || '';
+  const auto = A.L({th:'ระบบดึงเองเมื่อถึงวันมีผล — ปกติไม่ต้องกด',
+                    en:'Syncs itself on the effective date — you normally need not press this'});
+  const nx = nextEff
+    ? `<b>${A.esc(A.L({th:'รอบถัดไปมีผล',en:'Next effective'}))} ${A.esc(dmmm(nextEff))}</b>
+       <span>${A.esc(SYNC_SOURCE==='live'?auto:A.L({th:'ยังยืนยันสถานะการซิงก์ไม่ได้ · วันรอบถัดไปจากปฏิทิน',en:'Sync status unverified · next date is from the calendar'}))}</span>`
+    : `<b>${A.esc(A.L({th:'ยังไม่ทราบรอบถัดไป',en:'Next issue unknown'}))}</b><span>${A.esc(SYNC_SOURCE==='live'?auto:A.L({th:'ยังยืนยันสถานะการซิงก์ไม่ได้ · วันรอบถัดไปจากปฏิทิน',en:'Sync status unverified · next date is from the calendar'}))}</span>`;
+
+  let right = '';
+  if (BUSY){
+    const pct = BUSY.total ? Math.round(BUSY.i / BUSY.total * 100) : 0;
+    right = `<div class="prog"><div class="bar"><i style="width:${pct}%"></i></div>
+      <span>${A.esc(A.L({th:'กำลังดึง',en:'Syncing'}))} ${BUSY.i}/${BUSY.total} · ${pct}%${
+        BUSY.fail ? ' · ' + A.esc(A.L({th:'ผิดพลาด',en:'failed'})) + ' ' + BUSY.fail : ''}</span></div>`;
+  } else if (A.isStaff()){
+    right = `<button class="fb" id="sync">⟳ <span>${A.esc(A.L({th:'อัปเดตเดี๋ยวนี้',en:'Update now'}))}</span></button>`;
+  }
+  return `<div class="cbar noprint"><div class="nx">${nx}</div>${right}</div>`;
+}
+
+function chartHtml(){
+  const list = PUBS.filter(p => p.cat === 'chart' && (PRINTALL||matchesPub(p)))
+                   .sort((a,b) => (a.icao||'').localeCompare(b.icao||''));
+  if (!list.length) return `<p class="sub" style="padding:9px 14px;border:1px dashed var(--border-med);border-radius:8px">${A.esc(T('none'))}</p>`;
+  const c = PUB.cats.chart;
+  /* ต้องเป็น URL ของ "โฟลเดอร์" ไม่ใช่ fileUrl() ที่สร้าง /file/d/<id>/view
+     รูปแบบไฟล์ใช้กับโฟลเดอร์ไม่ได้ กดแล้วขึ้นหน้าไม่พบ */
+  const folderUrl = f => !f ? '' :
+    (/^https?:/.test(f) ? f : 'https://drive.google.com/drive/folders/' + f);
+  const fold = (url, label, n) => url
+    ? `<a class="go gof" href="${A.esc(folderUrl(url))}" target="_blank" rel="noopener">${A.esc(label)}<i>${n||0}</i></a>`
+    : `<span class="go gof">${A.esc(label)}<i>—</i></span>`;
+  return `<h2 class="psec">${A.esc(LL(c))}<span class="d">${A.esc(c.d||'')}</span></h2>` +
+    chartBar() +
+    list.map(p => {
+      const s = state(p);
+      // ยังไม่เคยดึงก็เว้นไว้ — ป้ายสถานะข้าง ๆ บอกอยู่แล้ว เขียนซ้ำสองที่รกเปล่า ๆ
+      const eff = p.eff
+        ? `<b>${A.esc(dmmm(p.eff))}</b><span>AIRAC ${A.esc(p.airac||'—')}</span>`
+        : `<b>—</b>`;
+      /* ป้าย "อัปเดตแล้ว" อยู่ 3 วันหลังดึงเสร็จ แล้วหายไปเอง
+         เป็นการบอกว่า "เพิ่งแตะของนี้" ไม่ใช่บอกว่า "ของนี้ยังใช้ได้"
+         สองอย่างนี้ต่างกัน ป้ายสถานะข้าง ๆ เป็นตัวบอกว่ายังใช้ได้หรือไม่ */
+      const d = daysSince(p.syncedAt);
+      const fresh = p.syncing
+        ? `<span class="fresh busy">${A.esc(A.L({th:'กำลังดึง',en:'Syncing'}))}</span>`
+        : (d !== null && d <= FRESH_DAYS)
+        ? `<span class="fresh">${A.esc(A.L({th:'อัปเดตแล้ว',en:'Updated'}))}</span>` : '';
+      return `<div class="adrow">
+        <div class="ad"><b>${A.esc(p.icao||'')}</b>${fresh}<span>${A.esc(LL(p))}</span></div>
+        <div class="eff${p.eff?'':' no'}">${eff}</div>
+        <span class="badge b-${s.k}">${A.esc(A.L(s.t))}</span>
+        ${fold(p.ap, A.L({th:'ผังสนามบิน',en:'Aerodrome'}), p.nap)}
+        ${fold(p.op, A.L({th:'แผนภูมิปฏิบัติการ',en:'Operation'}), p.nop)}</div>`;
+    }).join('');
+}
+
+function matchesPub(p){const q=document.getElementById('pub-search').value.trim().toLowerCase();return !q||[p.id,p.th,p.en,p.n,p.t,p.doc,p.icao,p.model].filter(Boolean).join(' ').toLowerCase().includes(q);}
+document.getElementById('pub-search').oninput=paint;
+function listHtml(tab){
+  const out = [];
+  for (const ck of catsOf(tab)){
+    const c = PUB.cats[ck], list = PUBS.filter(p => p.cat === ck && (PRINTALL||matchesPub(p)));
+    if(!list.length&&document.getElementById('pub-search').value.trim())continue;
+    out.push(`<h2 class="psec">${A.esc(LL(c))}<span class="d">${A.esc(c.d||'')}</span></h2>`);
+    out.push(list.length ? list.map(p => {
+      const s = state(p), u = openUrl(p);
+      const ed = p.cat==='chart'
+        ? `<b>AIRAC ${A.esc(p.airac||'—')}</b>${s.sub?' '+A.esc(T('until')+' '+dmy(s.sub)):''}`
+        : `<b>${A.esc(p.ed?'Issue '+p.ed+' · Rev '+(p.rev||'00'):'—')}</b>${p.eff?' '+A.esc(T('eff')+' '+dmy(p.eff)):''}`;
+      return `<div class="prow"><span class="ws-pub-icon" aria-hidden="true" title="${A.esc(p.id)}">${A.esc(p.id.split("-").at(-1))}</span>
+        <div class="nm"><b>${A.esc(LL(p))}</b><span>${A.esc(p.id)}</span></div>
+        <div class="ed">${ed}</div>
+        <span class="badge b-${s.k}">${A.esc(A.L(s.t))}</span>
+        <div class="pub-actions">${p.cl ? `<a class="go cl2" href="../cl/?id=${encodeURIComponent(p.cl)}"
+             title="เปิดเป็นเช็กลิสต์ที่กดติ๊กได้ในเครื่อง">${A.esc(T('tick'))} ☑</a>` : ''}
+        ${u ? `<a class="go" href="${A.esc(u)}" target="_blank" rel="noopener">${A.esc(T('open'))} ↗</a>`
+            : `<span class="go">${A.esc(T('nofile'))}</span>`}
+        ${p.file ? `<a class="go" href="../${A.esc(p.file)}" target="_blank" rel="noopener"
+             download="${A.esc((p.doc||p.id)+'.pdf')}">${A.esc(T('blank'))} ↓</a>` : ''}
+        ${p.edit && A.isAdmin()
+            ? `<button type="button" class="go ed3" data-edit="${A.esc(p.id)}"
+                 title="แก้เล็กน้อยในฉบับเดิม หรือแก้ในฉบับร่างเพื่อออก Revision / Issue ใหม่"
+                 >${A.esc(T('editSrc'))} ✎</button>` : ''}</div></div>`;
+    }).join('') : `<p class="sub" style="padding:9px 14px;border:1px dashed var(--border-med);border-radius:8px">${A.esc(T('none'))}</p>`);
+  }
+  return out.join('');
+}
+
+const layouts=document.getElementById('pub-layout');
+function switchLayout(){
+  const box=TAB!=='chart'&&!PRINTALL&&localStorage.getItem('d0507-pub-view')==='box';
+  document.querySelector('.ws-publications').classList.toggle('ws-pub-box',box);
+  layouts.hidden=TAB==='chart';
+  for(const btn of layouts.querySelectorAll('button')){
+    const grid=btn.dataset.layout==='box';
+    btn.setAttribute('aria-pressed',String(grid===box));
+    btn.querySelector('span').textContent=A.L(grid?{th:'กล่อง',en:'Icons'}:{th:'แถว',en:'Rows'});
+  }
+}
+layouts.onclick=e=>{
+  const btn=e.target.closest('[data-layout]');
+  if(btn){localStorage.setItem('d0507-pub-view',btn.dataset.layout);switchLayout();}
+};
+function paint(){
+  switchLayout();
+  document.getElementById('pub-search').placeholder=A.L({th:'ค้นหาเอกสาร',en:'Search publications'});
+  document.getElementById('hd').textContent = T('pubs');
+  document.getElementById('catalog-access').textContent=A.L({th:'เปิดอ่านได้ที่นี่ · หากต้องเซ็นรับ ให้เปิดใบรับจากกระดิ่งหลังเข้าสู่ระบบ',en:'Read here. To sign a receipt, sign in and open it from the bell.'});
+  document.getElementById('phead').textContent =
+    A.L({th:'พิมพ์เมื่อ ',en:'Printed '}) + dmy(today()) +
+    ' · AIRAC ' + (AIRAC[0]||{}).c + ' ' + T('until') + ' ' + dmy((AIRAC[0]||{}).to);
+
+  // ป้ายแท็บบอกจำนวน และขึ้นแดงถ้ามีของหมดรอบ/ใกล้หมดอยู่ในแท็บนั้น
+  document.getElementById('tabs').innerHTML = flightTabs.map(tb => {
+    const list = PUBS.filter(p => inTab(p, tb.k));
+    const bad = list.filter(p => ['out','soon'].includes(state(p).k)).length;
+    return `<button class="ptab" role="tab" data-k="${A.esc(tb.k)}"
+      aria-selected="${TAB===tb.k}">${A.esc(LL(tb))}
+      <span class="b${bad?' warn':''}">${bad? '!'+bad : list.length}</span></button>`;
+  }).join('');
+  document.getElementById('tabs').querySelectorAll('[data-k]').forEach(b =>
+    b.onclick = () => selectTab(b.dataset.k));
+  const other=document.getElementById('other-pubs');
+  other.innerHTML=otherTabs.map(t=>`<button type="button" data-k="${t.k}" aria-pressed="${TAB===t.k}">${A.esc(LL(t))}</button>`).join('');
+  other.querySelectorAll('button').forEach(b=>b.onclick=()=>selectTab(b.dataset.k));
+  document.getElementById('tabs').onkeydown=e=>{
+    if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+    e.preventDefault();
+    const i=flightTabs.findIndex(t=>t.k===e.target.dataset.k);
+    selectTab(flightTabs[e.key==='Home'?0:e.key==='End'?2:(i+(e.key==='ArrowLeft'?2:1))%3].k);
+  };
+
+  // เตือนของที่หมดรอบหรือใกล้หมด — รวมทุกแท็บ ขึ้นบนสุด ไม่ต้องไล่หา
+  const bad = PUBS.map(p=>({p,s:state(p)})).filter(x=>x.s.k==='out'||x.s.k==='soon');
+  document.getElementById('warn').innerHTML=bad.length?`<details class="ws-pub-alert noprint"><summary>${A.esc(A.L({th:'เอกสารที่ต้องตรวจสอบ',en:'Documents requiring attention'}))} · ${bad.length}</summary><p>${bad.map(x=>A.esc(LL(x.p)+' ('+A.L(x.s.t)+')')).join(' · ')}</p></details>`:'';
+
+  // พิมพ์ = ออกทุกแท็บ ไม่ใช่เฉพาะที่เปิดอยู่ จะได้เป็นสารบัญครบในใบเดียว
+  document.getElementById('out').innerHTML = allTabs.filter(tb=>PRINTALL ? tb.k!=='all' : tb.k===TAB).map(tb => `
+    <section style="${(PRINTALL ? tb.k!=='all' : TAB===tb.k) ? '' : 'display:none'}">
+      ${PRINTALL ? `<h2 class="psec">${A.esc(LL(tb))}</h2>` : ''}
+      ${tb.k === 'chart' ? chartHtml() : listHtml(tb.k)+(tb.k==='all'?chartHtml():'')}</section>`).join('');
+
+  paintMade();
+  if(!PRINTALL && !document.querySelector('#out .prow,#out .adrow') && document.getElementById('pub-search').value.trim()){
+    document.getElementById('out').textContent=A.L({th:'ไม่พบเอกสารในหมวดนี้',en:'No matching documents in this category'});
+  }
+  if(matchMedia('(max-width:760px)').matches){const tabs=document.getElementById('tabs'),selected=tabs.querySelector('[aria-selected=true]');if(selected)tabs.scrollLeft=selected.offsetLeft-tabs.offsetLeft-tabs.clientWidth/2+selected.offsetWidth/2;}
+  const b = document.getElementById('sync');
+  if (b) b.onclick = () => startSync(b);
+
+  /* แก้ต้นฉบับ — ถามก่อนว่าแก้เล็กน้อยหรือออกฉบับใหม่ (A.editSource ใน app.js)
+     เลข Issue/Rev/เลขกำกับเอาจากทะเบียนฉบับเต็มก่อน เพราะทะเบียนคือที่ที่
+     ตอนปิดงานเลื่อนเลข publications.json อาจตามไม่ทันถ้ามีคนแก้มือ */
+  document.querySelectorAll('[data-edit]').forEach(el => el.onclick = () => {
+    const p = PUBS.find(x => x.id === el.dataset.edit); if (!p) return;
+    const r = ((A.reg && A.reg.forms) || []).find(f => f.doc === p.doc) || {};
+    A.editSource({ abbr: r.abbr || '', doc: p.doc || p.id, title: r.t || p.en || p.th,
+      code: r.code || p.code, iss: r.iss || p.ed, rev: r.rev || p.rev, edit: p.edit });
+  });
+}
+
+/* ── ดึงแผนภูมิ ──────────────────────────────────────────────
+   ค่าที่ได้จาก Apps Script ทับค่าที่ฝังมากับไฟล์ เพราะฝั่งนั้นสดกว่าเสมอ
+   ทับเฉพาะช่องที่ระบบดึงเป็นคนเขียน (ap/op/นับ/รอบ) ไม่แตะชื่อสนามบินที่คนตั้ง */
+function applySync(){
+  if (!SYNC || !SYNC.started) return;
+  const by = {};
+  (SYNC.ads||[]).forEach(a => by[a.icao] = a);
+  /* ขึ้นวันมีผลของรอบใหม่ให้เฉพาะสนามบินที่ตัวดึงทำครบแล้ว
+     ตัวดึงเดินทีละสนามบิน ล้างของเก่าแล้วโหลดของใหม่ทับ ใช้เวลาทั้งชุดหลายรอบ
+     ระหว่างนั้นแถวที่ยังไม่ถึงคิวต้องคาวันมีผลรอบเก่าไว้ตามของที่อยู่ในไดรฟ์จริง
+     ไม่งั้นป้ายสถานะจะขึ้น "ตรงรอบ" ทั้ง 12 แถวทันทีที่กดปุ่ม ซึ่งอ่านแล้วเข้าใจว่า
+     ได้ของใหม่หมดแล้ว ทั้งที่เพิ่งตั้งคิวเสร็จเท่านั้น
+     (adsDone ไม่มีมาแปลว่าตัวส่งออกยังเป็นรุ่นก่อนหน้า — ยึดตอนจบงานแทน) */
+  const ok = SYNC.adsDone ? new Set(SYNC.adsDone)
+           : { has: () => !!SYNC.finishedAt };
+  const eff = (SYNC.issue||{}).date || '';
+  PUBS.forEach(p => {
+    if (p.cat !== 'chart') return;
+    p.syncing = SYNC.adNow === p.icao;
+    if (!ok.has(p.icao)) return;
+    const a = by[p.icao];
+    if (!a) return;
+    /* จำนวนใบมาจากใบส่งงานที่เขียนตอนจบงานทั้งชุด ระหว่างทางจึงยังเป็นเลขของรอบก่อน
+       ต่างกันได้ (VTBD รอบ 2609 มีผังสนามบิน 7 ใบ รอบ 2608 มี 6) เลขจะตรงเมื่อดึงจบ */
+    p.ap = a.ap || ''; p.op = a.op || '';
+    p.nap = a.nap || 0; p.nop = a.nop || 0;
+    p.eff = eff;
+    p.airac = (SYNC.issue||{}).cycle || p.airac || '';
+    p.syncedAt = SYNC.finishedAt || p.syncedAt || '';
+  });
+}
+
+async function loadSync(){
+  const generation=SYNC_RUN;
+  if (!A.isStaff()){SYNC_SOURCE='unavailable';paint();return;}
+  const r = await A.gas('aipStatus');
+  if(generation!==SYNC_RUN)return;
+  if (!r.ok){SYNC_SOURCE='unavailable';paint();return;}
+  SYNC_SOURCE='live';SYNC = r.result;
+  BUSY = (SYNC.started && !SYNC.finishedAt)
+    ? { i: SYNC.i, total: SYNC.total, fail: SYNC.fail } : null;
+  applySync(); paint();
+  if (BUSY) schedulePoll();
+}
+
+/* ถามสถานะทุก 10 วิระหว่างที่ยังดึงอยู่ — ตัวดึงเดินทีละรอบ 5 นาทีตาม trigger
+   ตัวเลขจึงขยับเป็นช่วง ไม่ใช่ไหลตลอด เขียนไว้กันคนคิดว่าค้าง */
+function schedulePoll(){
+  clearTimeout(POLL);
+  POLL = setTimeout(loadSync, 10000);
+}
+
+async function startSync(btn){
+  btn.disabled = true;
+  BUSY = { i: 0, total: 0, fail: 0 }; paint();
+  const r = await A.gas('aipSync');
+  if (!r.ok){
+    BUSY = null; paint();
+    alert(A.L({th:'เริ่มไม่สำเร็จ: ',en:'Could not start: '}) + r.error);
+    return;
+  }
+  SYNC_SOURCE='live';SYNC = r.result.status;
+  BUSY = { i: SYNC.i||0, total: SYNC.total||0, fail: SYNC.fail||0 };
+  paint(); schedulePoll();
+}
+
+document.getElementById('prt').addEventListener('click', () => {
+  PRINTALL = true; paint();
+  window.print();
+  PRINTALL = false; paint();
+});
+A.onLang.push(paint);
+
+// เรียกท้ายสุด — paint ใช้ตัวช่วยที่ประกาศด้วย const ข้างบน
+A.initAuth({
+  apiKey: "AIzaSyCVR8EiBJDT4Qr3KZ2DRPhmFzUksHTwAjg",
+  authDomain: "d0507-forms.firebaseapp.com",
+  projectId: "d0507-forms",
+  storageBucket: "d0507-forms.firebasestorage.app",
+  messagingSenderId: "38336897307",
+  appId: "1:38336897307:web:0e423f959e635a07faf3be"
+}, () => { hydrate(); loadMade(); });
+paint();
+loadMade();
+</script>
+</body></html>

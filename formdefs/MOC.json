@@ -1,0 +1,1559 @@
+{
+ "code": "MOC",
+ "doc": "D-0507-MOC-001",
+ "control": "SM-MOC-304-B",
+ "_effNote": "ต้นฉบับ .docx และทะเบียนไม่มีวันที่มีผลบังคับใช้ — ต้องกำหนดและลงนามก่อนประกาศใช้จริง",
+ "issue": "01",
+ "rev": "01",
+ "eff": "",
+ "title": {
+  "th": "แบบบริหารการเปลี่ยนแปลง",
+  "en": "Management of Change (MoC) Form"
+ },
+ "retain": "OMA A.10",
+ "ui": {
+  "compact": true,
+  "tabs": [
+   {
+    "k": "T1",
+    "th": "การเปลี่ยนแปลง",
+    "en": "Change"
+   },
+   {
+    "k": "T2",
+    "th": "ความเสี่ยงและกฎ",
+    "en": "Risk & compliance"
+   },
+   {
+    "k": "T3",
+    "th": "เอกสารและอบรม",
+    "en": "Documents & training"
+   },
+   {
+    "k": "T4",
+    "th": "แผนและอนุมัติ",
+    "en": "Plan & approval"
+   }
+  ],
+  "lists": true
+ },
+ "parties": [
+  {
+   "k": "sub",
+   "n": {
+    "th": "ผู้เสนอการเปลี่ยนแปลง",
+    "en": "Submitter"
+   },
+   "auth": "public"
+  },
+  {
+   "k": "cmm",
+   "n": {
+    "th": "ผู้ทบทวนเนื้อหา/การปฏิบัติตาม (CMM)",
+    "en": "Content / compliance reviewer (CMM)"
+   },
+   "auth": "role:mgt"
+  },
+  {
+   "k": "sm",
+   "n": {
+    "th": "ผู้จัดการนิรภัย",
+    "en": "Safety Manager"
+   },
+   "auth": "role:mgt"
+  },
+  {
+   "k": "acm",
+   "n": {
+    "th": "ผู้จัดการฝ่ายรับผิดชอบ",
+    "en": "Accountable Manager"
+   },
+   "auth": "role:mgt"
+  },
+  {
+   "k": "smc",
+   "n": {
+    "th": "ผู้จัดการนิรภัย — ยืนยันการปิดงาน",
+    "en": "Safety Manager — closure confirmation"
+   },
+   "auth": "role:mgt"
+  },
+  {
+   "k": "cmmc",
+   "n": {
+    "th": "CMM — ตรวจรับการปิดงาน",
+    "en": "CMM — closure verification"
+   },
+   "auth": "role:mgt"
+  }
+ ],
+ "sections": [
+  {
+   "k": "AMD",
+   "party": "sub",
+   "tab": "T1",
+   "showIf": "amend == 1",
+   "title": {
+    "th": "การแก้ไขฉบับที่ออกไปแล้ว",
+    "en": "Amendment of an issued MoC"
+   },
+   "fields": [
+    {
+     "k": "amendOfTxt",
+     "type": "text",
+     "amendSys": true,
+     "lockIf": "amend == 1",
+     "label": {
+      "th": "แก้ไขจากฉบับ",
+      "en": "Amends"
+     }
+    },
+    {
+     "k": "amendReason",
+     "type": "textarea",
+     "req": true,
+     "amendFree": true,
+     "label": {
+      "th": "เหตุผลที่ต้องแก้ไข",
+      "en": "Reason for the amendment"
+     },
+     "hint": {
+      "th": "สรุปสั้น ๆ ว่าทำไมต้องแก้ — ACM อ่านข้อนี้ก่อนอนุมัติ",
+      "en": "Briefly why the issued MoC must change — the ACM reads this first"
+     }
+    },
+    {
+     "k": "amendText",
+     "type": "textarea",
+     "amendSys": true,
+     "lockIf": "amend == 1",
+     "label": {
+      "th": "รายการที่แก้ไข",
+      "en": "Amended items"
+     }
+    }
+   ]
+  },
+  {
+   "k": "1",
+   "tab": "T1",
+   "party": "sub",
+   "title": {
+    "th": "ระบุการเปลี่ยนแปลง",
+    "en": "Change identification"
+   },
+   "fields": [
+    {
+     "k": "mocRef",
+     "type": "text",
+     "half": true,
+     "label": {
+      "th": "เลขอ้างอิง MoC",
+      "en": "MoC reference number"
+     },
+     "hint": {
+      "th": "เว้นว่างได้ — ระบบใช้เลขที่ของใบ (MOC-ปปปปดดวว-XXXX) เป็นเลขอ้างอิง MoC ให้เอง ใส่เองเฉพาะเมื่อมีเลขจากทะเบียน MoC อยู่แล้ว",
+      "en": "Leave blank — the form's tracking number (MOC-YYYYMMDD-XXXX) is used as the MoC reference. Enter one only if the MoC Register already assigned a number."
+     }
+    },
+    {
+     "k": "subDate",
+     "type": "date",
+     "req": true,
+     "prefill": "today",
+     "half": true,
+     "label": {
+      "th": "วันที่เสนอ",
+      "en": "Date of submission"
+     },
+     "amendFree": true
+    },
+    {
+     "k": "subBy",
+     "type": "text",
+     "req": true,
+     "label": {
+      "th": "ผู้เสนอ (ชื่อ / ตำแหน่ง)",
+      "en": "Submitted by (name / position)"
+     },
+     "self": true,
+     "amendFree": true
+    },
+    {
+     "k": "category",
+     "type": "select",
+     "req": true,
+     "half": true,
+     "label": {
+      "th": "ประเภทการเปลี่ยนแปลง",
+      "en": "Change category"
+     },
+     "opt": [
+      {
+       "v": "personnel",
+       "n": {
+        "th": "บุคลากร",
+        "en": "Personnel"
+       }
+      },
+      {
+       "v": "equipment",
+       "n": {
+        "th": "อุปกรณ์ / ฝูงบิน",
+        "en": "Equipment / fleet"
+       }
+      },
+      {
+       "v": "procedure",
+       "n": {
+        "th": "ขั้นตอนปฏิบัติ / SOP",
+        "en": "Procedure / SOP"
+       }
+      },
+      {
+       "v": "regulatory",
+       "n": {
+        "th": "กฎระเบียบ",
+        "en": "Regulatory"
+       }
+      },
+      {
+       "v": "other",
+       "n": {
+        "th": "อื่น ๆ",
+        "en": "Other"
+       }
+      }
+     ]
+    },
+    {
+     "k": "priority",
+     "type": "select",
+     "req": true,
+     "half": true,
+     "label": {
+      "th": "ระดับความเร่งด่วน",
+      "en": "Priority"
+     },
+     "opt": [
+      {
+       "v": "routine",
+       "n": {
+        "th": "ปกติ",
+        "en": "Routine"
+       }
+      },
+      {
+       "v": "urgent",
+       "n": {
+        "th": "เร่งด่วน",
+        "en": "Urgent"
+       }
+      },
+      {
+       "v": "emergency",
+       "n": {
+        "th": "ฉุกเฉิน",
+        "en": "Emergency"
+       }
+      }
+     ]
+    },
+    {
+     "k": "propEff",
+     "type": "date",
+     "req": true,
+     "half": true,
+     "label": {
+      "th": "วันที่เสนอให้มีผล",
+      "en": "Proposed effective date"
+     }
+    }
+   ]
+  },
+  {
+   "k": "2",
+   "tab": "T1",
+   "party": "sub",
+   "title": {
+    "th": "รายละเอียดการเปลี่ยนแปลง",
+    "en": "Description of change"
+   },
+   "fields": [
+    {
+     "k": "beforeState",
+     "type": "textarea",
+     "req": true,
+     "label": {
+      "th": "สภาพปัจจุบัน (ก่อนเปลี่ยน)",
+      "en": "Current state (before change)"
+     }
+    },
+    {
+     "k": "afterState",
+     "type": "textarea",
+     "req": true,
+     "label": {
+      "th": "สิ่งที่เสนอให้เปลี่ยนเป็น (หลังเปลี่ยน)",
+      "en": "Proposed change (after change)"
+     }
+    },
+    {
+     "k": "justification",
+     "type": "textarea",
+     "req": true,
+     "label": {
+      "th": "เหตุผลความจำเป็น",
+      "en": "Reason / justification for change"
+     }
+    },
+    {
+     "k": "scope",
+     "type": "textarea",
+     "req": true,
+     "label": {
+      "th": "ขอบเขตของการเปลี่ยนแปลง",
+      "en": "Scope of change"
+     }
+    }
+   ]
+  },
+  {
+   "k": "ATT",
+   "party": "sub",
+   "tab": "T1",
+   "title": {
+    "th": "เอกสารแนบ",
+    "en": "Attachments"
+   },
+   "fields": [
+    {
+     "k": "attachments",
+     "type": "attachments",
+     "label": {
+      "th": "เอกสารประกอบการเปลี่ยนแปลง",
+      "en": "Supporting documents"
+     },
+     "hint": {
+      "th": "แนบลิงก์ (URL) หรืออัปโหลดไฟล์ได้หลายรายการ — ไฟล์เก็บใน Drive โฟลเดอร์ MOC ในโฟลเดอร์ย่อยชื่อเลขที่ของใบนี้ ผู้ทบทวนและผู้อนุมัติทุกขั้นเปิดดูได้จากกล่องด้านข้าง · ไฟล์ละไม่เกิน 12 MB",
+      "en": "Add links (URL) or upload files — files are kept in the MOC Drive folder, in a subfolder named after this MoC's tracking number. Every reviewer and approver sees them in the side panel. Max 12 MB per file."
+     }
+    }
+   ]
+  },
+  {
+   "k": "3",
+   "tab": "T2",
+   "party": "sub",
+   "title": {
+    "th": "การประเมินความเสี่ยงด้านนิรภัย",
+    "en": "Safety and risk assessment"
+   },
+   "fields": [
+    {
+     "k": "hazards",
+     "type": "table",
+     "req": true,
+     "rows": 3,
+     "max": 15,
+     "label": {
+      "th": "อันตราย / ความเสี่ยงที่ระบุได้",
+      "en": "Identified hazards / risks"
+     },
+     "cols": [
+      {
+       "k": "hazard",
+       "type": "textarea",
+       "w": "40%",
+       "label": {
+        "th": "อันตราย / ความเสี่ยง",
+        "en": "Hazard / risk"
+       }
+      },
+      {
+       "k": "likelihood",
+       "type": "text",
+       "w": "12%",
+       "label": {
+        "th": "โอกาสเกิดก่อนมาตรการ (1–5)",
+        "en": "Initial L (1–5)"
+       },
+       "noText": true
+      },
+      {
+       "k": "severity",
+       "type": "text",
+       "w": "12%",
+       "label": {
+        "th": "ความรุนแรงก่อนมาตรการ (A–E)",
+        "en": "Initial S (A–E)"
+       },
+       "noText": true
+      },
+      {
+       "k": "level",
+       "type": "text",
+       "w": "13%",
+       "label": {
+        "th": "ระดับความเสี่ยงก่อนมาตรการ",
+        "en": "Initial Level"
+       },
+       "tag": {
+        "th": "ก่อนมาตรการ",
+        "en": "Initial"
+       }
+      },
+      {
+       "k": "mitigation",
+       "type": "textarea",
+       "w": "40%",
+       "label": {
+        "th": "มาตรการลดความเสี่ยง",
+        "en": "Mitigation measure"
+       }
+      },
+      {
+       "k": "likelihood2",
+       "type": "text",
+       "w": "8%",
+       "label": {
+        "th": "โอกาสเกิดหลังมาตรการ (1–5)",
+        "en": "Residual L (1–5)"
+       },
+       "noText": true,
+       "showIf": "formRev != 00"
+      },
+      {
+       "k": "severity2",
+       "type": "text",
+       "w": "8%",
+       "label": {
+        "th": "ความรุนแรงหลังมาตรการ (A–E)",
+        "en": "Residual S (A–E)"
+       },
+       "noText": true,
+       "showIf": "formRev != 00"
+      },
+      {
+       "k": "level2",
+       "type": "text",
+       "w": "8%",
+       "label": {
+        "th": "ระดับความเสี่ยงหลังมาตรการ",
+        "en": "Residual Level"
+       },
+       "tag": {
+        "th": "หลังมาตรการ",
+        "en": "Residual"
+       },
+       "showIf": "formRev != 00"
+      }
+     ],
+     "risk": [
+      {
+       "id": "initial",
+       "_src": "OMM 2026 V3 — SMS · Tolerability · Risk Tolerability Matrix (Probability × Severity) · red = unacceptable, yellow = tolerable, green = acceptable",
+       "rowKey": "likelihood",
+       "colKey": "severity",
+       "level": "level",
+       "head": {
+        "th": "① ก่อนมาตรการ — กดช่องสี (โอกาส × ความรุนแรง)",
+        "en": "① Initial risk — click a colour (likelihood × severity)"
+       },
+       "pick": {
+        "th": "ยังไม่ได้เลือก",
+        "en": "Not assessed"
+       },
+       "overall": {
+        "th": "ระดับสูงสุดก่อนมาตรการ:",
+        "en": "Highest initial risk:"
+       },
+       "rows": [
+        {
+         "v": "5",
+         "n": {
+          "th": "บ่อยครั้ง (Frequent)",
+          "en": "Frequent"
+         }
+        },
+        {
+         "v": "4",
+         "n": {
+          "th": "เป็นครั้งคราว (Occasional)",
+          "en": "Occasional"
+         }
+        },
+        {
+         "v": "3",
+         "n": {
+          "th": "ไม่น่าเกิดแต่เป็นไปได้ (Remote)",
+          "en": "Remote"
+         }
+        },
+        {
+         "v": "2",
+         "n": {
+          "th": "ไม่น่าจะเกิด (Improbable)",
+          "en": "Improbable"
+         }
+        },
+        {
+         "v": "1",
+         "n": {
+          "th": "แทบเป็นไปไม่ได้ (Extremely improbable)",
+          "en": "Extremely improbable"
+         }
+        }
+       ],
+       "cols": [
+        {
+         "v": "A",
+         "n": {
+          "th": "เล็กน้อยมาก (Negligible)",
+          "en": "Negligible"
+         }
+        },
+        {
+         "v": "B",
+         "n": {
+          "th": "เล็กน้อย (Minor)",
+          "en": "Minor"
+         }
+        },
+        {
+         "v": "C",
+         "n": {
+          "th": "สำคัญ (Major)",
+          "en": "Major"
+         }
+        },
+        {
+         "v": "D",
+         "n": {
+          "th": "อันตราย (Hazardous)",
+          "en": "Hazardous"
+         }
+        },
+        {
+         "v": "E",
+         "n": {
+          "th": "หายนะ (Catastrophic)",
+          "en": "Catastrophic"
+         }
+        }
+       ],
+       "cells": {
+        "5": [
+         "y",
+         "r",
+         "r",
+         "r2",
+         "r2"
+        ],
+        "4": [
+         "g1",
+         "y",
+         "r",
+         "r",
+         "r2"
+        ],
+        "3": [
+         "g1",
+         "g1",
+         "y",
+         "r",
+         "r"
+        ],
+        "2": [
+         "g2",
+         "g1",
+         "g1",
+         "y",
+         "y"
+        ],
+        "1": [
+         "g2",
+         "g2",
+         "g2",
+         "g1",
+         "g1"
+        ]
+       },
+       "zones": {
+        "g2": {
+         "cls": "g2",
+         "n": {
+          "th": "ยอมรับได้",
+          "en": "Acceptable"
+         }
+        },
+        "g1": {
+         "cls": "g1",
+         "n": {
+          "th": "ยอมรับได้",
+          "en": "Acceptable"
+         }
+        },
+        "y": {
+         "cls": "y",
+         "n": {
+          "th": "ยอมรับได้เมื่อมีมาตรการลดความเสี่ยง",
+          "en": "Tolerable"
+         }
+        },
+        "r": {
+         "cls": "r",
+         "n": {
+          "th": "ยอมรับไม่ได้",
+          "en": "Unacceptable"
+         }
+        },
+        "r2": {
+         "cls": "r2",
+         "n": {
+          "th": "ยอมรับไม่ได้",
+          "en": "Unacceptable"
+         }
+        }
+       },
+       "tag": {
+        "th": "ก่อนมาตรการ",
+        "en": "Initial"
+       },
+       "mark": {
+        "th": "①",
+        "en": "①"
+       }
+      },
+      {
+       "id": "residual",
+       "rowKey": "likelihood2",
+       "colKey": "severity2",
+       "level": "level2",
+       "head": {
+        "th": "② หลังมาตรการ — ความเสี่ยงที่เหลือ (residual)",
+        "en": "② Residual risk — after mitigation"
+       },
+       "pick": {
+        "th": "ยังไม่ได้เลือก",
+        "en": "Not assessed"
+       },
+       "overall": {
+        "th": "ระดับสูงสุดหลังมาตรการ:",
+        "en": "Highest residual risk:"
+       },
+       "rows": [
+        {
+         "v": "5",
+         "n": {
+          "th": "บ่อยครั้ง (Frequent)",
+          "en": "Frequent"
+         }
+        },
+        {
+         "v": "4",
+         "n": {
+          "th": "เป็นครั้งคราว (Occasional)",
+          "en": "Occasional"
+         }
+        },
+        {
+         "v": "3",
+         "n": {
+          "th": "ไม่น่าเกิดแต่เป็นไปได้ (Remote)",
+          "en": "Remote"
+         }
+        },
+        {
+         "v": "2",
+         "n": {
+          "th": "ไม่น่าจะเกิด (Improbable)",
+          "en": "Improbable"
+         }
+        },
+        {
+         "v": "1",
+         "n": {
+          "th": "แทบเป็นไปไม่ได้ (Extremely improbable)",
+          "en": "Extremely improbable"
+         }
+        }
+       ],
+       "cols": [
+        {
+         "v": "A",
+         "n": {
+          "th": "เล็กน้อยมาก (Negligible)",
+          "en": "Negligible"
+         }
+        },
+        {
+         "v": "B",
+         "n": {
+          "th": "เล็กน้อย (Minor)",
+          "en": "Minor"
+         }
+        },
+        {
+         "v": "C",
+         "n": {
+          "th": "สำคัญ (Major)",
+          "en": "Major"
+         }
+        },
+        {
+         "v": "D",
+         "n": {
+          "th": "อันตราย (Hazardous)",
+          "en": "Hazardous"
+         }
+        },
+        {
+         "v": "E",
+         "n": {
+          "th": "หายนะ (Catastrophic)",
+          "en": "Catastrophic"
+         }
+        }
+       ],
+       "cells": {
+        "5": [
+         "y",
+         "r",
+         "r",
+         "r2",
+         "r2"
+        ],
+        "4": [
+         "g1",
+         "y",
+         "r",
+         "r",
+         "r2"
+        ],
+        "3": [
+         "g1",
+         "g1",
+         "y",
+         "r",
+         "r"
+        ],
+        "2": [
+         "g2",
+         "g1",
+         "g1",
+         "y",
+         "y"
+        ],
+        "1": [
+         "g2",
+         "g2",
+         "g2",
+         "g1",
+         "g1"
+        ]
+       },
+       "zones": {
+        "g2": {
+         "cls": "g2",
+         "n": {
+          "th": "ยอมรับได้",
+          "en": "Acceptable"
+         }
+        },
+        "g1": {
+         "cls": "g1",
+         "n": {
+          "th": "ยอมรับได้",
+          "en": "Acceptable"
+         }
+        },
+        "y": {
+         "cls": "y",
+         "n": {
+          "th": "ยอมรับได้เมื่อมีมาตรการลดความเสี่ยง",
+          "en": "Tolerable"
+         }
+        },
+        "r": {
+         "cls": "r",
+         "n": {
+          "th": "ยอมรับไม่ได้",
+          "en": "Unacceptable"
+         }
+        },
+        "r2": {
+         "cls": "r2",
+         "n": {
+          "th": "ยอมรับไม่ได้",
+          "en": "Unacceptable"
+         }
+        }
+       },
+       "tag": {
+        "th": "หลังมาตรการ",
+        "en": "Residual"
+       },
+       "after": "initial",
+       "showIf": "formRev != 00",
+       "missing": {
+        "th": "ยังไม่ได้ประเมินหลังมาตรการ {n} แถว — ทุกอันตรายที่ประเมินก่อนมาตรการแล้ว ต้องประเมินอีกครั้งว่าความเสี่ยงลดลงเหลือระดับใด",
+        "en": "{n} row(s) not yet reassessed after mitigation — every hazard assessed initially must be reassessed for its residual risk."
+       },
+       "mark": {
+        "th": "②",
+        "en": "②"
+       },
+       "worse": {
+        "th": "ระดับหลังมาตรการสูงกว่าก่อนมาตรการ — ตรวจว่ากดถูกชุด (① ก่อน · ② หลัง)",
+        "en": "Residual risk is higher than initial — check that the right set (① initial · ② residual) was clicked."
+       },
+       "needs": "mitigation",
+       "needsMsg": {
+        "th": "② กดได้เมื่อกรอกมาตรการลดความเสี่ยงแล้ว",
+        "en": "② opens once the mitigation measure is filled in"
+       }
+      }
+     ],
+     "riskOne": true,
+     "riskHead": {
+      "th": "ความเสี่ยง — ① ก่อนมาตรการ · ② หลังมาตรการ (กดเลือกชุดเหนือตาราง แล้วกดช่องสี)",
+      "en": "Risk — ① initial · ② residual (pick the set above the grid, then click a colour)"
+     }
+    },
+    {
+     "k": "overallRisk",
+     "type": "select",
+     "req": true,
+     "label": {
+      "th": "ผลการประเมินความเสี่ยงโดยรวม (หลังมาตรการ)",
+      "en": "Overall risk determination (after mitigation)"
+     },
+     "opt": [
+      {
+       "v": "low",
+       "n": {
+        "th": "ต่ำ",
+        "en": "Low"
+       }
+      },
+      {
+       "v": "medium",
+       "n": {
+        "th": "ปานกลาง",
+        "en": "Medium"
+       }
+      },
+      {
+       "v": "high",
+       "n": {
+        "th": "สูง",
+        "en": "High"
+       }
+      },
+      {
+       "v": "rejected",
+       "n": {
+        "th": "ยอมรับไม่ได้ — ไม่อนุมัติการเปลี่ยนแปลง",
+        "en": "Not acceptable — change rejected"
+       }
+      }
+     ],
+     "labelIf": [
+      {
+       "when": "formRev == 00",
+       "label": {
+        "th": "ผลการประเมินความเสี่ยงโดยรวม",
+        "en": "Overall risk determination"
+       }
+      }
+     ]
+    }
+   ],
+   "desc": {
+    "th": "ประเมินสองครั้งในแต่ละแถวบนตารางสีเดียวกัน — ① ก่อนมาตรการ: กดช่องสีตามโอกาสเกิดและความรุนแรงของอันตรายที่ระบุ แล้วเขียนมาตรการลดความเสี่ยง · ② หลังมาตรการ: ระบบสลับให้เอง กดช่องสีอีกครั้งว่าเมื่อทำตามมาตรการแล้วความเสี่ยงเหลือระดับใด (กรอบทึบ ① · กรอบประ ②) · แถวคือโอกาสเกิด 1 แทบเป็นไปไม่ได้ → 5 บ่อยครั้ง · คอลัมน์คือความรุนแรง A เล็กน้อยมาก → E หายนะ · ตาม Risk Tolerability Matrix ใน OMM (แดง = ยอมรับไม่ได้ · เหลือง = ต้องมีมาตรการ · เขียว = ยอมรับได้)",
+    "en": "Assess each row twice on the same grid — ① initial: click the likelihood × severity of the hazard as identified, then write the mitigation; ② residual: the grid switches automatically — click the risk that remains once the mitigation is in place (solid frame ①, dashed frame ②). Rows are likelihood 1 → 5; columns are severity A → E. Per the OMM Risk Tolerability Matrix."
+   }
+  },
+  {
+   "k": "4",
+   "tab": "T2",
+   "party": "sub",
+   "title": {
+    "th": "การทบทวนด้านกฎระเบียบ",
+    "en": "Regulatory and compliance review"
+   },
+   "fields": [
+    {
+     "k": "regs",
+     "type": "table",
+     "rows": 3,
+     "max": 10,
+     "label": {
+      "th": "กฎหรือมาตรฐานที่เกี่ยวข้อง",
+      "en": "Applicable regulations / standards"
+     },
+     "cols": [
+      {
+       "k": "reg",
+       "type": "text",
+       "w": "38%",
+       "label": {
+        "th": "กฎ / มาตรฐาน",
+        "en": "Regulation / standard"
+       }
+      },
+      {
+       "k": "ref",
+       "type": "text",
+       "w": "22%",
+       "label": {
+        "th": "อ้างอิง",
+        "en": "Reference"
+       }
+      },
+      {
+       "k": "action",
+       "type": "text",
+       "w": "40%",
+       "label": {
+        "th": "สิ่งที่ต้องทำเพื่อให้เป็นไปตามกฎ",
+        "en": "Compliance action required"
+       }
+      }
+     ]
+    },
+    {
+     "k": "caatNotify",
+     "type": "select",
+     "opt": [
+      {
+       "v": "yes",
+       "n": {
+        "th": "ใช่",
+        "en": "Yes"
+       }
+      },
+      {
+       "v": "no",
+       "n": {
+        "th": "ไม่ใช่",
+        "en": "No"
+       }
+      }
+     ],
+     "label": {
+      "th": "ต้องแจ้ง CAAT",
+      "en": "CAAT notification required"
+     }
+    },
+    {
+     "k": "caatDate",
+     "type": "date",
+     "showIf": "caatNotify == 'yes'",
+     "reqIf": "caatNotify == 'yes'",
+     "half": true,
+     "label": {
+      "th": "วันที่แจ้ง CAAT",
+      "en": "Date notified to CAAT"
+     }
+    }
+   ]
+  },
+  {
+   "k": "5",
+   "tab": "T3",
+   "party": "sub",
+   "title": {
+    "th": "เอกสารควบคุมที่ได้รับผลกระทบ",
+    "en": "Affected controlled documents"
+   },
+   "fields": [
+    {
+     "k": "docsAffected",
+     "type": "table",
+     "rows": 4,
+     "max": 20,
+     "label": {
+      "th": "รายการเอกสาร",
+      "en": "Document list"
+     },
+     "cols": [
+      {
+       "k": "code",
+       "type": "text",
+       "w": "24%",
+       "label": {
+        "th": "รหัสเอกสาร",
+        "en": "Document code"
+       }
+      },
+      {
+       "k": "title",
+       "type": "text",
+       "w": "44%",
+       "label": {
+        "th": "ชื่อเอกสาร",
+        "en": "Document title"
+       }
+      },
+      {
+       "k": "action",
+       "type": "text",
+       "w": "32%",
+       "label": {
+        "th": "สิ่งที่ต้องแก้",
+        "en": "Action required"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "6",
+   "tab": "T3",
+   "party": "sub",
+   "title": {
+    "th": "ความจำเป็นในการฝึกอบรม",
+    "en": "Training requirements"
+   },
+   "fields": [
+    {
+     "k": "trainReq",
+     "type": "select",
+     "opt": [
+      {
+       "v": "yes",
+       "n": {
+        "th": "ใช่",
+        "en": "Yes"
+       }
+      },
+      {
+       "v": "no",
+       "n": {
+        "th": "ไม่ใช่",
+        "en": "No"
+       }
+      }
+     ],
+     "label": {
+      "th": "ต้องมีการฝึกอบรม",
+      "en": "Training required"
+     }
+    },
+    {
+     "k": "trainDesc",
+     "type": "textarea",
+     "showIf": "trainReq == 'yes'",
+     "reqIf": "trainReq == 'yes'",
+     "label": {
+      "th": "รายละเอียดการฝึกอบรม",
+      "en": "Training description"
+     }
+    },
+    {
+     "k": "trainWho",
+     "type": "text",
+     "showIf": "trainReq == 'yes'",
+     "reqIf": "trainReq == 'yes'",
+     "half": true,
+     "label": {
+      "th": "กลุ่มเป้าหมาย",
+      "en": "Target personnel"
+     }
+    },
+    {
+     "k": "trainBy",
+     "type": "date",
+     "showIf": "trainReq == 'yes'",
+     "reqIf": "trainReq == 'yes'",
+     "half": true,
+     "label": {
+      "th": "กำหนดแล้วเสร็จ",
+      "en": "Required completion date"
+     }
+    }
+   ]
+  },
+  {
+   "k": "7",
+   "tab": "T4",
+   "party": "sub",
+   "title": {
+    "th": "แผนการดำเนินการ",
+    "en": "Implementation plan"
+   },
+   "fields": [
+    {
+     "k": "plan",
+     "type": "table",
+     "req": true,
+     "rows": 5,
+     "max": 20,
+     "label": {
+      "th": "ขั้นตอนการดำเนินการ",
+      "en": "Action steps"
+     },
+     "cols": [
+      {
+       "k": "action",
+       "type": "text",
+       "w": "30%",
+       "label": {
+        "th": "การดำเนินการ / ขั้นตอน",
+        "en": "Action / step"
+       }
+      },
+      {
+       "k": "owner",
+       "type": "text",
+       "w": "18%",
+       "label": {
+        "th": "ผู้รับผิดชอบ",
+        "en": "Responsible person"
+       }
+      },
+      {
+       "k": "target",
+       "type": "date",
+       "w": "14%",
+       "label": {
+        "th": "กำหนดเสร็จ",
+        "en": "Target date"
+       }
+      },
+      {
+       "k": "status",
+       "type": "text",
+       "w": "12%",
+       "label": {
+        "th": "สถานะ",
+        "en": "Status"
+       }
+      },
+      {
+       "k": "evidence",
+       "type": "text",
+       "w": "26%",
+       "party": "smc",
+       "req": true,
+       "label": {
+        "th": "หลักฐานการปิดงาน (อ้างอิง) / วันที่ปิด",
+        "en": "Closure evidence (ref.) / Date closed"
+       },
+       "ph": {
+        "th": "เช่น DRF-20261204-6T6Y · 10 DEC 2026",
+        "en": "e.g. DRF-20261204-6T6Y · 10 DEC 2026"
+       }
+      }
+     ],
+     "hint": {
+      "th": "คอลัมน์หลักฐานการปิดงานเติมโดยผู้จัดการนิรภัยตอนปิดงาน หลังผู้จัดการฝ่ายรับผิดชอบอนุมัติและดำเนินการครบแล้ว — ผู้เสนอไม่ต้องกรอก",
+      "en": "The closure-evidence column is filled by the Safety Manager at closure, after Accountable Manager approval and once the actions are done — the submitter leaves it blank."
+     }
+    },
+    {
+     "k": "subSign",
+     "type": "sign",
+     "req": true,
+     "label": {
+      "th": "ลายเซ็นผู้เสนอ",
+      "en": "Submitter signature"
+     },
+     "amendFree": true
+    }
+   ]
+  },
+  {
+   "k": "7C",
+   "party": "cmm",
+   "hideOthers": true,
+   "title": {
+    "th": "ทบทวนเนื้อหาและการปฏิบัติตาม",
+    "en": "Content / compliance review"
+   },
+   "fields": [
+    {
+     "k": "cmmName",
+     "type": "text",
+     "req": true,
+     "half": true,
+     "label": {
+      "th": "ชื่อผู้ทบทวน",
+      "en": "Reviewer name"
+     }
+    },
+    {
+     "k": "cmmDate",
+     "type": "date",
+     "req": true,
+     "half": true,
+     "label": {
+      "th": "วันที่ทบทวน",
+      "en": "Date reviewed"
+     }
+    },
+    {
+     "k": "cmmComment",
+     "type": "textarea",
+     "label": {
+      "th": "ความเห็นผู้ทบทวนเนื้อหา/การปฏิบัติตาม (CMM)",
+      "en": "Content / compliance review comment (CMM)"
+     }
+    },
+    {
+     "k": "cmmSign",
+     "type": "sign",
+     "req": true,
+     "label": {
+      "th": "ลายเซ็นผู้ทบทวน",
+      "en": "Reviewer signature"
+     }
+    }
+   ],
+   "tab": "T4"
+  },
+  {
+   "k": "8",
+   "tab": "T4",
+   "party": "sm",
+   "hideOthers": true,
+   "title": {
+    "th": "ทบทวนด้านนิรภัย",
+    "en": "Safety review"
+   },
+   "fields": [
+    {
+     "k": "smName",
+     "type": "text",
+     "req": true,
+     "half": true,
+     "label": {
+      "th": "ชื่อผู้จัดการนิรภัย",
+      "en": "Safety Manager name"
+     }
+    },
+    {
+     "k": "smDate",
+     "type": "date",
+     "req": true,
+     "half": true,
+     "label": {
+      "th": "วันที่ทบทวน",
+      "en": "Date reviewed"
+     }
+    },
+    {
+     "k": "smComment",
+     "type": "textarea",
+     "label": {
+      "th": "ความเห็นด้านนิรภัย",
+      "en": "Safety comment"
+     }
+    },
+    {
+     "k": "smSign",
+     "type": "sign",
+     "req": true,
+     "label": {
+      "th": "ลายเซ็นผู้จัดการนิรภัย",
+      "en": "Safety Manager signature"
+     }
+    }
+   ]
+  },
+  {
+   "k": "9",
+   "tab": "T4",
+   "party": "acm",
+   "hideOthers": true,
+   "title": {
+    "th": "อนุมัติโดยผู้จัดการฝ่ายรับผิดชอบ",
+    "en": "Accountable Manager approval"
+   },
+   "fields": [
+    {
+     "k": "acmName",
+     "type": "text",
+     "req": true,
+     "half": true,
+     "label": {
+      "th": "ชื่อผู้จัดการฝ่ายรับผิดชอบ",
+      "en": "Accountable Manager name"
+     }
+    },
+    {
+     "k": "acmDate",
+     "type": "date",
+     "req": true,
+     "half": true,
+     "label": {
+      "th": "วันที่อนุมัติ",
+      "en": "Date approved"
+     }
+    },
+    {
+     "k": "acmComment",
+     "type": "textarea",
+     "label": {
+      "th": "ความเห็นผู้จัดการฝ่ายรับผิดชอบ",
+      "en": "Accountable Manager comment"
+     }
+    },
+    {
+     "k": "acmSign",
+     "type": "sign",
+     "req": true,
+     "label": {
+      "th": "ลายเซ็นผู้จัดการฝ่ายรับผิดชอบ",
+      "en": "Accountable Manager signature"
+     }
+    }
+   ]
+  },
+  {
+   "k": "10",
+   "tab": "T4",
+   "party": "smc",
+   "hideOthers": true,
+   "title": {
+    "th": "ยืนยันการปิดงาน — ผู้จัดการนิรภัย",
+    "en": "Closure confirmation — Safety Manager"
+   },
+   "fields": [
+    {
+     "k": "smcNote",
+     "type": "static",
+     "text": {
+      "th": "ปิดงานเมื่อดำเนินการตามแผนครบทุกข้อแล้ว — เติมหลักฐานการปิดงาน (เลขที่อ้างอิง / วันที่ปิด) ในคอลัมน์สุดท้ายของแผนการดำเนินการ (ส่วนที่ 7) ให้ครบทุกแถว แล้วยืนยันความเสี่ยงหลังมาตรการ (OMM 4.10.2) · ยังไม่ครบ ไม่ต้องกดยืนยัน งานจะรออยู่ในคิว",
+      "en": "Close the MoC only when every action in the plan is done — record the closure evidence (reference / date closed) in the last column of the implementation plan (Section 7) for every row, then confirm the residual risk (OMM 4.10.2). If not all done yet, leave the task in the queue."
+     }
+    },
+    {
+     "k": "smcResidual",
+     "type": "check",
+     "req": true,
+     "label": {
+      "th": "ยืนยันว่ามาตรการทุกข้อดำเนินการแล้ว และความเสี่ยงหลังมาตรการเป็นไปตามที่ประเมินไว้ในส่วนที่ 3",
+      "en": "I confirm every mitigation has been implemented and the residual risk is as assessed in Section 3"
+     },
+     "noPaper": true
+    },
+    {
+     "k": "smcAttach",
+     "type": "attachments",
+     "label": {
+      "th": "แนบหลักฐานการปิดงาน",
+      "en": "Closure evidence attachments"
+     },
+     "hint": {
+      "th": "ลิงก์หรือไฟล์ของหลักฐานที่อ้างในคอลัมน์ Closure Evidence — เก็บในโฟลเดอร์เดียวกับเอกสารแนบของใบนี้",
+      "en": "Links or files for the evidence cited in the Closure Evidence column — stored in this MoC's attachment folder."
+     }
+    },
+    {
+     "k": "smcName",
+     "type": "text",
+     "req": true,
+     "half": true,
+     "label": {
+      "th": "ชื่อผู้จัดการนิรภัย",
+      "en": "Safety Manager name"
+     }
+    },
+    {
+     "k": "smcDate",
+     "type": "date",
+     "req": true,
+     "half": true,
+     "label": {
+      "th": "วันที่ยืนยันการปิดงาน",
+      "en": "Date closure confirmed"
+     }
+    },
+    {
+     "k": "smcComment",
+     "type": "textarea",
+     "label": {
+      "th": "ความเห็นการปิดงาน (ผู้จัดการนิรภัย)",
+      "en": "Closure comment (Safety Manager)"
+     }
+    },
+    {
+     "k": "smcSign",
+     "type": "sign",
+     "req": true,
+     "label": {
+      "th": "ลายเซ็นผู้จัดการนิรภัย",
+      "en": "Safety Manager signature"
+     }
+    }
+   ]
+  },
+  {
+   "k": "11",
+   "tab": "T4",
+   "party": "cmmc",
+   "hideOthers": true,
+   "title": {
+    "th": "ตรวจรับการปิดงาน — ผู้จัดการติดตามการปฏิบัติตาม (CMM)",
+    "en": "Closure verification — Compliance Monitoring Manager"
+   },
+   "fields": [
+    {
+     "k": "cmmcVerified",
+     "type": "check",
+     "req": true,
+     "label": {
+      "th": "ตรวจหลักฐานการปิดงานของทุกการดำเนินการในส่วนที่ 7 แล้ว",
+      "en": "I have verified the closure evidence for every action in Section 7"
+     },
+     "noPaper": true
+    },
+    {
+     "k": "cmmcName",
+     "type": "text",
+     "req": true,
+     "half": true,
+     "label": {
+      "th": "ชื่อผู้ตรวจรับ",
+      "en": "Verifier name"
+     }
+    },
+    {
+     "k": "cmmcDate",
+     "type": "date",
+     "req": true,
+     "half": true,
+     "label": {
+      "th": "วันที่ตรวจรับการปิดงาน",
+      "en": "Date closure verified"
+     }
+    },
+    {
+     "k": "cmmcComment",
+     "type": "textarea",
+     "label": {
+      "th": "ความเห็นการตรวจรับการปิดงาน (CMM)",
+      "en": "Closure verification comment (CMM)"
+     }
+    },
+    {
+     "k": "cmmcSign",
+     "type": "sign",
+     "req": true,
+     "label": {
+      "th": "ลายเซ็นผู้ตรวจรับ",
+      "en": "Verifier signature"
+     }
+    }
+   ]
+  }
+ ],
+ "gates": [
+  {
+   "when": "overallRisk == 'rejected'",
+   "level": "stop",
+   "short": {
+    "th": "ความเสี่ยงยอมรับไม่ได้",
+    "en": "NOT ACCEPTABLE"
+   },
+   "msg": {
+    "th": "ความเสี่ยงอยู่ในระดับที่ยอมรับไม่ได้ — ต้องปรับมาตรการลดความเสี่ยงแล้วประเมินใหม่ก่อนเสนออนุมัติ",
+    "en": "Risk is not acceptable — revise the mitigation measures and reassess before submitting for approval."
+   }
+  },
+  {
+   "when": "overallRisk == 'high'",
+   "level": "warn",
+   "short": {
+    "th": "ความเสี่ยงสูง",
+    "en": "HIGH RISK"
+   },
+   "msg": {
+    "th": "ความเสี่ยงสูง — ต้องผ่านการทบทวนของผู้จัดการนิรภัยและอนุมัติโดยผู้จัดการฝ่ายรับผิดชอบก่อนเริ่มดำเนินการ",
+    "en": "High risk — requires Safety Manager review and Accountable Manager approval before implementation."
+   }
+  },
+  {
+   "when": "priority == 'emergency'",
+   "level": "info",
+   "msg": {
+    "th": "การเปลี่ยนแปลงฉุกเฉิน — ดำเนินการก่อนได้ แต่ต้องบันทึกและเสนอให้ครบวงจรอนุมัติย้อนหลังโดยไม่ชักช้า",
+    "en": "Emergency change — may proceed first, but must be recorded and taken through the full approval cycle without delay."
+   }
+  }
+ ],
+ "route": [
+  {
+   "step": 1,
+   "party": "sub",
+   "sign": true
+  },
+  {
+   "step": 2,
+   "party": "cmm",
+   "sign": true,
+   "assignedBy": "later",
+   "pool": "CMM",
+   "canDelegate": true,
+   "slaDays": 5,
+   "onlyIf": "amend != 1"
+  },
+  {
+   "step": 3,
+   "party": "sm",
+   "sign": true,
+   "assignedBy": "later",
+   "pool": "SM",
+   "canDelegate": true,
+   "slaDays": 5,
+   "onlyIf": "amend != 1"
+  },
+  {
+   "step": 4,
+   "party": "acm",
+   "sign": true,
+   "assignedBy": "later",
+   "pool": "ACM",
+   "canDelegate": true,
+   "slaDays": 7
+  },
+  {
+   "step": 5,
+   "party": "smc",
+   "sign": true,
+   "assignedBy": "later",
+   "pool": "SM",
+   "canDelegate": true,
+   "closure": true,
+   "onlyIf": "amend != 1"
+  },
+  {
+   "step": 6,
+   "party": "cmmc",
+   "sign": true,
+   "assignedBy": "later",
+   "pool": "CMM",
+   "canDelegate": true,
+   "closure": true,
+   "onlyIf": "amend != 1"
+  }
+ ],
+ "export": {
+  "docx": "D-0507-MOC-001.docx",
+  "lockUntilComplete": true
+ },
+ "_why_route": "กระดาษ MOC: Prepared → Reviewed (Content/Compliance) → Reviewed (Safety) → Approved (ACM) · OMM ส่วนที่ 4 (p.4-57) · 5.2.4 · Rev 01 (05 DEC 2026): ขั้น 5–6 ปิดงานหลัง ACM อนุมัติ — SM ยืนยันความเสี่ยงหลังมาตรการและเติมหลักฐานการปิดงาน แล้ว CMM ตรวจรับ (OMM 4.10.2 ตาม DRF-20261204-6T6Y · CAAT Audit 19698 Finding 2) ไม่มี slaDays เพราะรอการดำเนินการจริง ใบออก PDF ฉบับสมบูรณ์เมื่อ CMM ตรวจรับแล้ว",
+ "amend": {
+  "note": {
+   "th": "ฉบับแก้ไขของใบที่อนุมัติแล้ว — ผู้แก้ไขลงนามเสนอ แล้วส่งถึง ACM คนเดียว",
+   "en": "Amendment of an approved MoC — the amender signs and it goes to the ACM only"
+  }
+ },
+ "flags": [
+  "amend"
+ ]
+}

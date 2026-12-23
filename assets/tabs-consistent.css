@@ -1,0 +1,33 @@
+/* Local staging tab pattern, shared across task, form and document views. */
+main :is(.fk-tabbar,.dtabs,.stabs,.ptabs,.other-pubs,.inbox-tabs,.ws-mrf-items [role=tablist],.ws-receipts .tabs,.ws-work-tabs) {
+  display:flex;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;
+  gap:4px;max-width:100%;overflow-x:auto;overflow-y:hidden;
+  border-bottom:1px solid #a9bfce;padding:3px 2px 0;margin-bottom:10px;
+  scrollbar-width:thin;scrollbar-color:#adc3d2 transparent;
+}
+main :is(.fk-tabbar,.dtabs,.stabs,.ptabs,.other-pubs,.inbox-tabs,.ws-mrf-items [role=tablist],.ws-receipts .tabs,.ws-work-tabs) > :is(button,a) {
+  display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;gap:5px;
+  min-height:38px;margin:0 0 -1px;padding:7px 12px;
+  border:1px solid #c7d6e1;border-bottom-color:#a9bfce;border-radius:6px 6px 0 0;
+  background:#f0f5f9;color:#425d70;font:600 13px/1.35 Tahoma,'Noto Sans Thai',system-ui,sans-serif;
+  white-space:nowrap;text-decoration:none;box-shadow:none;cursor:pointer;
+}
+main :is(.fk-tabbar,.dtabs,.stabs,.ptabs,.other-pubs,.inbox-tabs,.ws-mrf-items [role=tablist],.ws-receipts .tabs,.ws-work-tabs) > :is(button,a):is([aria-selected=true],[aria-pressed=true],[aria-current=page],.on) {
+  position:relative;background:#fff;color:#145b8b;border-color:#4588b1;border-bottom-color:#fff;
+  box-shadow:inset 0 3px #236f9f;font-weight:700;z-index:1;
+}
+main :is(.fk-tabbar,.dtabs,.stabs,.ptabs,.other-pubs,.inbox-tabs,.ws-mrf-items [role=tablist],.ws-receipts .tabs,.ws-work-tabs) > :is(button,a):hover:not(:disabled) {background:#e3eff7;color:#174b6b}
+main :is(.fk-tabbar,.dtabs,.stabs,.ptabs,.other-pubs,.inbox-tabs,.ws-mrf-items [role=tablist],.ws-receipts .tabs,.ws-work-tabs) > :is(button,a):is([aria-selected=true],[aria-pressed=true],[aria-current=page],.on):hover {background:#fff}
+main :is(.fk-tabbar,.dtabs,.stabs,.ptabs,.other-pubs,.inbox-tabs,.ws-mrf-items [role=tablist],.ws-receipts .tabs,.ws-work-tabs) > :is(button,a):focus-visible {outline:2px solid #1878af;outline-offset:-4px}
+main .ws-mrf-items [role=tab] {flex-direction:column;gap:0}
+main .fk-tabbar .fk-tab.miss:not([aria-selected=true]) {color:#9c3434}
+main .fk-tabbar .fk-tab .b {color:#8d2a2a;background:#fce9e8}
+main .fk-tabbar .fk-tab .b.tick {color:#21643d;background:transparent}
+main .ws-publications .ptab[aria-selected=true] .b,main.ws-publications .ptab[aria-selected=true] .b {background:#e3f1fa;color:#174b6b}
+main .ws-receipts .tabs button.hide,main.ws-receipts .tabs button.hide {display:none}
+@media(max-width:760px){
+  main :is(.fk-tabbar,.dtabs,.stabs,.ptabs,.other-pubs,.inbox-tabs,.ws-mrf-items [role=tablist],.ws-receipts .tabs,.ws-work-tabs) > :is(button,a) {min-height:42px;padding:7px 10px;font-size:12px}
+}
+@media print {main :is(.fk-tabbar,.dtabs,.stabs,.ptabs,.other-pubs,.inbox-tabs,.ws-mrf-items [role=tablist],.ws-receipts .tabs,.ws-work-tabs) {display:none!important}}
+
+main :is(.fk-tabbar,.dtabs,.stabs,.ptabs,.other-pubs,.inbox-tabs,.ws-mrf-items [role=tablist],.ws-receipts .tabs,.ws-work-tabs) > :is([hidden],.hide) {display:none!important}

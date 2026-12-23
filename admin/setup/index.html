@@ -1,0 +1,2022 @@
+<!DOCTYPE html><html lang="th"><head>
+<meta name="d0507-build" content="7b6bb92a491b"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../../";</script><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ตั้งค่าระบบ — D-0507 Flight Training</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../assets/app.css?v=e61af4c9">
+<style>
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 16px}
+.msg{font-size:12.5px;color:var(--g-500)}
+.msg.bad{color:var(--red-600)} .msg.ok{color:var(--green-600)}
+</style>
+<style>
+dialog{border:0;border-radius:12px;padding:0;max-width:600px;width:calc(100% - 32px);
+  box-shadow:var(--sh-lg);background:var(--surface);color:var(--fg-1)}
+dialog::backdrop{background:rgba(13,27,42,.5)}
+dialog .dh{background:var(--navy-900);color:#fff;padding:16px 20px}
+dialog .dh h3{font-size:18px;font-weight:600;color:#fff}
+dialog .dh p{font-size:12.5px;color:rgba(255,255,255,.7);margin-top:4px}
+dialog .db{padding:20px 20px;max-height:60vh;overflow:auto}
+dialog .df{padding:12px 20px;border-top:1px solid var(--g-100);display:flex;gap:8px;
+  justify-content:flex-end;flex-wrap:wrap}
+.stabs{display:flex;gap:4px;margin:4px 0 20px;flex-wrap:wrap;border-bottom:1px solid var(--border-light);
+  padding-bottom:0}
+.stabs button{padding:8px 16px 12px;border:0;border-bottom:2px solid transparent;background:none;
+  font-size:14px;cursor:pointer;color:var(--g-500);font-family:inherit;font-weight:600}
+.stabs button:hover{color:var(--fg-1)}
+.stabs button[aria-selected="true"]{color:var(--navy-900);border-bottom-color:var(--navy-900)}
+.stabs button span{display:inline-block;margin-left:8px;font-size:11px;font-family:var(--font-mono);
+  background:var(--g-100);color:var(--g-600);border-radius:8px;padding:1px 8px;font-weight:600}
+
+/* แถบสรุปด้านบน — กดเพื่อกรองรายชื่อ ไม่ใช่แค่ตัวเลขประดับ */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:16px}
+.tile2{text-align:left;background:var(--surface);border:1px solid var(--border-light);border-radius:8px;
+  padding:12px 12px;cursor:pointer;font-family:inherit}
+.tile2:hover{border-color:var(--navy-900)}
+.tile2[aria-pressed="true"]{border-color:var(--navy-900);box-shadow:inset 0 0 0 1px var(--navy-900)}
+.tile2 b{display:block;font-size:22px;font-family:var(--font-display);line-height:1.1}
+.tile2 span{display:block;font-size:12px;color:var(--g-500);margin-top:4px}
+.tile2.warn b{color:var(--amber-600)} .tile2.bad b{color:var(--red-600)}
+
+/* กล่องพับ — ฟอร์มยาว ๆ ไม่ต้องกางค้างไว้ตลอด */
+.sh .rt{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.fold{border:1px solid var(--border-light);border-radius:8px;background:var(--surface);margin-bottom:16px}
+.fold>summary{padding:12px 16px;cursor:pointer;font-weight:600;font-size:14px;list-style:none;
+  display:flex;align-items:center;gap:8px}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::before{content:'+';font-family:var(--font-mono);font-size:16px;color:var(--navy-900)}
+.fold[open]>summary{border-bottom:1px solid var(--border-light)}
+.fold[open]>summary::before{content:'–'}
+.fold>summary em{font-style:normal;font-weight:400;color:var(--g-500);font-size:12.5px}
+.fold .in{padding:16px}
+details.h{margin-top:4px}
+details.h summary{cursor:pointer;font-size:12.5px;color:var(--sky-600);list-style:none}
+details.h summary::-webkit-details-marker{display:none}
+details.h summary::before{content:'▸ ';font-size:10px}
+details.h[open] summary::before{content:'▾ '}
+details.h .hint{margin-top:4px}
+
+/* แจ้งเตือน LINE */
+.lnst{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-bottom:12px}
+.lnst>div{background:var(--surface);border:1px solid var(--border-light);border-radius:8px;padding:12px 12px}
+.lnst b{display:block;font-size:15px} .lnst span{display:block;font-size:12px;color:var(--g-500);margin-top:4px}
+.lnst .ok b{color:var(--green-700,#15803d)} .lnst .no b{color:var(--amber-600)}
+.lnrow{display:grid;grid-template-columns:22px minmax(0,1.1fr) minmax(0,1.4fr) auto;gap:8px;align-items:center;
+  padding:8px 0;border-bottom:1px solid var(--border-light)}
+.lnrow .nm{font-size:13.5px;font-weight:600} .lnrow .sub2{font-size:11.5px;color:var(--g-500)}
+.lnrow input[type=text]{font-family:var(--font-mono);font-size:12px;width:100%;padding:4px 8px;
+  border:1px solid var(--border-light);border-radius:4px}
+.lnrow input.bad{border-color:var(--red-600)} .lnrow input.imp{background:#fffbe6}
+@media(max-width:640px){.lnrow{grid-template-columns:22px 1fr}.lnrow>div:nth-child(3),.lnrow>.fb{grid-column:2}}
+.lntpl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:12px}
+.lntpl textarea{width:100%;min-height:92px;font-family:var(--font-mono);font-size:12px;padding:8px;
+  border:1px solid var(--border-light);border-radius:4px}
+.lntpl pre{white-space:pre-wrap;font-size:12px;background:var(--g-50,#f7f7f7);border-radius:4px;padding:8px;margin:0}
+@media(max-width:640px){.lntpl{grid-template-columns:1fr}}
+.lnchips{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0 12px}
+.lnchips code{font-size:11.5px;background:var(--g-100);border-radius:4px;padding:2px 4px;cursor:pointer}
+.lnlog{font-size:12px;border-collapse:collapse;width:100%}
+.lnlog td{border-bottom:1px solid var(--border-light);padding:4px 4px;vertical-align:top}
+.lnlog .y{color:var(--green-700,#15803d);font-weight:600} .lnlog .n{color:var(--g-500)}
+.lnbar{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--border-light);
+  padding:8px 0;display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:8px}
+
+/* แถวผู้ใช้ */
+.urow{display:grid;grid-template-columns:38px 1fr auto;gap:12px;align-items:center;
+  background:var(--surface);border:1px solid var(--border-light);border-radius:8px;
+  padding:12px 16px;margin-bottom:8px}
+.urow .av2{width:38px;height:38px;border-radius:50%;background:var(--navy-900);color:#fff;
+  display:grid;place-items:center;font-size:13px;font-weight:600;font-family:var(--font-mono)}
+.urow .nm{font-size:14.5px;font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.urow .em{font-family:var(--font-mono);font-size:11.5px;color:var(--g-500);margin-top:2px}
+.urow .tg{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.urow.off2{opacity:.55}
+.urow .rt2{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.urow .sees{font-size:11.5px;color:var(--g-500);font-family:var(--font-mono)}
+@media(max-width:700px){
+  .urow{grid-template-columns:38px 1fr;gap:8px}
+  .urow .rt2{grid-column:1/-1;justify-content:space-between}
+}
+.tag.rl{background:var(--navy-50,#eef2f7);color:var(--navy-900);font-size:11px}
+.tag.ps{background:var(--sky-50,#eaf2fb);color:var(--sky-600);font-family:var(--font-mono);font-size:10.5px}
+
+/* บทบาท × ฟอร์ม — รายการบทบาทซ้าย ตารางขวา */
+.rfwrap{display:grid;grid-template-columns:230px 1fr;gap:16px;align-items:start}
+@media(max-width:820px){.rfwrap{grid-template-columns:1fr}}
+.rlist{display:flex;flex-direction:column;gap:4px;position:sticky;top:12px}
+.rlist button{text-align:left;padding:12px 12px;border-radius:8px;border:1px solid var(--border-light);
+  background:var(--surface);cursor:pointer;font-family:inherit;font-size:13.5px}
+.rlist button b{display:block;font-weight:600}
+.rlist button span{display:block;font-size:11.5px;color:var(--g-500);font-family:var(--font-mono);margin-top:2px}
+.rlist button[aria-pressed="true"]{border-color:var(--navy-900);background:var(--navy-900);color:#fff}
+.rlist button[aria-pressed="true"] span{color:rgba(255,255,255,.65)}
+.rbar{position:sticky;bottom:0;background:var(--surface);border:1px solid var(--border-light);
+  border-radius:8px;padding:12px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+  box-shadow:0 -4px 14px rgba(13,27,42,.06);margin-top:12px}
+.rbar .sp{margin-left:auto}
+section[data-pane].off{display:none}
+.rfgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:4px 12px}
+.rfitem{display:flex;gap:8px;align-items:flex-start;padding:4px 2px;font-size:13.5px;line-height:1.45}
+.rfitem input{margin-top:4px;width:16px;height:16px;flex:none}
+.rfitem b{font-family:var(--font-mono);font-size:12px;color:var(--g-600);margin-right:4px}
+.rfitem i{display:block;font-style:normal;font-size:11.5px;color:var(--g-500)}
+.rfitem i.ok2{display:inline-block;background:var(--green-100);color:var(--green-600);
+  border-radius:8px;padding:1px 8px;margin-left:4px;font-size:10.5px;font-weight:600}
+.filters select{min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--border-med);
+  background:var(--surface);font-size:13.5px;font-family:inherit;color:var(--fg-1)}
+.filters .cnt{font-size:12.5px;color:var(--g-500);margin-left:auto}
+</style>
+<link rel="stylesheet" href="../../assets/contrast.css?v=1ab9585c"><script defer src="../../assets/sidebar-compact.js?v=1e186422"></script><script src="../../assets/table-tools.js?v=73281cce"></script><link rel="stylesheet" href="../../assets/tailwind.css?v=1c0afc92"><meta name="d0507-counts" data-fill="40" data-pub="9"><link rel="stylesheet" href="../../assets/workspace.css?v=fbd30d2f"><link rel="stylesheet" href="../../assets/tabs-consistent.css?v=d60d7ec3"><link rel="stylesheet" href="../../assets/look.css?v=1ca561e0"></head><body>
+<div class="topbar ws-top">
+<button class="ws-menu-btn" type="button" data-ws-menu aria-label="เปิดเมนู" aria-expanded="false" aria-controls="workspace-side">☰</button>
+<a class="ws-brand" href="../../">D0507<small>FORMS & DOCUMENTS</small></a>
+<nav class="ws-topnav" id="workspace-topnav" aria-label="เมนูหลัก"></nav>
+<div class="tright"><a class="ws-search" href="../../all/" aria-label="ค้นหาฟอร์ม" title="ค้นหาฟอร์ม"><svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg></a><div class="langsw" role="group" aria-label="ภาษา"><button type="button" data-lang="th" aria-pressed="true">ไทย</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><div id="authbox" style="display:flex;align-items:center;gap:8px"></div></div>
+</div>
+<div class="body">
+<nav class="rail ws-side" id="workspace-side" aria-label="เมนูตามสิทธิ์ของฉัน"></nav>
+<div class="ws-overlay" id="workspace-overlay" aria-hidden="true"></div>
+  <main class="main">
+    <div class="greet"><div>
+      <p class="eyebrow">ผู้ดูแลระบบ · Admin</p>
+      <h1>ตั้งค่าระบบ</h1>
+      <p class="sub">ใครใช้ระบบได้ · บทบาทไหนเห็นฟอร์มอะไร · ใครอนุมัติได้ — ทุกการเปลี่ยนแปลงเขียนด้วยสิทธิ์ของบัญชีที่เข้าสู่ระบบ</p></div></div>
+
+    <div id="gate"></div>
+
+    <div id="body" class="hide">
+      <div class="stabs" role="tablist">
+        <button role="tab" data-tab="users"  aria-selected="true">ผู้ใช้งาน<span id="tabN">—</span></button>
+        <button role="tab" data-tab="pending" aria-selected="false">งานค้าง</button>
+        <button role="tab" data-tab="notification" aria-selected="false">การแจ้งเตือน<span id="lnTabN">LINE</span></button>
+        <button role="tab" data-tab="roles"  aria-selected="false">ตำแหน่งและสิทธิ์</button>
+        <button role="tab" data-tab="pay"    aria-selected="false">อัตราเบิก</button>
+        <button role="tab" data-tab="me"     aria-selected="false">บัญชีของฉัน ↗</button>
+        <button role="tab" data-tab="system" aria-selected="false">ข้อมูลและทะเบียน</button>
+      </div>
+
+      <section data-pane="system">
+        <div class="sh"><h2>สถานะข้อมูลตั้งต้น</h2><span class="en">Setup status</span>
+          <span class="rt"><button class="fb" id="recheck">ตรวจใหม่</button></span></div>
+        <div class="stats" id="status"></div>
+      </section>
+
+      <section data-pane="users">
+        <div class="sh"><h2>รายชื่อผู้ใช้</h2><span class="en">User accounts</span>
+          <span class="rt"><button class="obtn" id="uAdd" type="button">+ เพิ่มผู้ใช้</button>
+            <button class="fb" id="uImp" type="button">นำเข้าหลายคน</button>
+            <button class="fb" id="uRel">โหลดใหม่</button></span></div>
+        <details class="fold" id="addFold">
+          <summary>เพิ่มผู้ใช้ <em>— อีเมล · รหัสผ่านตั้งต้น · บทบาท · ตำแหน่ง ในขั้นตอนเดียว</em></summary>
+          <div class="in">
+          <p class="hint" style="margin-bottom:14px">เจ้าตัวเปลี่ยนรหัสผ่านเองได้ทีหลัง ·
+            ถ้ามีบัญชีอยู่แล้ว ระบบจะไม่สร้างใหม่ แต่จะตั้งบทบาทให้บัญชีเดิม ·
+            เพิ่มได้ทั้งเจ้าหน้าที่และนักเรียน (นักเรียนสมัครเองที่หน้ากรอกฟอร์มได้ด้วย)</p>
+          <div class="g2">
+            <div class="fk-f"><label for="nName">ชื่อที่จะแสดง <span style="color:var(--red-500)">*</span></label>
+              <input id="nName" type="text" placeholder="เช่น สมชาย ใจดี"></div>
+            <div class="fk-f"><label for="nEmail">อีเมล <span style="color:var(--red-500)">*</span></label>
+              <input id="nEmail" type="email" autocomplete="off" placeholder="name@d0507.co.th"></div>
+            <div class="fk-f"><label for="nPass">รหัสผ่านตั้งต้น <span style="color:var(--red-500)">*</span></label>
+              <p class="hint">ตัวอักษรและตัวเลขล้วน อย่างน้อย 6 ตัว · บอกเจ้าตัวแล้วให้เปลี่ยนเอง</p>
+              <div style="display:flex;gap:8px">
+                <input id="nPass" type="text" autocomplete="off" spellcheck="false"
+                  placeholder="เช่น K7m2Qp" style="flex:1;min-width:0">
+                <button type="button" class="fb" id="nGen" title="สุ่มรหัส 6 ตัว">สุ่ม</button>
+              </div></div>
+            <div class="fk-f"><label for="nCert">ตำแหน่ง (ข้อความที่แสดง)</label>
+              <p class="hint">แสดงในตัวเลือกผู้รับ — <b>ห้ามใส่อีเมลหรือเบอร์โทร</b></p>
+              <input id="nCert" type="text" placeholder="เช่น FI · ครูการบิน"></div>
+          </div>
+          <div class="fk-f"><label>บทบาท — กำหนดว่าเห็นฟอร์มกลุ่มไหน</label>
+            <div class="fk-opts" id="nRoles"></div></div>
+          <div class="fk-f"><label>ตำแหน่งในองค์กร — กำหนดว่าอนุมัติฟอร์มไหนได้</label>
+            <p class="hint">ไม่เลือกเลย = ไม่ปรากฏในตัวเลือกผู้รับและไม่ได้รับงานอนุมัติ</p>
+            <div class="fk-opts" id="nPos"></div></div>
+          <div style="display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap">
+            <button class="obtn" id="nAdd">สร้างบัญชีและกำหนดสิทธิ์</button>
+            <button class="fb" id="nCancel" type="button">ปิด</button>
+            <span class="msg" id="nMsg"></span>
+          </div>
+          </div>
+        </details>
+        <details class="fold" id="impFold">
+          <summary>นำเข้าหลายคน <em>— วางรายชื่อ ตรวจก่อน แล้วสร้างบัญชีทีเดียว</em></summary>
+          <div class="in">
+          <p class="hint" style="margin-bottom:10px">หนึ่งบรรทัดต่อหนึ่งคน คั่นด้วย Tab หรือจุลภาค:
+            <b>ชื่อ–นามสกุล · อีเมล · ปีเกิด (ค.ศ.) · ตำแหน่งใน AeroFBO</b> ·
+            รหัสผ่านตั้งต้น = อักษรแรกของชื่อ (ตัวใหญ่) + อักษรแรกของนามสกุล (ตัวเล็ก) + ปีเกิด ค.ศ. ·
+            คนที่มีในระบบอยู่แล้วจะข้าม ไม่แตะบทบาทเดิม</p>
+          <textarea id="impText" rows="7" style="width:100%;font-family:var(--font-mono);font-size:12.5px;
+            border:1px solid var(--border-med);border-radius:8px;padding:9px 11px"
+            placeholder="Somchai Jaidee&#9;somchai@example.com&#9;1990&#9;Instructor"></textarea>
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+            <button class="fb" id="impPrev" type="button">ตรวจรายชื่อ</button>
+          </div>
+          <div id="impOut" style="margin-top:12px"></div>
+          </div>
+        </details>
+        <div class="tiles" id="uTiles"></div>
+        <div class="filters">
+          <select id="uRole"><option value="">ทุกบทบาท</option></select>
+          <input id="uQ" type="search" placeholder="ค้นหาชื่อ · อีเมล · ตำแหน่ง">
+          <span class="cnt" id="uCnt"></span>
+        </div>
+        <div id="uOrph"></div>
+        <div id="uList">—</div>
+      </section>
+
+
+      <section data-pane="pending">
+        <div class="sh"><h2>งานที่ค้างอนุมัติ</h2><span class="en">Awaiting approval</span>
+          <span class="rt"><button type="button" class="fb" id="pRel">โหลดใหม่</button></span></div>
+        <p class="hint" style="margin-bottom:12px">นับวันตั้งแต่งานมาถึงผู้รับคนปัจจุบัน เรียงจากค้างนานสุด ·
+          รวมใบที่รออนุมัติและบันทึกข้อความที่รอลงนาม ไม่รวมการรับทราบหนังสือเวียน ·
+          โยกงานให้คนอื่นหรือปิดใบได้ที่ <a href="../../admin/subs/">ใบที่ส่งเข้ามา</a></p>
+        <div class="tiles" id="pTiles"></div>
+        <div id="pWho" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px"></div>
+        <div id="pList">—</div>
+      </section>
+
+      <section data-pane="pay">
+        <div class="sh"><h2>อัตราเบิก</h2><span class="en">Pay rates · D-0507-MRF-001</span>
+          <span class="rt"><button type="button" class="fb" id="payRel">โหลดใหม่</button></span></div>
+        <details class="ws-reference"><summary>วิธีตั้งอัตราและสิทธิ์การเข้าถึง</summary>        <p class="hint" style="margin-bottom:12px">ใช้กับแบบเบิกค่าใช้จ่ายรายเดือน — ผู้เบิกกดดึงตารางเวลาจาก Flight Log แล้วระบบเติมอัตราของคนนั้นให้และล็อกไว้ ·
+          เว้นว่าง = ผู้เบิกกรอกเอง · ที่พัก: ว่าง = เบิกตามจริง ใส่ตัวเลข = เหมาต่อคืน · <b>ชื่อใน Flight Log</b> ใส่ชื่อที่สะกดต่างจากโปรไฟล์ (คั่นด้วย ,) ระบบจับคู่ Pilot 1 / Pilot 2 ด้วยชื่อเหล่านี้ ·
+          ผู้เบิกอ่านอัตราตัวเองได้ · ผู้ดูแลและ FA อ่านเพื่อทำใบแทน · ผู้ดูแลเท่านั้นที่แก้อัตราได้</p></details>
+        <div id="payCfg" style="margin-bottom:14px"></div>
+        <div id="payList">—</div>
+        <div id="payNames" style="margin-top:16px"></div>
+      </section>
+
+      <section data-pane="notification">
+        <div class="sh"><h2>การแจ้งเตือน</h2><span class="en">Notification · LINE</span>
+          <span class="rt"><button type="button" class="fb" id="lnRel">โหลดใหม่</button></span></div>
+        <p class="hint" style="margin-bottom:12px">ระบบส่งข้อความทาง LINE Official Account ของโรงเรียน ทีละคน ไม่ใช่กลุ่ม —
+          แต่ละคนได้เฉพาะเรื่องของตัวเอง (งานที่ส่งถึง ผลของใบที่ส่ง งานค้าง ฯลฯ ดูรายการด้านล่าง) ·
+          ตัวตั้งเวลาของตัวส่งออกตรวจเรื่องใหม่ทุก 1 นาที และส่งรอบเช้าตอน 08:00 ไม่ขึ้นกับว่าใบถูกส่งจากเครื่องไหน · ยังไม่ใส่ token หรือยังไม่เปิดส่งจริง = ไม่มีอะไรออกจากระบบ
+          แต่ทุกข้อความที่ "จะส่ง" ลงบันทึกด้านล่างพร้อมเหตุผล</p>
+        <div class="lnst" id="lnSt"><div><b>—</b><span>กำลังตรวจ…</span></div></div>
+        <details class="fold" id="lnTokBox"><summary>Channel access token <em>เก็บที่ตัวส่งออกเท่านั้น ไม่มีทางอ่านกลับ</em></summary>
+          <div class="in">
+            <p class="hint">คัดลอกจาก LINE Developers › Messaging API › Channel access token (long-lived) แล้ววางที่นี่
+              ระบบตรวจกับ LINE ก่อนบันทึก ถ้า LINE ไม่รับจะไม่บันทึก · ใช้ channel เดียวกับ D0507 Dispatch
+              LINE user ID ที่ Dispatch เก็บไว้จึงใช้ได้เลย (user ID ของ LINE ผูกกับ provider)</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+              <input type="password" id="lnTok" autocomplete="off" placeholder="วาง token ที่นี่" style="flex:1;min-width:220px;padding:8px;border:1px solid var(--border-light);border-radius:6px">
+              <button type="button" class="fb" id="lnTokSave">บันทึก token</button>
+              <button type="button" class="fb" id="lnTokClr">ลบ token</button>
+            </div>
+            <div id="lnTokMsg" class="hint" style="margin-top:6px"></div>
+          </div></details>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:4px 0 14px">
+          <label style="display:flex;gap:7px;align-items:center;font-weight:600"><input type="checkbox" id="lnOn"> ส่งจริง</label>
+          <span class="hint">ปิดไว้ = บันทึกอย่างเดียว (ทดลอง) · เปิดเมื่อใส่ token และตรวจรายชื่อแล้ว</span>
+        </div>
+
+        <div class="sh"><h3 style="margin:0">ผู้รับ</h3><span class="en" id="lnPN">—</span>
+          <span class="rt"><input type="search" id="lnQ" placeholder="ค้นหาชื่อ" style="padding:6px 8px;border:1px solid var(--border-light);border-radius:6px">
+            <label class="hint" style="display:flex;gap:5px;align-items:center"><input type="checkbox" id="lnStu"> แสดงนักเรียน</label>
+            <button type="button" class="fb" id="lnImp">นำ LINE ID จาก Dispatch</button></span></div>
+        <p class="hint">LINE user ID ขึ้นต้นด้วย U ตามด้วยตัวอักษร 32 ตัว อ่านได้จากฝั่งบัญชี Official Account
+          หลังเจ้าตัวเพิ่มเพื่อนแล้ว (เจ้าตัวหาเองในโทรศัพท์ไม่ได้) · เจ้าหน้าที่กรอกเองได้ที่แท็บโปรไฟล์ของฉัน
+          ระบบใช้ค่านั้นเมื่อช่องนี้ว่าง · ปุ่มทดสอบส่งข้อความหาคนนั้นคนเดียว</p>
+        <div id="lnImpMsg" class="hint" style="margin:6px 0"></div>
+        <div id="lnPeople">—</div>
+
+        <div class="sh" style="margin-top:18px"><h3 style="margin:0">เรื่องที่แจ้งเตือน</h3><span class="en">Events &amp; messages</span></div>
+        <p class="hint">ติ๊กเพื่อเปิด/ปิดแต่ละเรื่อง · กดชื่อเรื่องเพื่อแก้ข้อความ — คำในวงเล็บเหลี่ยมถูกแทนด้วยข้อมูลจริงตอนส่ง
+          ที่เหลือส่งตามที่พิมพ์ · ช่องขวาคือตัวอย่าง · เรื่องที่ "ทันที" ตรวจทุก 1 นาที ส่วนเรื่องรายวันส่งตอน 08:00</p>
+        <div class="lnchips" id="lnChips"></div>
+        <div id="lnTpl"></div>
+
+        <div class="lnbar"><span class="hint" id="lnDirty"></span>
+          <button type="button" class="fb" id="lnRun">ตรวจเรื่องใหม่ตอนนี้</button>
+          <button type="button" class="fb" id="lnDay">ส่งรอบเช้าตอนนี้</button>
+          <button type="button" class="big pri" id="lnSave">บันทึกการตั้งค่า</button></div>
+
+        <div class="sh" style="margin-top:18px"><h3 style="margin:0">บันทึกการแจ้งเตือน</h3><span class="en">ล่าสุด 100 รายการ</span></div>
+        <div id="lnLog">—</div>
+      </section>
+
+      <section data-pane="roles">
+        <div class="sh"><h2>บทบาทไหนเห็นฟอร์มอะไร</h2><span class="en">Forms visible per role</span>
+          <span class="rt"><span class="msg" id="rfMsg"></span></span></div>
+        <p class="hint" style="margin-bottom:12px">เลือกบทบาททางซ้าย แล้วติ๊กใบที่บทบาทนั้นต้องเห็นในหน้าหลักและคลังฟอร์ม ·
+          หนึ่งคนถือได้หลายบทบาท จะเห็นใบของทุกบทบาทรวมกัน
+          <details class="h"><summary>ตารางนี้ครอบคลุมแค่ไหน</summary>
+            <p class="hint">มีเฉพาะ<b>ใบที่กรอกได้</b> — เอกสารอ้างอิงและเช็กลิสต์อยู่ในหน้า
+              "เช็กลิสต์และเอกสาร" ซึ่งทุกคนเปิดอ่านได้ ไม่ได้แยกตามบทบาท ·
+              ค่าตั้งต้นมาจากทะเบียน สิ่งที่ปรับที่นี่เก็บไว้ในระบบ ไม่ได้แก้ทะเบียนในรีโป</p></details></p>
+        <div class="rfwrap">
+          <div class="rlist" id="rfRoles"></div>
+          <div id="rfBox">—</div>
+        </div>
+      </section>
+
+      <section data-pane="roles">
+        <div class="sh"><h2>ผู้ที่ไม่ได้เข้าสู่ระบบเห็นอะไร</h2><span class="en">What a visitor sees</span></div>
+        <div id="rfPub">—</div>
+      </section>
+
+      <section data-pane="me">
+        <div class="sh"><h2>โปรไฟล์และบทบาทของฉัน</h2><span class="en">My profile &amp; roles</span></div>
+        <div class="card">
+          <dl class="kv" id="me"></dl>
+          <div class="fk-f" style="margin-top:16px">
+            <label for="nm">ชื่อที่จะแสดง <span style="color:var(--red-500)">*</span></label>
+            <input id="nm" type="text" placeholder="เช่น ธนวัฒน์ ว.">
+          </div>
+          <div class="fk-f">
+            <label for="cert">ตำแหน่ง</label>
+            <p class="hint">ข้อความนี้จะแสดงในตัวเลือกผู้รับฝั่งนักเรียน — <b>ห้ามใส่อีเมลหรือเบอร์โทร</b></p>
+            <input id="cert" type="text" placeholder="เช่น FI · หัวหน้าฝ่ายปฏิบัติการการบิน">
+          </div>
+          <div class="fk-f">
+            <label>บทบาท — กำหนดว่าเห็นฟอร์มกลุ่มไหน</label>
+            <div class="fk-opts" id="roles"></div>
+          </div>
+          <div class="fk-f">
+            <label>ตำแหน่งในองค์กร</label>
+            <p class="hint">ตำแหน่งเป็นตัวกำหนดว่าคุณอนุมัติฟอร์มไหนได้ — ผังผู้อนุมัติตั้งที่หน้า
+              <a href="../../admin/approvals/">ผังผู้อนุมัติ</a> · มีได้หลายตำแหน่ง ·
+              ไม่เลือกเลย = ไม่ปรากฏในตัวเลือกผู้รับและไม่ได้รับงานอนุมัติ</p>
+            <div class="fk-opts" id="pos"></div>
+          </div>
+          <div class="fk-f">
+            <label for="line">LINE user ID</label>
+            <p class="hint">สำหรับแจ้งเตือนเมื่อมีงานรออนุมัติ · ขึ้นต้นด้วย U ตามด้วยตัวเลขและอักษร 32 ตัว ·
+              <b>เก็บไว้เฉพาะเจ้าหน้าที่ ไม่ออกหน้าเว็บสาธารณะ</b> · เว้นว่างได้ = ไม่รับแจ้งเตือน LINE</p>
+            <input id="line" type="text" placeholder="U1234567890abcdef1234567890abcdef">
+          </div>
+          <div class="acts"><button class="big pri" id="saveMe">บันทึกโปรไฟล์</button></div>
+        </div>
+      </section>
+
+      <section data-pane="users">
+        <div class="sh"><h2>รายชื่อผู้รับฟอร์ม</h2><span class="en">Recipient directory</span>
+          <span class="rt">อ่านได้ทั้งโลก — มีแค่ชื่อ ตำแหน่ง และประเภทฟอร์มที่รับ</span></div>
+        <div class="card"><div id="dirGap"></div><div id="dirWarn"></div><div id="dir">—</div>
+          <div id="dirEdit"></div>
+          <div class="acts" style="margin-top:12px"><select id="dirAddSel" style="min-height:36px;border-radius:8px;border:1px solid var(--border-med);padding:0 10px"></select>
+            <button class="fb" id="dirAdd">+ เพิ่มเข้ารายชื่อ</button></div></div>
+      </section>
+
+      <section data-pane="users">
+        <div class="sh"><h2>บันทึกการกระทำของผู้ดูแล</h2><span class="en">Admin activity log</span>
+          <span class="rt">เพิ่มได้อย่างเดียว แก้หรือลบไม่ได้ · 100 รายการล่าสุด</span></div>
+        <div class="card"><div id="alog">—</div></div>
+      </section>
+
+      <section data-pane="users">
+        <div class="sh"><h2>ผู้ดูแลระบบ</h2><span class="en">Administrators</span></div>
+        <div class="card">
+          <p class="hint" style="margin-bottom:12px">ผู้ดูแลระบบเท่านั้นที่เข้า
+            <b>ทะเบียนเอกสาร · จัดการฟอร์ม · ผังผู้อนุมัติ · ตั้งค่าระบบ</b> ได้ ·
+            เจ้าหน้าที่คนอื่นยังใช้คิวงานและอนุมัติได้ตามปกติ</p>
+          <div id="adminWarn"></div>
+          <div id="adminList">—</div>
+          <div class="acts" style="margin-top:14px">
+            <button class="fb" id="addMeAdmin">เพิ่มตัวเองเป็นผู้ดูแลระบบ</button>
+          </div>
+        </div>
+      </section>
+
+      <section data-pane="system">
+        <div class="sh"><h2>ทะเบียนเอกสาร</h2><span class="en">Form register</span></div>
+        <div class="card">
+          <p class="hint" style="margin-bottom:12px">ทะเบียนฉบับเต็มมี control code · สถานะ LEF · หมายเหตุ
+            จึง<b>ไม่ฝังไว้ในเว็บ</b> — เลือกไฟล์ <span class="mono">forms_register.json</span> จากเครื่องของคุณ
+            แล้วอัปโหลดขึ้น <span class="mono">registry/current</span></p>
+          <div class="fk-f">
+            <label for="file">เลือกไฟล์ forms_register.json</label>
+            <input id="file" type="file" accept=".json,application/json">
+          </div>
+          <div id="preview"></div>
+          <div class="acts"><button class="big pri" id="upReg" disabled>อัปโหลดทะเบียน</button></div>
+        </div>
+      </section>
+
+      <section data-pane="system">
+        <div class="sh"><h2>ผลการทำงาน</h2><span class="en">Log</span></div>
+        <div class="card"><pre id="out" style="font-family:var(--font-mono);font-size:12.5px;
+          white-space:pre-wrap;margin:0;line-height:1.7">—</pre></div>
+      </section>
+
+    </div>
+  </main>
+</div>
+<dialog id="udlg"><form method="dialog">
+  <div class="dh"><h3 id="udt">—</h3><p id="uds"></p></div>
+  <div class="db" id="udb"></div>
+  <div class="df" id="udf"></div>
+</form></dialog>
+<nav class="ws-botnav" id="workspace-bottom" aria-label="เมนูหลักบนมือถือ"></nav>
+<footer>D-0507 Flight Training Co., Ltd. · Controlled Document System</footer>
+
+<script>window.BASE='../../';</script>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
+<script src="../../assets/app.js?v=260988b1"></script><script src="../../assets/workspace-model.js?v=71c9e009"></script><script src="../../assets/publication-model.js?v=8df0929f"></script><script src="../../assets/record-model.js?v=4ecbca78"></script><script src="../../assets/navigation.js?v=050a220c"></script><script src="../../assets/workspace.js?v=71554246"></script>
+<script src="../../assets/admin-setup.js?v=ec43b8d1"></script><script>D0507.GAS_URL='https://script.google.com/macros/s/AKfycby7rFFVxd92wPImX4m8pv8nHqTrK3Iq0O32A34844DAg1rP8N3RfgKEyGvAUkQu-NXd/exec';</script>
+<script>
+"use strict";
+const REG = {"systems":{"here":{"n":"ระบบฟอร์มออนไลน์","en":"This portal","url":"","lg":"52","cl":"d"},"dispatch":{"n":"ระบบ Dispatch","en":"Flight dispatch","url":"https://d0507.361vision.org/d0507-app/dispatch/?v=final","lg":"DSP","cl":"a"},"training":{"n":"ระบบบันทึกการฝึก","en":"Training records","url":"https://d0507.361vision.org/","lg":"TRN","cl":"b"},"fbo":{"n":"AeroFBO","en":"Operations & maintenance","url":"https://indyzz.com/aerofbo/index.php","lg":"FBO","cl":"c"},"audit":{"n":"Audit Portal","en":"Internal audit","url":"https://tistou35.github.io/d0507-audit/","lg":"AUD","cl":"a"}},"forms":[{"doc":"D-0507-APF-001","abbr":"APF","t":"Appeal Form","th":"แบบอุทธรณ์","sys":"here","jot":"243218287458465","assignTo":"ACM","r":{"stu":"ยื่นอุทธรณ์คำวินิจฉัยของ ATO ภายใน 14 วัน"},"chain":"admin","kw":["อุทธรณ์","ไม่เป็นธรรม","ร้องเรียน","appeal","apf"],"public":true,"iss":"01","rev":"00","eff":"14 SEP 2022","hasDef":true},{"doc":"D-0507-APP-001","abbr":"APP","t":"Application Form","th":"ใบสมัคร","sys":"fbo","r":{"stu":"สมัครเข้าเรียน เปลี่ยนหลักสูตร หรือขอ licence / rating"},"chain":"admin","kw":["สมัคร","สมัครเรียน","เข้าเรียน","ใบสมัคร","โปรไฟล์","application","app"],"public":true,"iss":"01","rev":"01","eff":"24 AUG 2026","hasDef":false},{"doc":"D-0507-ARF-001","abbr":"ARF","t":"Attendance Record","th":"บันทึกการเข้าเรียน","sys":"here","jot":"93281549887475","r":{"stu":"สแกน QR ของครูผู้สอนแล้วลงชื่อเข้าเรียนเมื่อจบคาบ"},"chain":"training","kw":["ลงเวลา","เข้าเรียน","เช็กชื่อ","attendance","qr","arf"],"public":false,"unlisted":true,"iss":"01","rev":"01","eff":"10 NOV 2026","hasDef":true,"admin":{"url":"att/","n":{"th":"เปิดคาบเรียน · QR","en":"Open session · QR"}}},{"doc":"D-0507-ASF-001","abbr":"ASF","t":"Authorize Solo Flight Form","th":"ใบอนุญาตบินเดี่ยว","sys":"here","jot":"241828892999078","assignTo":"FI","r":{"stu":"รับทราบเงื่อนไขก่อนออกบินเดี่ยว"},"chain":"preflight","kw":["บินเดี่ยว","solo","เดี่ยวครั้งแรก","นักเรียนบินเดี่ยว","asf"],"public":false,"unlisted":true,"iss":"01","rev":"00","eff":"07 JUL 2022","hasDef":true},{"doc":"D-0507-DRC-001","abbr":"DRC","t":"Document Receipt","th":"ใบรับเอกสารควบคุม","sys":"here","jot":"221830582177053","r":{},"chain":"doccontrol","kw":["รับเอกสาร","ลงนามรับ","receipt","drc"],"anon":true,"public":false,"unlisted":true,"iss":"01","rev":"00","eff":"20 AUG 2020","hasDef":true,"admin":{"url":"admin/drc/","n":{"th":"เตรียมลิงก์แจกจ่าย","en":"Prepare distribution link"}}},{"doc":"D-0507-DRF-001","abbr":"DRF","t":"Document Revision Form","th":"แบบขอแก้ไขเอกสารควบคุม","sys":"here","jot":"193573500355053","r":{},"chain":"doccontrol","kw":["แก้คู่มือ","แก้ไขเอกสาร","ขอแก้","revision","คู่มือ","เอกสาร","drf"],"public":false,"unlisted":true,"iss":"01","rev":"00","eff":"20 AUG 2020","hasDef":true},{"doc":"D-0507-EFM-001","abbr":"EFM","t":"Progress and Evaluation Form","th":"แบบประเมินความคืบหน้า","sys":"training","r":{"ins":"ถูกประเมินก่อนรับเข้าเป็นครู — ทำในระบบบันทึกการฝึก"},"chain":"training","kw":["ผลการฝึก","ดูผล","เกรด","gradeslip","ความคืบหน้า","ประเมินความคืบหน้า","efm"],"public":true,"iss":"01","rev":"00","eff":"20 NOV 2024","hasDef":false,"next":["STR"],"flow":{"th":"ประเมินผู้สมัครก่อนตัดสินใจจ้าง — ผ่านแล้วจึงเข้าสายมาตรฐานครู","en":"Applicant assessment before the hiring decision"}},{"doc":"D-0507-FRAE-001","abbr":"FRAE","t":"Flight Risk Assessment and Evaluation","th":"การประเมินความเสี่ยงก่อนทำการบิน","sys":"here","jot":"210071253532038","assignTo":"FI","r":{"stu":"กรอกฝั่งนักเรียนก่อนบินทุกเที่ยว"},"chain":"preflight","kw":["บิน","จะบิน","ก่อนบิน","พรุ่งนี้","ความเสี่ยง","เสี่ยง","ประเมิน","ครู","fit to fly","frae","risk","preflight"],"public":true,"iss":"01","rev":"01","eff":"27 OCT 2026","hasDef":true},{"doc":"D-0507-GSP-001","abbr":"GSP","t":"Flight Training Evaluation","th":"บันทึกการฝึกภาคอากาศ","sys":"training","r":{"stu":"ดูบันทึกการฝึกและความคืบหน้าของตัวเอง (อ่านเท่านั้น)"},"chain":"training","kw":["ผลการฝึก","ความคืบหน้า","บันทึกการฝึก","gradeslip","training record","ppl","gsp"],"public":true,"iss":"01","rev":"00","eff":"07 JUL 2022","hasDef":false},{"doc":"D-0507-HIF-001","abbr":"HIF","t":"Hazard Identification Form","th":"แบบชี้บ่งอันตราย","sys":"here","jot":"210431245943449","assignTo":"SM","r":{"ins":"แจ้งอันตรายที่พบและเสนอมาตรการลดความเสี่ยง"},"chain":"safety","kw":["อันตราย","ชี้บ่งอันตราย","hazard","hif","ความเสี่ยง"],"public":false,"unlisted":true,"iss":"01","rev":"00","eff":"24 AUG 2021","hasDef":true},{"doc":"D-0507-MOC-001","abbr":"MOC","t":"Management of Change (MoC) Form","th":"แบบบริหารการเปลี่ยนแปลง","sys":"here","jot":"","r":{},"chain":"safety","kw":["เปลี่ยนแปลง","moc","change","บริหารการเปลี่ยนแปลง"],"public":false,"unlisted":true,"iss":"01","rev":"01","eff":"","hasDef":true},{"doc":"D-0507-PWR-001","abbr":"PWR","t":"Passenger Waiver and Release Form","th":"หนังสือสละสิทธิ์เรียกร้องของผู้โดยสาร","sys":"here","jot":"","r":{"stu":"ผู้โดยสาร trial flight อ่านเงื่อนไขและลงนามก่อนขึ้นบิน — กรอกเสร็จคือรับทราบแล้ว"},"chain":"admin","kw":["consent","guardian","minor","pwr","trial flight","waiver","ผู้ปกครอง","ผู้เยาว์","ผู้โดยสาร","พาคนขึ้น","ยินยอม","สละสิทธิ์"],"anon":true,"public":true,"iss":"01","rev":"03","eff":"21 AUG 2026","hasDef":true},{"doc":"D-0507-SDF-001","abbr":"SDF","t":"Self Declaration Form","th":"แบบแจ้งข้อมูลด้วยตนเอง","sys":"here","jot":"210394186308456","assignTo":"HT","r":{"stu":"แจ้งเมื่อหยุดบินเกิน 2 สัปดาห์ หรือมีการบินอื่นนอกหลักสูตร"},"chain":"preflight","kw":["แจ้ง","หยุด","หยุดบิน","ไม่ได้บิน","บินที่อื่น","ประกาศตน","declaration","sdf"],"public":true,"iss":"01","rev":"01","eff":"22 JUN 2026","hasDef":true},{"doc":"D-0507-SEF-001","abbr":"SEF","t":"Student Evaluation Form","th":"แบบประเมินครูผู้สอนโดยนักเรียน","sys":"training","jot":"210063447392452","r":{"stu":"ประเมินครูผู้สอนเมื่อจบแต่ละ Stage (ไม่เปิดเผยชื่อ) — ทำในระบบบันทึกการฝึก"},"chain":"training","kw":["ประเมินครู","ครูผู้สอน","ให้คะแนนครู","ความเห็น","feedback","sef"],"public":true,"iss":"01","rev":"00","eff":"20 AUG 2020","hasDef":false},{"doc":"D-0507-VSR-001","abbr":"VSR","t":"Voluntary Safety Report","th":"รายงานนิรภัยโดยสมัครใจ","sys":"here","jot":"221482584465058","assignTo":"SM","r":{"stu":"แจ้งเหตุหรือความเสี่ยงด้านนิรภัย (ไม่ระบุชื่อได้)"},"chain":"safety","kw":["ไม่ปลอดภัย","อันตราย","เหตุ","แจ้งเหตุ","นิรภัย","รายงาน","safety","vsr","เกือบเกิดเหตุ"],"anon":true,"public":true,"iss":"01","rev":"01","eff":"23 AUG 2026","hasDef":true}],"roles":[{"k":"stu","n":"นักเรียน","d":"นักศึกษาการบิน · ผู้เข้ารับการฝึก","en":"Students","den":"Student pilots · trainees"},{"k":"ins","n":"ครูการบิน / ครูภาคทฤษฎี","d":"FI · TKI · FIE","en":"Instructors","den":"FI · TKI · FIE"},{"k":"mnt","n":"ช่างอากาศยาน","d":"ฝ่ายซ่อมบำรุง (ME)","en":"Maintenance","den":"Maintenance (ME)"},{"k":"ops","n":"ฝ่ายปฏิบัติการ","d":"Operations · Dispatch · ธุรการเอกสาร","en":"Operations","den":"Operations · Dispatch · document control"},{"k":"mgt","n":"ฝ่ายบริหาร","d":"ACM · HT · CMM","en":"Management","den":"ACM · HT · CMM"},{"k":"sms","n":"นิรภัยการบิน (SMS)","d":"Safety Manager · SMS","en":"Safety (SMS)","den":"Safety Manager · SMS"}],"status":{"ok":{"n":"พร้อมใช้","lv":"ok","en":"Ready"},"linkwrong":{"n":"ลิงก์ใน LEF ผิดใบ","lv":"bad","en":"LEF links to the wrong form"},"nolink":{"n":"LEF ยังไม่ใส่ลิงก์","lv":"warn","en":"No link in LEF"},"noform":{"n":"ยังไม่มีฟอร์มออนไลน์","lv":"warn","en":"No online form yet"},"pdfonly":{"n":"เป็น PDF บน Drive","lv":"warn","en":"PDF on Drive"},"notinlef":{"n":"ยังไม่อยู่ใน LEF","lv":"warn","en":"Not in LEF yet"},"shadow":{"n":"ใช้บน Jotform · ไม่มีในคู่มือ","lv":"bad","en":"In use but not registered"},"dupsys":{"n":"มีสองฉบับ — ระบบภายนอกและ Jotform","lv":"bad","en":"Duplicate across systems"}},"lefcount":{"total":53}};
+const A = D0507;
+const ROLE_KEYS = ['stu','ins','mnt','ops','mgt','sms'];
+/* หน้าผู้ดูแลเขียนเป็นภาษาไทยทั้งหน้า (เหมือนหน้าทะเบียนและจัดการฟอร์ม)
+   ชื่อบทบาท/แผนก/ฟอร์ม จึงต้องดึงภาษาไทยด้วย ไม่งั้นพอสลับเป็น EN
+   จะได้หน้าที่หัวข้อเป็นไทยแต่ป้ายเป็นอังกฤษปนกันทั้งหน้า */
+const TH  = o => A.L(o, 'th');
+const RN  = k => TH(A.ROLE_N[k]) || k;
+const FN  = f => f.th || f.t || f.abbr;
+const DN  = k => TH(A.DEPT[k]) || k || '—';
+/* ตำแหน่งในองค์กรตาม OMA — คนหนึ่งมีได้หลายตำแหน่ง (HT ที่เป็น FI ด้วยเป็นเรื่องปกติ)
+   ต่างจาก 'บทบาท' ที่บอกว่าเห็นฟอร์มกลุ่มไหน */
+const POS_KEYS = ['ACM','HT','CMM','SM','CFI','CTKI','FI','TKI','ME','OPS','AD','FA'];
+const POS_N = {
+  ACM:'Accountable Manager', HT:'Head of Training', CMM:'Compliance Monitoring Manager',
+  SM:'Safety Manager', CFI:'Chief Flight Instructor', CTKI:'Chief Theoretical Knowledge Instructor',
+  FI:'Flight Instructor',
+  TKI:'Theoretical Knowledge Instructor', ME:'Maintenance Engineer',
+  OPS:'Operations / Dispatch', AD:'Administration', FA:'Finance & Accounting' };
+let ROLES = new Set(), POS = new Set(), NEWREG = null;
+let NROLES = new Set(), NPOS = new Set();
+
+A.reg = REG;
+A.initAuth({
+  apiKey: "AIzaSyCVR8EiBJDT4Qr3KZ2DRPhmFzUksHTwAjg",
+  authDomain: "d0507-forms.firebaseapp.com",
+  projectId: "d0507-forms",
+  storageBucket: "d0507-forms.firebasestorage.app",
+  messagingSenderId: "38336897307",
+  appId: "1:38336897307:web:0e423f959e635a07faf3be"
+}, boot);
+
+document.getElementById('nAdd').addEventListener('click', addStaff);
+/* เปิดกล่องเพิ่มผู้ใช้จากหัวรายชื่อ — สุ่มรหัสผ่านตั้งต้นให้เลย เหลือแค่ชื่อกับอีเมล */
+document.getElementById('uAdd').addEventListener('click', () => {
+  const f = document.getElementById('addFold');
+  f.open = true;
+  const pw = document.getElementById('nPass');
+  if (!pw.value) document.getElementById('nGen').click();
+  f.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  setTimeout(() => document.getElementById('nName').focus(), 250);
+});
+document.getElementById('uImp').addEventListener('click', () => {
+  const f = document.getElementById('impFold'); f.open = true;
+  f.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  setTimeout(() => document.getElementById('impText').focus(), 250);
+});
+document.getElementById('impPrev').addEventListener('click', impPreview);
+
+/* ── นำเข้าหลายคน ─────────────────────────────────────────
+   ตำแหน่งใน AeroFBO -> บทบาทในระบบนี้ (+ ตำแหน่งในองค์กรที่ตัดสินได้แน่)
+   ตำแหน่งอนุมัติอื่น (CFI · HT · ACM …) ไม่เดา — ตั้งทีหลังที่ปุ่ม "แก้ไข" ของแต่ละคน
+   เพราะเป็นตัวกำหนดว่าใครอนุมัติฟอร์มไหนได้ ผิดแล้วใบไปถึงคนผิด */
+const IMP_MAP = {
+  'administrator':            { roles: ['mgt'] },
+  'instructor':               { roles: ['ins'], pos: ['FI'] },
+  'ae instructor':            { roles: ['ins'] },
+  'qa manager instructor':    { roles: ['ins','mgt'] },
+  'general staff':            { roles: ['ops'] },
+  'fa':                       { roles: ['ops'] },
+  'maintenace manager':       { roles: ['mnt'] },
+  'maintenance manager':      { roles: ['mnt'] },
+  'mechanic':                 { roles: ['mnt'] },
+  'pilot':                    { roles: ['ins'] },
+  'student pilot':            { roles: ['stu'] },
+};
+/* รหัสผ่านตั้งต้นตามที่ผู้ดูแลกำหนด (14 OCT 2026):
+   อักษรแรกของชื่อตัวใหญ่ + อักษรแรกของนามสกุลตัวเล็ก + ปีเกิด ค.ศ.
+   ชื่อที่ไม่ใช่อักษรโรมันหรือไม่มีปีเกิด ทำตามสูตรไม่ได้ — ไม่เดาแทน ข้ามให้เห็น */
+function impPassword(name, year){
+  const parts = String(name || '').trim().split(/\s+/);
+  const a = (parts[0] || '')[0], b = (parts[parts.length - 1] || '')[0];
+  if (parts.length < 2 || !/^[A-Za-z]$/.test(a || '') || !/^[A-Za-z]$/.test(b || '')) return '';
+  if (!/^(19|20)\d{2}$/.test(String(year || ''))) return '';
+  return a.toUpperCase() + b.toLowerCase() + year;
+}
+let IMP = [];
+async function impPreview(){
+  if (!USERS.length) { try { await users(true); } catch (e) {} }
+  const lines = document.getElementById('impText').value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  IMP = lines.map(l => {
+    const c = l.split(l.indexOf('\t') >= 0 ? '\t' : ',').map(x => x.trim());
+    const [name, email0, year, role] = c;
+    const email = String(email0 || '').toLowerCase();
+    const map = IMP_MAP[String(role || '').toLowerCase()] || null;
+    const have = USERS.find(u => String(u.email || '').toLowerCase() === email);
+    const pwd = impPassword(name, year);
+    let st = 'new', why = '';
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { st = 'skip'; why = 'อีเมลไม่ถูกต้อง'; }
+    else if (have) { st = 'skip'; why = 'มีในระบบแล้ว — ไม่แตะบทบาทเดิม'; }
+    else if (!pwd) { st = 'skip'; why = year ? 'ชื่อทำรหัสตามสูตรไม่ได้' : 'ไม่มีปีเกิด — ทำรหัสตามสูตรไม่ได้'; }
+    else if (!map) { st = 'skip'; why = 'ไม่รู้จักตำแหน่ง "' + (role || '') + '"'; }
+    return { name, email, year, role, map, pwd, st, why, on: st === 'new', res: '' };
+  });
+  impPaint();
+}
+function impPaint(){
+  const esc = A.esc, n = IMP.filter(x => x.on).length;
+  document.getElementById('impOut').innerHTML = !IMP.length ? '<p class="hint">ยังไม่มีรายชื่อ</p>' : `
+    <div class="twrap"><table class="reg"><thead><tr><th></th><th>ชื่อ</th><th>อีเมล</th>
+      <th>ตำแหน่งใน AeroFBO → บทบาท</th><th>รหัสตั้งต้น</th><th>สถานะ</th></tr></thead><tbody>${
+      IMP.map((x, i) => `<tr${x.st === 'skip' ? ' style="opacity:.55"' : ''}>
+        <td><input type="checkbox" data-imp="${i}" ${x.on ? 'checked' : ''} ${x.st === 'skip' || x.res ? 'disabled' : ''}></td>
+        <td class="nm">${esc(x.name)}</td><td>${esc(x.email)}</td>
+        <td>${esc(x.role || '—')}${x.map ? ' → ' + esc(x.map.roles.map(RN).join(', ')) + (x.map.pos ? ' · ' + esc(x.map.pos.join(', ')) : '') : ''}</td>
+        <td class="c" style="font-family:var(--font-mono)">${esc(x.pwd || '—')}</td>
+        <td>${esc(x.res || (x.st === 'skip' ? x.why : 'จะสร้างใหม่'))}</td></tr>`).join('')}
+    </tbody></table></div>
+    <div style="display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap">
+      <button class="obtn" id="impGo" type="button" ${n ? '' : 'disabled'}>สร้างบัญชี ${n} คน</button>
+      <span class="msg" id="impMsg"></span></div>`;
+  document.querySelectorAll('[data-imp]').forEach(b => b.addEventListener('change', () => {
+    IMP[+b.dataset.imp].on = b.checked; impPaint(); }));
+  const go = document.getElementById('impGo'); if (go) go.addEventListener('click', impRun);
+}
+async function impRun(){
+  const todo = IMP.filter(x => x.on && !x.res);
+  if (!todo.length) return;
+  if (!confirm('สร้างบัญชี ' + todo.length + ' คน ตามรายชื่อที่ติ๊กไว้?')) return;
+  const go = document.getElementById('impGo'); go.disabled = true;
+  let ok = 0, bad = 0;
+  for (const x of todo) {
+    document.getElementById('impMsg').textContent = 'กำลังสร้าง ' + (ok + bad + 1) + ' / ' + todo.length + ' · ' + x.name;
+    const r = await createAccount(x.email, x.pwd);
+    if (r.error) { x.res = '✗ ' + r.error; bad++; x.on = false; impPaint(); continue; }
+    try {
+      await saveProfile(r.uid, x.email, x.name, x.role || '', x.map.roles, x.map.pos || []);
+      await adminLog('create', { uid: r.uid, name: x.name, email: x.email }, 'นำเข้าหลายคน · บทบาท ' + x.map.roles.join(',') + ((x.map.pos || []).length ? ' · ตำแหน่ง ' + x.map.pos.join(',') : ''));
+      x.res = r.created ? '✓ สร้างแล้ว' : '✓ ตั้งบทบาทให้บัญชีเดิม'; ok++;
+    } catch (e) { x.res = '✗ บันทึกโปรไฟล์ไม่สำเร็จ: ' + (e.code || e.message); bad++; }
+    x.on = false; impPaint();
+    await new Promise(r => setTimeout(r, 400));   // ไม่ยิงถี่จนระบบยืนยันตัวตนบล็อก
+  }
+  log('นำเข้าผู้ใช้ — สร้าง ' + ok + ' คน' + (bad ? ' · ไม่สำเร็จ ' + bad : ''), bad ? 'amber-600' : 'green-600');
+  document.getElementById('impMsg').textContent = 'เสร็จ — สำเร็จ ' + ok + ' คน' + (bad ? ' · ไม่สำเร็จ ' + bad + ' คน' : '');
+  await users(true);
+}
+
+document.getElementById('nCancel').addEventListener('click', () => {
+  document.getElementById('addFold').open = false;
+});
+
+/* สุ่มรหัสตั้งต้น 6 ตัว — ตัดตัวที่อ่านสับสนออก (0/O · 1/l/I)
+   รหัสนี้ถูกบอกกันด้วยปากหรือเขียนใส่กระดาษ ตัวที่อ่านผิดได้จะกลายเป็น
+   "เข้าไม่ได้" แล้วต้องตั้งใหม่ทั้งรอบ */
+document.getElementById('nGen').addEventListener('click', () => {
+  const AB = 'ABCDEFGHJKMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
+  const r = crypto.getRandomValues(new Uint32Array(6));
+  document.getElementById('nPass').value =
+    [...r].map(x => AB[x % AB.length]).join('');
+});
+
+/* ── แท็บ ─────────────────────────────────────────────────
+   หน้านี้มีเจ็ดส่วนเรียงลงมายาว ๆ ผู้ดูแลที่เข้ามาทำเรื่องเดียว
+   ต้องเลื่อนผ่านอีกหกส่วนที่ไม่เกี่ยว */
+function tab(name){
+  StagingSetup.show(name,editUser);
+  if(name==='me'){location.href='../../account/';return;}
+  document.querySelectorAll('.stabs button').forEach(b =>
+    b.setAttribute('aria-selected', b.dataset.tab === name));
+  document.querySelectorAll('section[data-pane]').forEach(el =>
+    el.classList.toggle('off', el.dataset.pane !== name));
+  try { history.replaceState(null, '', '#' + name); } catch(e){}
+  if (name === 'users') users();
+  if (name === 'roles') roleForms();
+  if (name === 'pending') pending();
+  if (name === 'notification') line();
+  if (name === 'pay') pay();
+  A.workspace.renderMenus();
+}
+D0507WorkspaceModel.bindSetupNavigation(window,name=>{if(A.isAdmin())tab(name);});
+document.querySelectorAll('.stabs button').forEach(b =>
+  b.addEventListener('click', () => tab(b.dataset.tab)));
+
+/* ── แจ้งเตือน LINE ────────────────────────────────────────
+   ค่าตั้งและ LINE user ID อยู่ที่ lineConfig/settings (ผู้ดูแลเท่านั้น) ตัวส่งออกอ่านจากที่เดียวกัน
+   token อยู่ที่ตัวส่งออก หน้านี้ส่งไปได้แต่อ่านกลับไม่ได้ · ดู gas/Line.gs */
+/* [key, ชื่อ, ส่งถึงใคร, กลุ่ม, ตัวอย่างค่าแทนที่] — ข้อความตั้งต้นต้องตรงกับ LINE_DEFAULTS ใน gas/Line.gs */
+const LN_U = new URL(window.BASE,location.href).href;
+const LN_EV = [
+  ['task',    'งานใหม่ส่งถึงฉัน', 'ผู้รับที่ระบุตัว — ใบรออนุมัติ · บันทึกข้อความรอลงนาม · กรรมการ · ACM รับทราบ', 'ทันที',
+    { '[เรื่อง]':'FRAE — Flight Risk Assessment', '[ฟอร์ม]':'FRAE', '[เลขที่]':'FRAE-20261111-0001', '[จาก]':'Atcha C.', '[หมายเหตุ]':'', '[ลิงก์]':LN_U+'approve/?t=…' }],
+  ['pool',    'งานใหม่ในกองรอ', 'ทุกคนที่ถือตำแหน่งนั้น', 'ทันที',
+    { '[เรื่อง]':'ASF — Authorisation for Solo Flight', '[ฟอร์ม]':'ASF', '[เลขที่]':'ASF-20261111-0002', '[จาก]':'Student A', '[กองรอ]':'FI', '[ลิงก์]':LN_U+'queue/' }],
+  ['ack',     'หนังสือเวียนรอรับทราบ', 'ผู้ที่อยู่ในรายชื่อต้องรับทราบ', 'ทันที',
+    { '[เรื่อง]':'Safety Notice — Bird activity', '[เลขที่]':'D0507-MEMO-2569/0021 (SAF)', '[จาก]':'Karin D.', '[ลิงก์]':LN_U+'memo/?id=…' }],
+  ['result',  'ผลของใบที่ฉันส่ง', 'ผู้ส่ง — อนุมัติ · ไม่อนุมัติ · ปิดโดยผู้ดูแล (ใบที่ผู้ส่งปิดเองตอนส่งไม่ต้องบอก)', 'ทันที',
+    { '[ผล]':'อนุมัติแล้ว', '[เรื่อง]':'ASF — Authorisation for Solo Flight', '[ฟอร์ม]':'ASF', '[เลขที่]':'ASF-20261111-0002', '[โดย]':'Jirawat K.', '[หมายเหตุ]':'', '[ลิงก์]':LN_U+'view/?id=…' }],
+  ['frae',    'FRAE ความเสี่ยงสูง', 'CFI และผู้ดูแล — เมื่อ NO-GO หรือคะแนนถึงเกณฑ์', 'ทันที',
+    { '[ตัดสินใจ]':'GO', '[คะแนน]':'14', '[นักบิน]':'Thapphawut W.', '[ทะเบียน]':'HS-VVD', '[วันที่]':'11 NOV 2026', '[เลขที่]':'FRAE-20261111-0003', '[ลิงก์]':LN_U+'view/?id=…' }],
+  ['safety',  'รายงานนิรภัยเข้ามา (VSR · HIF)', 'SM และผู้ดูแล — ไม่มีชื่อผู้รายงานในข้อความ', 'ทันที',
+    { '[ฟอร์ม]':'VSR รายงานนิรภัยโดยสมัครใจ', '[เลขที่]':'VSR-20261111-0001', '[ลิงก์]':LN_U+'view/?id=…' }],
+  ['nobody',  'งานเข้ากองรอที่ไม่มีใครรับได้', 'ผู้ดูแล', 'ทันที',
+    { '[เรื่อง]':'HIF — Hazard Identification', '[เลขที่]':'HIF-20261111-0001', '[จาก]':'Student A', '[กองรอ]':'SM', '[ลิงก์]':LN_U+'admin/subs/' }],
+  ['signup',  'ผู้ใช้ใหม่สมัครเข้ามา', 'ผู้ดูแล — บัญชีที่สมัครเองและยังเป็นบทบาทนักเรียน', 'ทันที',
+    { '[ชื่อ]':'Somchai P.', '[อีเมล]':'somchai@example.com', '[ลิงก์]':LN_U+'admin/setup/#users' }],
+  ['memoNo',  'บันทึกข้อความไม่อนุมัติ', 'ผู้จัดทำและผู้เสนอ', 'ทันที',
+    { '[เรื่อง]':'Request for approval — passenger flight', '[เลขที่]':'D0507-MEMO-2569/0030 (APR)', '[โดย]':'Akom C.', '[หมายเหตุ]':'สั่งการ: เลื่อนไปเดือนหน้า', '[ลิงก์]':LN_U+'memo/?id=…' }],
+  ['overdue', 'งานค้างเกินกำหนด', 'คนที่งานค้างอยู่ — รวมเป็นข้อความเดียวต่อคน', 'ทุกเช้า 08:00',
+    { '[จำนวน]':'2', '[รายการ]':'• FRAE (FRAE-20261105-0001) — 6 วัน\n• APR: ขออนุมัติผู้โดยสาร (D0507-MEMO-2569/0028) — 4 วัน', '[ลิงก์]':LN_U+'queue/' }],
+  ['weekly',  'สรุปงานค้างประจำสัปดาห์', 'ผู้ดูแลและ CMM', 'วันจันทร์ 08:00',
+    { '[รายการ]':'งานเปิดอยู่ 9 · ในกองรอ 3 · ไม่มีผู้รับ 1 · ค้างเกิน 7 วัน 2\nค้างนานสุด:\n• HIF — กองรอ SM · 12 วัน', '[ลิงก์]':LN_U+'admin/setup/#pending' }],
+  ['expiry',  'หนังสือแต่งตั้งใกล้หมดอายุ', 'ผู้ได้รับแต่งตั้งและ HT — 30 และ 7 วันก่อนหมด', 'ทุกเช้า 08:00',
+    { '[เลขที่]':'D0507-MEMO-2569/0003 (AUTH)', '[เหลือ]':'30', '[วันหมดอายุ]':'10 DEC 2026', '[ชื่อ]':'Jirawat Kaewbua', '[เรื่อง]':'Authorisation to act as Flight Instructor', '[ลิงก์]':LN_U+'memo/?id=…' }],
+  ['ackDue',  'หนังสือเวียนยังไม่รับทราบเมื่อครบกำหนด', 'คนที่ยังไม่รับทราบ — วันครบกำหนดและอีก 3 วัน (เฉพาะที่ให้รับทราบในระบบฟอร์ม)', 'ทุกเช้า 08:00',
+    { '[เรื่อง]':'Safety Notice — Bird activity', '[เลขที่]':'D0507-MEMO-2569/0021 (SAF)', '[วันที่]':'18 NOV 2026', '[ลิงก์]':LN_U+'queue/' }],
+];
+const LN_DEF = {
+  task:    'D-0507 · งานใหม่รอคุณ\n[เรื่อง]\nเลขที่ [เลขที่] · จาก [จาก]\n[ลิงก์]',
+  pool:    'D-0507 · งานใหม่ในกองรอ [กองรอ]\n[เรื่อง]\nเลขที่ [เลขที่] · จาก [จาก]\nกดรับงาน: [ลิงก์]',
+  ack:     'D-0507 · หนังสือเวียนรอรับทราบ\n[เรื่อง]\nเลขที่ [เลขที่]\n[ลิงก์]',
+  nobody:  'D-0507 · ⚠ งานเข้ากองรอ [กองรอ] แต่ไม่มีใครถือตำแหน่งนี้\n[เรื่อง]\nเลขที่ [เลขที่] · จาก [จาก]\nโยกงานได้ที่: [ลิงก์]',
+  result:  'D-0507 · ใบของคุณ[ผล]\n[เรื่อง]\nเลขที่ [เลขที่] · โดย [โดย]\n[หมายเหตุ]\n[ลิงก์]',
+  frae:    'D-0507 · ⚠ FRAE [ตัดสินใจ] · คะแนนความเสี่ยง [คะแนน]\n[นักบิน] · [ทะเบียน] · [วันที่]\nเลขที่ [เลขที่]\n[ลิงก์]',
+  safety:  'D-0507 · รายงานนิรภัยใหม่ — [ฟอร์ม]\nเลขที่ [เลขที่]\n[ลิงก์]',
+  signup:  'D-0507 · ผู้ใช้ใหม่สมัครเข้ามา ยังเป็นบทบาทนักเรียน\n[ชื่อ] · [อีเมล]\nกำหนดบทบาทได้ที่: [ลิงก์]',
+  memoNo:  'D-0507 · บันทึกข้อความไม่อนุมัติ\n[เรื่อง]\nเลขที่ [เลขที่] · โดย [โดย]\n[หมายเหตุ]\n[ลิงก์]',
+  overdue: 'D-0507 · งานค้างของคุณ [จำนวน] รายการ\n[รายการ]\n[ลิงก์]',
+  weekly:  'D-0507 · สรุปงานค้างประจำสัปดาห์\n[รายการ]\n[ลิงก์]',
+  expiry:  'D-0507 · หนังสือ [เลขที่] จะหมดอายุใน [เหลือ] วัน ([วันหมดอายุ])\n[ชื่อ] — [เรื่อง]\n[ลิงก์]',
+  ackDue:  'D-0507 · หนังสือเวียนยังไม่ได้รับทราบ (ครบกำหนด [วันที่])\n[เรื่อง]\nเลขที่ [เลขที่]\n[ลิงก์]',
+};
+const LN_SAMPLE = Object.fromEntries(LN_EV.map(e => [e[0], e[4]]));
+const LN_ID = /^U[0-9a-f]{32}$/;
+let LN = null, LNDIRTY = 0, LNIMP = {}, LNPROF = {};
+const lnRender = (t, ev) => { const f = LN_SAMPLE[ev] || {};
+  return String(t || '').split('\n').map(l => { const had = Object.keys(f).some(k => l.includes(k));
+    const o = Object.keys(f).reduce((x, k) => x.split(k).join(f[k]), l); return had && !o.trim() ? null : o; })
+    .filter(l => l !== null).join('\n').replace(/\n{3,}/g, '\n\n').trim(); };
+const lnDirty = () => { LNDIRTY++; document.getElementById('lnDirty').textContent = 'ยังไม่ได้บันทึก'; };
+
+/* ชื่อเดียวกันไหม — ตัดวงเล็บ ตัวพิมพ์ เครื่องหมาย แล้วเทียบเป็นคำ · ตัวย่อได้เฉพาะ 1–2 ตัวอักษร (แบบ Dispatch) */
+const lnTok = v => String(v || '').replace(/\([^)]*\)/g, ' ').toLowerCase().replace(/[^a-z฀-๿0-9\s]/g, ' ').split(/\s+/).filter(Boolean);
+function lnSame(a, b){
+  const L = lnTok(a), R = lnTok(b); if (!L.length || !R.length) return false;
+  if (L.join(' ') === R.join(' ')) return true;
+  const pr = (x, y) => x === y || (x.length <= 2 && y.startsWith(x)) || (y.length <= 2 && x.startsWith(y));
+  const fit = (f, t) => f.every(x => t.some(y => pr(x, y)));
+  return fit(L, R) && fit(R, L) && L.some(x => R.includes(x));
+}
+
+async function line(){
+  const rel = document.getElementById('lnRel');
+  if (!rel.dataset.wired){
+    rel.dataset.wired = '1';
+    rel.addEventListener('click', () => { LN = null; line(); });
+    document.getElementById('lnQ').addEventListener('input', lnPaintPeople);
+    document.getElementById('lnStu').addEventListener('change', lnPaintPeople);
+    document.getElementById('lnOn').addEventListener('change', e => { LN.enabled = e.target.checked; lnDirty(); });
+    document.getElementById('lnSave').addEventListener('click', lnSave);
+    document.getElementById('lnRun').addEventListener('click', lnRun);
+    document.getElementById('lnDay').addEventListener('click', lnDay);
+    document.getElementById('lnImp').addEventListener('click', lnImport);
+    document.getElementById('lnTokSave').addEventListener('click', () => lnToken(false));
+    document.getElementById('lnTokClr').addEventListener('click', () => lnToken(true));
+  }
+  if (!A.isAdmin()) { document.getElementById('lnPeople').innerHTML = '<p class="hint">เฉพาะผู้ดูแลระบบ</p>'; return; }
+  lnStatus();
+  if (!USERS.length) { try { const s = await A.db.collection('users').get(); USERS = s.docs.map(d => Object.assign({ uid: d.id }, d.data())); } catch(e){} }
+  if (!LN){
+    try {
+      const d = await A.db.collection('lineConfig').doc('settings').get();
+      const v = d.exists ? d.data() : {};
+      LN = { enabled: v.enabled === true, overdueDays: Number(v.overdueDays) || 3, fraeScore: Number(v.fraeScore) || 10,
+             events: Object.assign(Object.fromEntries(LN_EV.map(e => [e[0], true])), v.events || {}),
+             templates: Object.assign({}, LN_DEF, v.templates || {}), people: v.people || {} };
+    } catch(e){ document.getElementById('lnPeople').innerHTML = `<p class="hint">อ่านค่าตั้งไม่ได้: ${A.esc(e.code || e.message)}</p>`; return; }
+    LNDIRTY = 0; LNIMP = {}; document.getElementById('lnDirty').textContent = '';
+    try { const d = await A.db.collection('staffDirectory').doc('current').get();
+          LNPROF = {}; ((d.exists && d.data().list) || []).forEach(x => { if (LN_ID.test(x.lineUserId || '')) LNPROF[x.id] = x.lineUserId; }); } catch(e){}
+  }
+  document.getElementById('lnOn').checked = LN.enabled;
+  lnPaintPeople(); lnPaintTpl(); lnLog();
+}
+
+async function lnStatus(){
+  const box = document.getElementById('lnSt');
+  try {
+    const r = await A.gas('line', { op: 'status' }, { timeout: 60000 });
+    const last = r.last || {};
+    const at = last.at ? new Date(last.at).toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' }) : '';
+    box.innerHTML =
+      `<div class="${r.tokenSet && !(r.bot && r.bot.error) ? 'ok' : 'no'}"><b>${r.tokenSet ? (r.bot && r.bot.error ? 'token ใช้ไม่ได้' : 'ตั้ง token แล้ว') : 'ยังไม่มี token'}</b>
+         <span>${r.tokenSet ? A.esc(r.bot && (r.bot.error || (r.bot.name + ' ' + r.bot.id)) || '') : 'ไม่มีข้อความออกจากระบบจนกว่าจะตั้ง'}</span></div>
+       <div class="${r.trigger ? 'ok' : 'no'}"><b>${r.trigger ? 'ตัวตั้งเวลาทำงานอยู่' : 'ตัวตั้งเวลาปิดอยู่'}</b>
+         <span>${r.trigger ? 'ตรวจทุก 1 นาที · รอบเช้า 08:00' : (r.tick ? 'ยังไม่มีรอบเช้า — กดปิดแล้วเปิดใหม่' : 'ยังไม่ตรวจเรื่องใหม่')} · <a href="#" id="lnTrg">${r.tick ? 'ปิด' : 'เปิด'}</a></span></div>
+       <div><b>${at || '—'}</b><span>ตรวจล่าสุด${last.error ? ' · ผิดพลาด: ' + A.esc(last.error) : last.at ? ` · เรื่อง ${last.events ?? last.tasks ?? 0} · ส่ง ${last.sent || 0} · ไม่ได้ส่ง ${last.dry || 0}` : ''}</span></div>
+       <div><b>${r.lastDaily && r.lastDaily.at ? new Date(r.lastDaily.at).toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' }) : '—'}</b><span>รอบเช้าล่าสุด${r.lastDaily && r.lastDaily.error ? ' · ผิดพลาด: ' + A.esc(r.lastDaily.error) : r.lastDaily ? ` · ส่ง ${r.lastDaily.sent || 0} · ไม่ได้ส่ง ${r.lastDaily.dry || 0}` : ''}</span></div>`;
+    document.getElementById('lnTrg').onclick = async ev => {
+      ev.preventDefault();
+      try { await A.gas('line', { op: 'trigger', on: !r.tick }, { timeout: 60000 }); } catch(e){ alert(e.message); }
+      lnStatus();
+    };
+    document.getElementById('lnTokBox').open = !r.tokenSet;
+    document.getElementById('lnImp').disabled = !r.importable;
+  } catch(e){ box.innerHTML = `<div class="no"><b>ตรวจสถานะไม่ได้</b><span>${A.esc(e.message)}</span></div>`; }
+}
+
+function lnPaintPeople(){
+  const host = document.getElementById('lnPeople'); if (!LN) return;
+  const q = document.getElementById('lnQ').value.trim().toLowerCase();
+  const stu = document.getElementById('lnStu').checked;
+  const staff = u => (u.roles || []).some(r => r !== 'stu');
+  let L = USERS.filter(u => !u.disabled && u.active!==false && (stu || staff(u) || (LN.people[u.uid] || {}).line));
+  if (q) L = L.filter(u => [u.name, u.email].join(' ').toLowerCase().includes(q));
+  L.sort((a, b) => (a.name || '').localeCompare(b.name || '', 'th'));
+  const eff = uid => (LN.people[uid] || {}).line || LNPROF[uid] || '';
+  const has = USERS.filter(u => LN_ID.test(eff(u.uid)) && (LN.people[u.uid] || {}).on !== false).length;
+  document.getElementById('lnPN').textContent = `ส่งถึงได้ ${has} คน`;
+  host.innerHTML = L.map(u => {
+    const p = LN.people[u.uid] || {}, v = p.line || '';
+    const roles = (u.roles || []).map(r => A.L(A.ROLE_N[r]) || r).join(' · ');
+    return `<div class="lnrow" data-u="${A.esc(u.uid)}">
+      <input type="checkbox" data-on ${p.on === false ? '' : 'checked'} title="ส่งถึงคนนี้">
+      <div><div class="nm">${A.esc(u.name || u.email || u.uid)}</div><div class="sub2">${A.esc(roles || '—')}${(u.positions || []).length ? ' · ' + A.esc(u.positions.join(' · ')) : ''}</div></div>
+      <div><input type="text" data-line value="${A.esc(v)}" placeholder="${LNPROF[u.uid] ? A.esc(LNPROF[u.uid]) : 'Uxxxxxxxx… — LINE user ID'}" class="${v && !LN_ID.test(v) ? 'bad' : ''} ${LNIMP[u.uid] ? 'imp' : ''}" spellcheck="false">
+        ${LNPROF[u.uid] && !v ? '<div class="sub2">ใช้ ID ที่เจ้าตัวกรอกในโปรไฟล์ — ใส่ช่องนี้เพื่อใช้ค่าอื่นแทน</div>' : ''}</div>
+      <button type="button" class="fb" data-test ${LN_ID.test(eff(u.uid)) ? '' : 'disabled'}>ทดสอบ</button></div>`;
+  }).join('') || '<p class="hint">ไม่พบผู้ใช้</p>';
+  stagePages('lnPeople','.lnrow',{filter:q+stu});
+  host.querySelectorAll('.lnrow').forEach(row => {
+    const uid = row.dataset.u, u = USERS.find(x => x.uid === uid) || {};
+    const put = () => { const p = LN.people[uid] || (LN.people[uid] = {}); p.name = u.name || ''; return p; };
+    row.querySelector('[data-on]').addEventListener('change', e => { put().on = e.target.checked; lnDirty(); });
+    const inp = row.querySelector('[data-line]');
+    inp.addEventListener('input', () => {
+      const v = inp.value.trim(); put().line = v; delete LNIMP[uid];
+      inp.classList.toggle('bad', !!v && !LN_ID.test(v)); inp.classList.remove('imp');
+      row.querySelector('[data-test]').disabled = !LN_ID.test(v || LNPROF[uid] || ''); lnDirty();
+    });
+    row.querySelector('[data-test]').addEventListener('click', async e => {
+      const b = e.target, v = inp.value.trim() || LNPROF[uid] || '';
+      if (!confirm(`ส่งข้อความทดสอบถึง ${u.name || uid} ทาง LINE ตอนนี้?`)) return;
+      b.disabled = true; b.textContent = 'กำลังส่ง…';
+      try {
+        const r = await A.gas('line', { op: 'test', line: v, uid, name: u.name || '',
+          text: 'ทดสอบการแจ้งเตือนจาก D-0507 Forms\nถึง ' + (u.name || '') + ' — ถ้าได้รับข้อความนี้ แปลว่า LINE ID ถูกต้อง' }, { timeout: 60000 });
+        b.textContent = r.ok ? 'ส่งแล้ว ✓' : 'ไม่ได้ส่ง'; if (!r.ok) alert(r.reason);
+      } catch(err){ b.textContent = 'ไม่ได้ส่ง'; alert(err.message); }
+      setTimeout(() => { b.textContent = 'ทดสอบ'; b.disabled = false; }, 4000); lnLog();
+    });
+  });
+}
+
+function lnPaintTpl(){
+  document.getElementById('lnChips').innerHTML = '';
+  const host = document.getElementById('lnTpl');
+  const extra = k => k === 'overdue' ? `<label class="hint" style="font-weight:400">ค้างตั้งแต่ <input type="number" min="1" max="60" data-num="overdueDays" value="${LN.overdueDays}" style="width:56px"> วัน</label>`
+    : k === 'frae' ? `<label class="hint" style="font-weight:400">คะแนนตั้งแต่ <input type="number" min="1" max="200" data-num="fraeScore" value="${LN.fraeScore}" style="width:56px"> (HIGH RISK = 10 · EXTREME = 30) หรือ NO-GO</label>` : '';
+  let grp = '';
+  host.innerHTML = LN_EV.map(([k, t, d, g, f]) => {
+    const head = g !== grp ? `<div class="sh" style="margin:16px 0 2px"><h4 style="margin:0">${A.esc(g)}</h4></div>` : ''; grp = g;
+    return head + `
+    <details class="fold" style="margin-bottom:8px" data-k="${k}"><summary>
+      <input type="checkbox" data-ev="${k}" ${LN.events[k] ? 'checked' : ''} onclick="event.stopPropagation()"> ${A.esc(t)} <em>${A.esc(d)}</em></summary>
+      <div class="in">${extra(k)}
+        <div class="lnchips">${Object.keys(f).map(x => `<code title="คลิกเพื่อแทรก" data-ins="${k}">${A.esc(x)}</code>`).join('')}</div>
+        <div class="lntpl"><textarea data-tpl="${k}">${A.esc(LN.templates[k] || '')}</textarea><pre data-pv="${k}">${A.esc(lnRender(LN.templates[k], k))}</pre></div>
+        <button type="button" class="fb" data-reset="${k}">ใช้ข้อความตั้งต้น</button></div></details>`;
+  }).join('');
+  stagePages('lnTpl','details[data-k]',{search:'ค้นหาเหตุการณ์ เช่น นัดหมาย',text:'summary'});
+  host.querySelectorAll('[data-ev]').forEach(c => c.addEventListener('change', () => { LN.events[c.dataset.ev] = c.checked; lnDirty(); }));
+  host.querySelectorAll('[data-num]').forEach(n => n.addEventListener('input', () => { LN[n.dataset.num] = Math.max(1, Number(n.value) || 1); lnDirty(); }));
+  host.querySelectorAll('[data-tpl]').forEach(ta => ta.addEventListener('input', () => { LN.templates[ta.dataset.tpl] = ta.value;
+    host.querySelector(`[data-pv="${ta.dataset.tpl}"]`).textContent = lnRender(ta.value, ta.dataset.tpl); lnDirty(); }));
+  host.querySelectorAll('[data-reset]').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.reset, ta = host.querySelector(`[data-tpl="${k}"]`);
+    ta.value = LN_DEF[k]; ta.dispatchEvent(new Event('input')); }));
+  host.querySelectorAll('[data-ins]').forEach(c => c.addEventListener('mousedown', e => {
+    e.preventDefault(); const ta = host.querySelector(`[data-tpl="${c.dataset.ins}"]`);
+    const a = ta.selectionStart, z = ta.selectionEnd;
+    ta.value = ta.value.slice(0, a) + c.textContent + ta.value.slice(z);
+    ta.selectionStart = ta.selectionEnd = a + c.textContent.length; ta.focus(); ta.dispatchEvent(new Event('input'));
+  }));
+}
+
+async function lnSave(){
+  const bad = Object.entries(LN.people).filter(([, p]) => p.line && !LN_ID.test(p.line));
+  if (bad.length) { alert('LINE user ID ไม่ถูกรูปแบบ ' + bad.length + ' แถว (กรอบแดง) — แก้หรือลบก่อนบันทึก'); return; }
+  const people = {};
+  Object.entries(LN.people).forEach(([uid, p]) => { if (p.line || p.on === false) people[uid] = { line: p.line || '', on: p.on !== false, name: p.name || '' }; });
+  const b = document.getElementById('lnSave'); b.disabled = true;
+  try {
+    await A.db.collection('lineConfig').doc('settings').set({ enabled: !!LN.enabled, events: LN.events, templates: LN.templates,
+      overdueDays: LN.overdueDays, fraeScore: LN.fraeScore,
+      people, updatedAt: firebase.firestore.FieldValue.serverTimestamp(), updatedBy: A.user.uid });
+    adminLog('line', null, `ส่งจริง ${LN.enabled ? 'เปิด' : 'ปิด'} · มี LINE ID ${Object.values(people).filter(p => p.line).length} คน`);
+    LNDIRTY = 0; LNIMP = {}; document.getElementById('lnDirty').textContent = 'บันทึกแล้ว';
+    lnPaintPeople();
+  } catch(e){ alert('บันทึกไม่สำเร็จ: ' + (e.code || e.message)); }
+  b.disabled = false;
+}
+
+async function lnRun(){
+  const b = document.getElementById('lnRun'); b.disabled = true; b.textContent = 'กำลังตรวจ…';
+  try { const r = await A.gas('line', { op: 'run' }, { timeout: 120000 });
+        b.textContent = r.skipped ? r.skipped : r.error ? 'ผิดพลาด' : `เรื่อง ${r.events || 0} · ส่ง ${r.sent || 0} · ไม่ได้ส่ง ${r.dry || 0}`; if (r.error) alert(r.error); }
+  catch(e){ b.textContent = 'ตรวจไม่สำเร็จ'; alert(e.message); }
+  setTimeout(() => { b.textContent = 'ตรวจเรื่องใหม่ตอนนี้'; b.disabled = false; }, 5000);
+  lnStatus(); lnLog();
+}
+/* รอบเช้า — งานค้าง · สรุปรายสัปดาห์ (สั่งจากปุ่มส่งด้วยแม้ไม่ใช่วันจันทร์) · หนังสือใกล้หมดอายุ · หนังสือเวียนครบกำหนด */
+async function lnDay(){
+  if (!confirm('ส่งรอบเช้าตอนนี้? รวมสรุปรายสัปดาห์ด้วย — ถ้าเปิดส่งจริงอยู่ ทุกคนที่มีงานค้างจะได้ข้อความ')) return;
+  const b = document.getElementById('lnDay'); b.disabled = true; b.textContent = 'กำลังส่ง…';
+  try { const r = await A.gas('line', { op: 'daily' }, { timeout: 300000 });
+        b.textContent = r.skipped ? r.skipped : r.error ? 'ผิดพลาด' : `เรื่อง ${r.events || 0} · ส่ง ${r.sent || 0} · ไม่ได้ส่ง ${r.dry || 0}`; if (r.error) alert(r.error); }
+  catch(e){ b.textContent = 'ไม่สำเร็จ'; alert(e.message); }
+  setTimeout(() => { b.textContent = 'ส่งรอบเช้าตอนนี้'; b.disabled = false; }, 6000);
+  lnStatus(); lnLog();
+}
+
+/* นำ LINE ID จาก Dispatch — จับคู่ตามชื่อ เติมเฉพาะช่องที่ยังว่าง ไม่บันทึกจนกว่าผู้ดูแลกดบันทึก */
+async function lnImport(){
+  const msg = document.getElementById('lnImpMsg'); msg.textContent = 'กำลังอ่านรายชื่อจาก Dispatch…';
+  try {
+    const r = await A.gas('line', { op: 'import' }, { timeout: 60000 });
+    let filled = 0, same = 0; const miss = [], clash = [];
+    const byName = {};
+    r.people.forEach(p => { (byName[p.line] = byName[p.line] || []).push(p.name); });
+    Object.keys(byName).forEach(id => {
+      const names = byName[id];
+      const hit = USERS.filter(u => !u.test && names.some(n => lnSame(u.name || '', n)));
+      if (hit.length !== 1) { (hit.length ? clash : miss).push(names[0]); return; }
+      const u = hit[0], p = LN.people[u.uid] || (LN.people[u.uid] = {});
+      if (p.line === id) { same++; return; }
+      if (p.line) { clash.push(names[0] + ' (มี ID อื่นอยู่แล้ว)'); return; }
+      p.line = id; p.name = u.name || ''; LNIMP[u.uid] = 1; filled++;
+    });
+    msg.innerHTML = `Dispatch มี ${Object.keys(byName).length} คน · เติมให้ ${filled} คน (พื้นเหลือง) · ตรงกันอยู่แล้ว ${same}` +
+      (miss.length ? ` · ไม่พบชื่อในระบบนี้: ${A.esc(miss.join(', '))}` : '') +
+      (clash.length ? ` · ต้องดูเอง: ${A.esc(clash.join(', '))}` : '') + (filled ? ' — ตรวจแล้วกดบันทึก' : '');
+    if (filled) lnDirty();
+    lnPaintPeople();
+  } catch(e){ msg.textContent = 'นำเข้าไม่สำเร็จ: ' + e.message; }
+}
+
+async function lnToken(clear){
+  const inp = document.getElementById('lnTok'), m = document.getElementById('lnTokMsg');
+  if (clear && !confirm('ลบ token ออกจากตัวส่งออก? หลังลบจะไม่มีข้อความออกจากระบบ')) return;
+  if (!clear && !inp.value.trim()) { m.textContent = 'ยังไม่ได้วาง token'; return; }
+  m.textContent = clear ? 'กำลังลบ…' : 'กำลังตรวจกับ LINE…';
+  try {
+    const r = await A.gas('line', clear ? { op: 'token', clear: true } : { op: 'token', token: inp.value.trim() }, { timeout: 60000 });
+    inp.value = '';
+    m.textContent = r.tokenSet ? `บันทึกแล้ว — บัญชี ${r.bot.name} ${r.bot.id}` : 'ลบแล้ว';
+    adminLog('lineToken', null, r.tokenSet ? 'ตั้ง token (' + r.bot.name + ')' : 'ลบ token');
+  } catch(e){ m.textContent = e.message; }
+  lnStatus();
+}
+
+async function lnLog(){
+  const host = document.getElementById('lnLog');
+  try {
+    const s = await A.db.collection('lineLog').orderBy('at', 'desc').limit(100).get();
+    const EV = Object.assign(Object.fromEntries(LN_EV.map(e => [e[0], e[1]])), { test: 'ทดสอบ' });
+    host.innerHTML = s.empty ? '<p class="hint">ยังไม่มีบันทึก</p>' : `<table class="lnlog">` + s.docs.map(d => {
+      const v = d.data(), at = v.at && v.at.toDate ? v.at.toDate().toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' }) : '';
+      return `<tr><td style="white-space:nowrap">${A.esc(at)}</td><td>${A.esc(EV[v.event] || v.event || '')}</td>
+        <td>${A.esc(v.toName || '—')}</td><td class="${v.sent ? 'y' : 'n'}">${v.sent ? 'ส่งแล้ว' : 'ไม่ได้ส่ง'}</td>
+        <td><div style="white-space:pre-wrap">${A.esc(v.text || '')}</div>${v.reason ? `<div class="hint">${A.esc(v.reason)}</div>` : ''}</td></tr>`;
+    }).join('') + '</table>';
+  } catch(e){ host.innerHTML = `<p class="hint">อ่านบันทึกไม่ได้: ${A.esc(e.code || e.message)}</p>`; }
+}
+
+/* ── งานค้าง ───────────────────────────────────────────────
+   อ่านจากงานที่ยังเปิดอยู่จริง ไม่ใช่เดาจากนิยามฟอร์ม เหมือนหน้าใบที่ส่งเข้ามา
+   ใบที่รออนุมัติแต่ไม่มีงานให้ใครเลยต้องขึ้นด้วย เพราะเป็นกลุ่มที่ไม่มีใครเห็นในคิวของตัวเอง
+   เฉพาะผู้ดูแลระบบ — เห็นใบของทุกฝ่ายรวมถึงรายงานนิรภัยโดยสมัครใจ */
+const P_LATE = 7;
+let PROWS = null, PTILE = 'all', PWHO = '';
+const pMs = v => { try { return v && v.toMillis ? v.toMillis() : (v ? new Date(v).getTime() : 0); } catch (e) { return 0; } };
+const pDays = t => t ? Math.max(0, Math.floor((Date.now() - t) / 864e5)) : 0;
+async function pending(){
+  const list = document.getElementById('pList');
+  const rel = document.getElementById('pRel');
+  if (!rel.dataset.wired) { rel.dataset.wired = '1'; rel.addEventListener('click', pending); }
+  if (!A.isAdmin()) { list.innerHTML = '<p class="hint">เฉพาะผู้ดูแลระบบ</p>'; return; }
+  list.innerHTML = '<p class="hint">กำลังโหลด…</p>';
+  try {
+    const [t, s, m, d] = await Promise.all([
+      A.db.collection('tasks').where('state', 'in', ['open', 'pool']).get(),
+      A.db.collection('submissions').where('status', '==', 'pending').get(),
+      A.db.collection('memos').where('status', 'in', ['submitted', 'proposed']).get(),
+      A.db.collection('publicDirectory').doc('instructors').get(),
+    ]);
+    const dirL = (d.exists && d.data().list) || [];
+    const subs = {}, mems = {}, has = {};
+    s.docs.forEach(x => { subs[x.id] = x.data(); });
+    m.docs.forEach(x => { mems[x.id] = x.data(); });
+    const nameOf = c => { const f = (A.reg.forms || []).find(x => x.abbr === c); return f ? A.nm(f) : c; };
+    const R = [];
+    t.docs.forEach(x => {
+      const v = x.data();
+      if (v.kind === 'ack') return;
+      has[v.memoId || v.subId] = true;
+      const isMemo = v.app === 'memo', src = isMemo ? mems[v.memoId] : subs[v.subId];
+      const open = v.state === 'open', claim = open ? [] : dirL.filter(p => A.poolHas(p.recv, v.pool)).map(p => p.name);
+      R.push({ taskId:x.id, assigneeUid:v.assigneeUid, subId:isMemo?'':v.subId, code: v.formCode || '', name: isMemo ? (v.title || '') : nameOf(v.formCode), tracking: v.tracking || '',
+        kind: open ? 'open' : (claim.length ? 'pool' : 'none'),
+        who: open ? (v.assigneeName || 'ผู้รับที่ระบุตัว') : 'กองรอ ' + (v.pool || '—'), claim,
+        from: v.fromName || '', since: pMs(v.createdAt),
+        started: src ? pMs(isMemo ? src.createdAt : src.submittedAt) : 0, closed: !src,
+        href: isMemo ? '../../memo/?id=' + encodeURIComponent(v.memoId) : '../../view/?id=' + encodeURIComponent(v.subId) });
+    });
+    Object.keys(subs).filter(id => !has[id]).forEach(id => { const v = subs[id], at = pMs(v.submittedAt);
+      R.push({ subId:id, code: v.formCode || '', name: nameOf(v.formCode), tracking: v.tracking || '', kind: 'none', who: 'ไม่มีผู้รับ', claim: [],
+        from: v.submitterName || '', since: at, started: at, closed: false, href: '../../view/?id=' + encodeURIComponent(id) }); });
+    Object.keys(mems).filter(id => !has[id]).forEach(id => { const v = mems[id], at = pMs(v.createdAt);
+      R.push({ code: 'MEMO-' + (v.type || ''), name: v.subject || '', tracking: v.number || '', kind: 'none', who: 'ไม่มีผู้รับ', claim: [],
+        from: v.createdByName || '', since: at, started: at, closed: false, href: '../../memo/?id=' + encodeURIComponent(id) }); });
+    PROWS = R.sort((a, b) => a.since - b.since);
+    if (PWHO && !PROWS.some(r => r.who === PWHO)) PWHO = '';
+  } catch (e) { list.innerHTML = `<p class="hint">อ่านไม่ได้: ${A.esc(e.code || e.message)}</p>`; return; }
+  paintPending();
+}
+function paintPending(){
+  const esc = A.esc, R = PROWS || [], late = r => pDays(r.since) > P_LATE;
+  const t = [['all', R.length, 'งานค้างทั้งหมด', ''],
+             ['late', R.filter(late).length, 'ค้างเกิน ' + P_LATE + ' วัน', 'warn'],
+             ['none', R.filter(r => r.kind === 'none').length, 'ไม่มีคนรับ', 'bad']];
+  document.getElementById('pTiles').innerHTML = t.map(([k, n, label, cls]) =>
+    `<button type="button" class="tile2 ${n ? cls : ''}" data-p="${k}" aria-pressed="${PTILE === k}"><b>${n}</b><span>${esc(label)}</span></button>`).join('');
+  document.querySelectorAll('#pTiles [data-p]').forEach(b => b.onclick = () => {
+    PTILE = PTILE === b.dataset.p ? 'all' : b.dataset.p; paintPending(); });
+  const groups = {};
+  R.forEach(r => { const g = groups[r.who] = groups[r.who] || { n: 0, max: 0 }; g.n++; g.max = Math.max(g.max, pDays(r.since)); });
+  const holders = Object.keys(groups).sort((a, b) => groups[b].max - groups[a].max);
+  document.getElementById('pWho').innerHTML = holders.map((w, i) =>
+    `<button type="button" class="fk-opt" data-w="${i}" aria-pressed="${PWHO === w}">${esc(w)} · ${groups[w].n} งาน · นานสุด ${groups[w].max} วัน</button>`).join('');
+  document.querySelectorAll('#pWho [data-w]').forEach(b => b.onclick = () => {
+    const w = holders[+b.dataset.w]; PWHO = PWHO === w ? '' : w; paintPending(); });
+  const L = R.filter(r => (PTILE === 'all' || (PTILE === 'late' ? late(r) : r.kind === 'none')) && (!PWHO || r.who === PWHO));
+  const when = t => t ? new Date(t).toLocaleDateString('th-TH', { day:'2-digit', month:'short', year:'2-digit' }) : '—';
+  document.getElementById('pList').innerHTML = L.length ? L.map((r,i) => { const d = pDays(r.since); return `
+    <div class="urow">
+      <div class="av2" style="background:var(--${r.kind === 'none' || d > P_LATE ? 'red-600' : 'navy-900'})" title="ค้าง ${d} วัน">${d}</div>
+      <div><div class="nm">${esc(r.code)} · ${esc(r.name)}${r.closed ? ' <span class="tag">ใบจบแล้วแต่งานยังเปิด</span>' : ''}</div>
+        <div class="em">${esc(r.tracking)}</div>
+        <div style="font-size:13px;margin-top:4px">ค้างที่ <b${r.kind === 'none' ? ' style="color:var(--red-600)"' : ''}>${esc(r.who)}</b>
+          ${r.kind === 'pool' ? ' · รับได้: ' + esc(r.claim.join(' · ')) : ''}
+          ${r.kind === 'none' && r.who !== 'ไม่มีผู้รับ' ? ' · ยังไม่มีผู้ถือตำแหน่งนี้' : ''}
+          · ${d ? 'ค้าง ' + d + ' วัน' : 'มาถึงวันนี้'}${r.from ? ' · จาก ' + esc(r.from) : ''}
+          · ส่ง ${esc(when(r.started || r.since))}</div></div>
+      <div class="setup-actions">
+        ${r.kind==='open'&&r.assigneeUid&&!r.closed?`<button class="fb" type="button" data-task-reminder="${i}">ส่งเตือน</button>`:''}
+        ${r.subId&&!r.closed?`<a class="fb" href="/d0507-companion/admin/subs/?delegate=${encodeURIComponent(r.subId)}">มอบหมายใหม่</a>`:''}
+        <a class="fb" href="${esc(r.href)}">เปิด</a></div>
+    </div>`; }).join('') : `<p class="hint">${R.length ? 'ไม่มีงานที่ตรงกับตัวกรอง' : 'ไม่มีงานค้าง'}</p>`;
+  StagingSetup.tasks(document.getElementById('pList'),L);
+  stagePages('pList','.urow',{search:'ค้นหาเลขที่ ชื่อฟอร์ม หรือผู้รับ',filter:PTILE+PWHO});
+}
+
+/* ── รายชื่อผู้ใช้ ─────────────────────────────────────────
+   อ่าน users/* ได้ทั้งหมดตาม rules (staff อ่านได้) แต่แก้ได้เฉพาะผู้ดูแลระบบ
+   คนอื่นเห็นรายชื่อเพื่อรู้ว่าใครอยู่ในระบบบ้าง — ตอนเลือกผู้รับฟอร์มต้องรู้ */
+let USERS = [];
+async function users(force){
+  const host = document.getElementById('uList');
+  if (USERS.length && !force && document.getElementById('uRole').dataset.wired) return paintUsers();
+  host.innerHTML = '<p class="hint">กำลังโหลด…</p>';
+  try {
+    const s = await A.db.collection('users').get();
+    USERS = s.docs.map(d => Object.assign({ uid: d.id }, d.data()));
+    /* รายชื่อผู้รับวาดไปก่อนหน้านี้แล้วตอนที่ยังไม่รู้จักผู้ใช้ จึงยังเทียบไม่ได้ว่าใครขาด
+       วาดซ้ำเมื่อรายชื่อผู้ใช้มาถึง ไม่งั้นคำเตือนจะว่างเปล่าเสมอ */
+    dir();
+  } catch(e){
+    host.innerHTML = `<p class="hint">อ่านไม่ได้: ${A.esc(e.code || e.message)}</p>`; return;
+  }
+  const sel = document.getElementById('uRole');
+  if (!sel.dataset.wired){
+    sel.dataset.wired = '1';
+    ROLE_KEYS.forEach(k => sel.add(new Option(A.L(A.ROLE_N[k]) || k, k)));
+    sel.addEventListener('change', paintUsers);
+    document.getElementById('uQ').addEventListener('input', paintUsers);
+    document.getElementById('uRel').addEventListener('click', () => users(true));
+  }
+  paintUsers();
+  orphans();
+}
+
+/* บัญชีที่เข้าสู่ระบบได้แต่ยังไม่มีโปรไฟล์ — รายชื่อด้านล่างอ่านจาก users/* จึงไม่เห็นคนกลุ่มนี้
+   เพิ่มแล้วได้บทบาทนักเรียนก่อน และเปิดหน้าต่างแก้ไขให้กำหนดบทบาทจริงต่อทันที */
+async function orphans(){
+  const host = document.getElementById('uOrph');
+  if (!A.isAdmin()) { host.innerHTML = ''; return; }
+  const r = await A.gas('listAccts', {}, { timeout: 60000 });
+  if (!r.ok) { host.innerHTML = `<p class="hint">ตรวจบัญชีที่ยังไม่มีโปรไฟล์ไม่ได้: ${A.esc(r.error)}</p>`; return; }
+  const have = new Set(USERS.map(u => u.uid)), L = r.result.filter(a => !have.has(a.uid));
+  if (!L.length) { host.innerHTML = ''; return; }
+  const when = t => t ? new Date(t).toLocaleDateString('th-TH', { day:'2-digit', month:'short', year:'2-digit' }) : '—';
+  host.innerHTML = `<div class="fk-gate warn" style="margin-bottom:10px"><span>
+      <b>เข้าสู่ระบบแล้วแต่ยังไม่อยู่ในรายชื่อ ${L.length} บัญชี</b> — กดเพิ่มแล้วกำหนดบทบาทได้เลย
+      ถ้าเป็นคนเดียวกับผู้ใช้ที่มีอยู่แล้ว ให้เปิดคนนั้นแล้วใช้ "รวมบัญชี" แทน</span></div>` + L.map(a => `
+    <div class="urow">
+      <div class="av2">${A.esc((a.name || a.email || '?').slice(0,2).toUpperCase())}</div>
+      <div><div class="nm">${A.esc(a.name || '(ไม่มีชื่อ)')}</div>
+        <div class="em">${A.esc(a.email)} · ${A.esc(a.prov.join(', '))} · เข้าล่าสุด ${A.esc(when(a.last))}</div></div>
+      <button type="button" class="fb" data-orph="${A.esc(a.uid)}">เพิ่มเข้ารายชื่อ</button>
+    </div>`).join('');
+  host.querySelectorAll('[data-orph]').forEach(b => b.onclick = async () => {
+    const a = L.find(x => x.uid === b.dataset.orph), ref = A.db.collection('users').doc(a.uid);
+    b.disabled = true; b.textContent = 'กำลังเพิ่ม…';
+    try {
+      // เจ้าตัวอาจเปิดเว็บพอดีและมีโปรไฟล์แล้ว — ห้ามทับ
+      await A.db.runTransaction(async t => {
+        if ((await t.get(ref)).exists) return;
+        t.set(ref, { email: a.email, name: a.name, roles: ['stu'], active: true,
+                     createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+      });
+    } catch (e) { b.disabled = false; b.textContent = 'เพิ่มไม่สำเร็จ: ' + (e.code || e.message); return; }
+    await adminLog('create', { uid: a.uid, name: a.name, email: a.email }, 'เพิ่มบัญชีที่เข้าสู่ระบบแล้วเข้ารายชื่อ');
+    await users(true);
+    editUser(a.uid);
+  });
+}
+
+/* ใบที่คนนี้เห็นรวมทุกบทบาทที่ถือ — ซ้ำกันนับครั้งเดียว
+   ถือหลายบทบาทเป็นเรื่องปกติในองค์กรขนาดนี้ (ครูที่เป็นผู้จัดการฝ่ายด้วย) */
+function seesCount(u){
+  const seen = new Set();
+  (u.roles || []).forEach(r => A.formsFor(A.reg, r).forEach(f => seen.add(f.abbr)));
+  return seen.size;
+}
+
+/* กล่องตัวเลขด้านบน = ตัวกรองด้วย กดแล้วเห็นเลยว่าใครยังไม่มีบทบาทหรือถูกปิดใช้งาน
+   ตัวเลขที่กดไม่ได้เป็นแค่ของประดับ คนอ่านแล้วต้องเดินต่อเองว่าจะหาคนพวกนั้นยังไง */
+let UFILTER = 'all';
+function paintTiles(){
+  const adm = A.admins || [];
+  const t = [
+    ['all',    USERS.length,                                              'ผู้ใช้ทั้งหมด', ''],
+    ['admin',  USERS.filter(u => adm.includes(u.uid)).length,             'ผู้ดูแลระบบ',  ''],
+    ['norole', USERS.filter(u => !(u.roles||[]).length).length,           'ยังไม่มีบทบาท', 'warn'],
+    ['off',    USERS.filter(u => u.active === false).length,              'ปิดใช้งาน',    'bad'],
+  ];
+  document.getElementById('uTiles').innerHTML = t.map(([k, n, label, cls]) =>
+    `<button type="button" class="tile2 ${n ? cls : ''}" data-t="${k}" aria-pressed="${UFILTER===k}">
+      <b>${n}</b><span>${A.esc(label)}</span></button>`).join('');
+  document.querySelectorAll('#uTiles [data-t]').forEach(b => b.onclick = () => {
+    UFILTER = UFILTER === b.dataset.t ? 'all' : b.dataset.t; paintUsers();
+  });
+  const tn = document.getElementById('tabN');
+  if (tn) tn.textContent = USERS.length;
+}
+
+function paintUsers(){
+  const host = document.getElementById('uList');
+  const role = document.getElementById('uRole').value;
+  const q = (document.getElementById('uQ').value || '').trim().toLowerCase();
+  const adm = A.admins || [];
+  let L = USERS.slice().sort((a,b) => (a.name||'').localeCompare(b.name||'', 'th'));
+  if (role) L = L.filter(u => (u.roles || []).includes(role));
+  if (UFILTER === 'admin')  L = L.filter(u => adm.includes(u.uid));
+  if (UFILTER === 'norole') L = L.filter(u => !(u.roles||[]).length);
+  if (UFILTER === 'off')    L = L.filter(u => u.active === false);
+  if (q) L = L.filter(u => [u.name, u.email, u.cert].join(' ').toLowerCase().includes(q));
+  paintTiles();
+  document.getElementById('uCnt').textContent =
+    L.length === USERS.length ? USERS.length + ' คน' : L.length + ' จาก ' + USERS.length + ' คน';
+
+  const canEdit = A.isAdmin();
+  host.innerHTML = L.length ? L.map(u => `
+    <div class="urow${u.active === false ? ' off2' : ''}">
+      <div class="av2">${A.esc((u.name || u.email || '?').slice(0,2).toUpperCase())}</div>
+      <div>
+        <div class="nm">${A.esc(u.name || '(ยังไม่ตั้งชื่อ)')}
+          ${adm.includes(u.uid) ? '<span class="tag ok">ผู้ดูแลระบบ</span>' : ''}
+          ${u.active === false ? '<span class="tag">ปิดใช้งาน</span>' : ''}
+          ${u.uid === A.user.uid ? '<span class="tag">คุณ</span>' : ''}</div>
+        <div class="em">${A.esc(u.email || '—')}${u.cert ? ' · ' + A.esc(u.cert) : ''}</div>
+        <div class="tg">
+          ${(u.roles || []).map(r => `<span class="tag rl">${A.esc(RN(r))}</span>`).join('')
+            || '<span class="tag warn">ยังไม่มีบทบาท — เข้ามาแล้วจะไม่เห็นฟอร์มอะไรเลย</span>'}
+          ${(u.positions || []).map(x => `<span class="tag ps">${A.esc(x)}</span>`).join('')}
+        </div>
+      </div>
+      <div class="rt2"><span class="sees">เห็นฟอร์ม ${seesCount(u)} ใบ</span>
+        ${canEdit ? `<button class="fb" data-edit="${A.esc(u.uid)}">แก้ไข</button>`
+                  : '<span class="hint">เฉพาะผู้ดูแลระบบ</span>'}</div>
+    </div>`).join('') : `<p class="hint">ไม่พบผู้ใช้ที่ตรงเงื่อนไข${
+      UFILTER!=='all' || role || q ? ' — <a href="#" id="uClear">ล้างตัวกรอง</a>' : ''}</p>`;
+  stagePages('uList','.urow',{filter:JSON.stringify([role,q,UFILTER])});
+  const cl = document.getElementById('uClear');
+  if (cl) cl.onclick = e => { e.preventDefault(); UFILTER='all';
+    document.getElementById('uRole').value=''; document.getElementById('uQ').value=''; paintUsers(); };
+
+  host.querySelectorAll('[data-edit]').forEach(b =>
+    b.addEventListener('click', () => editUser(b.dataset.edit)));
+}
+
+/* ── บันทึกการกระทำของผู้ดูแล ─────────────────────────────
+   adminLog เขียนได้เฉพาะผู้ดูแล เพิ่มได้อย่างเดียว แก้/ลบไม่ได้ เวลาเป็นของเซิร์ฟเวอร์
+   เก็บทุกครั้งที่ผู้ดูแลเปิดดูข้อมูลผู้ใช้ แก้บทบาท/ตำแหน่ง/สถานะ แก้รายชื่อผู้รับฟอร์ม
+   และส่งลิงก์ตั้งรหัสผ่านใหม่ — ไม่เก็บรหัสผ่าน (ระบบไม่มีและอ่านไม่ได้) */
+async function adminLog(action, target, detail){
+  try {
+    await A.db.collection('adminLog').add({ action, targetUid: (target && target.uid) || '',
+      targetName: (target && target.name) || '', targetEmail: (target && target.email) || '',
+      detail: detail || '', byUid: A.user.uid, byName: A.myName() || A.user.email || '',
+      at: firebase.firestore.FieldValue.serverTimestamp() });
+  } catch (e) { console.warn('adminLog', e); }
+}
+/* ── อัตราค่าตอบแทน (MRF) ──────────────────────────────────
+   payRates/<uid> — ผู้ดูแลเขียน เจ้าตัวอ่านของตัวเอง · config/mrf กติกาการนับ (ค่าตั้งต้นใน gas/Mrf.gs) */
+const PAY_DEF = { logSheet:'1N-gJ3koYT2OiN1V0NWH4-jOifcIwT5IKlFB3D8DkJRs', logTab:'Flight Log', preMin:60, postMin:30, fullDayHrs:6, gapDays:2,
+  // ภารกิจ = เจ้าของเครื่อง (ตรงกับ MRF_DEFAULT ใน gas/Mrf.gs) · ตัวแรกเป็นภารกิจหลัก รับทะเบียนที่ไม่อยู่ในรายการใด
+  missions:[{ code:'D0507', name:'D-0507 (เครื่องของโรงเรียน)', regs:['HS-VVD'] }, { code:'BSC', name:'BSC (เครื่องลูกค้าที่ฝากดูแล)', regs:['HS-BSC'] }] };
+const MIS_K = [['flt','ค่าบิน / ชม.'],['trv','ค่าเดินทาง / ครั้ง'],['alw','เบี้ยเลี้ยง / วัน'],['day','ค่าแรง / วัน']];
+async function pay(){
+  const L = document.getElementById('payList'), esc = A.esc;
+  L.innerHTML = '<p class="hint">กำลังโหลด…</p>';
+  if (!USERS.length) { try { const s = await A.db.collection('users').get(); USERS = s.docs.map(d => Object.assign({ uid: d.id }, d.data())); } catch(e){} }
+  let rates = {}, cfg = {};
+  try { (await A.db.collection('payRates').get()).docs.forEach(d => { rates[d.id] = d.data(); }); } catch(e){ L.innerHTML = `<p class="hint">อ่านไม่ได้: ${esc(e.code||e.message)}</p>`; return; }
+  try { const c = await A.db.collection('config').doc('mrf').get(); cfg = c.exists ? c.data() : {}; } catch(e){}
+  const C = Object.assign({}, PAY_DEF, cfg);
+  document.getElementById('payCfg').innerHTML = `<details class="card" style="padding:12px 14px"><summary><b>กติกาการนับ</b> ·
+      เริ่มงาน ${C.preMin} นาทีก่อน Engine ON · เลิกงาน ${C.postMin} นาทีหลัง Engine OFF · ช่วงทำงาน ≥ ${C.fullDayHrs} ชม. = per diem 1 วัน · หยุดคั่น ≤ ${C.gapDays} วัน นับคืนต่อเนื่อง</summary>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:10px">
+      <label>เริ่มงานก่อน Engine ON (นาที)<input type="number" id="pc_pre" value="${esc(C.preMin)}"></label>
+      <label>เลิกงานหลัง Engine OFF (นาที)<input type="number" id="pc_post" value="${esc(C.postMin)}"></label>
+      <label>ช่วงทำงานขั้นต่ำของ 1 วัน (ชม.)<input type="number" step="0.5" id="pc_full" value="${esc(C.fullDayHrs)}"></label>
+      <label>วันหยุดคั่นที่ยังนับคืนต่อเนื่อง<input type="number" id="pc_gap" value="${esc(C.gapDays)}"></label>
+      <label style="grid-column:1/-1">ไฟล์ Flight Logs (id ของ Google Sheet)<input id="pc_sheet" value="${esc(C.logSheet)}"></label>
+      <label style="grid-column:1/-1">ภารกิจ (เจ้าของเครื่อง) — บรรทัดละภารกิจ: <code>รหัส | ชื่อ | ทะเบียน, ทะเบียน</code> · บรรทัดแรกเป็นภารกิจหลัก รับทะเบียนที่ไม่อยู่ในรายการใด
+        <textarea id="pc_mis" rows="3" style="width:100%;font-family:var(--font-mono,monospace);font-size:13px">${esc(C.missions.map(m => m.code + ' | ' + (m.name || '') + ' | ' + (m.regs || []).join(', ')).join('\n'))}</textarea></label>
+    </div><div class="acts" style="margin-top:10px"><button class="obtn" id="pc_save" type="button">บันทึกกติกา</button><span id="pc_msg" class="hint"></span></div></details>`;
+  document.getElementById('pc_save').onclick = async () => {
+    const missions = pc_mis.value.split('\n').map(l => l.split('|').map(x => x.trim())).filter(a => a[0])
+      .map(a => ({ code:a[0].toUpperCase().replace(/[^A-Z0-9_-]/g, ''), name:a[1] || a[0], regs:(a[2] || '').split(',').map(x => x.trim().toUpperCase()).filter(Boolean) }));
+    if (!missions.length || missions.some(m => !m.code)) { pc_msg.textContent = 'ภารกิจต้องมีรหัสอย่างน้อยหนึ่งบรรทัด'; return; }
+    const v = { preMin:+pc_pre.value, postMin:+pc_post.value, fullDayHrs:+pc_full.value, gapDays:+pc_gap.value, logSheet:pc_sheet.value.trim(), logTab:C.logTab, missions };
+    try { await A.db.collection('config').doc('mrf').set(v, { merge:true });
+          adminLog('payCfg', null, JSON.stringify(v)); pc_msg.textContent = 'บันทึกแล้ว'; } catch(e){ pc_msg.textContent = 'บันทึกไม่ได้: ' + (e.code||e.message); }
+  };
+  const staff = USERS.filter(u => u.active !== false && (u.roles || []).some(r => A.STAFF_ROLES.includes(r)))
+    .sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
+  const num = v => v === null || v === undefined ? '' : v;
+  L.innerHTML = `<label class="ws-pay-search">ค้นหาผู้ใช้งาน / อีเมล<input id="paySearch" type="search" placeholder="พิมพ์ชื่อเพื่อหาอัตรา"></label><div class="twrap"><table class="reg"><thead><tr><th>ชื่อ</th><th>ชื่อใน Flight Log</th><th>ค่าบิน<br>บาท/ชม.</th><th>ภาคพื้น/SIM<br>บาท/ชม.</th>
+      <th>ที่พักเหมา<br>บาท/คืน</th><th>Per diem</th><th>Per diem<br>บาท/วัน</th><th></th></tr></thead><tbody>${staff.map(u => { const r = rates[u.uid] || {}, M = r.mis || {};
+      return `<tr data-pu="${esc(u.uid)}"><td><b>${esc(u.name || u.email || u.uid)}</b>${r.updatedByName ? `<div class="hint" style="margin:0">แก้ล่าสุด ${esc(r.updatedByName)}</div>` : ''}</td>
+        <td><input data-f="aliases" value="${esc((r.aliases || []).join(', '))}" placeholder="เช่น Atcha Chartdhummarugsa" style="min-width:180px"></td>
+        <td><input data-f="fltRate" type="number" value="${esc(num(r.fltRate))}" style="width:90px"></td>
+        <td><input data-f="gndRate" type="number" value="${esc(num(r.gndRate))}" style="width:90px"></td>
+        <td><input data-f="accomRate" type="number" value="${esc(num(r.accomRate))}" placeholder="ตามจริง" style="width:90px"></td>
+        <td style="text-align:center"><input data-f="perDiem" type="checkbox"${r.perDiem ? ' checked' : ''}></td>
+        <td><input data-f="perDiemRate" type="number" value="${esc(num(r.perDiemRate))}" style="width:90px"></td>
+        <td><button type="button" class="fb" data-psave="${esc(u.uid)}">บันทึก</button><span class="hint" data-pmsg="${esc(u.uid)}" style="margin:0"></span></td></tr>
+      <tr data-pm="${esc(u.uid)}"><td colspan="8" style="background:var(--g-50);padding:8px 12px"><details><summary>ภารกิจ / ค่าเดินทาง / เบี้ยเลี้ยง / ค่าแรง</summary>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:6px;font-size:13px">
+          <b>อัตราแยกตามภารกิจ</b>
+          <label><input type="checkbox" data-f="misOn"${r.mis ? ' checked' : ''}> ใช้</label>
+          <label>จ่ายแบบ <select data-f="payType"><option value="hourly"${r.payType !== 'daily' ? ' selected' : ''}>รายชั่วโมงบิน (นักบิน/ครู)</option><option value="daily"${r.payType === 'daily' ? ' selected' : ''}>ค่าแรงรายวัน (Flt Ops / ช่าง)</option></select></label>
+          <label><input type="checkbox" data-f="trvReturn"${r.trvReturn ? ' checked' : ''}> จ่ายค่าเดินทางขากลับด้วย</label>
+        </div>
+        <table class="reg" data-mg style="width:auto${r.mis ? '' : ';display:none'}"><thead><tr><th>ภารกิจ</th>${MIS_K.map(k => `<th>${k[1]}</th>`).join('')}</tr></thead><tbody>${
+          C.missions.map(m => `<tr><td><b>${esc(m.code)}</b><div class="hint" style="margin:0">${esc((m.regs || []).join(', ') || 'ทะเบียนอื่นทั้งหมด')}</div></td>${
+            MIS_K.map(k => `<td><input type="number" min="0" data-mis="${esc(m.code)}" data-mk="${k[0]}" value="${esc(num((M[m.code] || {})[k[0]] ?? (m.code === C.missions[0].code && k[0] === 'flt' ? r.fltRate : '')))}" style="width:90px"></td>`).join('')}</tr>`).join('')}
+        </tbody></table></details></td></tr>`; }).join('')}</tbody></table></div>
+    <p class="hint">อัตราแยกตามภารกิจ: วันที่มีหลายภารกิจ ค่าเดินทาง เบี้ยเลี้ยง และค่าแรงรายวันจ่ายครั้งเดียวตามอัตราที่สูงกว่า และคิดกับภารกิจนั้น (อัตราเท่ากันคิดกับภารกิจหลัก) · ค่าเดินทางจ่ายวันแรกของแต่ละช่วงที่มาประจำ ขากลับจ่ายวันสุดท้ายถ้าติ๊กไว้ · ทุกรายการแบบเหมาจ่ายถูกหัก ณ ที่จ่าย 3%</p>`;
+  const labels=['ชื่อ','ชื่อใน Flight Log','ค่าบิน / ชม.','ภาคพื้น / SIM','ที่พัก / คืน','สิทธิ์ Per diem','Per diem / วัน','บันทึก'];
+  L.querySelectorAll('[data-pu]').forEach(tr=>[...tr.children].forEach((td,i)=>td.dataset.label=labels[i]));
+  const positions=document.createElement('select');
+  positions.setAttribute('aria-label','กรองตามตำแหน่ง');
+  positions.add(new Option('ทุกตำแหน่ง',''));
+  [...new Set(staff.flatMap(u=>u.positions||[]))].sort().forEach(pos=>positions.add(new Option(pos,pos)));
+  L.querySelector('.ws-pay-search').append(positions);
+  const search=L.querySelector('#paySearch');
+  positions.onchange=()=>search.oninput();
+  search.oninput=()=>{const q=search.value.trim().toLocaleLowerCase();staff.forEach(u=>{const show=(!positions.value||u.positions?.includes(positions.value))&&(u.name+' '+u.email+' '+u.uid).toLocaleLowerCase().includes(q);L.querySelector('[data-pu="'+u.uid+'"]').hidden=!show;L.querySelector('[data-pm="'+u.uid+'"]').hidden=!show;});
+    stagePages('payList','tr[data-pu]:not([hidden])',{pair:true,filter:q+positions.value});};
+  search.oninput();
+  L.querySelectorAll('[data-pm] [data-f="misOn"]').forEach(c => c.onchange = () => {
+    c.closest('[data-pm]').querySelector('[data-mg]').style.display = c.checked ? '' : 'none'; });
+  L.querySelectorAll('[data-psave]').forEach(b => b.onclick = async () => {
+    const uid = b.dataset.psave, tr = L.querySelector(`[data-pu="${uid}"]`), u = staff.find(x => x.uid === uid) || {};
+    const g = f => tr.querySelector(`[data-f="${f}"]`), n = f => { const v = g(f).value.trim(); return v === '' ? null : Number(v); };
+    const before = rates[uid] || {};
+    const pm = L.querySelector(`[data-pm="${uid}"]`), pf = f => pm.querySelector(`[data-f="${f}"]`);
+    let mis = null;
+    if (pf('misOn').checked) {
+      mis = {}; let bad = false;
+      pm.querySelectorAll('[data-mis]').forEach(i => { const t = i.value.trim(), x = t === '' ? null : Number(t);
+        if (x !== null && (isNaN(x) || x < 0)) bad = true;
+        (mis[i.dataset.mis] = mis[i.dataset.mis] || {})[i.dataset.mk] = x; });
+      if (bad) { L.querySelector(`[data-pmsg="${uid}"]`).textContent = ' อัตราภารกิจไม่ถูกต้อง'; return; }
+    }
+    const v = { aliases: g('aliases').value.split(',').map(x => x.trim()).filter(Boolean), fltRate: n('fltRate'), gndRate: n('gndRate'),
+      mis, payType: pf('payType').value, trvReturn: pf('trvReturn').checked,
+      accomRate: n('accomRate'), perDiem: g('perDiem').checked, perDiemRate: n('perDiemRate'), name: u.name || '',
+      updatedByUid: A.user.uid, updatedByName: A.myName() || A.user.email || '', updatedAt: firebase.firestore.FieldValue.serverTimestamp() };
+    if ([v.fltRate, v.gndRate, v.accomRate, v.perDiemRate].some(x => x !== null && (isNaN(x) || x < 0))) { L.querySelector(`[data-pmsg="${uid}"]`).textContent = ' ตัวเลขไม่ถูกต้อง'; return; }
+    try {
+      await A.db.collection('payRates').doc(uid).set(v);
+      rates[uid] = v;
+      const keys = ['fltRate','gndRate','accomRate','perDiem','perDiemRate','payType','trvReturn'], ch = keys.filter(k => String(before[k] ?? '') !== String(v[k] ?? ''))
+        .map(k => k + ' ' + (before[k] ?? '—') + ' → ' + (v[k] ?? '—'));
+      if (JSON.stringify(before.mis || null) !== JSON.stringify(v.mis)) ch.push('อัตราภารกิจ → ' + (v.mis ? JSON.stringify(v.mis) : 'ไม่ใช้'));
+      if (String((before.aliases||[]).join(',')) !== v.aliases.join(',')) ch.push('ชื่อใน Flight Log → ' + (v.aliases.join(', ') || '—'));
+      adminLog('pay', { uid, name: u.name, email: u.email }, ch.join(' · ') || 'ไม่เปลี่ยน');
+      L.querySelector(`[data-pmsg="${uid}"]`).textContent = ' บันทึกแล้ว';
+    } catch(e){ L.querySelector(`[data-pmsg="${uid}"]`).textContent = ' ' + (e.code || e.message); }
+  });
+  // ชื่อที่พบใน Flight Log — ช่วยใส่ชื่อที่สะกดต่าง
+  const N = document.getElementById('payNames');
+  N.innerHTML = '<button type="button" class="fb" id="payNm">ดูชื่อนักบินทั้งหมดใน Flight Log</button>';
+  document.getElementById('payNm').onclick = async () => {
+    N.innerHTML = '<p class="hint">กำลังอ่าน Flight Log…</p>';
+    const r = await A.gas('mrfNames', {}, { timeout: 90000 });
+    if (!r.ok) { N.innerHTML = `<p class="hint">อ่านไม่ได้: ${esc(r.error)}</p>`; return; }
+    const known = {}; staff.forEach(u => { [u.name].concat((rates[u.uid] || {}).aliases || []).forEach(n => { if (n) known[String(n).toLowerCase().replace(/[^a-z\u0E00-\u0E7F]/g,'')] = u.name; }); });
+    N.innerHTML = `<h3 style="margin:0 0 6px">ชื่อนักบินใน Flight Log</h3><p class="hint">ชื่อที่ยังไม่จับคู่กับใคร (สีแดง) จะไม่ถูกนับในแบบเบิก — ใส่ไว้ในช่อง "ชื่อใน Flight Log" ของคนนั้น</p>
+      <div class="twrap"><table class="reg"><thead><tr><th>ชื่อใน Flight Log</th><th>เที่ยวบิน</th><th>จับคู่กับ</th></tr></thead><tbody>${
+      r.result.map(x => { const k = known[String(x.name).toLowerCase().replace(/[^a-z\u0E00-\u0E7F]/g,'')];
+        return `<tr><td>${esc(x.name)}</td><td>${x.n}</td><td>${k ? esc(k) : '<b style="color:var(--red-600)">ยังไม่จับคู่</b>'}</td></tr>`; }).join('')}</tbody></table></div>`;
+  };
+}
+document.getElementById('payRel') && document.getElementById('payRel').addEventListener('click', pay);
+
+const ALOG_N = { view:'เปิดดูข้อมูลผู้ใช้', edit:'แก้ข้อมูลผู้ใช้', create:'เพิ่มผู้ใช้', pwreset:'ส่งลิงก์ตั้งรหัสผ่านใหม่',
+                 pwtemp:'ตั้งรหัสผ่านชั่วคราว', merge:'รวมบัญชี', dirEdit:'แก้รายชื่อผู้รับฟอร์ม', dirAdd:'เพิ่มเข้ารายชื่อผู้รับฟอร์ม', dirRemove:'เอาออกจากรายชื่อผู้รับฟอร์ม',
+                 line:'แก้การแจ้งเตือน LINE', lineToken:'LINE token', pay:'แก้อัตราค่าตอบแทน', payCfg:'แก้กติกานับ per diem/ที่พัก' };
+async function paintAdminLog(){
+  const host = document.getElementById('alog'); if (!host) return;
+  try {
+    const s = await A.db.collection('adminLog').orderBy('at', 'desc').limit(100).get();
+    const rows = s.docs.map(d => d.data());
+    const when = v => { try { const d = v.toDate(); return d.toLocaleString('th-TH', { timeZone: 'Asia/Bangkok', dateStyle: 'medium', timeStyle: 'short' }); } catch (e) { return ''; } };
+    host.innerHTML = rows.length ? `<div class="twrap"><table class="reg"><thead><tr><th>เวลา</th><th>ผู้ดูแล</th><th>การกระทำ</th><th>ผู้ใช้</th><th>รายละเอียด</th></tr></thead><tbody>`
+      + rows.map(r => `<tr><td class="mono" style="white-space:nowrap">${A.esc(when(r.at))}</td><td>${A.esc(r.byName)}</td>
+          <td>${A.esc(ALOG_N[r.action] || r.action)}</td><td>${A.esc(r.targetName || r.targetEmail || '—')}</td><td>${A.esc(r.detail || '')}</td></tr>`).join('')
+      + `</tbody></table></div>` : '<p class="hint">ยังไม่มีบันทึก</p>';
+  } catch (e) { host.innerHTML = `<p class="hint">อ่านไม่ได้: ${A.esc(e.code || e.message)}</p>`; }
+}
+
+/* ── แก้ไขผู้ใช้ ───────────────────────────────────────────
+   เขียนสามที่เหมือนตอนสร้างบัญชี — users/{uid} · staffDirectory · publicDirectory
+   ถ้าเขียนแค่ users/{uid} คนนั้นจะยังโผล่ในตัวเลือกผู้รับฟอร์มด้วยชื่อเก่า
+   หรือยังโผล่ทั้งที่ถูกปิดใช้งานไปแล้ว */
+function editUser(uid, source=USERS){
+  const u = source.find(x => x.uid === uid);
+  if (!u) return;
+  const R = new Set(u.roles || []), P = new Set(u.positions || []);
+  document.getElementById('udt').textContent = u.name || u.email || uid;
+  document.getElementById('uds').textContent = u.email || '';
+  document.getElementById('udb').innerHTML = `
+    <div class="fk-f"><label for="eName">ชื่อ</label><input id="eName" type="text"></div>
+    <div class="fk-f"><label for="eCert">ตำแหน่ง / คุณวุฒิ</label>
+      <p class="hint">ข้อความที่ขึ้นใต้ชื่อ เช่น FI · หัวหน้าฝ่ายปฏิบัติการการบิน</p>
+      <input id="eCert" type="text"></div>
+    <div class="fk-f"><label>บทบาท</label>
+      <p class="hint">ใช้ตัดสินว่าเห็นฟอร์มอะไรและอยู่ในสายอนุมัติไหน</p>
+      <div class="fk-opts" id="eRoles"></div></div>
+    <div class="fk-f"><label>ตำแหน่งในผังอนุมัติ</label>
+      <p class="hint">ใบที่ส่งถึงตำแหน่งนี้จะเข้าคิวของคนนี้</p>
+      <div class="fk-opts" id="ePos"></div></div>
+    <div class="fk-f"><label>สถานะ</label>
+      <div class="fk-opts"><button type="button" class="fk-opt" id="eAct"
+        aria-pressed="${u.active !== false}">ใช้งานอยู่</button></div>
+      <p class="hint">ปิดใช้งานแล้วยังล็อกอินได้ แต่หายจากตัวเลือกผู้รับฟอร์ม
+        — ปิดบัญชีจริงต้องทำที่ Firebase Console</p></div>
+    <div class="fk-f"><label>รหัสผ่าน</label>
+      <p class="hint">ไม่มีใครดูรหัสผ่านได้ รวมถึงผู้ดูแล — ระบบเก็บแบบเข้ารหัสทางเดียว ·
+        กรณีลืมหรืออยากตั้งใหม่ ส่งลิงก์ให้เจ้าตัวตั้งรหัสใหม่เองทางอีเมล (ลิงก์ใช้ได้ครั้งเดียว มีอายุจำกัด)</p>
+      ${u.email ? `<button type="button" class="fb" id="ePw">ส่งลิงก์ตั้งรหัสผ่านใหม่ไปที่ ${A.esc(u.email)}</button>`
+                : '<p class="hint">บัญชีนี้ไม่มีอีเมล</p>'}
+      ${uid !== A.user.uid ? `<div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--border-light)">
+        <p class="hint">หรือตั้งรหัสชั่วคราวให้ แล้วแจ้งเจ้าตัวเอง — ใช้กับการเข้าด้วยอีเมล เข้าครั้งถัดไประบบบังคับให้ตั้งรหัสใหม่ ·
+          เข้าด้วย Google ยังใช้ได้ตามเดิม · ระบบไม่เก็บรหัสนี้ ปิดหน้าต่างแล้วดูอีกไม่ได้</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+          <input id="eTmp" type="text" autocomplete="off" spellcheck="false" style="font-family:var(--font-mono);max-width:200px">
+          <button type="button" class="fb" id="eTmpGen">สุ่มใหม่</button>
+          <button type="button" class="fb" id="eTmpSet">ตั้งรหัสชั่วคราวนี้</button></div>
+        <div class="hint" id="eTmpMsg"></div></div>` : ''}</div>
+    <div class="fk-f"><label for="eMg">รวมบัญชี</label>
+      <p class="hint">คนเดียวกันมีสองบัญชี — ผูกบัญชี Google อีกอีเมลหนึ่งเข้ากับบัญชีนี้ เข้าด้วย Google นั้นแล้วจะได้บทบาท ลายเซ็น และงานของบัญชีนี้ ·
+        รวมได้เฉพาะบัญชี Google ที่เคยเข้าสู่ระบบแล้วและยังไม่มีบันทึกในระบบ · ยืนยันกับเจ้าตัวก่อนว่าเป็นคนเดียวกันจริง</p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <input id="eMg" type="email" autocomplete="off" spellcheck="false" placeholder="อีเมล Google" style="max-width:260px">
+        <button type="button" class="fb" id="eMgChk">ตรวจสอบ</button></div>
+      <div class="hint" id="eMgMsg" style="margin-top:6px"></div></div>
+    <div class="msg" id="eMsg"></div>`;
+  adminLog('view', u, '');
+  document.getElementById('udf').innerHTML =
+    `<button class="fb" value="cancel">ยกเลิก</button>
+     <button class="fb" id="eSave" style="background:var(--navy-900);color:#fff;border-color:var(--navy-900)">บันทึก</button>`;
+  document.getElementById('eName').value = u.name || '';
+  document.getElementById('eCert').value = u.cert || '';
+  chips(document.getElementById('eRoles'), ROLE_KEYS, R, RN);
+  chips(document.getElementById('ePos'), POS_KEYS, P, k => k + ' · ' + POS_N[k]);
+  /* รหัสชั่วคราว 10 ตัว — ตัดตัวที่อ่านสับสน (0/O · 1/l/I) เพราะต้องบอกกันด้วยปากหรือกระดาษ */
+  const genTmp = () => { const AB = 'ABCDEFGHJKMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
+    return [...crypto.getRandomValues(new Uint32Array(10))].map(x => AB[x % AB.length]).join(''); };
+  const tmp = document.getElementById('eTmp');
+  if (tmp) {
+    tmp.value = genTmp();
+    document.getElementById('eTmpGen').onclick = e => { e.preventDefault(); tmp.value = genTmp(); };
+    document.getElementById('eTmpSet').onclick = async e => {
+      e.preventDefault();
+      const m = document.getElementById('eTmpMsg'), v = tmp.value.trim();
+      if (v.length < 8 || /\s/.test(v)) { m.textContent = 'ต้องยาวอย่างน้อย 8 ตัว ไม่มีช่องว่าง'; return; }
+      if (!confirm('ตั้งรหัสชั่วคราวให้ ' + (u.name || u.email) + ' ?\nรหัสเดิมจะใช้ไม่ได้ทันที')) return;
+      e.target.disabled = true; m.textContent = 'กำลังตั้งรหัส…';
+      const r = await A.gas('setTempPw', { uid, password: v, targetName: u.name || '', targetEmail: u.email || '',
+                                           byName: A.myName() || '' }, { timeout: 60000 });
+      if (!r.ok) { e.target.disabled = false; m.textContent = 'ตั้งไม่สำเร็จ: ' + r.error; return; }
+      try { await A.db.collection('users').doc(uid).set({ mustChangePw: true }, { merge: true }); } catch (err) {}
+      tmp.readOnly = true;
+      m.innerHTML = '<b style="color:var(--green-600)">ตั้งแล้ว</b> — แจ้งรหัสนี้ให้เจ้าตัวทางที่ปลอดภัย (ไม่ใช่กลุ่มแชต) · เข้าด้วยอีเมลครั้งถัดไปต้องตั้งรหัสใหม่'
+        + (r.result && r.result.logged === false ? ' · ⚠️ บันทึก log ไม่สำเร็จ' : '');
+      paintAdminLog();
+    };
+  }
+  const mgBody = email => ({ keepUid: uid, email, targetName: u.name || '', byName: A.myName() || '' });
+  document.getElementById('eMgChk').onclick = async e => {
+    e.preventDefault();
+    const m = document.getElementById('eMgMsg'), email = document.getElementById('eMg').value.trim();
+    if (!email) { m.textContent = 'ยังไม่ได้กรอกอีเมล'; return; }
+    e.target.disabled = true; m.textContent = 'กำลังตรวจสอบ…';
+    const r = await A.gas('mergeAcct', Object.assign(mgBody(email), { dry: true }), { timeout: 60000 });
+    e.target.disabled = false;
+    if (!r.ok) { m.textContent = 'ตรวจไม่สำเร็จ: ' + r.error; return; }
+    const x = r.result, head = A.esc(x.dropEmail) + (x.dropName ? ' (' + A.esc(x.dropName) + ')' : '');
+    if (x.blocks.length) { m.innerHTML = head + ' — <b style="color:var(--red-600)">รวมไม่ได้</b>: ' + x.blocks.map(A.esc).join(' · '); return; }
+    m.innerHTML = head + ' — รวมได้ <button type="button" class="fb" id="eMgDo">รวมเข้าบัญชีนี้</button>';
+    document.getElementById('eMgDo').onclick = async ev => {
+      ev.preventDefault();
+      if (!confirm('ผูก Google ' + x.dropEmail + ' เข้ากับบัญชีของ ' + (u.name || u.email) +
+                   ' ?\nผู้ที่เข้าด้วย Google นี้จะได้สิทธิ์ทั้งหมดของบัญชีนี้ และบัญชีเดิมจะถูกลบ')) return;
+      ev.target.disabled = true; m.textContent = 'กำลังรวมบัญชี…';
+      const d = await A.gas('mergeAcct', mgBody(email), { timeout: 60000 });
+      if (!d.ok) { m.textContent = 'รวมไม่สำเร็จ: ' + d.error; return; }
+      m.innerHTML = '<b style="color:var(--green-600)">รวมแล้ว</b> — ให้เจ้าตัวออกจากระบบแล้วเข้าใหม่ด้วย Google ' + A.esc(x.dropEmail)
+        + (d.result.logged === false ? ' · ⚠️ บันทึก log ไม่สำเร็จ' : '');
+      paintAdminLog();
+    };
+  };
+  const pw = document.getElementById('ePw');
+  if (pw) pw.addEventListener('click', async e => {
+    e.preventDefault();
+    if (!confirm('ส่งลิงก์ตั้งรหัสผ่านใหม่ไปที่ ' + u.email + ' ?\nรหัสเดิมยังใช้ได้จนกว่าเจ้าตัวจะตั้งรหัสใหม่')) return;
+    pw.disabled = true;
+    try {
+      await firebase.auth().sendPasswordResetEmail(u.email);
+      await adminLog('pwreset', u, 'ส่งไปที่ ' + u.email);
+      pw.textContent = 'ส่งลิงก์แล้ว ✓ — ให้เจ้าตัวเช็กอีเมล (รวมถึงโฟลเดอร์สแปม)';
+    } catch (err) { pw.disabled = false; alert('ส่งไม่สำเร็จ: ' + (A.authError ? A.authError(err) : (err.code || err.message))); }
+  });
+  const act = document.getElementById('eAct');
+  act.addEventListener('click', e => { e.preventDefault();
+    act.setAttribute('aria-pressed', act.getAttribute('aria-pressed') !== 'true'); });
+
+  document.getElementById('eSave').addEventListener('click', async e => {
+    e.preventDefault();
+    const msg = (t, c) => { const el = document.getElementById('eMsg');
+      el.className = 'msg' + (c ? ' ' + c : ''); el.textContent = t; };
+    const name = document.getElementById('eName').value.trim();
+    const cert = document.getElementById('eCert').value.trim();
+    const active = act.getAttribute('aria-pressed') === 'true';
+    if (!name) { msg('ยังไม่ได้กรอกชื่อ', 'bad'); return; }
+    if (!R.size) { msg('เลือกบทบาทอย่างน้อยหนึ่งอย่าง — ไม่งั้นเข้ามาแล้วไม่เห็นฟอร์มอะไรเลย', 'bad'); return; }
+    msg('กำลังบันทึก…');
+    try {
+      await A.db.collection('users').doc(uid).set(
+        { name, cert, roles: [...R], positions: [...P], active }, { merge: true });
+
+      const sref = A.db.collection('staffDirectory').doc('current');
+      const sdoc = await sref.get();
+      const slist = ((sdoc.exists && sdoc.data().list) || []).filter(x => x.id !== uid);
+      slist.push({ id: uid, name, position: cert, positions: [...P],
+                   email: u.email || '', active });
+      await sref.set({ list: slist }, { merge: true });
+
+      const pref = A.db.collection('publicDirectory').doc('instructors');
+      const pdoc = await pref.get();
+      const plist = ((pdoc.exists && pdoc.data().list) || []).filter(x => x.id !== uid);
+      if (P.size && active) plist.push({ id: uid, name, position: cert, recv: [...P] });
+      await pref.set({ list: plist }, { merge: true });
+    } catch (err) { msg('บันทึกไม่สำเร็จ: ' + (err.code || err.message), 'bad'); return; }
+    const ch = [];
+    if ((u.name || '') !== name) ch.push('ชื่อ ' + (u.name || '—') + ' → ' + name);
+    if ((u.cert || '') !== cert) ch.push('ตำแหน่ง(ข้อความ) ' + (u.cert || '—') + ' → ' + (cert || '—'));
+    if (String((u.roles || []).slice().sort()) !== String([...R].sort())) ch.push('บทบาท ' + ((u.roles || []).join(',') || '—') + ' → ' + [...R].join(','));
+    if (String((u.positions || []).slice().sort()) !== String([...P].sort())) ch.push('ตำแหน่ง ' + ((u.positions || []).join(',') || '—') + ' → ' + ([...P].join(',') || '—'));
+    if ((u.active !== false) !== active) ch.push(active ? 'เปิดใช้งาน' : 'ปิดใช้งาน');
+    await adminLog('edit', Object.assign({}, u, { name }), ch.join(' · ') || 'ไม่มีการเปลี่ยนแปลง');
+    Object.assign(u, { name, cert, roles: [...R], positions: [...P], active });
+    log('users/' + uid + ' — แก้ไขแล้ว · ' + name + ' · ' + [...R].join(', '), 'green-600');
+    paintAdminLog();
+    document.getElementById('udlg').close();
+    paintUsers(); dir();
+  });
+  document.getElementById('udlg').showModal();
+}
+
+function log(s, cls){
+  const el = document.getElementById('out');
+  if (el.textContent === '—') el.textContent = '';
+  el.innerHTML += (cls ? `<span style="color:var(--${cls})">${A.esc(s)}</span>` : A.esc(s)) + '\n';
+}
+
+/* ── เพิ่มผู้ใช้ ──────────────────────────────────────────
+   สร้างบัญชีผ่าน Firebase "อีกตัวหนึ่ง" ในหน้านี้ (secondary app) ไม่ใช่ตัวหลัก
+   createUserWithEmailAndPassword() บนตัวหลักจะสลับผู้ดูแลไปเป็นบัญชีใหม่ทันที
+   ตัวที่สองแยกขาดจากตัวหลัก ผู้ดูแลจึงยังล็อกอินอยู่ แล้วเขียนโปรไฟล์ต่อได้
+
+   เดิมสร้างผ่านตัวส่งออก (Apps Script · createStaff) ซึ่งมีปัญหาสองข้อ
+     1 ตัวส่งออกเคยค้างไม่ตอบหลายนาที (13 OCT 2026) ปุ่มจึงค้างที่ "กำลังสร้างบัญชี…"
+     2 อีเมลที่มีบัญชีอยู่แล้ว หา uid ด้วย accounts:lookup + API key ซึ่งค้นด้วยอีเมลไม่ได้
+       (ต้องเป็นสิทธิ์ผู้ดูแลของโปรเจกต์) ทาง "มีอยู่แล้ว → ตั้งบทบาทให้" จึงไม่เคยทำงาน
+   ตอนนี้คนที่มีอยู่แล้วหาจากรายชื่อผู้ใช้ที่หน้านี้โหลดไว้ ไม่ต้องถามใคร
+
+   ได้ uid มาแล้วค่อยเขียน users/{uid} กับ staffDirectory จากเบราว์เซอร์
+   ด้วยสิทธิ์ของผู้ดูแลตาม firestore.rules — ให้มีทางเขียนทางเดียว */
+/* โปรไฟล์ + รายชื่อเจ้าหน้าที่สองชุด — ชุดเต็มมีอีเมล ชุดสาธารณะมีแค่ชื่อกับตำแหน่ง
+   ต้องเขียนทั้งคู่ ไม่งั้นคนใหม่ไม่โผล่ในตัวเลือกผู้รับฝั่งนักเรียน */
+async function saveProfile(uid, email, name, cert, roles, positions){
+  await A.db.collection('users').doc(uid).set({
+    email, name, cert, roles, positions, active: true,
+  }, { merge: true });
+  const sref = A.db.collection('staffDirectory').doc('current');
+  const sdoc = await sref.get();
+  const slist = ((sdoc.exists && sdoc.data().list) || []).filter(x => x.id !== uid);
+  slist.push({ id: uid, name, position: cert, positions, email, active: true });
+  await sref.set({ list: slist }, { merge: true });
+  const pref = A.db.collection('publicDirectory').doc('instructors');
+  const pdoc = await pref.get();
+  const plist = ((pdoc.exists && pdoc.data().list) || []).filter(x => x.id !== uid);
+  if (positions.length) plist.push({ id: uid, name, position: cert, recv: positions });
+  await pref.set({ list: plist }, { merge: true });
+}
+
+async function createAccount(email, password){
+  const have = USERS.find(x => String(x.email || '').toLowerCase() === email);
+  if (have) return { uid: have.uid, email, created: false };
+  const sec = firebase.initializeApp(firebase.app().options, 'adder-' + Date.now());
+  try {
+    // ไม่ให้บัญชีใหม่ค้างอยู่ในเบราว์เซอร์ของผู้ดูแล
+    await sec.auth().setPersistence(firebase.auth.Auth.Persistence.NONE);
+    const cred = await sec.auth().createUserWithEmailAndPassword(email, password);
+    return { uid: cred.user.uid, email, created: true };
+  } catch (e) {
+    if (e && e.code === 'auth/email-already-in-use')
+      return { error: 'มีบัญชีอีเมลนี้อยู่แล้ว แต่ยังไม่เคยเข้าสู่ระบบจึงยังไม่มีชื่อในรายชื่อ — '
+        + 'ให้เจ้าตัวเข้าสู่ระบบหนึ่งครั้ง แล้วชื่อจะขึ้นในรายชื่อด้านล่าง กด "แก้ไข" เพื่อตั้งบทบาทได้' };
+    return { error: (A.authError ? A.authError(e) : (e.message || String(e))) };
+  } finally {
+    try { await sec.auth().signOut(); } catch (e) {}
+    try { await sec.delete(); } catch (e) {}
+  }
+}
+
+async function addStaff(){
+  const v = id => (document.getElementById(id).value || '').trim();
+  const msg = (t, c) => { const e = document.getElementById('nMsg');
+    e.className = 'msg' + (c ? ' ' + c : ''); e.textContent = t; };
+  const btn = document.getElementById('nAdd');
+  for (const [k, n] of [['nName','ชื่อ'], ['nEmail','อีเมล'], ['nPass','รหัสผ่าน']])
+    if (!v(k)) { msg('ยังไม่ได้กรอก' + n, 'bad'); document.getElementById(k).focus(); return; }
+  if (!/^[A-Za-z0-9]{6,}$/.test(v('nPass'))) {
+    msg('รหัสผ่านตั้งต้นต้องเป็นตัวอักษรและตัวเลขล้วน อย่างน้อย 6 ตัว', 'bad');
+    document.getElementById('nPass').focus(); return; }
+  if (!NROLES.size) { msg('เลือกบทบาทอย่างน้อยหนึ่งอย่าง — ไม่งั้นเข้ามาแล้วไม่เห็นฟอร์มอะไรเลย', 'bad'); return; }
+
+  btn.disabled = true; msg('กำลังสร้างบัญชี…');
+  if (!USERS.length) { try { await users(true); } catch (e) {} }   // ต้องรู้ก่อนว่ามีคนนี้อยู่แล้วไหม
+  const r = await createAccount(v('nEmail').toLowerCase(), v('nPass'));
+  if (r.error) { btn.disabled = false; msg(r.error, 'bad'); return; }
+  const { uid, email, created } = r;
+
+  try {
+    await saveProfile(uid, email, v('nName'), v('nCert'), [...NROLES], [...NPOS]);
+    await adminLog('create', { uid, name: v('nName'), email }, 'บทบาท ' + [...NROLES].join(',') + (NPOS.size ? ' · ตำแหน่ง ' + [...NPOS].join(',') : '')); paintAdminLog();
+  } catch (e) {
+    btn.disabled = false;
+    msg('สร้างบัญชีแล้วแต่บันทึกโปรไฟล์ไม่สำเร็จ: ' + (e.code || e.message), 'bad');
+    return;
+  }
+
+  btn.disabled = false;
+  msg((created ? 'สร้างบัญชีแล้ว' : 'บัญชีนี้มีอยู่แล้ว — ตั้งบทบาทให้เรียบร้อย')
+      + ' · ' + email + ' · บทบาท ' + [...NROLES].map(RN).join(', ')
+      + (NPOS.size ? ' · ตำแหน่ง ' + [...NPOS].join(', ') : ''), 'ok');
+  log('users/' + uid + ' — ' + email + ' · ' + [...NROLES].join(', '), 'green-600');
+  /* ให้เห็นคนที่เพิ่งเพิ่มในรายชื่อทันที — เดิมต้องกดโหลดใหม่เองถึงจะขึ้น */
+  const q = document.getElementById('uQ'); q.value = email;
+  await users(true);
+  ['nName','nEmail','nPass','nCert'].forEach(k => document.getElementById(k).value = '');
+  NROLES.clear(); NPOS.clear();
+  chips(document.getElementById('nRoles'), ROLE_KEYS, NROLES, RN);
+  chips(document.getElementById('nPos'), POS_KEYS, NPOS, k => k + ' · ' + POS_N[k]);
+}
+
+/* ── บทบาทไหนเห็นฟอร์มอะไร ───────────────────────────────
+   ติ๊กแล้วเก็บที่ config/roleForms เป็นรายการตัวย่อต่อบทบาท
+   ไม่แตะทะเบียน — ทะเบียนมาจากไฟล์ในรีโป เขียนทับแล้วหายตอน build รอบหน้า
+   บทบาทที่ไม่เคยกดบันทึก จะไม่มีคีย์ในเอกสารนั้นและใช้ค่าจากทะเบียนต่อไป */
+let RF_ROLE = 'stu', RF_SET = null;
+
+function rfDept(f){ return f.own || '—'; }
+
+async function roleForms(){
+  if (!A.reg || !A.reg.forms.length) return;
+  await A.loadRoleForms();
+  if (!USERS.length) { try { await users(); } catch(e){} }   // เอาไว้นับว่าบทบาทนั้นมีกี่คนถือ
+  const host = document.getElementById('rfRoles');
+  host.innerHTML = ROLE_KEYS.map(k => {
+    const n = A.formsFor(A.reg, k).length;
+    const u = USERS.filter(x => (x.roles||[]).includes(k)).length;
+    const custom = !!(A.roleForms && Array.isArray(A.roleForms[k]));
+    return `<button type="button" data-r="${k}" aria-pressed="${k===RF_ROLE}">
+      <b>${A.esc(RN(k))}</b><span>${n} ใบ · ${u} คน${custom ? ' · ปรับเอง' : ''}</span></button>`;
+  }).join('');
+  host.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { RF_ROLE = b.dataset.r; RF_SET = null; roleForms(); });
+  paintRoleForms();
+  paintPublic();
+}
+
+function paintRoleForms(){
+  const box = document.getElementById('rfBox');
+  const forms = A.reg.forms.filter(f => f.kind !== 'ref')
+    .sort((a,b) => (rfDept(a)+a.abbr).localeCompare(rfDept(b)+b.abbr));
+  const base = new Set(forms.filter(f => A.seesForm(f, RF_ROLE)).map(f => f.abbr));
+  if (!RF_SET) RF_SET = new Set(base);
+  const custom = !!(A.roleForms && Array.isArray(A.roleForms[RF_ROLE]));
+  const dirty = forms.filter(f => RF_SET.has(f.abbr) !== base.has(f.abbr)).length;
+  const by = {};
+  forms.forEach(f => (by[rfDept(f)] = by[rfDept(f)] || []).push(f));
+  const canEdit = A.isAdmin();
+  box.innerHTML = `
+    <div class="card" style="margin-bottom:10px;padding:12px 16px">
+      <b style="font-size:15px">${A.esc(RN(RF_ROLE))}</b>
+      <span class="hint"> · เห็น <b id="rfN">${RF_SET.size}</b> ใบ จากทั้งหมด ${forms.length} ใบ ·
+        ${custom ? 'ปรับไว้เองแล้ว' : 'ใช้ค่าตามทะเบียน'}</span>
+    </div>
+    ${Object.keys(by).sort().map(d => {
+      const on = by[d].filter(f => RF_SET.has(f.abbr)).length;
+      return `<div class="card" style="margin-bottom:10px">
+        <div class="sh" style="margin-bottom:8px">
+          <h2 style="font-size:14px">${A.esc(DN(d))} <span class="hint">${on}/${by[d].length}</span></h2>
+          <span class="rt">${canEdit ? `<button class="fb" data-grp="${A.esc(d)}">${
+            on === by[d].length ? 'เอาออกทั้งแผนก' : 'เลือกทั้งแผนก'}</button>` : ''}</span></div>
+        <div class="rfgrid">${by[d].map(f => `
+          <label class="rfitem"><input type="checkbox" data-f="${A.esc(f.abbr)}"
+              ${RF_SET.has(f.abbr)?'checked':''} ${canEdit?'':'disabled'}>
+            <span><b>${A.esc(f.abbr)}</b> ${A.esc(FN(f))}
+              ${f.r && f.r[RF_ROLE] ? `<i>${A.esc(f.r[RF_ROLE])}</i>` : ''}</span></label>`).join('')}
+        </div></div>`; }).join('')}
+    ${canEdit ? `<div class="rbar">
+      <span class="hint">${dirty ? '<b>ยังไม่ได้บันทึก ' + dirty + ' รายการ</b>' : 'ยังไม่มีอะไรเปลี่ยน'}</span>
+      <span class="sp"></span>
+      <button class="fb" id="rfAll">เลือกทั้งหมด</button>
+      <button class="fb" id="rfNone">ล้างทั้งหมด</button>
+      ${custom ? '<button class="fb" id="rfReset">กลับไปใช้ค่าตามทะเบียน</button>' : ''}
+      <button class="obtn" id="rfSave"${dirty?'':' disabled style="opacity:.5"'}>บันทึก</button></div>`
+      : '<p class="hint">ดูได้อย่างเดียว — เฉพาะผู้ดูแลระบบที่แก้ได้</p>'}`;
+
+  const openDepts=new Set(window.stagingDepts||[]);
+  box.querySelectorAll('.card:has(.rfgrid)').forEach(card=>{
+    const summary=card.querySelector('h2');
+    const label=summary.textContent.trim().replace(/\d+\/\d+$/, '').trim();
+    const d=document.createElement('details');
+    d.className='setup-fold';
+    const h=document.createElement('summary');
+    h.textContent=summary.textContent;
+    d.open=openDepts.has(label);
+    d.ontoggle=()=>{
+      if(!d.isConnected)return;
+      if(d.open)openDepts.add(label);else openDepts.delete(label);
+      window.stagingDepts=[...openDepts];
+    };
+    card.before(d);
+    d.append(h,card);
+  });
+  box.querySelectorAll('[data-f]').forEach(cb => cb.onchange = () => {
+    cb.checked ? RF_SET.add(cb.dataset.f) : RF_SET.delete(cb.dataset.f);
+    paintRoleForms();
+  });
+  box.querySelectorAll('[data-grp]').forEach(b => b.onclick = () => {
+    const g = by[b.dataset.grp], all = g.every(f => RF_SET.has(f.abbr));
+    g.forEach(f => all ? RF_SET.delete(f.abbr) : RF_SET.add(f.abbr));
+    paintRoleForms();
+  });
+  const $ = id => document.getElementById(id);
+  if ($('rfAll'))  $('rfAll').onclick  = () => { RF_SET = new Set(forms.map(f=>f.abbr)); paintRoleForms(); };
+  if ($('rfNone')) $('rfNone').onclick = () => { RF_SET = new Set(); paintRoleForms(); };
+  if ($('rfSave')) $('rfSave').onclick = () => saveRoleForms([...RF_SET]);
+  if ($('rfReset')) $('rfReset').onclick = () => {
+    if (confirm('เลิกใช้ค่าที่ปรับไว้ แล้วกลับไปใช้ค่าตามทะเบียนของบทบาทนี้?')) saveRoleForms(null);
+  };
+}
+
+async function saveRoleForms(list){
+  const msg = document.getElementById('rfMsg');
+  msg.textContent = 'กำลังบันทึก…';
+  try {
+    const roles = Object.assign({}, A.roleForms || {});
+    if (list) roles[RF_ROLE] = list; else delete roles[RF_ROLE];
+    await A.db.collection('config').doc('roleForms').set({
+      roles, updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+      byName: A.myName(),
+    });
+    A.roleForms = Object.keys(roles).length ? roles : null;
+    RF_SET = null;
+    msg.textContent = 'บันทึกแล้ว';
+    setTimeout(() => msg.textContent = '', 2500);
+    roleForms();
+  } catch(e){ msg.textContent = 'บันทึกไม่ได้: ' + (e.code || e.message); }
+}
+
+/* คนที่ยังไม่เข้าสู่ระบบเห็นอะไร — ธง public ในทะเบียนเป็นตัวกำหนด ไม่ใช่บทบาท
+   แก้ได้ที่ forms_register.json ในรีโปเท่านั้น หน้านี้จึงแสดงอย่างเดียว */
+function paintPublic(){
+  const pub = A.reg.forms.filter(f => f.kind !== 'ref' && f.public);
+  const unl = A.reg.forms.filter(f => f.unlisted);
+  document.getElementById('rfPub').innerHTML = `
+    <div class="card">
+      <p class="note" style="margin-bottom:12px">เมนูที่เห็น — หน้าหลัก · คลังฟอร์ม · เช็กลิสต์และเอกสาร
+        (คิวงาน ทะเบียน จัดการฟอร์ม ผังผู้อนุมัติ แจกจ่ายเอกสาร และหน้านี้ ซ่อนไว้จนกว่าจะเข้าสู่ระบบ)</p>
+      <p class="hint" style="margin-bottom:8px"><b>เห็นเป็นการ์ดในคลังฟอร์ม ${pub.length} ใบ</b> —
+        ในจำนวนนี้กรอกได้โดยไม่ต้องเข้าสู่ระบบเฉพาะใบที่มีป้าย "ไม่ต้องล็อกอิน"
+        ที่เหลือกดแล้วจะให้เข้าสู่ระบบก่อน</p>
+      <div class="rfgrid">${pub.map(f => `<div class="rfitem"><span><b>${A.esc(f.abbr)}</b> ${A.esc(A.nm(f))}
+        ${f.anon ? '<i class="ok2">ไม่ต้องล็อกอิน</i>' : ''}</span></div>`).join('')}</div>
+      <p class="hint" style="margin-top:12px">เปิดจากลิงก์ได้แต่ไม่ขึ้นเป็นการ์ด ${unl.length} ใบ —
+        ${A.esc(unl.map(f=>f.abbr).join(' · '))}</p>
+      <p class="hint" style="margin-top:8px">รายการนี้มาจากธง public ในทะเบียน แก้ได้ที่
+        <span class="mono">forms_register.json</span> ในรีโป ไม่ใช่ที่หน้านี้</p>
+    </div>`;
+}
+
+function chips(el, keys, set, label){
+  el.innerHTML = keys.map(k =>
+    `<button type="button" class="fk-opt" data-v="${k}" aria-pressed="${set.has(k)}">${A.esc(label(k))}</button>`).join('');
+  el.querySelectorAll('.fk-opt').forEach(b => b.addEventListener('click', () => {
+    const v = b.dataset.v;
+    set.has(v) ? set.delete(v) : set.add(v);
+    b.setAttribute('aria-pressed', set.has(v));
+  }));
+}
+
+async function boot(){
+  const ok = A.isStaff();
+  document.getElementById('body').classList.toggle('hide', !ok);
+  document.getElementById('gate').innerHTML = ok ? '' :
+    `<div class="note"><b>ต้องเข้าสู่ระบบก่อน</b> — หน้านี้เขียนข้อมูลด้วยสิทธิ์ของบัญชีที่เข้าสู่ระบบ
+     <br><a class="big pri" style="margin-top:12px;display:inline-flex" href="../../staff-login/">เข้าสู่ระบบ</a></div>`;
+  if (!ok) return;
+  // ซ่อนเมนูอย่างเดียวไม่พอ — พิมพ์ URL ตรงก็เข้าได้ ต้องกันที่หน้าด้วย
+  // (rules กันชั้นสุดท้ายอยู่แล้ว นี่คือให้ผู้ใช้เห็นเหตุผลแทนที่จะเจอ error)
+  if (!A.isAdmin()) {
+    document.getElementById('body').classList.add('hide');
+    document.getElementById('gate').innerHTML =
+      `<div class="warn"><b>${A.esc(A.t('adminOnly'))}</b><br>${A.esc(A.t('adminOnlySub'))}
+       <br><a class="big sec" style="margin-top:12px;display:inline-flex" href="../../queue/">${A.esc(A.t('backToQueue'))}</a></div>`;
+    return;
+  }
+
+  tab(D0507WorkspaceModel.setupTab(location.hash));
+  document.getElementById('me').innerHTML =
+    `<dt>อีเมล</dt><dd>${A.esc(A.user.email)}</dd>
+     <dt>uid</dt><dd class="mono" style="font-size:12.5px">${A.esc(A.user.uid)}</dd>`;
+
+  // ดึงโปรไฟล์เดิมถ้ามี
+  try {
+    const d = await A.db.collection('users').doc(A.user.uid).get();
+    if (d.exists) {
+      const v = d.data();
+      document.getElementById('nm').value = v.name || '';
+      document.getElementById('cert').value = v.cert || '';
+      (v.roles || []).forEach(r => ROLES.add(r));
+    }
+  } catch(e){ /* ยังไม่มี */ }
+  if (!document.getElementById('nm').value)
+    document.getElementById('nm').value = A.user.displayName || A.user.email.split('@')[0];
+  if (!ROLES.size) ['ins','mgt'].forEach(r => ROLES.add(r));
+
+  // staffDirectory เก็บ LINE ID และอีเมล จึงอ่านได้เฉพาะเจ้าหน้าที่
+  try {
+    const d = await A.db.collection('staffDirectory').doc('current').get();
+    const mine = ((d.exists && d.data().list) || []).find(x => x.id === A.user.uid);
+    if (mine) {
+      (mine.positions || []).forEach(x => POS.add(x));
+      document.getElementById('line').value = mine.lineUserId || '';
+    }
+  } catch(e){ /* ยังไม่มี */ }
+  if (!POS.size) {
+    // ย้ายของเดิมจาก publicDirectory.recv มาเป็นตำแหน่งตั้งต้น
+    try {
+      const d = await A.db.collection('publicDirectory').doc('instructors').get();
+      const mine = ((d.exists && d.data().list) || []).find(x => x.id === A.user.uid);
+      (mine && mine.recv || []).forEach(r => POS.add(r));
+    } catch(e){}
+  }
+
+  admins();
+  chips(document.getElementById('roles'), ROLE_KEYS, ROLES, RN);
+  chips(document.getElementById('pos'), POS_KEYS, POS, k => k + ' · ' + POS_N[k]);
+  chips(document.getElementById('nRoles'), ROLE_KEYS, NROLES, RN);
+  chips(document.getElementById('nPos'), POS_KEYS, NPOS, k => k + ' · ' + POS_N[k]);
+  check(); dir(); if (A.isAdmin()) paintAdminLog();
+  // เปิดแท็บตามที่อยู่ใน URL ถ้ามี — กลับมาหน้าเดิมได้หลังรีเฟรช
+  if(!document.getElementById('body').classList.contains('setup-root'))tab(D0507WorkspaceModel.setupTab(location.hash));
+}
+
+/* รายชื่อผู้ดูแลระบบ — ตราบใดที่ config/admins ยังไม่มี เจ้าหน้าที่ทุกคนเป็น admin ชั่วคราว
+   ตรงกับที่เขียนไว้ใน rules · ต้องเตือนให้ตั้งคนแรกทันที ไม่งั้นสิทธิ์เปิดกว้างค้างไว้ */
+async function admins(){
+  const warn = document.getElementById('adminWarn');
+  const box  = document.getElementById('adminList');
+  let uids = [], names = {};
+  let exists = false;
+  try {
+    const d = await A.db.collection('config').doc('admins').get();
+    exists = d.exists;
+    uids = (d.exists && d.data().uids) || [];
+    names = (d.exists && d.data().names) || {};
+  } catch(e){ box.innerHTML = `<p class="hint">อ่านไม่ได้: ${A.esc(e.code)}</p>`; return; }
+
+  warn.innerHTML = (!exists || !uids.length)
+    ? `<div class="fk-gate warn" style="margin-bottom:12px"><span>
+        <b>ยังไม่ได้ตั้งผู้ดูแลระบบ</b> — ตอนนี้เจ้าหน้าที่ทุกคนแก้ทะเบียนและผังผู้อนุมัติได้
+        กด “เพิ่มตัวเองเป็นผู้ดูแลระบบ” เพื่อปิดช่องนี้</span></div>`
+    : '';
+
+  box.innerHTML = uids.length
+    ? `<div class="twrap"><table class="reg"><thead><tr><th>ชื่อ</th><th>uid</th><th></th></tr></thead><tbody>` +
+      uids.map(u => `<tr><td class="nm">${A.esc(names[u] || '—')}</td>
+        <td class="mono" style="font-size:12px">${A.esc(u)}</td>
+        <td>${uids.length > 1 ? `<button class="fb" data-rmadmin="${A.esc(u)}">เอาออก</button>`
+             : '<span class="hint">คนสุดท้าย เอาออกไม่ได้</span>'}</td></tr>`).join('') +
+      `</tbody></table></div>`
+    : '<p class="hint">ยังไม่มีใครในรายชื่อ</p>';
+
+  box.querySelectorAll('[data-rmadmin]').forEach(b => b.addEventListener('click', async () => {
+    if (!confirm('เอาคนนี้ออกจากผู้ดูแลระบบ?')) return;
+    const left = uids.filter(x => x !== b.dataset.rmadmin);
+    const nn = Object.assign({}, names); delete nn[b.dataset.rmadmin];
+    await A.db.collection('config').doc('admins').set({ uids: left, names: nn,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+    log('เอาออกจากผู้ดูแลระบบแล้ว', 'green-600');
+    A.admins = left; admins();
+  }));
+
+  document.getElementById('addMeAdmin').onclick = async () => {
+    if (uids.indexOf(A.user.uid) >= 0) return alert('คุณอยู่ในรายชื่อแล้ว');
+    const nn = Object.assign({}, names);
+    nn[A.user.uid] = A.user.displayName || A.user.email;
+    try {
+      await A.db.collection('config').doc('admins').set({
+        uids: uids.concat([A.user.uid]), names: nn,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+      log('เพิ่มตัวเองเป็นผู้ดูแลระบบแล้ว', 'green-600');
+      A.admins = uids.concat([A.user.uid]); admins();
+    } catch(e){ log('เพิ่มไม่สำเร็จ: ' + (e.code || e.message), 'red-600'); }
+  };
+}
+
+async function check(){
+  const rows = [];
+  for (const [label, path, get] of [
+      ['โปรไฟล์และบทบาทของฉัน', 'users/{uid}', () => A.db.collection('users').doc(A.user.uid).get()],
+      ['รายชื่อเจ้าหน้าที่ (เต็ม)', 'staffDirectory/current', () => A.db.collection('staffDirectory').doc('current').get()],
+      ['รายชื่อผู้รับฟอร์ม (สาธารณะ)', 'publicDirectory/instructors', () => A.db.collection('publicDirectory').doc('instructors').get()],
+      ['ทะเบียนเอกสาร', 'registry/current', () => A.db.collection('registry').doc('current').get()]]) {
+    let st = 'red', txt = 'ยังไม่มี';
+    try {
+      const d = await get();
+      if (d.exists) {
+        st = 'grn'; txt = 'พร้อมใช้';
+        const v = d.data();
+        if (v.forms) txt = v.forms.length + ' ฟอร์ม';
+        if (v.list)  txt = v.list.length + ' คน';
+        if (v.roles) txt = (v.roles || []).map(r => A.L(A.ROLE_N[r]) || r).join(' · ');
+      }
+    } catch(e){ st = 'red'; txt = e.code === 'permission-denied' ? 'ไม่มีสิทธิ์อ่าน' : e.code; }
+    rows.push(`<div class="stat ${st}"><div class="top"><span><span class="ti">${A.esc(label)}</span>
+      <span class="en">${A.esc(path)}</span></span></div><p class="note">${A.esc(txt)}</p></div>`);
+  }
+  document.getElementById('status').innerHTML = rows.join('');
+}
+
+async function dir(){
+  try {
+    const d = await A.db.collection('publicDirectory').doc('instructors').get();
+    const list = (d.exists && d.data().list) || [];
+    document.getElementById('dir').innerHTML = list.length
+      ? `<div class="twrap"><table class="reg"><thead><tr><th>ชื่อ</th><th>ตำแหน่ง</th><th>รับฟอร์ม</th><th></th></tr></thead><tbody>` +
+        list.map(x => `<tr><td class="nm">${A.esc(x.name)}</td><td>${A.esc(x.role || x.position || '—')}</td>
+          <td class="c">${A.esc((x.recv || []).join(' · ') || '—')}</td>
+          <td style="white-space:nowrap"><button class="fb" data-ed="${A.esc(x.id)}">แก้ไข</button>
+            <button class="fb" data-rm="${A.esc(x.id)}">เอาออก</button></td></tr>`).join('') +
+        `</tbody></table></div>`
+      : '<p class="hint">ยังไม่มีใครในรายชื่อ — บันทึกโปรไฟล์ของคุณเพื่อเพิ่มตัวเองเป็นคนแรก</p>';
+    document.querySelectorAll('[data-rm]').forEach(b => b.addEventListener('click', () => removeFromDir(b.dataset.rm)));
+    document.querySelectorAll('[data-ed]').forEach(b => b.addEventListener('click', () => editDir(list.find(x => x.id === b.dataset.ed))));
+    // เพิ่มรายคน — เจ้าหน้าที่ที่ยังไม่อยู่ในรายชื่อ
+    const inList = new Set(list.map(x => x.id));
+    const cand = USERS.filter(u => u.active !== false && !inList.has(u.uid) && (u.roles || []).some(r => r !== 'stu'))
+                      .sort((a, b) => String(a.name).localeCompare(String(b.name)));
+    document.getElementById('dirAddSel').innerHTML = '<option value="">— เลือกเจ้าหน้าที่ —</option>'
+      + cand.map(u => `<option value="${A.esc(u.uid)}">${A.esc(u.name || u.email)}</option>`).join('');
+    document.getElementById('dirAdd').onclick = () => {
+      const u = USERS.find(x => x.uid === document.getElementById('dirAddSel').value);
+      if (u) editDir({ id: u.uid, name: u.name || '', role: u.cert || '', recv: [...(u.positions || [])] }, true);
+    };
+
+    /* คนที่มีตำแหน่งแต่ไม่อยู่ในรายชื่อ = ส่งฟอร์มถึงเขาไม่ได้ ทั้งที่ระบบรู้ว่าเขารับได้
+       เกิดได้เมื่อโปรไฟล์ถูกแก้จากที่อื่น หรือรายชื่อถูกเขียนทับ (firebase/seed.mjs เคยทำ)
+       เตือนให้เห็นพร้อมปุ่มแก้ ไม่ใช่ปล่อยให้ไปเจอตอนนักเรียนส่งฟอร์มไม่ได้ */
+    const have = new Set(list.map(x => x.id));
+    const miss = USERS.filter(u => u.active !== false && (u.positions||[]).length && !have.has(u.uid));
+    const warn = document.getElementById('dirWarn');
+    warn.innerHTML = !miss.length ? '' :
+      `<div class="fk-gate warn" style="margin-bottom:12px"><span>
+        <b>มี ${miss.length} คนที่มีตำแหน่งแต่ไม่อยู่ในรายชื่อนี้</b> — ฟอร์มที่ต้องส่งถึงเขาจะส่งไม่ได้ ·
+        ${A.esc(miss.map(u => u.name || u.email).join(' · '))}<br>
+        <button class="fb" id="dirSync" style="margin-top:8px">เพิ่มทั้ง ${miss.length} คนเข้ารายชื่อ</button>
+      </span></div>`;
+    const sy = document.getElementById('dirSync');
+    if (sy) sy.onclick = () => syncDir(miss);
+
+    /* ตำแหน่งที่ฟอร์ม "ส่งถึง" แต่ยังไม่มีใครรับได้เลย — ใบที่ส่งเข้ามาจะไปนอนใน
+       กองรอโดยไม่มีใครเห็น คนกรอกกดส่งผ่าน แต่เรื่องไม่ถึงใคร ซึ่งมองจากฝั่ง
+       คนกรอกไม่ออก (ตอนนี้: รายงานนิรภัย VSR/HIF ส่งถึง SM ที่ยังไม่มีผู้ดำรงตำแหน่ง)
+       ต่างจากคำเตือนข้างบนที่เป็นเรื่อง "มีคนแต่ยังไม่อยู่ในรายชื่อ" */
+    const covered = new Set();
+    list.forEach(x => (x.recv || []).forEach(p => covered.add(p)));
+    const need = {};
+    (REG.forms || []).forEach(f => {
+      if (f.assignTo && !covered.has(f.assignTo)) (need[f.assignTo] = need[f.assignTo] || []).push(f.abbr);
+    });
+    const gaps = Object.keys(need);
+    document.getElementById('dirGap').innerHTML = !gaps.length ? '' :
+      `<div class="fk-gate stop" style="margin-bottom:12px"><span>
+        <b>ยังไม่มีใครรับฟอร์มของ ${gaps.length} ตำแหน่ง</b> — ใบที่ส่งถึงตำแหน่งนี้จะค้างในกองรอ
+        โดยไม่มีใครกดรับได้<br>
+        ${gaps.map(p => `${A.esc(p)} · ${A.esc(POS_N[p] || '')} — ${A.esc(need[p].join(' · '))}`).join('<br>')}
+        <br>แก้โดยกำหนดตำแหน่งนี้ให้เจ้าหน้าที่ในหน้าผู้ใช้งาน แล้วเพิ่มเข้ารายชื่อผู้รับฟอร์ม
+      </span></div>`;
+  } catch(e){ document.getElementById('dir').innerHTML = `<p class="hint">อ่านไม่ได้: ${A.esc(e.code)}</p>`; }
+}
+
+/* เพิ่มคนที่ขาดเข้ารายชื่อผู้รับ — เอาเฉพาะชื่อ ตำแหน่ง และประเภทฟอร์มที่รับ
+   ห้ามมีอีเมลหรือเบอร์โทรเด็ดขาด เอกสารนี้อ่านได้ทั้งโลก (ฝั่งนักเรียนต้องเลือกผู้รับได้) */
+async function syncDir(miss){
+  if (!confirm('เพิ่ม ' + miss.length + ' คนเข้ารายชื่อผู้รับฟอร์ม?\n\n'
+      + miss.map(u => '· ' + (u.name || u.email)).join('\n'))) return;
+  const ref = A.db.collection('publicDirectory').doc('instructors');
+  try {
+    const d = await ref.get();
+    const list = (d.exists && d.data().list) || [];
+    miss.forEach(u => list.push({ id: u.uid, name: u.name || '', position: u.cert || '',
+                                  recv: [...(u.positions || [])] }));
+    await ref.set({ list, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+    log('เพิ่มเข้ารายชื่อผู้รับฟอร์มแล้ว ' + miss.length + ' คน', 'green-600');
+    dir(); check();
+  } catch(e){ alert('เพิ่มไม่สำเร็จ: ' + (e.code || e.message)); }
+}
+
+/* แก้รายชื่อผู้รับฟอร์มรายคน — ผู้ดูแลระบบเท่านั้น (publicDirectory เขียนได้เฉพาะ admin)
+   เอกสารนี้อ่านได้ทั้งโลก จึงมีแค่ ชื่อ · ตำแหน่ง · ประเภทฟอร์มที่รับ ห้ามอีเมลหรือเบอร์โทร
+   "รับฟอร์มของตำแหน่ง" คือกองรอที่คนนี้กดรับงานได้ — เลือกให้ตำแหน่งในโปรไฟล์ตรงกันได้ในคราวเดียว
+   (ตำแหน่งในโปรไฟล์ใช้เลือกผู้ลงนามบันทึกข้อความ และคัดว่าใครเห็นตารางบันทึก) */
+function editDir(x, isNew){
+  if (!x) return;
+  const R = new Set(x.recv || []), u = USERS.find(v => v.uid === x.id);
+  const box = document.getElementById('dirEdit');
+  box.innerHTML = `<div class="card" style="margin-top:12px;border-color:var(--navy-900)">
+    <h3>${isNew ? 'เพิ่มเข้ารายชื่อผู้รับฟอร์ม' : 'แก้รายชื่อผู้รับฟอร์ม'} — ${A.esc(x.name || '')}</h3>
+    <div class="fk-f"><label for="deName">ชื่อที่แสดงให้ผู้ส่งเลือก</label><input id="deName" type="text" value="${A.esc(x.name || '')}"></div>
+    <div class="fk-f"><label for="deRole">ตำแหน่ง (ข้อความ)</label><input id="deRole" type="text" value="${A.esc(x.role || x.position || '')}" placeholder="เช่น Chief Flight Instructor"></div>
+    <div class="fk-f"><label>รับฟอร์มของตำแหน่ง</label><div class="fk-opts" id="deRecv"></div></div>
+    ${u ? `<label class="ck" style="display:flex;gap:8px;align-items:center;font-size:13.5px;margin:8px 0">
+      <input type="checkbox" id="deSync" ${String((u.positions||[]).slice().sort())===String([...R].sort())?'':'checked'}>
+      ปรับตำแหน่งในโปรไฟล์ของ ${A.esc(u.name || '')} ให้ตรงกันด้วย <span class="hint">(ตอนนี้: ${A.esc((u.positions||[]).join(', ') || 'ไม่มี')})</span></label>` : ''}
+    <div class="acts"><button class="big pri" id="deSave">บันทึก</button><button class="big sec" id="deCancel">ยกเลิก</button></div></div>`;
+  chips(document.getElementById('deRecv'), POS_KEYS, R, k => k + ' · ' + POS_N[k]);
+  box.scrollIntoView({ block: 'nearest' });
+  document.getElementById('deCancel').onclick = () => { box.innerHTML = ''; };
+  document.getElementById('deSave').onclick = async () => {
+    const name = document.getElementById('deName').value.trim(), role = document.getElementById('deRole').value.trim();
+    if (!name) { alert('ใส่ชื่อก่อน'); return; }
+    if (!R.size && !confirm('ไม่ได้เลือกตำแหน่งที่รับฟอร์มเลย — คนนี้จะกดรับงานจากกองรอไม่ได้ บันทึกต่อไหม?')) return;
+    const ref = A.db.collection('publicDirectory').doc('instructors');
+    try {
+      const d = await ref.get();
+      const list = ((d.exists && d.data().list) || []).filter(v => v.id !== x.id);
+      list.push({ id: x.id, name, role, position: role, recv: [...R] });
+      await ref.set({ list, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+      const sync = document.getElementById('deSync');
+      if (u && sync && sync.checked) {
+        await A.db.collection('users').doc(x.id).set({ positions: [...R] }, { merge: true });
+        u.positions = [...R];
+        const sref = A.db.collection('staffDirectory').doc('current'), sd = await sref.get();
+        const sl = ((sd.exists && sd.data().list) || []).map(v => v.id === x.id ? Object.assign({}, v, { positions: [...R] }) : v);
+        await sref.set({ list: sl }, { merge: true });
+      }
+      await adminLog(isNew ? 'dirAdd' : 'dirEdit', { uid: x.id, name }, 'รับฟอร์มของ ' + ([...R].join(',') || '—')
+        + ((u && sync && sync.checked) ? ' · ปรับตำแหน่งในโปรไฟล์ให้ตรงกัน' : ''));
+      paintAdminLog();
+      log((isNew ? 'เพิ่ม ' : 'แก้ ') + name + ' ในรายชื่อผู้รับฟอร์มแล้ว', 'green-600');
+      box.innerHTML = ''; dir(); check(); paintUsers();
+    } catch (e) { alert('บันทึกไม่สำเร็จ: ' + (e.code || e.message)); }
+  };
+}
+
+async function removeFromDir(id){
+  if (!confirm('เอาคนนี้ออกจากรายชื่อผู้รับฟอร์ม?')) return;
+  const ref = A.db.collection('publicDirectory').doc('instructors');
+  const d = await ref.get();
+  const gone = ((d.exists && d.data().list) || []).find(x => x.id === id) || {};
+  const list = ((d.exists && d.data().list) || []).filter(x => x.id !== id);
+  await ref.set({ list, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+  await adminLog('dirRemove', { uid: id, name: gone.name || '' }, ''); paintAdminLog();
+  log('เอาออกจากรายชื่อแล้ว', 'green-600'); dir(); check();
+}
+
+document.getElementById('saveMe').addEventListener('click', async () => {
+  const name = document.getElementById('nm').value.trim();
+  const cert = document.getElementById('cert').value.trim();
+  if (!name) return alert('กรอกชื่อที่จะแสดงก่อน');
+  const btn = document.getElementById('saveMe'); btn.disabled = true;
+  try {
+    await A.db.collection('users').doc(A.user.uid).set({
+      email: A.user.email, name, cert, roles: [...ROLES], active: true,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+    log('users/' + A.user.uid + ' — บันทึกแล้ว · บทบาท: ' + [...ROLES].join(', '), 'green-600');
+
+    const line = document.getElementById('line').value.trim();
+    if (line && !/^U[0-9a-f]{32}$/i.test(line))
+      throw new Error('LINE user ID ต้องเป็น U ตามด้วยอักษร 32 ตัว — ที่กรอกมาไม่ใช่รูปแบบนั้น');
+
+    // 1) staffDirectory — ข้อมูลเต็ม เจ้าหน้าที่เท่านั้นที่อ่านได้
+    const sref = A.db.collection('staffDirectory').doc('current');
+    const sd = await sref.get();
+    const slist = ((sd.exists && sd.data().list) || []).filter(x => x.id !== A.user.uid);
+    slist.push({ id: A.user.uid, name, position: cert, positions: [...POS],
+                 lineUserId: line, email: A.user.email, active: true });
+    await sref.set({ list: slist, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+    log('staffDirectory/current — ' + slist.length + ' คน · ตำแหน่ง: ' +
+        ([...POS].join(', ') || 'ยังไม่ได้เลือก') +
+        (line ? ' · มี LINE ID' : ' · ยังไม่มี LINE ID'), 'green-600');
+
+    // 2) publicDirectory — สำเนาที่ตัดอีเมลและ LINE ID ออก ฝั่งนักเรียนใช้เลือกผู้รับ
+    const ref = A.db.collection('publicDirectory').doc('instructors');
+    const d = await ref.get();
+    const list = ((d.exists && d.data().list) || []).filter(x => x.id !== A.user.uid);
+    if (POS.size) {
+      const entry = { id: A.user.uid, name, role: cert, recv: [...POS] };
+      // ด่านกันข้อมูลติดต่อหลุดเข้าเอกสารที่อ่านได้ทั้งโลก
+      if (/@|\d{9,}/.test(JSON.stringify(entry)))
+        throw new Error('ชื่อหรือตำแหน่งมีอีเมลหรือเบอร์โทรอยู่ — เอาออกก่อน');
+      list.push(entry);
+    }
+    await ref.set({ list, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+    log('publicDirectory/instructors — ' + list.length + ' คน (ไม่มีอีเมล ไม่มี LINE ID)', 'green-600');
+    check(); dir();
+  } catch(e){ log('ล้มเหลว: ' + e.message, 'red-600'); }
+  btn.disabled = false;
+});
+
+document.getElementById('file').addEventListener('change', async ev => {
+  const f = ev.target.files[0]; NEWREG = null;
+  const box = document.getElementById('preview');
+  document.getElementById('upReg').disabled = true;
+  if (!f) { box.innerHTML = ''; return; }
+  try {
+    const raw = JSON.parse(await f.text());
+    if (!Array.isArray(raw.forms) || !raw.status) throw new Error('ไม่ใช่ไฟล์ทะเบียน (ต้องมี forms และ status)');
+    NEWREG = { forms: raw.forms, status: raw.status,
+               lefcount: Object.assign({}, raw.lefcount, { total: raw.forms.length }) };
+    const c = k => raw.forms.filter(x => x.st === k).length;
+    box.innerHTML = `<div class="note"><b>${A.esc(f.name)}</b> — ${raw.forms.length} ฟอร์ม<br>
+      พร้อมใช้ ${c('ok')} · ลิงก์ผิดใบ ${c('linkwrong')} · มีสองฉบับ ${c('dupsys')} ·
+      ไม่มีในคู่มือ ${c('shadow')} · ยังไม่อยู่ใน LEF ${c('notinlef')}</div>`;
+    document.getElementById('upReg').disabled = false;
+  } catch(e){ box.innerHTML = `<div class="warn">อ่านไฟล์ไม่ได้: ${A.esc(e.message)}</div>`; }
+});
+
+document.getElementById('upReg').addEventListener('click', async () => {
+  if (!NEWREG) return;
+  const btn = document.getElementById('upReg'); btn.disabled = true;
+  try {
+    await A.db.collection('registry').doc('current').set(Object.assign({}, NEWREG, {
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+      updatedBy: A.user.email }));
+    log('registry/current — อัปโหลดแล้ว ' + NEWREG.forms.length + ' ฟอร์ม', 'green-600');
+    check();
+  } catch(e){ log('อัปโหลดล้มเหลว: ' + e.message, 'red-600'); }
+  btn.disabled = false;
+});
+
+document.getElementById('recheck').addEventListener('click', () => { check(); dir(); });
+</script>
+</body></html>

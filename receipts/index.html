@@ -1,0 +1,782 @@
+<!DOCTYPE html><html lang="th"><head>
+<meta name="d0507-build" content="e473ed14e929"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ใบเสร็จของฉัน — D-0507 Flight Training</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/app.css?v=e61af4c9">
+<style>
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 12px}
+.g label{display:block;font-size:13px;font-weight:600}
+.g .full{grid-column:1/-1}
+.g input,.g select{width:100%;margin-top:4px;min-height:40px;padding:0 12px;border-radius:8px;
+  border:1px solid var(--border-med);background:var(--surface);font-size:14px;font-family:inherit}
+.g input[type=checkbox]{width:auto;min-height:0;margin:0 4px 0 0}
+.rq{color:var(--red-600)}
+.msg{font-size:12.5px;color:var(--g-500)} .msg.bad{color:var(--red-600)} .msg.ok{color:var(--green-600)}
+.hide{display:none!important}
+.bar{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin:12px 0}
+.bar label{font-size:12.5px;font-weight:600;display:block}
+.bar select,.bar input{margin-top:4px;min-height:38px;padding:0 8px;border-radius:8px;border:1px solid var(--border-med);
+  background:var(--surface);font-family:inherit;font-size:14px}
+.sum{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
+.sum div{background:var(--surface);border:1px solid var(--border-light);border-radius:8px;padding:8px 12px}
+.sum b{display:block;font-size:20px;font-family:var(--font-display)} .sum span{font-size:12px;color:var(--g-500)}
+.twrap{overflow-x:auto;border:1px solid var(--border-light);border-radius:8px;background:var(--surface)}
+table.ml{width:100%;border-collapse:collapse;font-size:13.5px}
+table.ml th{text-align:left;font-size:11px;color:var(--g-500);
+  padding:8px 12px;border-bottom:1px solid var(--border-light);white-space:nowrap;background:var(--g-50)}
+table.ml td{padding:8px 8px;border-bottom:1px solid var(--g-100);vertical-align:middle}
+table.ml td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.ml tr:last-child td{border-bottom:0}
+.st{display:inline-flex;font-size:11px;font-weight:600;padding:2px 8px;border-radius:8px;white-space:nowrap}
+.st.draft{background:var(--g-100);color:var(--g-600)} .st.claimed{background:var(--sky-100);color:var(--navy-900)}
+.st.posted{background:var(--green-100);color:var(--green-600)}
+.st.review{background:var(--amber-100,#fef3c7);color:#92400e} .st.ok{background:var(--green-100);color:var(--green-600)}
+.st.returned{background:var(--red-100,#fee2e2);color:var(--red-600)} .st.income{background:#ede9fe;color:#5b21b6}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border-light);margin:4px 0 4px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:8px 12px;font:inherit;font-size:14px;font-weight:600;color:var(--g-500);
+  border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+.tabs button.on{color:var(--navy-900);border-bottom-color:var(--navy-900)}
+.tabs .cnt{display:inline-block;min-width:18px;padding:0 4px;margin-left:4px;border-radius:8px;background:var(--red-600);color:#fff;font-size:11px}
+.bulk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0;padding:8px 8px;border:1px solid var(--border-light);
+  border-radius:8px;background:var(--g-50);font-size:13px}
+.bulk button{font-size:13px;padding:4px 12px;border-radius:8px;border:1px solid var(--border-med);background:var(--surface);cursor:pointer}
+.bulk button.pri{background:var(--navy-900);color:#fff;border-color:var(--navy-900)}
+.bulk button:disabled{opacity:.45;cursor:default}
+.why{margin-top:4px;padding:4px 8px;border-radius:8px;background:var(--red-100,#fee2e2);color:var(--red-600);font-size:12.5px}
+.why.inc{background:#ede9fe;color:#5b21b6}
+table.ml td.ck{width:28px} table.ml input[type=checkbox]{width:16px;height:16px}
+pre.pl{font-size:11.5px;background:var(--g-50);border:1px solid var(--border-light);border-radius:8px;padding:8px;
+  white-space:pre-wrap;word-break:break-word;text-align:left;margin:4px 0 0;max-height:260px;overflow:auto}
+.grp{margin:12px 0 4px;font-size:13.5px} .grp b{font-size:14.5px}
+#ask{max-width:min(520px,94vw);border:0;border-radius:12px;padding:16px}
+#ask textarea,#ask select{width:100%;margin-top:4px;border:1px solid var(--border-med);border-radius:8px;padding:8px;font:inherit;font-size:14px}
+#ask textarea{min-height:90px}
+.acts2{display:flex;gap:4px;flex-wrap:wrap}
+.acts2 button{font-size:12.5px;padding:4px 8px;border-radius:8px;border:1px solid var(--border-med);background:var(--surface);cursor:pointer}
+.empty{padding:16px;border:1px dashed var(--border-med);border-radius:8px;color:var(--g-500);font-size:13.5px}
+.pv{margin-top:8px;max-width:260px} .pv img{max-width:100%;border-radius:8px;border:1px solid var(--border-light)}
+#dlg{max-width:min(920px,96vw);width:96vw;border:0;border-radius:12px;padding:0}
+#dlg .hd{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--border-light)}
+#dlg .bd{padding:8px;max-height:80vh;overflow:auto;text-align:center}
+#dlg .bd img{max-width:100%} #dlg .bd iframe{width:100%;height:75vh;border:0}
+</style>
+<link rel="stylesheet" href="../assets/contrast.css?v=1ab9585c"><script defer src="../assets/sidebar-compact.js?v=1e186422"></script><link rel="stylesheet" href="../assets/tailwind.css?v=1c0afc92"><meta name="d0507-counts" data-fill="40" data-pub="9"><link rel="stylesheet" href="../assets/workspace.css?v=fbd30d2f"><link rel="stylesheet" href="../assets/tabs-consistent.css?v=d60d7ec3"><link rel="stylesheet" href="../assets/look.css?v=1ca561e0"></head><body>
+<div class="topbar ws-top">
+<button class="ws-menu-btn" type="button" data-ws-menu aria-label="เปิดเมนู" aria-expanded="false" aria-controls="workspace-side">☰</button>
+<a class="ws-brand" href="../">D0507<small>FORMS & DOCUMENTS</small></a>
+<nav class="ws-topnav" id="workspace-topnav" aria-label="เมนูหลัก"></nav>
+<div class="tright"><a class="ws-search" href="../all/" aria-label="ค้นหาฟอร์ม" title="ค้นหาฟอร์ม"><svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg></a><div class="langsw" role="group" aria-label="ภาษา"><button type="button" data-lang="th" aria-pressed="true">ไทย</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><div id="authbox" style="display:flex;align-items:center;gap:8px"></div></div>
+</div>
+<div class="body">
+<nav class="rail ws-side" id="workspace-side" aria-label="เมนูตามสิทธิ์ของฉัน"></nav>
+<div class="ws-overlay" id="workspace-overlay" aria-hidden="true"></div>
+  <main class="main ws-receipts">
+    <div class="greet">
+      <div><p class="eyebrow"><span>แบบเบิกค่าใช้จ่ายรายเดือน</span> · <span>D-0507-MRF-001 · SECTION 4</span></p>
+        <h1>ใบเสร็จของฉัน</h1>
+        <p class="sub">เก็บใบเสร็จทีละใบระหว่างเดือน ส่งให้ FA ตรวจ แล้วสิ้นเดือนกด "ดึงใบเสร็จของเดือนนี้" ในใบเบิก · ใบเสร็จที่ผ่านการตรวจไม่ถูกหักภาษี ณ ที่จ่าย 3%</p></div>
+    </div>
+    <div id="gate"></div>
+    <div id="app" class="hide">
+      <div class="tabs" id="tabs">
+        <button type="button" data-tab="mine" class="on">ใบเสร็จของฉัน</button>
+        <button type="button" data-tab="review" class="hide">ตรวจใบเสร็จ<span class="cnt hide" id="revCnt"></span></button>
+        <button type="button" data-tab="fa" class="hide">รอลง FlowAccount<span class="cnt hide" id="faCnt"></span></button>
+      </div>
+
+      <!-- ══ ใบเสร็จของฉัน ══ -->
+      <div id="vMine">
+      <div class="bar">
+        <label>เดือน<br><input type="month" id="month"></label>
+        <label id="whoWrap" class="hide">ของ<br><select id="who"></select></label>
+        <button type="button" class="big pri" id="addBtn">+ เพิ่มใบเสร็จ</button>
+        <a class="big sec" id="mrfLink" href="../fill/?c=MRF">ไปที่ใบเบิก (MRF) →</a>
+      </div>
+      <div id="proxyNote" class="fk-gate info hide" style="margin-bottom:12px"><span></span></div>
+      <p class="hint" style="margin:0 0 10px">ขั้นตอน: บันทึกใบเสร็จ → <b>ส่งให้ FA ตรวจ</b> → FA ตรวจผ่าน (เบิกได้) หรือส่งกลับพร้อมเหตุผล → สิ้นเดือนดึงใบที่ผ่านแล้วเข้าใบเบิก · ใบที่ถูกส่งกลับ แก้แล้วส่งใหม่ หรือเลือกรับเป็นรายได้ (หัก ณ ที่จ่าย 3%)</p>
+
+      <!-- ── เพิ่ม / แก้ใบเสร็จ ── -->
+      <section id="pform" class="card hide">
+        <h3 id="fTitle">เพิ่มใบเสร็จ</h3>
+        <div id="fWhy"></div>
+        <div class="g">
+          <div class="full">
+            <label>รูปใบเสร็จ หรือ PDF <span class="rq">*</span></label>
+            <div class="acts2" style="margin-top:6px">
+              <button type="button" id="camBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg>ถ่ายรูป</button>
+              <button type="button" id="fileBtn">เลือกไฟล์</button>
+              <span class="msg" id="fileMsg"></span>
+            </div>
+            <input type="file" id="cam" accept="image/*" capture="environment" class="hide">
+            <input type="file" id="file" accept="image/*,application/pdf" class="hide">
+            <div class="pv" id="pv"></div>
+          </div>
+          <label>วันที่ในใบเสร็จ <span class="rq">*</span><input id="date" type="date"></label>
+          <label>ร้าน / ผู้ขาย <span class="rq">*</span><input id="vendor" maxlength="200" autocomplete="off"></label>
+          <label>เลขผู้เสียภาษีของผู้ขาย<input id="taxId" inputmode="numeric" maxlength="13" placeholder="13 หลัก (ถ้ามีใบกำกับภาษี)"></label>
+          <label>เลขที่ใบเสร็จ / ใบกำกับภาษี<input id="docNo" maxlength="60" autocomplete="off"></label>
+          <label class="full">รายการ <span class="rq">*</span><input id="desc" maxlength="300" autocomplete="off" placeholder="เช่น ค่าที่พัก 2 คืน · ค่าน้ำมันรถไปสนามบิน"></label>
+          <label>หมวดค่าใช้จ่าย <span class="rq">*</span><select id="cat"></select></label>
+          <label>สกุลเงินในใบเสร็จ<select id="cur"><option value="THB">บาท (THB)</option><option value="USD">USD</option><option value="EUR">EUR</option>
+            <option value="SGD">SGD</option><option value="GBP">GBP</option><option value="JPY">JPY</option><option value="AUD">AUD</option><option value="CNY">CNY</option></select></label>
+          <label id="fxWrap" class="hide">ยอดตามใบเสร็จ (<span id="fxCur">USD</span>) <span class="rq">*</span><input id="amountFx" type="number" min="0.01" step="0.01" inputmode="decimal"></label>
+          <label><span id="amtLbl">ยอดรวมตามใบเสร็จ (บาท)</span> <span class="rq">*</span><input id="amount" type="number" min="0.01" step="0.01" inputmode="decimal"></label>
+          <label style="align-self:end;font-weight:500"><input type="checkbox" id="vat"> เป็นใบกำกับภาษี — ยอดรวม VAT 7% แล้ว</label>
+          <label class="full">หมายเหตุ<input id="note" maxlength="300" autocomplete="off"></label>
+        </div>
+        <div class="acts" style="margin-top:14px">
+          <button type="button" class="big pri" id="saveSend">บันทึกและส่งให้ FA ตรวจ</button>
+          <button type="button" class="big sec" id="save">บันทึกเป็นร่าง</button>
+          <button type="button" class="big sec" id="cancel">ยกเลิก</button>
+          <span class="msg" id="saveMsg"></span>
+        </div>
+      </section>
+
+      <div class="sum" id="sum"></div>
+      <div class="bulk hide" id="mineBulk">
+        <span id="mineSel">เลือก 0 ใบ</span>
+        <button type="button" class="pri" id="sendSel" disabled>ส่งให้ FA ตรวจ</button>
+        <span class="msg" id="mineMsg"></span>
+      </div>
+      <div id="list"></div>
+      </div>
+
+      <!-- ══ ตรวจใบเสร็จ (FA · ผู้ดูแล · ผู้ที่ได้รับมอบ) ══ -->
+      <div id="vReview" class="hide">
+        <div class="bar">
+          <label>สถานะ<br><select id="rStat">
+            <option value="review">รอตรวจ</option><option value="ok">ผ่านแล้ว — ยังไม่เข้าใบเบิก</option>
+            <option value="returned">ส่งกลับให้แก้</option><option value="">ทั้งหมด</option></select></label>
+          <label>เดือน<br><input type="month" id="rMonth"></label>
+          <label>ผู้เบิก<br><select id="rWho"><option value="">ทุกคน</option></select></label>
+          <label>ผู้ตรวจ<br><select id="rMine"><option value="">ทั้งหมด</option><option value="me">มอบให้ฉัน</option><option value="pool">ยังไม่มอบ</option></select></label>
+        </div>
+        <p class="hint" style="margin:0 0 6px" id="rHint"></p>
+        <div class="bulk" id="rBulk">
+          <label style="font-weight:600"><input type="checkbox" id="rAll"> เลือกทั้งหมด</label>
+          <span id="rSel">เลือก 0 ใบ</span>
+          <button type="button" class="pri" data-act="ok" disabled>✓ ผ่าน — เบิกได้</button>
+          <button type="button" data-act="ret" disabled>↩ ส่งกลับให้แก้</button>
+          <button type="button" data-act="dlg" class="faonly" disabled>มอบให้ผู้อื่นตรวจ</button>
+          <button type="button" data-act="pool" class="faonly" disabled>ดึงกลับเข้ากองกลาง</button>
+          <span class="msg" id="rMsg"></span>
+        </div>
+        <div id="rList"></div>
+      </div>
+
+      <!-- ══ รอลง FlowAccount (ผู้ดูแล) ══ -->
+      <div id="vFa" class="hide">
+        <p class="hint" style="margin:8px 0">ใบเสร็จที่อยู่ในใบเบิกแล้ว — ลงในโปรแกรมบัญชี FlowAccount เป็นเอกสารค่าใช้จ่าย (EXP) ใบเสร็จละหนึ่งเอกสาร สถานะค้างจ่าย แล้วบันทึกเลขเอกสาร EXP กลับมาที่นี่ · ลงได้เมื่อใบเบิกอนุมัติแล้ว · ใบที่ผู้เบิกเลือกรับเป็นรายได้ไม่ลงเป็นค่าใช้จ่ายรายใบ — จ่ายรวมกับค่าตอบแทนและหัก ณ ที่จ่าย ให้บันทึกเลขเอกสารที่ใช้จ่ายแทน</p>
+        <div id="faList"></div>
+      </div>
+    </div>
+  </main>
+</div>
+<nav class="ws-botnav" id="workspace-bottom" aria-label="เมนูหลักบนมือถือ"></nav>
+<dialog id="ask"><h3 id="askT" style="margin:0 0 6px"></h3><div id="askB"></div>
+  <div class="acts" style="margin-top:12px"><button type="button" class="big pri" id="askOk">ยืนยัน</button>
+  <button type="button" class="big sec" id="askNo">ยกเลิก</button></div></dialog>
+<dialog id="dlg"><div class="hd"><b id="dlgT"></b><button type="button" class="big sec" id="dlgX">ปิด</button></div><div class="bd" id="dlgB"></div></dialog>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
+<script src="../assets/app.js?v=260988b1"></script><script src="../assets/workspace-model.js?v=71c9e009"></script><script src="../assets/publication-model.js?v=8df0929f"></script><script src="../assets/record-model.js?v=4ecbca78"></script><script src="../assets/navigation.js?v=050a220c"></script><script src="../assets/workspace.js?v=71554246"></script>
+<script>D0507.GAS_URL='https://script.google.com/macros/s/AKfycby7rFFVxd92wPImX4m8pv8nHqTrK3Iq0O32A34844DAg1rP8N3RfgKEyGvAUkQu-NXd/exec';</script>
+<script>
+"use strict";
+const A = D0507, REG = {"systems":{"here":{"n":"ระบบฟอร์มออนไลน์","en":"This portal","url":"","lg":"52","cl":"d"},"dispatch":{"n":"ระบบ Dispatch","en":"Flight dispatch","url":"https://d0507.361vision.org/d0507-app/dispatch/?v=final","lg":"DSP","cl":"a"},"training":{"n":"ระบบบันทึกการฝึก","en":"Training records","url":"https://d0507.361vision.org/","lg":"TRN","cl":"b"},"fbo":{"n":"AeroFBO","en":"Operations & maintenance","url":"https://indyzz.com/aerofbo/index.php","lg":"FBO","cl":"c"},"audit":{"n":"Audit Portal","en":"Internal audit","url":"https://tistou35.github.io/d0507-audit/","lg":"AUD","cl":"a"}},"forms":[{"doc":"D-0507-APF-001","abbr":"APF","t":"Appeal Form","th":"แบบอุทธรณ์","sys":"here","jot":"243218287458465","assignTo":"ACM","r":{"stu":"ยื่นอุทธรณ์คำวินิจฉัยของ ATO ภายใน 14 วัน"},"chain":"admin","kw":["อุทธรณ์","ไม่เป็นธรรม","ร้องเรียน","appeal","apf"],"public":true,"iss":"01","rev":"00","eff":"14 SEP 2022","hasDef":true},{"doc":"D-0507-APP-001","abbr":"APP","t":"Application Form","th":"ใบสมัคร","sys":"fbo","r":{"stu":"สมัครเข้าเรียน เปลี่ยนหลักสูตร หรือขอ licence / rating"},"chain":"admin","kw":["สมัคร","สมัครเรียน","เข้าเรียน","ใบสมัคร","โปรไฟล์","application","app"],"public":true,"iss":"01","rev":"01","eff":"24 AUG 2026","hasDef":false},{"doc":"D-0507-ARF-001","abbr":"ARF","t":"Attendance Record","th":"บันทึกการเข้าเรียน","sys":"here","jot":"93281549887475","r":{"stu":"สแกน QR ของครูผู้สอนแล้วลงชื่อเข้าเรียนเมื่อจบคาบ"},"chain":"training","kw":["ลงเวลา","เข้าเรียน","เช็กชื่อ","attendance","qr","arf"],"public":false,"unlisted":true,"iss":"01","rev":"01","eff":"10 NOV 2026","hasDef":true,"admin":{"url":"att/","n":{"th":"เปิดคาบเรียน · QR","en":"Open session · QR"}}},{"doc":"D-0507-ASF-001","abbr":"ASF","t":"Authorize Solo Flight Form","th":"ใบอนุญาตบินเดี่ยว","sys":"here","jot":"241828892999078","assignTo":"FI","r":{"stu":"รับทราบเงื่อนไขก่อนออกบินเดี่ยว"},"chain":"preflight","kw":["บินเดี่ยว","solo","เดี่ยวครั้งแรก","นักเรียนบินเดี่ยว","asf"],"public":false,"unlisted":true,"iss":"01","rev":"00","eff":"07 JUL 2022","hasDef":true},{"doc":"D-0507-DRC-001","abbr":"DRC","t":"Document Receipt","th":"ใบรับเอกสารควบคุม","sys":"here","jot":"221830582177053","r":{},"chain":"doccontrol","kw":["รับเอกสาร","ลงนามรับ","receipt","drc"],"anon":true,"public":false,"unlisted":true,"iss":"01","rev":"00","eff":"20 AUG 2020","hasDef":true,"admin":{"url":"admin/drc/","n":{"th":"เตรียมลิงก์แจกจ่าย","en":"Prepare distribution link"}}},{"doc":"D-0507-DRF-001","abbr":"DRF","t":"Document Revision Form","th":"แบบขอแก้ไขเอกสารควบคุม","sys":"here","jot":"193573500355053","r":{},"chain":"doccontrol","kw":["แก้คู่มือ","แก้ไขเอกสาร","ขอแก้","revision","คู่มือ","เอกสาร","drf"],"public":false,"unlisted":true,"iss":"01","rev":"00","eff":"20 AUG 2020","hasDef":true},{"doc":"D-0507-EFM-001","abbr":"EFM","t":"Progress and Evaluation Form","th":"แบบประเมินความคืบหน้า","sys":"training","r":{"ins":"ถูกประเมินก่อนรับเข้าเป็นครู — ทำในระบบบันทึกการฝึก"},"chain":"training","kw":["ผลการฝึก","ดูผล","เกรด","gradeslip","ความคืบหน้า","ประเมินความคืบหน้า","efm"],"public":true,"iss":"01","rev":"00","eff":"20 NOV 2024","hasDef":false,"next":["STR"],"flow":{"th":"ประเมินผู้สมัครก่อนตัดสินใจจ้าง — ผ่านแล้วจึงเข้าสายมาตรฐานครู","en":"Applicant assessment before the hiring decision"}},{"doc":"D-0507-FRAE-001","abbr":"FRAE","t":"Flight Risk Assessment and Evaluation","th":"การประเมินความเสี่ยงก่อนทำการบิน","sys":"here","jot":"210071253532038","assignTo":"FI","r":{"stu":"กรอกฝั่งนักเรียนก่อนบินทุกเที่ยว"},"chain":"preflight","kw":["บิน","จะบิน","ก่อนบิน","พรุ่งนี้","ความเสี่ยง","เสี่ยง","ประเมิน","ครู","fit to fly","frae","risk","preflight"],"public":true,"iss":"01","rev":"01","eff":"27 OCT 2026","hasDef":true},{"doc":"D-0507-GSP-001","abbr":"GSP","t":"Flight Training Evaluation","th":"บันทึกการฝึกภาคอากาศ","sys":"training","r":{"stu":"ดูบันทึกการฝึกและความคืบหน้าของตัวเอง (อ่านเท่านั้น)"},"chain":"training","kw":["ผลการฝึก","ความคืบหน้า","บันทึกการฝึก","gradeslip","training record","ppl","gsp"],"public":true,"iss":"01","rev":"00","eff":"07 JUL 2022","hasDef":false},{"doc":"D-0507-HIF-001","abbr":"HIF","t":"Hazard Identification Form","th":"แบบชี้บ่งอันตราย","sys":"here","jot":"210431245943449","assignTo":"SM","r":{"ins":"แจ้งอันตรายที่พบและเสนอมาตรการลดความเสี่ยง"},"chain":"safety","kw":["อันตราย","ชี้บ่งอันตราย","hazard","hif","ความเสี่ยง"],"public":false,"unlisted":true,"iss":"01","rev":"00","eff":"24 AUG 2021","hasDef":true},{"doc":"D-0507-MOC-001","abbr":"MOC","t":"Management of Change (MoC) Form","th":"แบบบริหารการเปลี่ยนแปลง","sys":"here","jot":"","r":{},"chain":"safety","kw":["เปลี่ยนแปลง","moc","change","บริหารการเปลี่ยนแปลง"],"public":false,"unlisted":true,"iss":"01","rev":"01","eff":"","hasDef":true},{"doc":"D-0507-PWR-001","abbr":"PWR","t":"Passenger Waiver and Release Form","th":"หนังสือสละสิทธิ์เรียกร้องของผู้โดยสาร","sys":"here","jot":"","r":{"stu":"ผู้โดยสาร trial flight อ่านเงื่อนไขและลงนามก่อนขึ้นบิน — กรอกเสร็จคือรับทราบแล้ว"},"chain":"admin","kw":["consent","guardian","minor","pwr","trial flight","waiver","ผู้ปกครอง","ผู้เยาว์","ผู้โดยสาร","พาคนขึ้น","ยินยอม","สละสิทธิ์"],"anon":true,"public":true,"iss":"01","rev":"03","eff":"21 AUG 2026","hasDef":true},{"doc":"D-0507-SDF-001","abbr":"SDF","t":"Self Declaration Form","th":"แบบแจ้งข้อมูลด้วยตนเอง","sys":"here","jot":"210394186308456","assignTo":"HT","r":{"stu":"แจ้งเมื่อหยุดบินเกิน 2 สัปดาห์ หรือมีการบินอื่นนอกหลักสูตร"},"chain":"preflight","kw":["แจ้ง","หยุด","หยุดบิน","ไม่ได้บิน","บินที่อื่น","ประกาศตน","declaration","sdf"],"public":true,"iss":"01","rev":"01","eff":"22 JUN 2026","hasDef":true},{"doc":"D-0507-SEF-001","abbr":"SEF","t":"Student Evaluation Form","th":"แบบประเมินครูผู้สอนโดยนักเรียน","sys":"training","jot":"210063447392452","r":{"stu":"ประเมินครูผู้สอนเมื่อจบแต่ละ Stage (ไม่เปิดเผยชื่อ) — ทำในระบบบันทึกการฝึก"},"chain":"training","kw":["ประเมินครู","ครูผู้สอน","ให้คะแนนครู","ความเห็น","feedback","sef"],"public":true,"iss":"01","rev":"00","eff":"20 AUG 2020","hasDef":false},{"doc":"D-0507-VSR-001","abbr":"VSR","t":"Voluntary Safety Report","th":"รายงานนิรภัยโดยสมัครใจ","sys":"here","jot":"221482584465058","assignTo":"SM","r":{"stu":"แจ้งเหตุหรือความเสี่ยงด้านนิรภัย (ไม่ระบุชื่อได้)"},"chain":"safety","kw":["ไม่ปลอดภัย","อันตราย","เหตุ","แจ้งเหตุ","นิรภัย","รายงาน","safety","vsr","เกือบเกิดเหตุ"],"anon":true,"public":true,"iss":"01","rev":"01","eff":"23 AUG 2026","hasDef":true}],"roles":[{"k":"stu","n":"นักเรียน","d":"นักศึกษาการบิน · ผู้เข้ารับการฝึก","en":"Students","den":"Student pilots · trainees"},{"k":"ins","n":"ครูการบิน / ครูภาคทฤษฎี","d":"FI · TKI · FIE","en":"Instructors","den":"FI · TKI · FIE"},{"k":"mnt","n":"ช่างอากาศยาน","d":"ฝ่ายซ่อมบำรุง (ME)","en":"Maintenance","den":"Maintenance (ME)"},{"k":"ops","n":"ฝ่ายปฏิบัติการ","d":"Operations · Dispatch · ธุรการเอกสาร","en":"Operations","den":"Operations · Dispatch · document control"},{"k":"mgt","n":"ฝ่ายบริหาร","d":"ACM · HT · CMM","en":"Management","den":"ACM · HT · CMM"},{"k":"sms","n":"นิรภัยการบิน (SMS)","d":"Safety Manager · SMS","en":"Safety (SMS)","den":"Safety Manager · SMS"}],"status":{"ok":{"n":"พร้อมใช้","lv":"ok","en":"Ready"},"linkwrong":{"n":"ลิงก์ใน LEF ผิดใบ","lv":"bad","en":"LEF links to the wrong form"},"nolink":{"n":"LEF ยังไม่ใส่ลิงก์","lv":"warn","en":"No link in LEF"},"noform":{"n":"ยังไม่มีฟอร์มออนไลน์","lv":"warn","en":"No online form yet"},"pdfonly":{"n":"เป็น PDF บน Drive","lv":"warn","en":"PDF on Drive"},"notinlef":{"n":"ยังไม่อยู่ใน LEF","lv":"warn","en":"Not in LEF yet"},"shadow":{"n":"ใช้บน Jotform · ไม่มีในคู่มือ","lv":"bad","en":"In use but not registered"},"dupsys":{"n":"มีสองฉบับ — ระบบภายนอกและ Jotform","lv":"bad","en":"Duplicate across systems"}},"lefcount":{"total":53}}, $ = id => document.getElementById(id), esc = s => A.esc(s);
+A.reg = REG;
+/* หมวดค่าใช้จ่ายของ FlowAccount (บริษัท ดี-0507 · ดึงจาก FlowAccount 25 NOV 2026)
+   ใช้ id เดียวกับ FlowAccount ตอนลงค่าใช้จ่ายจะได้ไม่ต้องจับคู่หมวดใหม่ · ไม่รวมเงินเดือน/สวัสดิการ
+   ดอกเบี้ย เงินมัดจำ และ "ส่วนตัว" (รายจ่ายต้องห้าม) เพราะไม่ใช่ค่าใช้จ่ายที่พนักงานสำรองจ่ายแล้วมาเบิก */
+const CATS = [
+  ['การเดินทาง', [[199496,'ค่าเดินทางและที่พัก'],[199497,'ค่าน้ำมัน/แก๊ส/รถยนต์'],[199498,'ค่าขนส่งสินค้า/ลอจิสติกส์']]],
+  ['ออฟฟิศ', [[199508,'วัสดุสำนักงาน/เครื่องเขียน'],[199506,'ค่าส่งเอกสาร/เมสเซนเจอร์/ไปรษณีย์'],[199510,'โทรศัพท์'],
+              [199531,'อินเตอร์เน็ต'],[199507,'โปรแกรม/ซอฟท์แวร์/แอพลิเคชั่น'],[199503,'ค่าใช้จ่ายสำนักงานอื่น ๆ']]],
+  ['ซ่อมบำรุงและวัสดุ', [[199527,'ซ่อมแซมบำรุงรักษา'],[199501,'ซื้อของ/วัสดุไว้ให้บริการ'],[556059,'อุปกรณ์ ช่าง/บำรุงรักษา'],
+              [199505,'เฟอร์นิเจอร์/อุปกรณ์สำนักงาน'],[199504,'คอมพิวเตอร์/อุปกรณ์ไอที']]],
+  ['บริการและค่าธรรมเนียม', [[199512,'บริการทั่วไป/ฟรีแลนซ์'],[199523,'ภาษีและทะเบียน'],[199522,'ค่าธรรมเนียมธนาคาร'],[199521,'เบี้ยประกัน']]],
+  ['อื่น ๆ', [[199495,'รับรอง/เลี้ยงลูกค้า'],[199493,'การตลาดและโฆษณา'],[199529,'ค่าใช้จ่ายทั่วไป']]]
+];
+const CATN = {}; CATS.forEach(g => g[1].forEach(c => CATN[c[0]] = c[1]));
+const Q = new URLSearchParams(location.search);
+/* สถานะ — ต้องตรงกับ firestore.rules (receipts) */
+const ST = { draft:['draft','ร่าง — ยังไม่ส่งตรวจ'], review:['review','รอ FA ตรวจ'], ok:['ok','ผ่าน — เบิกได้'],
+             returned:['returned','ส่งกลับให้แก้'], claimed:['claimed','อยู่ในใบเบิก'], posted:['posted','ลง FlowAccount แล้ว'] };
+const stOf = r => r.status === 'ok' && r.pay === 'income' ? ['income','รับเป็นรายได้ · หัก 3%'] : (ST[r.status] || [r.status, r.status]);
+let RECEIPT_OWNER=null, RECEIPT_LOAD=0, RECEIPT_REVIEW=0, RECEIPT_FA=0, RECEIPT_BOOT=0;
+let ROWS = [], EDIT = null, FILE = null, TARGET = '', USERS = [], TAB = 'mine', RROWS = [], FROWS = [], SUBS = {};
+const TS = () => firebase.firestore.FieldValue.serverTimestamp(), DEL = () => firebase.firestore.FieldValue.delete();
+
+A.initAuth({
+  apiKey: "AIzaSyCVR8EiBJDT4Qr3KZ2DRPhmFzUksHTwAjg",
+  authDomain: "d0507-forms.firebaseapp.com",
+  projectId: "d0507-forms",
+  storageBucket: "d0507-forms.firebasestorage.app",
+  messagingSenderId: "38336897307",
+  appId: "1:38336897307:web:0e423f959e635a07faf3be"
+}, boot);
+boot();
+
+const money = n => Number(n || 0).toLocaleString('th-TH', { minimumFractionDigits:2, maximumFractionDigits:2 });
+const dmy = v => v ? new Date(v + 'T00:00:00').toLocaleDateString('th-TH', { day:'2-digit', month:'short', year:'2-digit' }) : '—';
+const thisMonth = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 7);
+// ผู้ดูแลหรือ FA ทำแทนคนอื่นได้ ตรวจได้ มอบให้คนอื่นตรวจได้ · ฝ่ายปฏิบัติการ/บริหารเปิดดูได้อย่างเดียว — กติกาจริงอยู่ที่ firestore.rules
+const isProxy = () => A.isAdmin() || A.myPositions().indexOf('FA') >= 0;
+const isReader = () => isProxy() || (A.isStaff() && A.myRoles().some(r => r === 'ops' || r === 'mgt'));
+const mine = () => TARGET === (A.user && A.user.uid);
+const canEdit = () => mine() || isProxy();
+const uname = uid => { if (A.user && uid === A.user.uid) return A.myName(); const u = USERS.find(x => x.id === uid); return u ? u.name : uid; };
+// ผู้ตรวจตรวจใบของตัวเองหรือใบที่ตัวเองบันทึกแทนไม่ได้ (rules: rcptJudge)
+const ownRow = r => r.uid === A.user.uid || r.byUid === A.user.uid;
+/* ผู้รับแจ้งเมื่อมีใบส่งตรวจ — ผู้ถือตำแหน่ง FA ถ้ายังไม่มีใครถือ แจ้งผู้ดูแลระบบ */
+const faUids = () => { const fa = USERS.filter(u => (u.positions || []).indexOf('FA') >= 0).map(u => u.id);
+  return fa.length ? fa : (A.admins || []); };
+
+async function boot(){
+  const generation=++RECEIPT_BOOT,uid=A.user?.uid,current=()=>generation===RECEIPT_BOOT&&uid===A.user?.uid;
+  if(RECEIPT_OWNER!==uid){RECEIPT_OWNER=uid;RECEIPT_LOAD++;RECEIPT_REVIEW++;RECEIPT_FA++;TARGET='';ROWS=[];RROWS=[];FROWS=[];SUBS={};USERS=[];EDIT=FILE=null;TAB='mine';for(const id of ['list','rList','faList','sum','pv'])$(id).replaceChildren();$('pform').classList.add('hide');$('whoWrap').classList.add('hide');if($('ask').open)$('ask').close();if($('dlg').open)$('dlg').close();document.querySelectorAll('#tabs [data-tab]:not([data-tab=mine])').forEach(b=>b.classList.add('hide'));showTab('mine');}
+  const gate = $('gate');
+  if (!A.signedIn()){
+    $('app').classList.add('hide');
+    gate.innerHTML = `<div class="card"><p>ต้องเข้าสู่ระบบก่อน — <a href="../staff-login/?next=${encodeURIComponent(location.pathname + location.search)}">เข้าสู่ระบบ</a></p></div>`;
+    return;
+  }
+  gate.innerHTML = '';
+  $('app').classList.remove('hide');
+  if (!$('month').value) $('month').value = /^\d{4}-\d{2}$/.test(Q.get('m') || '') ? Q.get('m') : thisMonth();
+  TARGET = TARGET || Q.get('u') || A.user.uid;
+  const cs = $('cat');
+  cs.innerHTML = '<option value="">— เลือก —</option>' + CATS.map(g => `<optgroup label="${esc(g[0])}">${
+    g[1].map(c => `<option value="${c[0]}">${esc(c[1])}</option>`).join('')}</optgroup>`).join('');
+  if (A.isStaff() && !USERS.length){
+    try {
+      const q = await A.db.collection('users').get();
+      if(!current())return;
+      USERS = q.docs.map(d => Object.assign({ id:d.id }, d.data()))
+        .filter(u => u.active !== false && u.name && (u.roles || []).some(r => ['ins','mnt','ops','mgt','sms'].indexOf(r) >= 0))
+        .sort((a, b) => a.name.localeCompare(b.name));
+    } catch (e) { USERS = []; }
+  }
+  if(!current())return;
+  if(!isReader()&&TARGET!==uid)TARGET=uid;
+  if (isReader()){
+    $('whoWrap').classList.remove('hide');
+    const me = A.user.uid;
+    $('who').innerHTML = `<option value="${esc(me)}">ตัวเอง — ${esc(A.myName())}</option>` +
+      USERS.filter(u => u.id !== me).map(u => `<option value="${esc(u.id)}"${u.id === TARGET ? ' selected' : ''}>${esc(u.name)}</option>`).join('');
+    $('who').value = TARGET;
+  }
+  $('month').onchange = load;
+  $('who').onchange = () => { TARGET = $('who').value; closeForm(); load(); };
+  $('addBtn').onclick = () => openForm(null);
+  $('cancel').onclick = closeForm;
+  $('save').onclick = () => save(false);
+  $('saveSend').onclick = () => save(true);
+  $('camBtn').onclick = () => $('cam').click();
+  $('fileBtn').onclick = () => $('file').click();
+  $('cam').onchange = e => pick(e.target.files[0]);
+  $('file').onchange = e => pick(e.target.files[0]);
+  $('dlgX').onclick = () => $('dlg').close();
+  $('cur').onchange = curUi;
+  $('sendSel').onclick = sendSelected;
+  document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+  ['rStat','rMonth','rWho','rMine'].forEach(id => $(id).onchange = renderReview);
+  $('rAll').onchange = () => { document.querySelectorAll('#rList input[data-ck]:not(:disabled)').forEach(c => c.checked = $('rAll').checked); selReview(); };
+  document.querySelectorAll('#rBulk [data-act]').forEach(b => b.onclick = () => reviewAct(b.dataset.act));
+  document.querySelectorAll('#rBulk .faonly').forEach(b => b.classList.toggle('hide', !isProxy()));
+  $('rWho').innerHTML = '<option value="">ทุกคน</option>' + USERS.map(u => `<option value="${esc(u.id)}">${esc(u.name)}</option>`).join('');
+  $('tabs').querySelector('[data-tab="fa"]').classList.toggle('hide', !A.isAdmin());
+  load();
+  loadReview();
+  if (A.isAdmin()) loadFa();
+  const t = Q.get('tab'); if (t === 'review' || t === 'fa') showTab(t);
+}
+
+function showTab(t){
+  TAB = t;
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+  $('vMine').classList.toggle('hide', t !== 'mine');
+  $('vReview').classList.toggle('hide', t !== 'review');
+  $('vFa').classList.toggle('hide', t !== 'fa');
+}
+
+function targetName(){ return mine() ? A.myName() : uname(TARGET); }
+
+/* ═════════ ใบเสร็จของฉัน ═════════ */
+async function load(){
+  const generation=++RECEIPT_LOAD,uid=A.user?.uid,target=TARGET,m=$('month').value,current=()=>generation===RECEIPT_LOAD&&uid===A.user?.uid&&target===TARGET;
+  $('addBtn').classList.toggle('hide', !canEdit());
+  $('mrfLink').classList.toggle('hide', !canEdit());
+  const pn = $('proxyNote');
+  pn.classList.toggle('hide', mine());
+  pn.querySelector('span').textContent = mine() ? '' : (canEdit()
+    ? 'กำลังจัดการใบเสร็จของ ' + targetName() + ' — ใบเสร็จที่เพิ่มบันทึกว่าคุณเป็นผู้บันทึกแทน'
+    : 'ดูใบเสร็จของ ' + targetName() + ' (อ่านอย่างเดียว)');
+  $('list').innerHTML = '<div class="empty">กำลังโหลด…</div>';
+  try {
+    const q = await A.db.collection('receipts').where('uid', '==', TARGET).where('month', '==', m).get();
+    if(!current())return;
+    ROWS = q.docs.map(d => Object.assign({ id:d.id }, d.data())).sort((a, b) => (a.date + a.vendor).localeCompare(b.date + b.vendor));
+  } catch (e) {
+    if(!current())return;
+    $('list').innerHTML = `<div class="empty">อ่านใบเสร็จไม่ได้ — ${esc(e.message || e)}</div>`; return;
+  }
+  render();
+}
+
+function statusCell(r){
+  const s = stOf(r);
+  return `<span class="st ${esc(s[0])}">${esc(s[1])}</span>${
+    r.status === 'review' && r.reviewerName ? `<br><span class="hint" style="margin:0">ผู้ตรวจ: ${esc(r.reviewerName)}</span>` : ''}${
+    (r.status === 'ok' || r.status === 'claimed' || r.status === 'posted') && r.reviewedByName ? `<br><span class="hint" style="margin:0">ตรวจโดย ${esc(r.reviewedByName)}</span>` : ''}${
+    r.claimTrk ? `<br><span class="hint mono" style="margin:0">${esc(r.claimTrk)}</span>` : ''}${
+    r.faSerial ? `<br><span class="hint mono" style="margin:0">${esc(r.faSerial)}</span>` : ''}`;
+}
+function infoCells(r){
+  return `<td>${esc(dmy(r.date))}</td>
+    <td>${esc(r.vendor)}${r.vendorTaxId ? `<br><span class="hint" style="margin:0">${esc(r.vendorTaxId)}</span>` : ''}${r.docNo ? `<br><span class="hint" style="margin:0">เลขที่ ${esc(r.docNo)}</span>` : ''}</td>
+    <td>${esc(r.desc)}${r.byName ? `<br><span class="hint" style="margin:0">บันทึกแทนโดย ${esc(r.byName)}</span>` : ''}${r.note ? `<br><span class="hint" style="margin:0">${esc(r.note)}</span>` : ''}${
+      r.status === 'returned' && r.reviewNote ? `<div class="why">↩ ${esc(r.reviewedByName || 'FA')}: ${esc(r.reviewNote)}</div>` : ''}${
+      r.status === 'draft' && r.reviewNote ? `<div class="why">เหตุผลที่ส่งกลับครั้งก่อน: ${esc(r.reviewNote)}</div>` : ''}${
+      r.pay === 'income' ? '<div class="why inc">รับเป็นรายได้ — รวมในฐานหัก ณ ที่จ่าย 3% ของใบเบิก</div>' : ''}<br><span class="hint" style="margin:0">หมวด: ${esc(r.catName || CATN[r.catId] || '')}</span></td>
+    <td class="n">${money(r.amount)}${r.cur && r.cur !== 'THB' ? `<br><span class="hint" style="margin:0">${esc(r.cur)} ${Number(r.amountFx || 0).toLocaleString('en-US', { minimumFractionDigits:2 })}</span>` : ''}${r.vat === 'in7' ? '<br><span class="hint" style="margin:0">รวม VAT 7%</span>' : ''}</td>`;
+}
+
+function render(){
+  const sum = f => ROWS.filter(f).reduce((a, r) => a + Number(r.amount || 0), 0);
+  const n = f => ROWS.filter(f).length;
+  const isOk = r => r.status === 'ok', wait = r => r.status === 'draft' || r.status === 'review' || r.status === 'returned';
+  $('sum').innerHTML = `<div><span>ใบเสร็จทั้งหมด</span><b>${ROWS.length} · ${money(sum(() => true))}</b></div>
+    <div><span>ผ่านแล้ว รอเข้าใบเบิก</span><b>${n(isOk)} · ${money(sum(isOk))}</b></div>
+    <div><span>ร่าง / รอตรวจ / ส่งกลับ</span><b>${n(r => r.status === 'draft')} / ${n(r => r.status === 'review')} / ${n(r => r.status === 'returned')}</b></div>
+    <div><span>อยู่ในใบเบิก / ลงบัญชีแล้ว</span><b>${n(r => r.status === 'claimed') + n(r => r.status === 'posted')}</b></div>`;
+  const drafts = ROWS.filter(r => r.status === 'draft');
+  $('mineBulk').classList.toggle('hide', !canEdit() || !drafts.length);
+  if (!ROWS.length){ $('list').innerHTML = '<div class="empty">ยังไม่มีใบเสร็จในเดือนนี้</div>'; return; }
+  $('list').innerHTML = `<div class="twrap"><table class="ml"><thead><tr><th class="ck"></th>
+      <th>วันที่</th><th>ร้าน / ผู้ขาย</th><th>รายการ / หมวด</th><th style="text-align:right">บาท</th><th>สถานะ</th><th></th></tr></thead><tbody>${
+    ROWS.map(r => `<tr><td class="ck">${canEdit() && r.status === 'draft' ? `<input type="checkbox" data-mk="${esc(r.id)}" checked>` : ''}</td>${infoCells(r)}
+        <td>${statusCell(r)}</td>
+        <td><div class="acts2"><button type="button" data-view="${esc(r.id)}">ดูใบเสร็จ</button>${
+          canEdit() && r.status === 'draft' ? `<button type="button" data-send="${esc(r.id)}">ส่งตรวจ</button><button type="button" data-edit="${esc(r.id)}">แก้</button><button type="button" data-del="${esc(r.id)}">ลบ</button>` : ''}${
+          canEdit() && r.status === 'review' ? `<button type="button" data-back="${esc(r.id)}" title="ถอนกลับมาแก้ก่อน FA ตรวจ">ถอนกลับ</button>` : ''}${
+          canEdit() && r.status === 'returned' ? `<button type="button" data-edit="${esc(r.id)}">แก้แล้วส่งใหม่</button><button type="button" data-inc="${esc(r.id)}">รับเป็นรายได้ (หัก 3%)</button><button type="button" data-del="${esc(r.id)}">ลบ</button>` : ''}${
+          canEdit() && r.status === 'claimed' ? `<button type="button" data-free="${esc(r.id)}" title="ใช้เมื่อใบเบิกไม่อนุมัติหรือส่งไม่สำเร็จ">ปลดจากใบเบิก</button>` : ''}</div></td></tr>`).join('')}
+    </tbody></table></div>`;
+  const byId = id => ROWS.find(r => r.id === id);
+  document.querySelectorAll('#list [data-view]').forEach(b => b.onclick = () => view(b.dataset.view, byId(b.dataset.view)));
+  document.querySelectorAll('#list [data-edit]').forEach(b => b.onclick = () => openForm(byId(b.dataset.edit)));
+  document.querySelectorAll('#list [data-del]').forEach(b => b.onclick = () => del(byId(b.dataset.del)));
+  document.querySelectorAll('#list [data-free]').forEach(b => b.onclick = () => free(byId(b.dataset.free)));
+  document.querySelectorAll('#list [data-send]').forEach(b => b.onclick = () => submitRows([byId(b.dataset.send)]));
+  document.querySelectorAll('#list [data-back]').forEach(b => b.onclick = () => withdraw(byId(b.dataset.back)));
+  document.querySelectorAll('#list [data-inc]').forEach(b => b.onclick = () => asIncome(byId(b.dataset.inc)));
+  document.querySelectorAll('#list [data-mk]').forEach(c => c.onchange = selMine);
+  selMine();
+}
+function selMine(){
+  const n = document.querySelectorAll('#list [data-mk]:checked').length;
+  $('mineSel').textContent = 'ร่างที่เลือก ' + n + ' ใบ';
+  $('sendSel').disabled = !n;
+  $('sendSel').textContent = 'ส่งให้ FA ตรวจ (' + n + ')';
+}
+async function sendSelected(){
+  const ids = [...document.querySelectorAll('#list [data-mk]:checked')].map(c => c.dataset.mk);
+  await submitRows(ROWS.filter(r => ids.indexOf(r.id) >= 0));
+}
+/* ส่งให้ FA ตรวจ — draft → review (rules: แตะได้แค่ status กับ submittedAt) */
+async function submitRows(rows){
+  rows = rows.filter(Boolean);
+  if (!rows.length) return;
+  const msg = $('mineMsg'); msg.className = 'msg'; msg.textContent = 'กำลังส่ง…';
+  const res = await Promise.allSettled(rows.map(r => A.db.collection('receipts').doc(r.id).update({ status:'review', submittedAt:TS() })));
+  const ok = res.filter(x => x.status === 'fulfilled').length;
+  msg.className = ok === rows.length ? 'msg ok' : 'msg bad';
+  msg.textContent = ok === rows.length ? 'ส่งให้ FA ตรวจแล้ว ' + ok + ' ใบ' : 'ส่งได้ ' + ok + ' จาก ' + rows.length + ' ใบ';
+  if (ok) notifyFa(rows.filter((r, i) => res[i].status === 'fulfilled'));
+  load(); loadReview();
+}
+function notifyFa(rows){
+  const tot = rows.reduce((a, r) => a + Number(r.amount || 0), 0);
+  // ใบที่มอบให้คนใดคนหนึ่งไว้ตั้งแต่รอบก่อน แจ้งคนนั้นด้วย
+  const extra = rows.map(r => r.reviewerUid).filter(Boolean);
+  A.notify(faUids().concat(extra), { title:'ใบเสร็จรอตรวจ ' + rows.length + ' ใบ — ' + uname(rows[0].uid),
+    body:'รวม ' + money(tot) + ' บาท · ' + rows.map(r => r.vendor).slice(0, 5).join(', '),
+    link:'../receipts/?tab=review', kind:'receipt', ref:rows[0].id });
+}
+async function withdraw(r){
+  if (!r || !confirm('ถอนใบเสร็จ ' + r.vendor + ' กลับมาเป็นร่าง ?')) return;
+  try { await A.db.collection('receipts').doc(r.id).update({ status:'draft', updatedAt:TS() }); load(); loadReview(); }
+  catch (e) { alert('ถอนไม่ได้ — FA อาจตรวจไปแล้ว โหลดหน้าใหม่ (' + (e.code || e.message) + ')'); load(); }
+}
+/* ใบที่ถูกส่งกลับ — ไม่แก้ใบเสร็จ แต่รับเงินเป็นรายได้แทน ใบเบิกนับยอดนี้เข้าฐานหัก ณ ที่จ่าย 3% */
+async function asIncome(r){
+  if (!r) return;
+  const wht = Math.round(Number(r.amount) * 3) / 100;
+  if (!confirm('รับ ' + money(r.amount) + ' บาท เป็นรายได้แทนการเบิกตามใบเสร็จ ?\n\n' +
+    '• ยอดนี้ถูกหักภาษี ณ ที่จ่าย 3% (' + money(wht) + ' บาท) ในใบเบิก\n' +
+    '• ใบเสร็จนี้ไม่ต้องแก้และไม่ต้องให้ FA ตรวจซ้ำ\n• เปลี่ยนกลับไม่ได้ — ถ้าจะเบิกตามใบเสร็จให้กดยกเลิกแล้วแก้ใบเสร็จ')) return;
+  try {
+    await A.db.collection('receipts').doc(r.id).update({ status:'ok', pay:'income', incomeAt:TS() });
+    if (r.reviewedBy) A.notify([r.reviewedBy], { title:'ผู้เบิกเลือกรับเป็นรายได้ — ' + r.vendor,
+      body:uname(r.uid) + ' · ' + money(r.amount) + ' บาท · หัก ณ ที่จ่าย 3% ในใบเบิก', link:'../receipts/?tab=review', kind:'receipt', ref:r.id });
+    load(); loadReview();
+  } catch (e) { alert('บันทึกไม่ได้ — ' + (e.code || e.message)); }
+}
+
+function openForm(r){
+  EDIT = r; FILE = null;
+  $('fTitle').textContent = r ? (r.status === 'returned' ? 'แก้ใบเสร็จที่ถูกส่งกลับ' : 'แก้ใบเสร็จ') : 'เพิ่มใบเสร็จ' + (mine() ? '' : ' ของ ' + targetName());
+  $('fWhy').innerHTML = r && r.reviewNote ? `<div class="why" style="margin-bottom:10px">เหตุผลที่ส่งกลับ (${esc(r.reviewedByName || 'FA')}): ${esc(r.reviewNote)}</div>` : '';
+  $('date').value = r ? r.date : (thisMonth() === $('month').value
+    ? new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10) : $('month').value + '-01');
+  $('vendor').value = r ? r.vendor : ''; $('taxId').value = r ? (r.vendorTaxId || '') : '';
+  $('docNo').value = r ? (r.docNo || '') : ''; $('desc').value = r ? r.desc : '';
+  $('cat').value = r ? String(r.catId) : ''; $('amount').value = r ? r.amount : '';
+  $('vat').checked = !!(r && r.vat === 'in7'); $('note').value = r ? (r.note || '') : '';
+  $('cur').value = r && r.cur ? r.cur : 'THB'; $('amountFx').value = r && r.amountFx ? r.amountFx : ''; curUi();
+  $('pv').innerHTML = r ? '<span class="msg">ไฟล์เดิม: ' + esc(r.file && r.file.name || '') + ' — เลือกไฟล์ใหม่ถ้าต้องการเปลี่ยน</span>' : '';
+  $('fileMsg').textContent = ''; $('saveMsg').textContent = '';
+  $('pform').classList.remove('hide');
+  $('pform').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+/* สกุลเงินต่างประเทศ — เบิกเป็นเงินบาทที่จ่ายจริง (ตามใบแจ้งยอดบัตร) ไม่ใช่อัตราที่ระบบเดา · ยอดตามใบเสร็จเก็บคู่ไว้ให้ FA เทียบ */
+function curUi(){
+  const fx = $('cur').value !== 'THB';
+  $('fxWrap').classList.toggle('hide', !fx); $('fxCur').textContent = $('cur').value;
+  $('amtLbl').textContent = fx ? 'เงินบาทที่จ่ายจริง (ตามใบแจ้งยอดบัตร/สลิป)' : 'ยอดรวมตามใบเสร็จ (บาท)';
+}
+function closeForm(){ EDIT = null; FILE = null; $('pform').classList.add('hide'); $('cam').value = ''; $('file').value = ''; }
+
+/* รูปจากกล้องมือถือมักใหญ่ 3–8 MB — ย่อด้านยาวเหลือ 1,800 px JPEG ก่อนส่ง ตัวหนังสือในใบเสร็จยังอ่านได้
+   ถ้าเบราว์เซอร์ถอดรูปไม่ได้ (HEIC บนเครื่องที่ไม่ใช่ Safari) ส่งไฟล์เดิม · PDF ส่งตามเดิม */
+async function pick(f){
+  if (!f) return;
+  $('fileMsg').textContent = 'กำลังเตรียมไฟล์…';
+  try {
+    if (f.type === 'application/pdf'){
+      FILE = { name:f.name, mime:f.type, b64: await b64(f) };
+      $('pv').innerHTML = '<span class="msg ok">PDF: ' + esc(f.name) + '</span>';
+    } else {
+      FILE = await shrink(f);
+      $('pv').innerHTML = `<img src="data:${FILE.mime};base64,${FILE.b64}" alt="">`;
+    }
+    $('fileMsg').textContent = Math.round(FILE.b64.length * 0.75 / 1024) + ' KB';
+  } catch (e) { FILE = null; $('fileMsg').textContent = 'อ่านไฟล์ไม่ได้ — ' + (e.message || e); }
+}
+function b64(f){ return new Promise((ok, no) => { const r = new FileReader();
+  r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(f); }); }
+function shrink(f){
+  return new Promise(async (ok) => {
+    const raw = { name:f.name, mime:f.type || 'image/jpeg', b64: await b64(f) };
+    const img = new Image();
+    img.onload = () => {
+      const s = Math.min(1, 1800 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      const out = c.toDataURL('image/jpeg', 0.82).split(',')[1];
+      ok(out.length < raw.b64.length || raw.mime !== 'image/jpeg'
+        ? { name:f.name.replace(/\.\w+$/, '') + '.jpg', mime:'image/jpeg', b64:out } : raw);
+    };
+    img.onerror = () => ok(raw);
+    img.src = 'data:' + raw.mime + ';base64,' + raw.b64;
+  });
+}
+
+async function save(send){
+  const uid=A.user?.uid, target=TARGET,current=()=>uid===A.user?.uid&&target===TARGET;
+  const msg = $('saveMsg'), btns = [$('save'), $('saveSend')];
+  const d = {
+    date:$('date').value, vendor:$('vendor').value.trim(), vendorTaxId:$('taxId').value.replace(/\D/g, ''),
+    docNo:$('docNo').value.trim(), desc:$('desc').value.trim(), catId:Number($('cat').value) || 0,
+    amount:Math.round(Number($('amount').value) * 100) / 100, vat:$('vat').checked ? 'in7' : 'none', note:$('note').value.trim(),
+    cur:$('cur').value, amountFx:Math.round(Number($('amountFx').value) * 100) / 100
+  };
+  const miss = [];
+  if (!EDIT && !FILE) miss.push('รูปใบเสร็จ');
+  if (!d.date) miss.push('วันที่'); if (!d.vendor) miss.push('ร้าน/ผู้ขาย'); if (!d.desc) miss.push('รายการ');
+  if (!d.catId) miss.push('หมวด'); if (!(d.amount > 0)) miss.push(d.cur === 'THB' ? 'ยอดเงิน' : 'เงินบาทที่จ่ายจริง');
+  if (d.cur !== 'THB' && !(d.amountFx > 0)) miss.push('ยอดตามใบเสร็จ (' + d.cur + ')');
+  if (d.cur === 'THB') delete d.amountFx;
+  if (miss.length){ msg.className = 'msg bad'; msg.textContent = 'ยังขาด: ' + miss.join(' · '); return; }
+  if (d.vendorTaxId && !/^(\d{10}|\d{13})$/.test(d.vendorTaxId)){ msg.className = 'msg bad'; msg.textContent = 'เลขผู้เสียภาษีต้องเป็น 13 หลัก (หรือ 10 หลัก)'; return; }
+  if (d.vat === 'in7' && !d.vendorTaxId){ msg.className = 'msg bad'; msg.textContent = 'ใบกำกับภาษีต้องมีเลขผู้เสียภาษีของผู้ขาย'; return; }
+  const month = d.date.slice(0, 7);
+  btns.forEach(b => b.disabled = true); msg.className = 'msg'; msg.textContent = FILE ? 'กำลังอัปโหลดไฟล์…' : 'กำลังบันทึก…';
+  let up = null;
+  try {
+    if (FILE){
+      const r = await A.gas('rcptUpload', { b64:FILE.b64, mime:FILE.mime, name:FILE.name, month }, { timeout:90000 });
+      if(!current())return;
+      if (!r.ok) throw new Error(r.error);
+      up = r.result;
+    }
+    msg.textContent = 'กำลังบันทึก…';
+    let doc, ref;
+    if (EDIT){
+      /* แก้ร่างหรือใบที่ถูกส่งกลับ — คงผลการตรวจรอบก่อน (เหตุผลที่ส่งกลับ ผู้ที่ได้รับมอบ) ไว้ให้ FA เห็นว่าแก้อะไร
+         ผู้บันทึกแทนคนแรกคงไว้ แก้ทีหลังไม่ทำให้ใบเสร็จเปลี่ยนว่าใครบันทึก */
+      doc = Object.assign({}, EDIT, d);
+      ['id','pay','incomeAt','claimId','claimTrk','claimedAt'].forEach(k => delete doc[k]);
+      doc.month = month; doc.catName = CATN[d.catId] || ''; doc.status = 'draft'; doc.updatedAt = TS();
+      if (d.cur === 'THB') delete doc.amountFx;
+      if (up) doc.file = { id:up.fileId, name:up.name, mime:up.mime, size:up.size };
+      ['vendorTaxId','docNo','note'].forEach(k => { if (!doc[k]) delete doc[k]; });
+      ref = A.db.collection('receipts').doc(EDIT.id);
+      await ref.set(doc);
+      if (up && EDIT.file && EDIT.file.id) A.gas('rcptDel', { fileId:EDIT.file.id }).catch(() => {});
+      if (send) await ref.update({ status:'review', submittedAt:TS() });
+    } else {
+      doc = Object.assign({}, d, { uid:TARGET, month, catName:CATN[d.catId] || '', status: send ? 'review' : 'draft',
+        file:{ id:up.fileId, name:up.name, mime:up.mime, size:up.size }, createdAt:TS() });
+      if (send) doc.submittedAt = TS();
+      if (!mine()){ doc.byUid = A.user.uid; doc.byName = A.myName(); }
+      ['vendorTaxId','docNo','note'].forEach(k => { if (!doc[k]) delete doc[k]; });
+      ref = await A.db.collection('receipts').add(doc);
+    }
+    if (send) notifyFa([Object.assign({ id:ref.id }, doc)]);
+    if (month !== $('month').value) $('month').value = month;
+    closeForm(); load(); loadReview();
+  } catch (e) {
+    // บันทึกไม่สำเร็จหลังอัปโหลดแล้ว — ทิ้งไฟล์ที่เพิ่งขึ้นไป ไม่ให้ค้างเป็นไฟล์กำพร้า
+    if (up && !EDIT) A.gas('rcptDel', { fileId:up.fileId }).catch(() => {});
+    msg.className = 'msg bad'; msg.textContent = 'บันทึกไม่สำเร็จ — ' + (e.message || e);
+  } finally { btns.forEach(b => b.disabled = false); }
+}
+
+async function del(r){
+  if (!r || !confirm('ลบใบเสร็จ ' + r.vendor + ' ' + money(r.amount) + ' บาท ?')) return;
+  try {
+    await A.db.collection('receipts').doc(r.id).delete();
+    if (r.file && r.file.id) A.gas('rcptDel', { fileId:r.file.id }).catch(() => {});
+    load();
+  } catch (e) { alert('ลบไม่ได้ — ' + (e.message || e)); }
+}
+
+/* ปลดจากใบเบิก — ใช้เมื่อใบเบิกนั้นไม่อนุมัติ หรือบันทึกใบไม่สำเร็จ (rules ตรวจสถานะของใบเอง) · กลับเป็น "ผ่าน" ผลตรวจเดิมคงไว้ */
+async function free(r){
+  if (!r || !confirm('ปลดใบเสร็จนี้ออกจากใบเบิก ' + (r.claimTrk || '') + ' ? ใช้ได้เมื่อใบเบิกนั้นไม่อนุมัติหรือส่งไม่สำเร็จเท่านั้น')) return;
+  try {
+    await A.db.collection('receipts').doc(r.id).update({ status:'ok', claimId:DEL(), claimTrk:DEL(), claimedAt:DEL(), updatedAt:TS() });
+    load();
+  } catch (e) { alert('ปลดไม่ได้ — ใบเบิก ' + (r.claimTrk || '') + ' ยังอยู่ระหว่างอนุมัติหรืออนุมัติแล้ว'); }
+}
+
+async function view(id, r){
+  const uid=A.user?.uid,current=()=>uid===A.user?.uid;
+  $('dlgT').textContent = r ? r.vendor + ' · ' + money(r.amount) + ' บาท' : '';
+  $('dlgB').innerHTML = '<p class="msg">กำลังโหลด…</p>';
+  $('dlg').showModal();
+  try {
+    const x = await A.gas('rcptGet', { id }, { timeout:60000 });
+    if(!current())return;
+    if (!x.ok) throw new Error(x.error);
+    const bin = atob(x.result.b64), u8 = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    const url = URL.createObjectURL(new Blob([u8], { type:x.result.mime }));
+    $('dlgB').innerHTML = /pdf/.test(x.result.mime) ? `<iframe src="${url}"></iframe>` : `<img src="${url}" alt="">`;
+  } catch (e) { if(!current())return;$('dlgB').innerHTML = '<p class="msg bad">เปิดไฟล์ไม่ได้ — ' + esc(e.message || e) + '</p>'; }
+}
+
+/* ═════════ ตรวจใบเสร็จ ═════════
+   FA/ผู้ดูแลเห็นทุกใบที่รอตรวจ ผ่านแล้ว และถูกส่งกลับ · คนอื่นเห็นเฉพาะใบที่ FA มอบให้ตรวจ (reviewerUid) */
+async function loadReview(){
+  const generation=++RECEIPT_REVIEW,uid=A.user?.uid,current=()=>generation===RECEIPT_REVIEW&&uid===A.user?.uid;
+  const got = {};
+  try {
+    if (isProxy()){
+      const q = await A.db.collection('receipts').where('status', 'in', ['review', 'ok', 'returned']).get();
+      if(!current())return;
+      q.docs.forEach(d => got[d.id] = Object.assign({ id:d.id }, d.data()));
+    }
+    const q2 = await A.db.collection('receipts').where('reviewerUid', '==', A.user.uid).get();
+    if(!current())return;
+    q2.docs.forEach(d => got[d.id] = Object.assign({ id:d.id }, d.data()));
+  } catch (e) { $('rList').innerHTML = `<div class="empty">อ่านใบเสร็จไม่ได้ — ${esc(e.message || e)}</div>`; }
+  if(!current())return;
+  RROWS = Object.values(got).sort((a, b) => (uname(a.uid) + a.date).localeCompare(uname(b.uid) + b.date));
+  const todo = RROWS.filter(r => r.status === 'review' && !ownRow(r) && (isProxy() || r.reviewerUid === A.user.uid)).length;
+  const tb = $('tabs').querySelector('[data-tab="review"]');
+  tb.classList.toggle('hide', !isProxy() && !RROWS.length);
+  $('revCnt').textContent = todo; $('revCnt').classList.toggle('hide', !todo);
+  $('rHint').textContent = isProxy()
+    ? 'เลือกหลายใบแล้วกดผ่าน / ส่งกลับ / มอบให้ผู้อื่นตรวจ ได้ในครั้งเดียว · ใบของคุณเองหรือใบที่คุณบันทึกแทน ต้องให้คนอื่นตรวจ'
+    : 'ใบเสร็จที่ FA มอบให้คุณตรวจ';
+  renderReview();
+}
+function renderReview(){
+  const st = $('rStat').value, m = $('rMonth').value, who = $('rWho').value, rm = $('rMine').value;
+  const rows = RROWS.filter(r => (!st || r.status === st) && (!m || r.month === m) && (!who || r.uid === who)
+    && (rm !== 'me' || r.reviewerUid === A.user.uid) && (rm !== 'pool' || !r.reviewerUid));
+  $('rAll').checked = false;
+  if (!rows.length){ $('rList').innerHTML = '<div class="empty">ไม่มีใบเสร็จตามที่เลือก</div>'; selReview(); return; }
+  const groups = {};
+  rows.forEach(r => (groups[r.uid] = groups[r.uid] || []).push(r));
+  $('rList').innerHTML = Object.keys(groups).map(uid => {
+    const g = groups[uid], tot = g.reduce((a, r) => a + Number(r.amount || 0), 0);
+    return `<div class="grp"><b>${esc(uname(uid))}</b> · ${g.length} ใบ · ${money(tot)} บาท</div>
+      <div class="twrap"><table class="ml"><thead><tr><th class="ck"></th><th>วันที่</th><th>ร้าน / ผู้ขาย</th><th>รายการ / หมวด</th>
+      <th style="text-align:right">บาท</th><th>สถานะ</th><th></th></tr></thead><tbody>${
+      g.map(r => { const can = !ownRow(r) && (r.status === 'review' || r.status === 'ok');
+        return `<tr><td class="ck"><input type="checkbox" data-ck="${esc(r.id)}"${can ? '' : ' disabled'} title="${ownRow(r) ? 'ใบของคุณเอง — ให้คนอื่นตรวจ' : ''}"></td>${infoCells(r)}
+          <td>${statusCell(r)}${ownRow(r) ? '<br><span class="hint" style="margin:0">ใบของคุณเอง</span>' : ''}</td>
+          <td><div class="acts2"><button type="button" data-rv="${esc(r.id)}">ดูใบเสร็จ</button></div></td></tr>`; }).join('')}
+      </tbody></table></div>`;
+  }).join('');
+  document.querySelectorAll('#rList [data-rv]').forEach(b => b.onclick = () => view(b.dataset.rv, RROWS.find(r => r.id === b.dataset.rv)));
+  document.querySelectorAll('#rList input[data-ck]').forEach(c => c.onchange = selReview);
+  selReview();
+}
+function selected(){ const ids = [...document.querySelectorAll('#rList input[data-ck]:checked')].map(c => c.dataset.ck);
+  return RROWS.filter(r => ids.indexOf(r.id) >= 0); }
+function selReview(){
+  const s = selected(), rev = s.filter(r => r.status === 'review');
+  $('rSel').textContent = 'เลือก ' + s.length + ' ใบ · ' + money(s.reduce((a, r) => a + Number(r.amount || 0), 0)) + ' บาท';
+  const b = a => $('rBulk').querySelector('[data-act="' + a + '"]');
+  b('ok').disabled = !rev.length || rev.length !== s.length;
+  b('ret').disabled = !s.length;
+  b('dlg').disabled = !rev.length || rev.length !== s.length;
+  b('pool').disabled = !rev.some(r => r.reviewerUid);
+}
+/* ถามเหตุผล / ผู้รับมอบ ในกล่องเดียว — คืนค่าที่กรอก หรือ null ถ้ายกเลิก */
+function ask(title, bodyHtml, read){
+  return new Promise(res => {
+    $('ask').addEventListener('close',()=>res(null),{once:true});
+    $('askT').textContent = title; $('askB').innerHTML = bodyHtml;
+    const d = $('ask'); d.showModal();
+    $('askOk').onclick = () => { const v = read(); if (v == null) return; d.close(); res(v); };
+    $('askNo').onclick = () => { d.close(); res(null); };
+  });
+}
+async function reviewAct(act){
+  const s = selected(); if (!s.length) return;
+  const me = A.user.uid, myName = A.myName(), msg = $('rMsg');
+  let patch, done, notifyOwner = true, why = '';
+  if (act === 'ok'){
+    if (!confirm('ผ่าน ' + s.length + ' ใบ (' + money(s.reduce((a, r) => a + Number(r.amount || 0), 0)) + ' บาท) — ผู้เบิกดึงเข้าใบเบิกได้ ?')) return;
+    patch = () => ({ status:'ok', pay:'reimb', reviewedBy:me, reviewedByName:myName, reviewedAt:TS(), reviewNote:DEL(), incomeAt:DEL() });
+    done = 'ผ่านแล้ว';
+  } else if (act === 'ret'){
+    why = await ask('ส่งกลับให้แก้ ' + s.length + ' ใบ',
+      `<p class="hint">บอกผู้เบิกว่าต้องแก้อะไร — ผู้เบิกแก้แล้วส่งใหม่ หรือเลือกรับเป็นรายได้ (หัก ณ ที่จ่าย 3%) ก็ได้</p>
+       <textarea id="askWhy" maxlength="500" placeholder="เช่น รูปไม่ชัด อ่านยอดไม่ได้ · ใบกำกับภาษีต้องออกในนามบริษัท · ไม่ใช่ค่าใช้จ่ายของงาน"></textarea>`,
+      () => { const v = $('askWhy').value.trim(); if (!v){ $('askWhy').focus(); return null; } return v; });
+    if (!why) return;
+    patch = () => ({ status:'returned', reviewNote:why, reviewedBy:me, reviewedByName:myName, reviewedAt:TS(), pay:DEL(), incomeAt:DEL() });
+    done = 'ส่งกลับแล้ว';
+  } else if (act === 'dlg'){
+    const owners = s.map(r => r.uid).concat(s.map(r => r.byUid).filter(Boolean));
+    const cand = USERS.filter(u => owners.indexOf(u.id) < 0);
+    const uid = await ask('มอบให้ผู้อื่นตรวจ ' + s.length + ' ใบ',
+      `<p class="hint">ผู้รับมอบตรวจผ่านหรือส่งกลับได้เฉพาะใบเหล่านี้ · เจ้าของใบเสร็จไม่อยู่ในรายชื่อ</p>
+       <select id="askWho"><option value="">— เลือก —</option>${cand.map(u => `<option value="${esc(u.id)}">${esc(u.name)}${(u.positions || []).length ? ' · ' + esc(u.positions.join('/')) : ''}</option>`).join('')}</select>`,
+      () => $('askWho').value || null);
+    if (!uid) return;
+    const nm = uname(uid);
+    patch = () => ({ reviewerUid:uid, reviewerName:nm, delegatedBy:me, delegatedByName:myName, delegatedAt:TS() });
+    done = 'มอบให้ ' + nm + ' แล้ว'; notifyOwner = false;
+    A.notify([uid], { title:'มอบให้คุณตรวจใบเสร็จ ' + s.length + ' ใบ', body:'จาก ' + myName + ' · รวม ' + money(s.reduce((a, r) => a + Number(r.amount || 0), 0)) + ' บาท',
+      link:'../receipts/?tab=review', kind:'receipt', ref:s[0].id });
+  } else if (act === 'pool'){
+    patch = () => ({ reviewerUid:DEL(), reviewerName:DEL(), delegatedBy:me, delegatedByName:myName, delegatedAt:TS() });
+    done = 'ดึงกลับเข้ากองกลางแล้ว'; notifyOwner = false;
+  }
+  if(me!==A.user?.uid)return;
+  msg.className = 'msg'; msg.textContent = 'กำลังบันทึก…';
+  const res = await Promise.allSettled(s.map(r => A.db.collection('receipts').doc(r.id).update(patch())));
+  if(me!==A.user?.uid)return;
+  const okRows = s.filter((r, i) => res[i].status === 'fulfilled');
+  msg.className = okRows.length === s.length ? 'msg ok' : 'msg bad';
+  msg.textContent = done + ' ' + okRows.length + ' ใบ' + (okRows.length < s.length ? ' · ไม่สำเร็จ ' + (s.length - okRows.length) + ' ใบ (อาจมีคนตรวจไปก่อน)' : '');
+  if (notifyOwner && okRows.length){
+    const by = {}; okRows.forEach(r => (by[r.uid] = by[r.uid] || []).push(r));
+    Object.keys(by).forEach(uid => {
+      const g = by[uid], tot = g.reduce((a, r) => a + Number(r.amount || 0), 0);
+      const months = [...new Set(g.map(r => r.month))];
+      A.notify([uid], act === 'ok'
+        ? { title:'ใบเสร็จผ่านการตรวจ ' + g.length + ' ใบ — เบิกได้', body:'รวม ' + money(tot) + ' บาท · ดึงเข้าใบเบิก (MRF) ได้แล้ว',
+            link:'../receipts/?m=' + months[0], kind:'receipt', ref:g[0].id }
+        : { title:'ใบเสร็จถูกส่งกลับให้แก้ ' + g.length + ' ใบ', body:why,
+            link:'../receipts/?m=' + months[0], kind:'receipt', ref:g[0].id });
+    });
+  }
+  loadReview(); load();
+}
+
+/* ═════════ รอลง FlowAccount (ผู้ดูแล) ═════════
+   ใบเสร็จที่อยู่ในใบเบิกแล้ว (claimed) — ลงเป็นเอกสารค่าใช้จ่าย EXP ใบเสร็จละหนึ่งเอกสาร ค้างจ่าย
+   ข้อมูลที่เตรียมให้ตรงกับช่องของ FlowAccount (expense) · หมวดใช้ id เดียวกับ FlowAccount อยู่แล้ว */
+function faPayload(r, sub){
+  const o = {
+    contact_name: r.vendor,
+    document_date: r.date,
+    is_vat_inclusive: r.vat === 'in7',
+    use_inline_vat: false,                 // ภาษีท้ายเอกสาร — แบบเดียวกับที่ FlowAccount ทำเมื่อสร้างบนเว็บ
+    items: [{ name: r.desc, quantity: 1, unit_price: r.amount, category_id: r.catId, vat_type: r.vat === 'in7' ? 'standard' : 'exempt' }],
+    remarks: 'เบิกโดย ' + uname(r.uid) + ' · ใบเบิก ' + (r.claimTrk || '') + (r.docNo ? ' · ใบเสร็จเลขที่ ' + r.docNo : '')
+      + (r.cur && r.cur !== 'THB' ? ' · ยอดตามใบเสร็จ ' + r.cur + ' ' + r.amountFx + ' (บันทึกเป็นเงินบาทที่จ่ายจริง)' : ''),
+    internal_notes: 'D-0507 receipts/' + r.id + (r.reviewedByName ? ' · ตรวจโดย ' + r.reviewedByName : '')
+  };
+  if (r.vendorTaxId) o.contact_tax_id = r.vendorTaxId;
+  if (r.docNo) o.reference = r.docNo;
+  return o;
+}
+async function loadFa(){
+  const generation=++RECEIPT_FA,uid=A.user?.uid,current=()=>generation===RECEIPT_FA&&uid===A.user?.uid&&A.isAdmin();
+  try {
+    const q = await A.db.collection('receipts').where('status', '==', 'claimed').get();
+    if(!current())return;
+    FROWS = q.docs.map(d => Object.assign({ id:d.id }, d.data())).sort((a, b) => (a.claimTrk + a.date).localeCompare(b.claimTrk + b.date));
+    const ids = [...new Set(FROWS.map(r => r.claimId))];
+    await Promise.all(ids.filter(id => !(id in SUBS)).map(async id => {
+      try { const d = await A.db.collection('submissions').doc(id).get(); if(!current())return;SUBS[id] = d.exists ? d.data() : null; } catch (e) { SUBS[id] = null; }
+    }));
+  } catch (e) { $('faList').innerHTML = `<div class="empty">อ่านไม่ได้ — ${esc(e.message || e)}</div>`; return; }
+  if(!current())return;
+  const ready = FROWS.filter(r => SUBS[r.claimId] && SUBS[r.claimId].status === 'complete').length;
+  $('tabs').querySelector('[data-tab="fa"]').classList.toggle('hide', !A.isAdmin());
+  $('faCnt').textContent = ready; $('faCnt').classList.toggle('hide', !ready);
+  renderFa();
+}
+function renderFa(){
+  if (!FROWS.length){ $('faList').innerHTML = '<div class="empty">ไม่มีใบเสร็จรอลง FlowAccount</div>'; return; }
+  const groups = {};
+  FROWS.forEach(r => (groups[r.claimId] = groups[r.claimId] || []).push(r));
+  const SS = { complete:'อนุมัติแล้ว', pending:'รออนุมัติ', rejected:'ไม่อนุมัติ' };
+  $('faList').innerHTML = Object.keys(groups).map(cid => {
+    const g = groups[cid], sub = SUBS[cid], ok = sub && sub.status === 'complete';
+    return `<div class="grp"><b>${esc(g[0].claimTrk || cid)}</b> · ${esc(uname(g[0].uid))} · ${esc(g[0].month)} ·
+        <span class="st ${ok ? 'ok' : 'review'}">${esc(sub ? (SS[sub.status] || sub.status) : 'ไม่พบใบเบิก')}</span>
+        <a href="../view/?id=${encodeURIComponent(cid)}" target="_blank" rel="noopener">เปิดใบเบิก ↗</a></div>
+      <div class="twrap"><table class="ml"><thead><tr><th>วันที่</th><th>ร้าน / ผู้ขาย</th><th>รายการ / หมวด</th>
+      <th style="text-align:right">บาท</th><th style="min-width:260px">FlowAccount</th></tr></thead><tbody>${
+      g.map(r => { const inc = r.pay === 'income';
+        return `<tr>${infoCells(r)}<td>
+          ${inc ? '<div class="why inc" style="margin:0 0 6px">รับเป็นรายได้ — ไม่ลงเป็นค่าใช้จ่ายรายใบ</div>'
+                : `<details><summary>ข้อมูลสำหรับ FlowAccount</summary><pre class="pl">${esc(JSON.stringify(faPayload(r, sub), null, 2))}</pre>
+                   <button type="button" class="big sec" data-cp="${esc(r.id)}" style="margin-top:6px">คัดลอก</button></details>`}
+          <div class="acts2" style="margin-top:6px"><input data-ser="${esc(r.id)}" placeholder="${inc ? 'เลขเอกสารที่จ่าย' : 'เลขที่ EXP…'}" maxlength="40"
+            style="min-height:32px;padding:0 8px;border:1px solid var(--border-med);border-radius:7px;width:140px"${ok ? '' : ' disabled'}>
+          <button type="button" data-post="${esc(r.id)}"${ok ? '' : ' disabled title="ใบเบิกยังไม่อนุมัติ"'}>บันทึกว่าลงแล้ว</button></div></td></tr>`; }).join('')}
+      </tbody></table></div>`;
+  }).join('');
+  document.querySelectorAll('#faList [data-cp]').forEach(b => b.onclick = () => {
+    const r = FROWS.find(x => x.id === b.dataset.cp);
+    navigator.clipboard.writeText(JSON.stringify(faPayload(r, SUBS[r.claimId]), null, 2)).then(() => { b.textContent = 'คัดลอกแล้ว ✓'; });
+  });
+  document.querySelectorAll('#faList [data-post]').forEach(b => b.onclick = async () => {
+    const id = b.dataset.post, ser = document.querySelector('#faList [data-ser="' + id + '"]').value.trim();
+    if (!ser){ alert('ใส่เลขเอกสารจาก FlowAccount ก่อน'); return; }
+    try {
+      await A.db.collection('receipts').doc(id).update({ status:'posted', faSerial:ser, postedBy:A.user.uid, postedAt:TS() });
+      loadFa();
+    } catch (e) { alert('บันทึกไม่ได้ — ' + (e.code || e.message)); }
+  });
+}
+function compactReceiptRows(){document.querySelectorAll('.ws-receipts table.ml').forEach(table=>{const heads=[...table.querySelectorAll('thead th')].map(h=>h.textContent.trim());table.querySelectorAll('tbody>tr:not([data-compact])').forEach(tr=>{tr.dataset.compact='true';[...tr.children].forEach((td,i)=>{const label=heads[i]||'การทำงาน';td.dataset.label=label;if(label.includes('รายการ / หมวด')){td.dataset.receiptMore='';const warnings=[...td.querySelectorAll('.why')];warnings.forEach(w=>w.remove());const detail=document.createElement('details');detail.innerHTML='<summary>รายละเอียดรายการ</summary>';while(td.firstChild)detail.append(td.firstChild);td.append(detail,...warnings);}});});});}
+new MutationObserver(compactReceiptRows).observe($('app'),{childList:true,subtree:true});compactReceiptRows();
+</script>
+</body></html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html><html lang="th"><head>
+<meta name="d0507-build" content="26d1c5cb41f0"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ส่งฟอร์ม — D-0507 Flight Training</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/app.css?v=e61af4c9">
+<style>
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 60px;display:flex;flex-direction:column;gap:20px}
+.fh{border:1px solid var(--border-light);border-radius:8px;overflow:hidden;background:var(--surface)}
+.fh .top{background:var(--navy-900);color:#fff;padding:16px 16px;text-align:center}
+.fh .top .o{font-family:var(--font-mono);font-size:11px;opacity:.72}
+.fh .top h1{font-size:19px;font-weight:600;margin-top:4px;color:#fff;line-height:1.3}
+.fh .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));background:var(--g-50);
+  font-family:var(--font-mono);font-size:11.5px}
+.fh .meta div{padding:8px 16px;border-right:1px solid var(--g-100)}
+.fh .meta div:last-child{border-right:0}
+.fh .meta span{display:block;color:var(--g-400);font-size:10px;}
+.fh .meta b{font-weight:600;color:var(--navy-900)}
+.fld{background:var(--surface);border:1px solid var(--border-light);border-radius:8px;padding:20px}
+.fld > label{font-size:14.5px;font-weight:600;font-family:var(--font-sans);display:block}
+.fld .hint{font-size:12.5px;color:var(--g-500);margin:4px 0 12px;line-height:1.55}
+.fld input,.fld textarea{width:100%;min-height:48px;border:1px solid var(--border-med);border-radius:8px;
+  padding:12px 12px;font-size:15px;font-family:var(--font-sans)}
+.fld textarea{min-height:110px;resize:vertical;line-height:1.6}
+.req{color:var(--red-500)}
+.opt2{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 12px;border-radius:8px;
+  border:1px solid var(--border-light);margin-bottom:8px;cursor:pointer;background:var(--surface);width:100%;
+  text-align:left;font-family:var(--font-sans)}
+.opt2:hover{border-color:var(--sky-500)}
+.opt2[aria-pressed="true"]{border-color:var(--sky-500);border-width:2px;background:var(--sky-100)}
+.opt2 .av2{width:38px;height:38px;border-radius:50%;background:var(--navy-900);color:#fff;
+  font-family:var(--font-display);font-weight:600;font-size:12.5px;display:grid;place-items:center;flex:none}
+.opt2[aria-pressed="true"] .av2{background:var(--sky-600)}
+.opt2 .nm2{font-size:14.5px;font-weight:600;line-height:1.3;display:block}
+.opt2 .rl2{font-size:12px;color:var(--g-500)}
+.opt2 .tk{margin-left:auto;color:var(--sky-600);font-size:18px}
+.sub{min-height:52px;border-radius:8px;border:0;background:var(--navy-900);color:#fff;font-weight:600;
+  font-size:15.5px;cursor:pointer;font-family:var(--font-sans);width:100%}
+.sub:disabled{background:var(--g-200);color:var(--g-500);cursor:not-allowed}
+/* หน้ารับเรื่อง */
+.rcpt{background:var(--surface);border:1px solid var(--border-light);border-radius:12px;padding:32px 28px 24px;
+  box-shadow:var(--sh-lg);text-align:center}
+.rcpt .chk{width:76px;height:76px;border-radius:50%;background:var(--green-100);display:grid;place-items:center;margin:0 auto 20px}
+.rcpt .chk svg{width:36px;height:36px;color:var(--green-600)}
+.rcpt h2{font-size:24px;font-weight:600;line-height:1.25}
+.trk{border:1px dashed var(--border-med);border-radius:8px;background:var(--g-50);padding:12px 16px;
+  display:flex;align-items:center;gap:12px;text-align:left;flex-wrap:wrap;margin-top:20px}
+.trk .l{font-size:12.5px;color:var(--g-500)}
+.trk .v{font-family:var(--font-mono);font-size:18px;color:var(--navy-900)}
+.sentbox{background:var(--sky-100);border-radius:8px;padding:16px 16px;display:flex;align-items:center;gap:12px;
+  text-align:left;margin-top:12px}
+.sentbox .av2{width:44px;height:44px;border-radius:50%;background:var(--navy-900);color:#fff;
+  font-family:var(--font-display);font-weight:600;font-size:13px;display:grid;place-items:center;flex:none}
+.racts{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+.racts button,.racts a{min-height:48px;border-radius:8px;font-size:14.5px;font-weight:600;cursor:pointer;
+  font-family:var(--font-sans);padding:0 20px;flex:1;display:flex;align-items:center;justify-content:center;
+  gap:8px;text-decoration:none}
+.racts .sec{border:1px solid var(--border-med);background:var(--surface);color:var(--navy-900)}
+.racts .pri{border:0;background:var(--navy-900);color:#fff}
+@media print{.racts,.topbar,footer{display:none}}
+</style>
+<link rel="stylesheet" href="../assets/contrast.css?v=1ab9585c"><script defer src="../assets/sidebar-compact.js?v=1e186422"></script><link rel="stylesheet" href="../assets/tailwind.css?v=1c0afc92"><meta name="d0507-counts" data-fill="40" data-pub="9"><link rel="stylesheet" href="../assets/workspace.css?v=fbd30d2f"><link rel="stylesheet" href="../assets/tabs-consistent.css?v=d60d7ec3"><link rel="stylesheet" href="../assets/look.css?v=1ca561e0"></head><body>
+
+<div class="topbar ws-top">
+<button class="ws-menu-btn" type="button" data-ws-menu aria-label="เปิดเมนู" aria-expanded="false" aria-controls="workspace-side">☰</button>
+<a class="ws-brand" href="../">D0507<small>FORMS & DOCUMENTS</small></a>
+<nav class="ws-topnav" id="workspace-topnav" aria-label="เมนูหลัก"></nav>
+<div class="tright"><a class="ws-search" href="../all/" aria-label="ค้นหาฟอร์ม" title="ค้นหาฟอร์ม"><svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg></a><div class="langsw" role="group" aria-label="ภาษา"><button type="button" data-lang="th" aria-pressed="true">ไทย</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><div id="authbox" style="display:flex;align-items:center;gap:8px"></div></div>
+</div>
+
+<div class="body"><nav class="rail ws-side" id="workspace-side" aria-label="เมนูตามสิทธิ์ของฉัน"></nav>
+<div class="ws-overlay" id="workspace-overlay" aria-hidden="true"></div><main class="main wrap">
+  <div id="app"><p class="note">กำลังเตรียมฟอร์ม…</p></div>
+</main></div>
+
+<nav class="ws-botnav" id="workspace-bottom" aria-label="เมนูหลักบนมือถือ"></nav>
+<footer>D-0507 Flight Training Co., Ltd. · ระบบฟอร์มออนไลน์</footer>
+
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
+<script>window.BASE='../';</script><script src="../assets/app.js?v=260988b1"></script><script src="../assets/workspace-model.js?v=71c9e009"></script><script src="../assets/publication-model.js?v=8df0929f"></script><script src="../assets/record-model.js?v=4ecbca78"></script><script src="../assets/navigation.js?v=050a220c"></script><script src="../assets/workspace.js?v=71554246"></script>
+<script>
+"use strict";
+const CFG = {
+  apiKey: "AIzaSyCVR8EiBJDT4Qr3KZ2DRPhmFzUksHTwAjg",
+  authDomain: "d0507-forms.firebaseapp.com",
+  projectId: "d0507-forms",
+  storageBucket: "d0507-forms.firebasestorage.app",
+  messagingSenderId: "38336897307",
+  appId: "1:38336897307:web:0e423f959e635a07faf3be"
+};
+const PUB = {"systems":{"here":{"n":"ระบบฟอร์มออนไลน์","en":"This portal","url":"","lg":"52","cl":"d"},"dispatch":{"n":"ระบบ Dispatch","en":"Flight dispatch","url":"https://d0507.361vision.org/d0507-app/dispatch/?v=final","lg":"DSP","cl":"a"},"training":{"n":"ระบบบันทึกการฝึก","en":"Training records","url":"https://d0507.361vision.org/","lg":"TRN","cl":"b"},"fbo":{"n":"AeroFBO","en":"Operations & maintenance","url":"https://indyzz.com/aerofbo/index.php","lg":"FBO","cl":"c"},"audit":{"n":"Audit Portal","en":"Internal audit","url":"https://tistou35.github.io/d0507-audit/","lg":"AUD","cl":"a"}},"forms":[{"doc":"D-0507-APF-001","abbr":"APF","t":"Appeal Form","th":"แบบอุทธรณ์","sys":"here","jot":"243218287458465","assignTo":"ACM","r":{"stu":"ยื่นอุทธรณ์คำวินิจฉัยของ ATO ภายใน 14 วัน"},"chain":"admin","kw":["อุทธรณ์","ไม่เป็นธรรม","ร้องเรียน","appeal","apf"],"public":true,"iss":"01","rev":"00","eff":"14 SEP 2022","hasDef":true},{"doc":"D-0507-APP-001","abbr":"APP","t":"Application Form","th":"ใบสมัคร","sys":"fbo","r":{"stu":"สมัครเข้าเรียน เปลี่ยนหลักสูตร หรือขอ licence / rating"},"chain":"admin","kw":["สมัคร","สมัครเรียน","เข้าเรียน","ใบสมัคร","โปรไฟล์","application","app"],"public":true,"iss":"01","rev":"01","eff":"24 AUG 2026","hasDef":false},{"doc":"D-0507-ARF-001","abbr":"ARF","t":"Attendance Record","th":"บันทึกการเข้าเรียน","sys":"here","jot":"93281549887475","r":{"stu":"สแกน QR ของครูผู้สอนแล้วลงชื่อเข้าเรียนเมื่อจบคาบ"},"chain":"training","kw":["ลงเวลา","เข้าเรียน","เช็กชื่อ","attendance","qr","arf"],"public":false,"unlisted":true,"iss":"01","rev":"01","eff":"10 NOV 2026","hasDef":true,"admin":{"url":"att/","n":{"th":"เปิดคาบเรียน · QR","en":"Open session · QR"}}},{"doc":"D-0507-ASF-001","abbr":"ASF","t":"Authorize Solo Flight Form","th":"ใบอนุญาตบินเดี่ยว","sys":"here","jot":"241828892999078","assignTo":"FI","r":{"stu":"รับทราบเงื่อนไขก่อนออกบินเดี่ยว"},"chain":"preflight","kw":["บินเดี่ยว","solo","เดี่ยวครั้งแรก","นักเรียนบินเดี่ยว","asf"],"public":false,"unlisted":true,"iss":"01","rev":"00","eff":"07 JUL 2022","hasDef":true},{"doc":"D-0507-DRC-001","abbr":"DRC","t":"Document Receipt","th":"ใบรับเอกสารควบคุม","sys":"here","jot":"221830582177053","r":{},"chain":"doccontrol","kw":["รับเอกสาร","ลงนามรับ","receipt","drc"],"anon":true,"public":false,"unlisted":true,"iss":"01","rev":"00","eff":"20 AUG 2020","hasDef":true,"admin":{"url":"admin/drc/","n":{"th":"เตรียมลิงก์แจกจ่าย","en":"Prepare distribution link"}}},{"doc":"D-0507-DRF-001","abbr":"DRF","t":"Document Revision Form","th":"แบบขอแก้ไขเอกสารควบคุม","sys":"here","jot":"193573500355053","r":{},"chain":"doccontrol","kw":["แก้คู่มือ","แก้ไขเอกสาร","ขอแก้","revision","คู่มือ","เอกสาร","drf"],"public":false,"unlisted":true,"iss":"01","rev":"00","eff":"20 AUG 2020","hasDef":true},{"doc":"D-0507-EFM-001","abbr":"EFM","t":"Progress and Evaluation Form","th":"แบบประเมินความคืบหน้า","sys":"training","r":{"ins":"ถูกประเมินก่อนรับเข้าเป็นครู — ทำในระบบบันทึกการฝึก"},"chain":"training","kw":["ผลการฝึก","ดูผล","เกรด","gradeslip","ความคืบหน้า","ประเมินความคืบหน้า","efm"],"public":true,"iss":"01","rev":"00","eff":"20 NOV 2024","hasDef":false,"next":["STR"],"flow":{"th":"ประเมินผู้สมัครก่อนตัดสินใจจ้าง — ผ่านแล้วจึงเข้าสายมาตรฐานครู","en":"Applicant assessment before the hiring decision"}},{"doc":"D-0507-FRAE-001","abbr":"FRAE","t":"Flight Risk Assessment and Evaluation","th":"การประเมินความเสี่ยงก่อนทำการบิน","sys":"here","jot":"210071253532038","assignTo":"FI","r":{"stu":"กรอกฝั่งนักเรียนก่อนบินทุกเที่ยว"},"chain":"preflight","kw":["บิน","จะบิน","ก่อนบิน","พรุ่งนี้","ความเสี่ยง","เสี่ยง","ประเมิน","ครู","fit to fly","frae","risk","preflight"],"public":true,"iss":"01","rev":"01","eff":"27 OCT 2026","hasDef":true},{"doc":"D-0507-GSP-001","abbr":"GSP","t":"Flight Training Evaluation","th":"บันทึกการฝึกภาคอากาศ","sys":"training","r":{"stu":"ดูบันทึกการฝึกและความคืบหน้าของตัวเอง (อ่านเท่านั้น)"},"chain":"training","kw":["ผลการฝึก","ความคืบหน้า","บันทึกการฝึก","gradeslip","training record","ppl","gsp"],"public":true,"iss":"01","rev":"00","eff":"07 JUL 2022","hasDef":false},{"doc":"D-0507-HIF-001","abbr":"HIF","t":"Hazard Identification Form","th":"แบบชี้บ่งอันตราย","sys":"here","jot":"210431245943449","assignTo":"SM","r":{"ins":"แจ้งอันตรายที่พบและเสนอมาตรการลดความเสี่ยง"},"chain":"safety","kw":["อันตราย","ชี้บ่งอันตราย","hazard","hif","ความเสี่ยง"],"public":false,"unlisted":true,"iss":"01","rev":"00","eff":"24 AUG 2021","hasDef":true},{"doc":"D-0507-MOC-001","abbr":"MOC","t":"Management of Change (MoC) Form","th":"แบบบริหารการเปลี่ยนแปลง","sys":"here","jot":"","r":{},"chain":"safety","kw":["เปลี่ยนแปลง","moc","change","บริหารการเปลี่ยนแปลง"],"public":false,"unlisted":true,"iss":"01","rev":"01","eff":"","hasDef":true},{"doc":"D-0507-PWR-001","abbr":"PWR","t":"Passenger Waiver and Release Form","th":"หนังสือสละสิทธิ์เรียกร้องของผู้โดยสาร","sys":"here","jot":"","r":{"stu":"ผู้โดยสาร trial flight อ่านเงื่อนไขและลงนามก่อนขึ้นบิน — กรอกเสร็จคือรับทราบแล้ว"},"chain":"admin","kw":["consent","guardian","minor","pwr","trial flight","waiver","ผู้ปกครอง","ผู้เยาว์","ผู้โดยสาร","พาคนขึ้น","ยินยอม","สละสิทธิ์"],"anon":true,"public":true,"iss":"01","rev":"03","eff":"21 AUG 2026","hasDef":true},{"doc":"D-0507-SDF-001","abbr":"SDF","t":"Self Declaration Form","th":"แบบแจ้งข้อมูลด้วยตนเอง","sys":"here","jot":"210394186308456","assignTo":"HT","r":{"stu":"แจ้งเมื่อหยุดบินเกิน 2 สัปดาห์ หรือมีการบินอื่นนอกหลักสูตร"},"chain":"preflight","kw":["แจ้ง","หยุด","หยุดบิน","ไม่ได้บิน","บินที่อื่น","ประกาศตน","declaration","sdf"],"public":true,"iss":"01","rev":"01","eff":"22 JUN 2026","hasDef":true},{"doc":"D-0507-SEF-001","abbr":"SEF","t":"Student Evaluation Form","th":"แบบประเมินครูผู้สอนโดยนักเรียน","sys":"training","jot":"210063447392452","r":{"stu":"ประเมินครูผู้สอนเมื่อจบแต่ละ Stage (ไม่เปิดเผยชื่อ) — ทำในระบบบันทึกการฝึก"},"chain":"training","kw":["ประเมินครู","ครูผู้สอน","ให้คะแนนครู","ความเห็น","feedback","sef"],"public":true,"iss":"01","rev":"00","eff":"20 AUG 2020","hasDef":false},{"doc":"D-0507-VSR-001","abbr":"VSR","t":"Voluntary Safety Report","th":"รายงานนิรภัยโดยสมัครใจ","sys":"here","jot":"221482584465058","assignTo":"SM","r":{"stu":"แจ้งเหตุหรือความเสี่ยงด้านนิรภัย (ไม่ระบุชื่อได้)"},"chain":"safety","kw":["ไม่ปลอดภัย","อันตราย","เหตุ","แจ้งเหตุ","นิรภัย","รายงาน","safety","vsr","เกือบเกิดเหตุ"],"anon":true,"public":true,"iss":"01","rev":"01","eff":"23 AUG 2026","hasDef":true}],"roles":[{"k":"stu","n":"นักเรียน","d":"นักศึกษาการบิน · ผู้เข้ารับการฝึก","en":"Students","den":"Student pilots · trainees"},{"k":"ins","n":"ครูการบิน / ครูภาคทฤษฎี","d":"FI · TKI · FIE","en":"Instructors","den":"FI · TKI · FIE"},{"k":"mnt","n":"ช่างอากาศยาน","d":"ฝ่ายซ่อมบำรุง (ME)","en":"Maintenance","den":"Maintenance (ME)"},{"k":"ops","n":"ฝ่ายปฏิบัติการ","d":"Operations · Dispatch · ธุรการเอกสาร","en":"Operations","den":"Operations · Dispatch · document control"},{"k":"mgt","n":"ฝ่ายบริหาร","d":"ACM · HT · CMM","en":"Management","den":"ACM · HT · CMM"},{"k":"sms","n":"นิรภัยการบิน (SMS)","d":"Safety Manager · SMS","en":"Safety (SMS)","den":"Safety Manager · SMS"}],"status":{"ok":{"n":"พร้อมใช้","lv":"ok","en":"Ready"},"linkwrong":{"n":"ลิงก์ใน LEF ผิดใบ","lv":"bad","en":"LEF links to the wrong form"},"nolink":{"n":"LEF ยังไม่ใส่ลิงก์","lv":"warn","en":"No link in LEF"},"noform":{"n":"ยังไม่มีฟอร์มออนไลน์","lv":"warn","en":"No online form yet"},"pdfonly":{"n":"เป็น PDF บน Drive","lv":"warn","en":"PDF on Drive"},"notinlef":{"n":"ยังไม่อยู่ใน LEF","lv":"warn","en":"Not in LEF yet"},"shadow":{"n":"ใช้บน Jotform · ไม่มีในคู่มือ","lv":"bad","en":"In use but not registered"},"dupsys":{"n":"มีสองฉบับ — ระบบภายนอกและ Jotform","lv":"bad","en":"Duplicate across systems"}},"lefcount":{"total":53}};
+D0507.reg=PUB;
+D0507.initAuth(CFG);
+const db = D0507.db;
+const auth = firebase.auth();
+
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g,
+  c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const $ = id => document.getElementById(id);
+const app = $('app');
+
+const code = new URLSearchParams(location.search).get('f') || '';
+const FORM = PUB.forms.find(f => f.abbr === code || f.doc === code);
+const initials = n => (n || '?').trim().split(/\s+/).map(x => x[0]).join('').slice(0, 2).toUpperCase();
+
+let PICKED = null, INSTRUCTORS = [], READY = false;
+
+function fail(title, detail) {
+  app.innerHTML = `<div class="warn"><b>${esc(title)}</b><br>${detail}</div>
+    <p style="margin-top:14px"><a href="../all/">← กลับไปหน้าฟอร์มนักเรียน</a></p>`;
+}
+
+if (!FORM) {
+  fail('ไม่พบฟอร์มนี้', 'ลิงก์อาจไม่ถูกต้อง กรุณาเลือกฟอร์มจากหน้าฟอร์มนักเรียนอีกครั้ง');
+} else if (!FORM.assignTo) {
+  fail('ฟอร์มนี้ไม่ได้ส่งผ่านระบบนี้',
+       `${esc(FORM.th || FORM.t)} กรอกได้ที่ระบบเดิมโดยตรง — กลับไปกดจากหน้าฟอร์มนักเรียน`);
+} else {
+  start();
+}
+
+async function start() {
+  // ตัวเลือกผู้รับ — อ่านจาก publicDirectory/instructors (อ่านได้ทั้งโลก มีแค่ชื่อกับตำแหน่ง)
+  try {
+    const d = await db.collection('publicDirectory').doc('instructors').get();
+    const all = (d.exists && Array.isArray(d.data().list)) ? d.data().list : [];
+    // แสดงเฉพาะคนที่รับฟอร์มประเภทนี้ได้ — SEF ส่งถึง CMM, APF ส่งถึง ACM ไม่ใช่ครูทุกคน
+    INSTRUCTORS = all.filter(i => Array.isArray(i.recv) && i.recv.includes(FORM.assignTo));
+  } catch (e) { INSTRUCTORS = []; }
+
+  // ต้องเปิด Anonymous Auth ใน Firebase Console ก่อน ระบบจึงจะส่งฟอร์มได้
+  try {
+    if (!auth.currentUser) await auth.signInAnonymously();
+    READY = true;
+  } catch (e) { READY = false; }
+
+  renderForm();
+}
+
+function renderForm() {
+  const blocked = !READY || !INSTRUCTORS.length;
+  app.innerHTML = `
+    <div class="fh">
+      <div class="top"><p class="o">D-0507 Flight Training Co., Ltd.</p>
+        <h1>${esc(FORM.th || FORM.t)}</h1></div>
+      <div class="meta">
+        <div><span>Doc code</span><b>${esc(FORM.doc || FORM.abbr)}</b></div>
+        <div><span>ส่งถึง</span><b>${esc(FORM.assignTo)}</b></div>
+        <div><span>วันที่</span><b id="dnow">—</b></div>
+      </div>
+    </div>
+
+    ${blocked ? `<div class="warn"><b>ยังส่งฟอร์มผ่านระบบนี้ไม่ได้</b><br>
+      ${!READY ? 'ยังไม่ได้เปิด Anonymous Authentication ใน Firebase Console' : ''}
+      ${!READY && !INSTRUCTORS.length ? ' · ' : ''}
+      ${!INSTRUCTORS.length ? 'ยังไม่มีผู้รับที่รับฟอร์มประเภท ' + esc(FORM.assignTo) + ' ใน publicDirectory/instructors' : ''}
+      <br>ระหว่างนี้กรอกที่ระบบเดิมได้ตามปกติ — ดู <span class="mono">firebase/README.md</span> ในโปรเจกต์
+      </div>` : ''}
+
+    <div class="fld">
+      <label for="nm">ชื่อ–นามสกุลของคุณ <span class="req">*</span></label>
+      <p class="hint">ใช้ชื่อตามที่ลงทะเบียนไว้กับโรงเรียน เพื่อให้ครูจับคู่ได้ถูกคน</p>
+      <input id="nm" type="text" autocomplete="name" placeholder="เช่น ธนกฤต ว.">
+    </div>
+
+    <div class="fld">
+      <label for="em">อีเมลของคุณ <span class="req">*</span></label>
+      <p class="hint">ระบบจะส่งสำเนาฟอร์มฉบับนี้ไปให้ เพื่อบันทึกเป็น PDF หรือพิมพ์เก็บไว้</p>
+      <input id="em" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
+    </div>
+
+    <div class="fld">
+      <label>ผู้รับฟอร์ม <span class="req">*</span></label>
+      <p class="hint">ระบบจะส่งฟอร์มนี้เข้าคิวงานของคนที่คุณเลือก · แสดงเฉพาะผู้ที่รับฟอร์มประเภทนี้ได้</p>
+      <div id="picks">${
+        INSTRUCTORS.length
+          ? INSTRUCTORS.map(i => `<button class="opt2" type="button" data-id="${esc(i.id)}"
+              aria-pressed="false"><span class="av2">${esc(initials(i.name))}</span>
+              <span><span class="nm2">${esc(i.name)}</span><span class="rl2">${esc(i.role || '')}</span></span>
+              <span class="tk" aria-hidden="true"></span></button>`).join('')
+          : `<p class="hint">— ยังไม่มีรายชื่อ —</p>` }</div>
+    </div>
+
+    <div class="fld">
+      <label for="nt">รายละเอียดเพิ่มเติม</label>
+      <p class="hint">ระบุเที่ยวบิน บทเรียน หรือสิ่งที่อยากให้ครูทราบ · ช่องกรอกครบตามแบบฟอร์มจริงจะเพิ่มในขั้นถัดไป</p>
+      <textarea id="nt" placeholder="เช่น บิน Lesson L-14 เวลา 13:00 · นอนพักผ่อน 6.5 ชม."></textarea>
+    </div>
+
+    <div class="warn"><b>สำเนาที่คุณได้รับเป็นหลักฐานส่วนตัว ไม่ใช่ฉบับควบคุม</b> —
+    ฉบับที่นับเป็นบันทึกตามคู่มือคือฉบับที่เจ้าหน้าที่ลงนามแล้ว</div>
+
+    <button class="sub" id="go" ${blocked ? 'disabled' : ''}>ส่งฟอร์ม</button>`;
+
+  const n = new Date();
+  $('dnow').textContent = String(n.getDate()).padStart(2, '0') + ' ' +
+    ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][n.getMonth()] + ' ' + n.getFullYear();
+
+  document.querySelectorAll('.opt2').forEach(b => b.addEventListener('click', () => {
+    PICKED = INSTRUCTORS.find(i => i.id === b.dataset.id) || null;
+    document.querySelectorAll('.opt2').forEach(x => {
+      const on = x === b;
+      x.setAttribute('aria-pressed', on);
+      x.querySelector('.tk').textContent = on ? '✓' : '';
+    });
+  }));
+  if ($('go')) $('go').addEventListener('click', submit);
+}
+
+function trackingNo() {
+  const n = new Date(), p = x => String(x).padStart(2, '0');
+  const rnd = Math.floor(Math.random() * 900 + 100);
+  return `${FORM.abbr}-${n.getFullYear()}-${p(n.getMonth() + 1)}${p(n.getDate())}-${rnd}`;
+}
+
+async function submit() {
+  const name = $('nm').value.trim(), email = $('em').value.trim(), note = $('nt').value.trim();
+  if (!name)  return alert('กรุณากรอกชื่อ–นามสกุล');
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return alert('กรุณากรอกอีเมลให้ถูกต้อง');
+  if (!PICKED) return alert('กรุณาเลือกผู้รับฟอร์ม');
+
+  const btn = $('go'); btn.disabled = true; btn.textContent = 'กำลังส่ง…';
+  const trk = trackingNo();
+
+  try {
+    const ref = db.collection('submissions').doc();
+    await ref.set({
+      formCode: FORM.abbr,
+      status: 'awaiting-assignee',
+      byPublic: true,
+      assigneeUid: PICKED.id,
+      tracking: trk,
+      submitterName: name,
+      submitterEmail: email,
+      note: note,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+    });
+
+    // งานเข้าคิวของผู้รับ · ปุ่ม "ไม่ใช่นักเรียนของฉัน" อยู่ฝั่งเจ้าหน้าที่
+    await db.collection('tasks').add({
+      assigneeUid: PICKED.id, subId: ref.id, formCode: FORM.abbr,
+      tracking: trk, state: 'open', app: 'forms',
+      title: `${FORM.th || FORM.t} — จาก ${name}`,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+    });
+
+    // คิวอีเมล — Trigger Email extension จะหยิบไปส่ง (ถ้ายังไม่ติดตั้งจะค้างไว้เฉย ๆ)
+    await db.collection('mail').add({
+      to: [email],
+      message: {
+        subject: `[D-0507] ${FORM.th || FORM.t} — ${trk}`,
+        text: [
+          `เรียน ${name}`, '',
+          `ได้รับ${FORM.th || FORM.t}ของท่านเรียบร้อยแล้ว`,
+          `เลขที่: ${trk}`,
+          `ส่งถึง: ${PICKED.name} (${PICKED.role || ''})`,
+          note ? `รายละเอียด: ${note}` : '',
+          '',
+          'สำเนาฉบับนี้เป็นหลักฐานส่วนตัวของท่าน ไม่ใช่เอกสารควบคุม',
+          'ฉบับที่นับเป็นบันทึกตามคู่มือคือฉบับที่เจ้าหน้าที่ลงนามแล้ว',
+          '', 'D-0507 Flight Training Co., Ltd.',
+        ].filter(Boolean).join('\n'),
+      },
+    });
+
+    receipt(trk, name, email);
+  } catch (e) {
+    btn.disabled = false; btn.textContent = 'ส่งฟอร์ม';
+    alert('ส่งไม่สำเร็จ: ' + e.message + '\n\nกรุณาลองใหม่ หรือกรอกที่ระบบเดิม');
+  }
+}
+
+function receipt(trk, name, email) {
+  app.innerHTML = `<div class="rcpt">
+    <span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+      stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span>
+    <h2>ส่งฟอร์มเรียบร้อยแล้ว</h2><span class="en">Submitted successfully</span>
+    <div class="trk"><span><span class="l">เลขที่ · Tracking no.</span><br><span class="v">${esc(trk)}</span></span>
+      <button class="sec" style="min-height:40px;border:1px solid var(--border-med);border-radius:8px;
+        background:#fff;padding:0 16px;margin-left:auto;cursor:pointer"
+        onclick="navigator.clipboard&&navigator.clipboard.writeText('${esc(trk)}');this.textContent='คัดลอกแล้ว'">คัดลอก</button></div>
+    <div class="sentbox"><span class="av2">${esc(initials(PICKED.name))}</span>
+      <span><span style="font-size:14.5px">ส่งถึง <b>${esc(PICKED.name)}</b></span><br>
+      <span style="font-size:12.5px;color:var(--g-600)">${esc(PICKED.role || '')} — รอเจ้าหน้าที่ตรวจและลงนาม</span></span></div>
+    <div class="sentbox" style="background:#f3fbf6">
+      <span><span style="font-size:14px">ส่งสำเนาไปที่</span><br>
+      <span class="mono" style="font-size:12.5px;color:var(--green-600)">${esc(email)}</span><br>
+      <span style="font-size:12.5px;color:var(--g-600)">เปิดอีเมลแล้วบันทึกเป็น PDF หรือสั่งพิมพ์เก็บไว้ได้</span></span></div>
+    <div class="racts">
+      <button class="sec" onclick="window.print()">พิมพ์หน้านี้</button>
+      <a class="pri" href="../all/">เสร็จสิ้น</a>
+    </div>
+  </div>`;
+}
+</script>
+</body></html>
