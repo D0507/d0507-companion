@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="th"><head>
-<meta name="d0507-build" content="a07ff4ada6c7"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../../";</script><meta charset="UTF-8">
+<meta name="d0507-build" content="fd9ea6e09092"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../../";</script><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ใบที่ส่งเข้ามา — D-0507 Flight Training</title>
 <meta name="robots" content="noindex">
@@ -36,6 +36,7 @@ table.subs .b a{text-decoration:none}
 .st.wait{background:var(--amber-100);color:var(--amber-600)}
 .st.ok{background:var(--green-100);color:var(--green-600)}
 .st.no{background:var(--red-100);color:var(--red-600)}
+.st.back{background:var(--amber-100);color:var(--amber-600)}
 .who i{font-style:normal;color:var(--g-400)}
 .nx{font-size:12.5px;line-height:1.5}
 .nx b{font-weight:600}
@@ -65,7 +66,7 @@ dialog#act textarea{width:100%;min-height:74px;border:1px solid var(--border-med
   padding:8px 12px;font-family:inherit;font-size:13px}
 .pick button[aria-pressed="true"]{border-color:var(--navy-900);box-shadow:inset 0 0 0 1px var(--navy-900)}
 </style>
-<link rel="stylesheet" href="../../assets/contrast.css?v=1ab9585c"><script defer src="../../assets/sidebar-compact.js?v=1e186422"></script><script src="../../assets/table-tools.js?v=73281cce"></script><link rel="stylesheet" href="../../assets/tailwind.css?v=1c0afc92"><meta name="d0507-counts" data-fill="40" data-pub="9"><link rel="stylesheet" href="../../assets/workspace.css?v=fbd30d2f"><link rel="stylesheet" href="../../assets/tabs-consistent.css?v=d60d7ec3"><link rel="stylesheet" href="../../assets/look.css?v=1ca561e0"></head><body>
+<link rel="stylesheet" href="../../assets/contrast.css?v=1ab9585c"><script defer src="../../assets/sidebar-compact.js?v=1e186422"></script><script src="../../assets/table-tools.js?v=73281cce"></script><link rel="stylesheet" href="../../assets/tailwind.css?v=1c0afc92"><meta name="d0507-counts" data-fill="40" data-pub="9"><link rel="stylesheet" href="../../assets/workspace.css?v=39518df6"><link rel="stylesheet" href="../../assets/tabs-consistent.css?v=d60d7ec3"><link rel="stylesheet" href="../../assets/look.css?v=802737ba"></head><body>
 <div class="topbar ws-top">
 <button class="ws-menu-btn" type="button" data-ws-menu aria-label="เปิดเมนู" aria-expanded="false" aria-controls="workspace-side">☰</button>
 <a class="ws-brand" href="../../">D0507<small>FORMS & DOCUMENTS</small></a>
@@ -115,7 +116,7 @@ dialog#act textarea{width:100%;min-height:74px;border:1px solid var(--border-med
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
-<script src="../../assets/app.js?v=98b62948"></script><script src="../../assets/workspace-model.js?v=71c9e009"></script><script src="../../assets/publication-model.js?v=8df0929f"></script><script src="../../assets/record-model.js?v=4ecbca78"></script><script src="../../assets/navigation.js?v=083838b0"></script><script src="../../assets/workspace.js?v=db267591"></script>
+<script src="../../assets/app.js?v=718c7b7f"></script><script src="../../assets/workspace-model.js?v=851ed2dd"></script><script src="../../assets/publication-model.js?v=8df0929f"></script><script src="../../assets/record-model.js?v=4ecbca78"></script><script src="../../assets/navigation.js?v=d56233ad"></script><script src="../../assets/workspace.js?v=cf434216"></script>
 <script>D0507.GAS_URL='https://script.google.com/macros/s/AKfycby7rFFVxd92wPImX4m8pv8nHqTrK3Iq0O32A34844DAg1rP8N3RfgKEyGvAUkQu-NXd/exec';</script>
 <script>
 "use strict";
@@ -328,6 +329,7 @@ function statusOf(r){
   if(r.adminAction==='close') return {k:'ok', n:{th:'ปิดโดยผู้ดูแล',en:'Closed by admin'}};
   if(r.status==='complete') return (r.step||1)>1
     ? {k:'ok', n:{th:'อนุมัติแล้ว',en:'Approved'}} : {k:'ok', n:{th:'ส่งแล้ว',en:'Submitted'}};
+  if(r.status==='returned') return {k:'back', n:{th:'ส่งกลับให้แก้',en:'Returned'}};
   if(r.status==='rejected') return {k:'no', n:{th:'ไม่อนุมัติ',en:'Rejected'}};
   return {k:'wait', n:{th:'รอดำเนินการ',en:'Awaiting action'}};
 }
@@ -338,6 +340,8 @@ function nextOf(r){
   const t=(TASKS[r.id]||[])[0];
   if(r.status==='complete'||r.status==='rejected')
     return {t, html:`<span>${esc(L({th:'จบแล้ว',en:'Closed'}))}</span>`};
+  if(r.status==='returned')
+    return {t, html:`<b>${esc(r.submitterName||'')}</b><span> · ${esc(L({th:'รอผู้ส่งแก้ไข',en:'awaiting revision by the submitter'}))}</span>`};
   if(t && t.state==='open')
     return {t, html:`<b>${esc(t.assigneeName||L({th:'ผู้รับที่ระบุตัว',en:'Named assignee'}))}</b>
       <span> · ${esc(L({th:'รอดำเนินการ',en:'awaiting action'}))}</span>`};
@@ -441,7 +445,7 @@ function manage(r){
   $('ats').textContent=(r.tracking||r.id)+' · '+r.formCode;
   $('atb').innerHTML=`
     <div class="kinds">
-      <button type="button" class="kind" data-kind="delegate">
+      <button type="button" class="kind" data-kind="delegate"${r.status==='returned'?' disabled style="opacity:.5"':''}>
         <b>${esc(L({th:'โยกให้คนอื่นดำเนินการ',en:'Reassign to someone else'}))}</b>
         <span>${esc(L({th:'ปิดงานเดิมแล้วเปิดงานใหม่ให้ผู้ที่เลือก ใบยังอยู่ในขั้นเดิม',
                        en:'Closes the current task and opens a new one for the person you pick. The record stays at the same step.'}))}</span></button>

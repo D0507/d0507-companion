@@ -250,7 +250,7 @@
         if (d) A.admins = (d.exists && d.data().uids) || [];
         if (!d && !A.stuck.length) { A.stuck = [A.profile ? 'admins' : 'profile']; A.stuckBar(); }   // never show a reduced menu without saying so
         if (!d) A.adminsErr = true;          // อ่านรายชื่อผู้ดูแลไม่ได้ ≠ ไม่มีรายชื่อ — ไม่เปิดเมนูผู้ดูแลให้
-        await step('roleForms', Promise.all([A.loadRoleForms(), A.loadRoleMenus()]));
+        await step('roleForms', Promise.all([A.loadRoleForms(), A.loadRoleMenus(), A.loadCustomRoles(), A.loadQmsAccess()]));
       }
       A.full = false;
       if (A.user && A.reg) await step('registry', A.hydrate());
@@ -571,13 +571,56 @@
      เดิมวัดจาก "ล็อกอินแล้วและไม่ใช่ anonymous" ซึ่งใช้ได้ตอนที่มีแต่เจ้าหน้าที่เท่านั้น
      ที่ล็อกอิน พอนักเรียนต้องล็อกอินด้วย เกณฑ์เดิมจะยกนักเรียนขึ้นเป็นเจ้าหน้าที่ทั้งกอง */
   A.STAFF_ROLES = ['ins', 'mnt', 'ops', 'mgt', 'sms'];
-  A.roleNames = () => A.roles.map(r => A.L(A.ROLE_N[r]) || r);
+  /* บทบาทที่ผู้ดูแลเพิ่มเอง — config/customRoles {roles:{c_xxx:{th,en,base}}}
+     base คือบทบาทมาตรฐานที่ให้สิทธิ์จริง: users/{uid}.roles เก็บเฉพาะบทบาทมาตรฐาน (firestore.rules · ตัวส่งออก · เว็บเดิมอ่านช่องนี้)
+     users/{uid}.roleView เก็บบทบาทที่ติ๊กไว้จริง ใช้เลือกเมนู ฟอร์ม และชื่อที่แสดง ไม่ให้สิทธิ์เพิ่ม
+     บทบาทที่เพิ่มเองนับเฉพาะเมื่อคนนั้นมีบทบาทมาตรฐานของมันอยู่จริง */
+  A.BASE_ROLES = Object.keys(A.ROLE_N);
+  A.customRoles = {};
+  A.loadCustomRoles = async function () {
+    let got = {};
+    try { const d = await A.db.collection('config').doc('customRoles').get(); got = (d.exists && d.data().roles) || {}; } catch (e) {}
+    Object.keys(A.customRoles).forEach(k => delete A.ROLE_N[k]);
+    A.customRoles = {};
+    Object.keys(got).filter(k => /^c_\w+$/.test(k) && got[k] && got[k].th && A.BASE_ROLES.indexOf(got[k].base) >= 0)
+      .sort((a, b) => got[a].th.localeCompare(got[b].th, 'th'))
+      .forEach(k => { A.customRoles[k] = got[k]; A.ROLE_N[k] = { th: got[k].th, en: got[k].en || got[k].th }; });
+    return A.customRoles;
+  };
+  /* QMS — ตามตำแหน่ง หรือผู้ดูแลเลือกให้เป็นรายคน (config/qmsAccess {uids:[]}) · กติกาฝั่งเซิร์ฟเวอร์ตรวจแบบเดียวกัน */
+  A.QMS_POS = ['SM', 'MM', 'CMM', 'ACM', 'HT'];
+  A.qmsUids = [];
+  A.loadQmsAccess = async function () {
+    A.qmsUids = [];
+    try { const d = await A.db.collection('config').doc('qmsAccess').get(); A.qmsUids = (d.exists && d.data().uids) || []; } catch (e) {}
+    return A.qmsUids;
+  };
+  A.qmsByPosition = u => (u.positions || []).some(p => A.QMS_POS.indexOf(p) >= 0);
+  A.userCanQms = u => u.active !== false && (u.roles || []).some(r => A.STAFF_ROLES.indexOf(r) >= 0)
+    && ((A.admins || []).indexOf(u.uid) >= 0 || A.qmsByPosition(u) || A.qmsUids.indexOf(u.uid) >= 0);
+  A.canQms = () => A.isStaff() && (A.isAdmin() || A.userCanQms({ uid: A.user.uid, roles: A.roles, positions: A.myPositions() }));
+  /* อัตราค่าตอบแทน — ผู้ถือตำแหน่ง FA และผู้ดูแลระบบ */
+  A.canPay = () => A.isAdmin() || A.isStaff() && A.myPositions().indexOf('FA') >= 0;
+  A.roleBase = r => (A.customRoles[r] && A.customRoles[r].base) || r;
+  A.viewRoles = function (u) {
+    const real = (u && Array.isArray(u.roles)) ? u.roles : [], pick = (u && Array.isArray(u.roleView)) ? u.roleView : [];
+    const own = pick.filter(r => A.customRoles[r] && real.indexOf(A.roleBase(r)) >= 0), from = own.map(A.roleBase);
+    return real.filter(r => pick.indexOf(r) >= 0 || from.indexOf(r) < 0).concat(own);
+  };
+  /* บทบาทที่ติ๊ก → ค่าที่บันทึก · ชุดเดิมคงลำดับเดิม เพราะกติกาเทียบทั้งรายการตอนเจ้าตัวแก้โปรไฟล์ */
+  A.packRoles = function (ticked, prev) {
+    const view = [...ticked], roles = [...new Set(view.map(A.roleBase))];
+    const same = Array.isArray(prev) && prev.length === roles.length && prev.every(r => roles.indexOf(r) >= 0);
+    return { roles: same ? prev : roles, roleView: view };
+  };
+  A.roleNames = () => A.myRoles().map(r => A.L(A.ROLE_N[r]) || r);
 
   /* สถานะของใบที่ส่งแล้ว — ใช้คำเดียวกันทุกหน้า (งานของฉัน · หน้าดูใบ)
      complete ที่ไม่มีใครอนุมัติ (ใบขั้นเดียว) = "ส่งแล้ว" ไม่ใช่ "อนุมัติแล้ว"
      เรียกว่าอนุมัติทั้งที่ไม่มีใครดูคือคำที่ไม่จริง */
   A.subStatus = function (s) {
     const approved = (s.chain || []).some(c => c.action === 'approve');
+    if (s.status === 'returned') return { k: 'no',   cls: 'no',   label: { th: 'ส่งกลับให้แก้', en: 'Returned for revision' } };
     if (s.status === 'rejected') return { k: 'no',   cls: 'no',   label: { th: 'ไม่อนุมัติ', en: 'Rejected' } };
     if (s.status === 'complete') return approved
       ? { k: 'ok', cls: 'ok', label: { th: 'อนุมัติแล้ว', en: 'Approved' } }
@@ -611,7 +654,7 @@
     return A.roleMenus;
   };
   /* ใบที่บทบาทนี้เห็นในคลังฟอร์มจริง — บทบาทที่ยังไม่ได้ตั้งเอง: เจ้าหน้าที่เห็นทุกใบ นักเรียนเห็นใบที่ตั้ง public */
-  A.libraryDefault = (f, role) => A.STAFF_ROLES.indexOf(role) >= 0 || !!f.public;
+  A.libraryDefault = (f, role) => A.STAFF_ROLES.indexOf(A.roleBase(role)) >= 0 || !!f.public;
   A.roleSeesInLibrary = function (f, role) {
     const ov = A.roleForms && A.roleForms[role];
     return Array.isArray(ov) ? ov.indexOf(f.abbr) >= 0 : A.libraryDefault(f, role);
@@ -626,7 +669,7 @@
     if (!f || !role) return false;
     const ov = A.roleForms && A.roleForms[role];
     if (Array.isArray(ov)) return ov.indexOf(f.abbr) >= 0;
-    return !!(f.r && String(f.r[role] || '').length);
+    return !!(f.r && String(f.r[A.roleBase(role)] || '').length);
   };
   /* ใบที่บทบาทนี้เห็น (ไม่รวมเอกสารอ้างอิงซึ่งไม่ใช่ใบให้กรอก) */
   A.formsFor = (reg, role) => (reg.forms || []).filter(f => f.kind !== 'ref' && A.seesForm(f, role));
@@ -655,14 +698,14 @@
     if (!spec || !A.signedIn() || !A.isStaff()) return false;
     if (A.isAdmin()) return true;
     const r = spec.roles || [], p = spec.pos || [];
-    return A.myRoles().some(x => r.indexOf(x) >= 0) || A.myPositions().some(x => p.indexOf(x) >= 0);
+    return A.roles.some(x => r.indexOf(x) >= 0) || A.myPositions().some(x => p.indexOf(x) >= 0);
   };
 
   /* คนหนึ่งคนถือได้หลายตำแหน่ง — ครูที่เป็นผู้จัดการฝ่ายมาตรฐานด้วย, ช่างที่ทำ
      dispatch ด้วย users/{uid}.roles จึงเป็น array มาแต่แรก แต่หน้าหลักเดิม
      หยิบแค่ roles[0] ทั้งที่ป้ายบอกว่า "ตามบทบาท A · B" — เห็นแค่ครึ่งเดียว
      ของงานตัวเอง สองตัวนี้คือจุดเดียวที่ทั้งระบบใช้ตัดสินว่า "ของฉัน" คืออะไร */
-  A.myRoles = () => A.roles.filter(r => A.ROLE_N[r]);
+  A.myRoles = () => A.viewRoles({ roles: A.roles, roleView: A.profile && A.profile.roleView }).filter(r => A.ROLE_N[r]);
 
   /* หน้าที่ของ f สำหรับคนคนนี้ ถ้าถือหลายตำแหน่งและมีหน้าที่ต่างกันในใบเดียวกัน
      ให้ขึ้นชื่อตำแหน่งกำกับ จะได้รู้ว่ากำลังกรอกในฐานะอะไร

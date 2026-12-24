@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="th"><head>
-<meta name="d0507-build" content="362a3f21819b"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../../";</script><meta charset="UTF-8">
+<meta name="d0507-build" content="42c6496db902"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../../";</script><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ตั้งค่าระบบ — D-0507 Flight Training</title>
 <meta name="robots" content="noindex">
@@ -128,7 +128,7 @@ section[data-pane].off{display:none}
   background:var(--surface);font-size:13.5px;font-family:inherit;color:var(--fg-1)}
 .filters .cnt{font-size:12.5px;color:var(--g-500);margin-left:auto}
 </style>
-<link rel="stylesheet" href="../../assets/contrast.css?v=1ab9585c"><script defer src="../../assets/sidebar-compact.js?v=1e186422"></script><script src="../../assets/table-tools.js?v=73281cce"></script><link rel="stylesheet" href="../../assets/tailwind.css?v=1c0afc92"><meta name="d0507-counts" data-fill="40" data-pub="9"><link rel="stylesheet" href="../../assets/workspace.css?v=fbd30d2f"><link rel="stylesheet" href="../../assets/tabs-consistent.css?v=d60d7ec3"><link rel="stylesheet" href="../../assets/look.css?v=1ca561e0"></head><body>
+<link rel="stylesheet" href="../../assets/contrast.css?v=1ab9585c"><script defer src="../../assets/sidebar-compact.js?v=1e186422"></script><script src="../../assets/table-tools.js?v=73281cce"></script><link rel="stylesheet" href="../../assets/tailwind.css?v=1c0afc92"><meta name="d0507-counts" data-fill="40" data-pub="9"><link rel="stylesheet" href="../../assets/workspace.css?v=39518df6"><link rel="stylesheet" href="../../assets/tabs-consistent.css?v=d60d7ec3"><link rel="stylesheet" href="../../assets/look.css?v=802737ba"></head><body>
 <div class="topbar ws-top">
 <button class="ws-menu-btn" type="button" data-ws-menu aria-label="เปิดเมนู" aria-expanded="false" aria-controls="workspace-side">☰</button>
 <a class="ws-brand" href="../../">D0507<small>FORMS & DOCUMENTS</small></a>
@@ -245,7 +245,7 @@ section[data-pane].off{display:none}
           <span class="rt"><button type="button" class="fb" id="payRel">โหลดใหม่</button></span></div>
         <details class="ws-reference"><summary>วิธีตั้งอัตราและสิทธิ์การเข้าถึง</summary>        <p class="hint" style="margin-bottom:12px">ใช้กับแบบเบิกค่าใช้จ่ายรายเดือน — ผู้เบิกกดดึงตารางเวลาจาก Flight Log แล้วระบบเติมอัตราของคนนั้นให้และล็อกไว้ ·
           เว้นว่าง = ผู้เบิกกรอกเอง · ที่พัก: ว่าง = เบิกตามจริง ใส่ตัวเลข = เหมาต่อคืน · <b>ชื่อใน Flight Log</b> ใส่ชื่อที่สะกดต่างจากโปรไฟล์ (คั่นด้วย ,) ระบบจับคู่ Pilot 1 / Pilot 2 ด้วยชื่อเหล่านี้ ·
-          ผู้เบิกอ่านอัตราตัวเองได้ · ผู้ดูแลและ FA อ่านเพื่อทำใบแทน · ผู้ดูแลเท่านั้นที่แก้อัตราได้</p></details>
+          ผู้เบิกอ่านอัตราตัวเองได้ · ผู้ดูแลและ FA ใช้อัตราตอนทำใบแทน · เห็นและแก้หน้านี้ได้เฉพาะผู้ถือตำแหน่ง FA และผู้ดูแลระบบ</p></details>
         <div id="payCfg" style="margin-bottom:14px"></div>
         <div id="payList">—</div>
         <div id="payNames" style="margin-top:16px"></div>
@@ -312,6 +312,7 @@ section[data-pane].off{display:none}
         <div class="rfwrap">
           <div class="rlist" id="rfRoles"></div>
           <div>
+            <div id="rnHead"></div>
             <div class="dtabs" id="rfTabs" role="tablist" aria-label="สิ่งที่บทบาทนี้เห็น">
               <button type="button" role="tab" id="rfT-menus" data-v="menus" aria-controls="rmBox">เห็นเมนูอะไรบ้าง</button>
               <button type="button" role="tab" id="rfT-forms" data-v="forms" aria-controls="rfBox">เห็นฟอร์มอะไรบ้าง</button>
@@ -426,13 +427,14 @@ section[data-pane].off{display:none}
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
-<script src="../../assets/app.js?v=98b62948"></script><script src="../../assets/workspace-model.js?v=71c9e009"></script><script src="../../assets/publication-model.js?v=8df0929f"></script><script src="../../assets/record-model.js?v=4ecbca78"></script><script src="../../assets/navigation.js?v=083838b0"></script><script src="../../assets/workspace.js?v=db267591"></script>
-<script src="../../assets/admin-setup.js?v=d69e73a5"></script><script>D0507.GAS_URL='https://script.google.com/macros/s/AKfycby7rFFVxd92wPImX4m8pv8nHqTrK3Iq0O32A34844DAg1rP8N3RfgKEyGvAUkQu-NXd/exec';</script>
+<script src="../../assets/app.js?v=718c7b7f"></script><script src="../../assets/workspace-model.js?v=851ed2dd"></script><script src="../../assets/publication-model.js?v=8df0929f"></script><script src="../../assets/record-model.js?v=4ecbca78"></script><script src="../../assets/navigation.js?v=d56233ad"></script><script src="../../assets/workspace.js?v=cf434216"></script>
+<script src="../../assets/admin-setup.js?v=1e4cc9cf"></script><script>D0507.GAS_URL='https://script.google.com/macros/s/AKfycby7rFFVxd92wPImX4m8pv8nHqTrK3Iq0O32A34844DAg1rP8N3RfgKEyGvAUkQu-NXd/exec';</script>
 <script>
 "use strict";
 const REG = {"systems":{"here":{"n":"ระบบฟอร์มออนไลน์","en":"This portal","url":"","lg":"52","cl":"d"},"dispatch":{"n":"ระบบ Dispatch","en":"Flight dispatch","url":"https://d0507.361vision.org/d0507-app/dispatch/?v=final","lg":"DSP","cl":"a"},"training":{"n":"ระบบบันทึกการฝึก","en":"Training records","url":"https://d0507.361vision.org/","lg":"TRN","cl":"b"},"fbo":{"n":"AeroFBO","en":"Operations & maintenance","url":"https://indyzz.com/aerofbo/index.php","lg":"FBO","cl":"c"},"audit":{"n":"Audit Portal","en":"Internal audit","url":"https://tistou35.github.io/d0507-audit/","lg":"AUD","cl":"a"}},"forms":[{"doc":"D-0507-APF-001","abbr":"APF","t":"Appeal Form","th":"แบบอุทธรณ์","sys":"here","jot":"243218287458465","assignTo":"ACM","r":{"stu":"ยื่นอุทธรณ์คำวินิจฉัยของ ATO ภายใน 14 วัน"},"chain":"admin","kw":["อุทธรณ์","ไม่เป็นธรรม","ร้องเรียน","appeal","apf"],"public":true,"iss":"01","rev":"00","eff":"14 SEP 2022","hasDef":true},{"doc":"D-0507-APP-001","abbr":"APP","t":"Application Form","th":"ใบสมัคร","sys":"fbo","r":{"stu":"สมัครเข้าเรียน เปลี่ยนหลักสูตร หรือขอ licence / rating"},"chain":"admin","kw":["สมัคร","สมัครเรียน","เข้าเรียน","ใบสมัคร","โปรไฟล์","application","app"],"public":true,"iss":"01","rev":"01","eff":"24 AUG 2026","hasDef":false},{"doc":"D-0507-ARF-001","abbr":"ARF","t":"Attendance Record","th":"บันทึกการเข้าเรียน","sys":"here","jot":"93281549887475","r":{"stu":"สแกน QR ของครูผู้สอนแล้วลงชื่อเข้าเรียนเมื่อจบคาบ"},"chain":"training","kw":["ลงเวลา","เข้าเรียน","เช็กชื่อ","attendance","qr","arf"],"public":false,"unlisted":true,"iss":"01","rev":"01","eff":"10 NOV 2026","hasDef":true,"admin":{"url":"att/","n":{"th":"เปิดคาบเรียน · QR","en":"Open session · QR"}}},{"doc":"D-0507-ASF-001","abbr":"ASF","t":"Authorize Solo Flight Form","th":"ใบอนุญาตบินเดี่ยว","sys":"here","jot":"241828892999078","assignTo":"FI","r":{"stu":"รับทราบเงื่อนไขก่อนออกบินเดี่ยว"},"chain":"preflight","kw":["บินเดี่ยว","solo","เดี่ยวครั้งแรก","นักเรียนบินเดี่ยว","asf"],"public":false,"unlisted":true,"iss":"01","rev":"00","eff":"07 JUL 2022","hasDef":true},{"doc":"D-0507-DRC-001","abbr":"DRC","t":"Document Receipt","th":"ใบรับเอกสารควบคุม","sys":"here","jot":"221830582177053","r":{},"chain":"doccontrol","kw":["รับเอกสาร","ลงนามรับ","receipt","drc"],"anon":true,"public":false,"unlisted":true,"iss":"01","rev":"00","eff":"20 AUG 2020","hasDef":true,"admin":{"url":"admin/drc/","n":{"th":"เตรียมลิงก์แจกจ่าย","en":"Prepare distribution link"}}},{"doc":"D-0507-DRF-001","abbr":"DRF","t":"Document Revision Form","th":"แบบขอแก้ไขเอกสารควบคุม","sys":"here","jot":"193573500355053","r":{},"chain":"doccontrol","kw":["แก้คู่มือ","แก้ไขเอกสาร","ขอแก้","revision","คู่มือ","เอกสาร","drf"],"public":false,"unlisted":true,"iss":"01","rev":"00","eff":"20 AUG 2020","hasDef":true},{"doc":"D-0507-EFM-001","abbr":"EFM","t":"Progress and Evaluation Form","th":"แบบประเมินความคืบหน้า","sys":"training","r":{"ins":"ถูกประเมินก่อนรับเข้าเป็นครู — ทำในระบบบันทึกการฝึก"},"chain":"training","kw":["ผลการฝึก","ดูผล","เกรด","gradeslip","ความคืบหน้า","ประเมินความคืบหน้า","efm"],"public":true,"iss":"01","rev":"00","eff":"20 NOV 2024","hasDef":false,"next":["STR"],"flow":{"th":"ประเมินผู้สมัครก่อนตัดสินใจจ้าง — ผ่านแล้วจึงเข้าสายมาตรฐานครู","en":"Applicant assessment before the hiring decision"}},{"doc":"D-0507-FRAE-001","abbr":"FRAE","t":"Flight Risk Assessment and Evaluation","th":"การประเมินความเสี่ยงก่อนทำการบิน","sys":"here","jot":"210071253532038","assignTo":"FI","r":{"stu":"กรอกฝั่งนักเรียนก่อนบินทุกเที่ยว"},"chain":"preflight","kw":["บิน","จะบิน","ก่อนบิน","พรุ่งนี้","ความเสี่ยง","เสี่ยง","ประเมิน","ครู","fit to fly","frae","risk","preflight"],"public":true,"iss":"01","rev":"01","eff":"27 OCT 2026","hasDef":true},{"doc":"D-0507-GSP-001","abbr":"GSP","t":"Flight Training Evaluation","th":"บันทึกการฝึกภาคอากาศ","sys":"training","r":{"stu":"ดูบันทึกการฝึกและความคืบหน้าของตัวเอง (อ่านเท่านั้น)"},"chain":"training","kw":["ผลการฝึก","ความคืบหน้า","บันทึกการฝึก","gradeslip","training record","ppl","gsp"],"public":true,"iss":"01","rev":"00","eff":"07 JUL 2022","hasDef":false},{"doc":"D-0507-HIF-001","abbr":"HIF","t":"Hazard Identification Form","th":"แบบชี้บ่งอันตราย","sys":"here","jot":"210431245943449","assignTo":"SM","r":{"ins":"แจ้งอันตรายที่พบและเสนอมาตรการลดความเสี่ยง"},"chain":"safety","kw":["อันตราย","ชี้บ่งอันตราย","hazard","hif","ความเสี่ยง"],"public":false,"unlisted":true,"iss":"01","rev":"00","eff":"24 AUG 2021","hasDef":true},{"doc":"D-0507-MOC-001","abbr":"MOC","t":"Management of Change (MoC) Form","th":"แบบบริหารการเปลี่ยนแปลง","sys":"here","jot":"","r":{},"chain":"safety","kw":["เปลี่ยนแปลง","moc","change","บริหารการเปลี่ยนแปลง"],"public":false,"unlisted":true,"iss":"01","rev":"01","eff":"","hasDef":true},{"doc":"D-0507-PWR-001","abbr":"PWR","t":"Passenger Waiver and Release Form","th":"หนังสือสละสิทธิ์เรียกร้องของผู้โดยสาร","sys":"here","jot":"","r":{"stu":"ผู้โดยสาร trial flight อ่านเงื่อนไขและลงนามก่อนขึ้นบิน — กรอกเสร็จคือรับทราบแล้ว"},"chain":"admin","kw":["consent","guardian","minor","pwr","trial flight","waiver","ผู้ปกครอง","ผู้เยาว์","ผู้โดยสาร","พาคนขึ้น","ยินยอม","สละสิทธิ์"],"anon":true,"public":true,"iss":"01","rev":"03","eff":"21 AUG 2026","hasDef":true},{"doc":"D-0507-SDF-001","abbr":"SDF","t":"Self Declaration Form","th":"แบบแจ้งข้อมูลด้วยตนเอง","sys":"here","jot":"210394186308456","assignTo":"HT","r":{"stu":"แจ้งเมื่อหยุดบินเกิน 2 สัปดาห์ หรือมีการบินอื่นนอกหลักสูตร"},"chain":"preflight","kw":["แจ้ง","หยุด","หยุดบิน","ไม่ได้บิน","บินที่อื่น","ประกาศตน","declaration","sdf"],"public":true,"iss":"01","rev":"01","eff":"22 JUN 2026","hasDef":true},{"doc":"D-0507-SEF-001","abbr":"SEF","t":"Student Evaluation Form","th":"แบบประเมินครูผู้สอนโดยนักเรียน","sys":"training","jot":"210063447392452","r":{"stu":"ประเมินครูผู้สอนเมื่อจบแต่ละ Stage (ไม่เปิดเผยชื่อ) — ทำในระบบบันทึกการฝึก"},"chain":"training","kw":["ประเมินครู","ครูผู้สอน","ให้คะแนนครู","ความเห็น","feedback","sef"],"public":true,"iss":"01","rev":"00","eff":"20 AUG 2020","hasDef":false},{"doc":"D-0507-VSR-001","abbr":"VSR","t":"Voluntary Safety Report","th":"รายงานนิรภัยโดยสมัครใจ","sys":"here","jot":"221482584465058","assignTo":"SM","r":{"stu":"แจ้งเหตุหรือความเสี่ยงด้านนิรภัย (ไม่ระบุชื่อได้)"},"chain":"safety","kw":["ไม่ปลอดภัย","อันตราย","เหตุ","แจ้งเหตุ","นิรภัย","รายงาน","safety","vsr","เกือบเกิดเหตุ"],"anon":true,"public":true,"iss":"01","rev":"01","eff":"23 AUG 2026","hasDef":true}],"roles":[{"k":"stu","n":"นักเรียน","d":"นักศึกษาการบิน · ผู้เข้ารับการฝึก","en":"Students","den":"Student pilots · trainees"},{"k":"ins","n":"ครูการบิน / ครูภาคทฤษฎี","d":"FI · TKI · FIE","en":"Instructors","den":"FI · TKI · FIE"},{"k":"mnt","n":"ช่างอากาศยาน","d":"ฝ่ายซ่อมบำรุง (ME)","en":"Maintenance","den":"Maintenance (ME)"},{"k":"ops","n":"ฝ่ายปฏิบัติการ","d":"Operations · Dispatch · ธุรการเอกสาร","en":"Operations","den":"Operations · Dispatch · document control"},{"k":"mgt","n":"ฝ่ายบริหาร","d":"ACM · HT · CMM","en":"Management","den":"ACM · HT · CMM"},{"k":"sms","n":"นิรภัยการบิน (SMS)","d":"Safety Manager · SMS","en":"Safety (SMS)","den":"Safety Manager · SMS"}],"status":{"ok":{"n":"พร้อมใช้","lv":"ok","en":"Ready"},"linkwrong":{"n":"ลิงก์ใน LEF ผิดใบ","lv":"bad","en":"LEF links to the wrong form"},"nolink":{"n":"LEF ยังไม่ใส่ลิงก์","lv":"warn","en":"No link in LEF"},"noform":{"n":"ยังไม่มีฟอร์มออนไลน์","lv":"warn","en":"No online form yet"},"pdfonly":{"n":"เป็น PDF บน Drive","lv":"warn","en":"PDF on Drive"},"notinlef":{"n":"ยังไม่อยู่ใน LEF","lv":"warn","en":"Not in LEF yet"},"shadow":{"n":"ใช้บน Jotform · ไม่มีในคู่มือ","lv":"bad","en":"In use but not registered"},"dupsys":{"n":"มีสองฉบับ — ระบบภายนอกและ Jotform","lv":"bad","en":"Duplicate across systems"}},"lefcount":{"total":53}};
 const A = D0507;
-const ROLE_KEYS = ['stu','ins','mnt','ops','mgt','sms'];
+let ROLE_KEYS = A.BASE_ROLES.slice();   // + บทบาทที่ผู้ดูแลเพิ่มเอง (syncRoles)
+const syncRoles = () => { ROLE_KEYS = A.BASE_ROLES.concat(Object.keys(A.customRoles)); };
 /* หน้าผู้ดูแลเขียนเป็นภาษาไทยทั้งหน้า (เหมือนหน้าทะเบียนและจัดการฟอร์ม)
    ชื่อบทบาท/แผนก/ฟอร์ม จึงต้องดึงภาษาไทยด้วย ไม่งั้นพอสลับเป็น EN
    จะได้หน้าที่หัวข้อเป็นไทยแต่ป้ายเป็นอังกฤษปนกันทั้งหน้า */
@@ -587,6 +589,7 @@ document.getElementById('nGen').addEventListener('click', () => {
    ต้องเลื่อนผ่านอีกหกส่วนที่ไม่เกี่ยว */
 function tab(name){
   StagingSetup.show(name,editUser);
+  if (name === 'pay' && !A.canPay()) name = 'overview';
   if(name==='me'){location.href='../../account/';return;}
   document.querySelectorAll('.stabs button').forEach(b =>
     b.setAttribute('aria-selected', b.dataset.tab === name));
@@ -600,7 +603,7 @@ function tab(name){
   if (name === 'pay') pay();
   A.workspace.renderMenus();
 }
-D0507WorkspaceModel.bindSetupNavigation(window,name=>{if(A.isAdmin())tab(name);});
+D0507WorkspaceModel.bindSetupNavigation(window,name=>{if(A.isAdmin())tab(name);else if(A.canPay())tab('pay');});
 document.querySelectorAll('.stabs button').forEach(b =>
   b.addEventListener('click', () => tab(b.dataset.tab)));
 
@@ -626,8 +629,10 @@ const LN_EV = [
     { '[เรื่อง]':'HIF — Hazard Identification', '[เลขที่]':'HIF-20261111-0001', '[จาก]':'Student A', '[กองรอ]':'SM', '[ลิงก์]':LN_U+'admin/subs/' }],
   ['signup',  'ผู้ใช้ใหม่สมัครเข้ามา', 'ผู้ดูแล — บัญชีที่สมัครเองและยังเป็นบทบาทนักเรียน', 'ทันที',
     { '[ชื่อ]':'Somchai P.', '[อีเมล]':'somchai@example.com', '[ลิงก์]':LN_U+'admin/setup/#users' }],
-  ['memoNo',  'บันทึกข้อความไม่อนุมัติ', 'ผู้จัดทำและผู้เสนอ', 'ทันที',
+  ['memoNo',  'บันทึกข้อความไม่อนุมัติ / ไม่ลงนาม', 'ผู้จัดทำและผู้เสนอ', 'ทันที',
     { '[เรื่อง]':'Request for approval — passenger flight', '[เลขที่]':'D0507-MEMO-2569/0030 (APR)', '[โดย]':'Akom C.', '[หมายเหตุ]':'สั่งการ: เลื่อนไปเดือนหน้า', '[ลิงก์]':LN_U+'memo/?id=…' }],
+  ['returned','ส่งกลับให้แก้', 'คนที่ต้องแก้ — ใบฟอร์ม · บันทึกข้อความ · ใบเสร็จ พร้อมลิงก์หน้าแก้ไข', 'ทันที',
+    { '[เรื่อง]':'การประเมินความเสี่ยงก่อนทำการบิน', '[ฟอร์ม]':'FRAE', '[เลขที่]':'FRAE-20261224-0001', '[โดย]':'Jirawat K.', '[หมายเหตุ]':'ใส่ทะเบียนเครื่องบินให้ถูก', '[ลิงก์]':'https://d0507.github.io/d0507-companion/fill/?c=FRAE&fix=…' }],
   ['overdue', 'งานค้างเกินกำหนด', 'คนที่งานค้างอยู่ — รวมเป็นข้อความเดียวต่อคน', 'ทุกเช้า 08:00',
     { '[จำนวน]':'2', '[รายการ]':'• FRAE (FRAE-20261105-0001) — 6 วัน\n• APR: ขออนุมัติผู้โดยสาร (D0507-MEMO-2569/0028) — 4 วัน', '[ลิงก์]':LN_U+'queue/' }],
   ['weekly',  'สรุปงานค้างประจำสัปดาห์', 'ผู้ดูแลและ CMM', 'วันจันทร์ 08:00',
@@ -647,6 +652,7 @@ const LN_DEF = {
   safety:  'D-0507 · รายงานนิรภัยใหม่ — [ฟอร์ม]\nเลขที่ [เลขที่]\n[ลิงก์]',
   signup:  'D-0507 · ผู้ใช้ใหม่สมัครเข้ามา ยังเป็นบทบาทนักเรียน\n[ชื่อ] · [อีเมล]\nกำหนดบทบาทได้ที่: [ลิงก์]',
   memoNo:  'D-0507 · บันทึกข้อความไม่อนุมัติ\n[เรื่อง]\nเลขที่ [เลขที่] · โดย [โดย]\n[หมายเหตุ]\n[ลิงก์]',
+  returned:'D-0507 · ↩ ส่งกลับให้แก้\n[เรื่อง]\nเลขที่ [เลขที่] · โดย [โดย]\nต้องแก้: [หมายเหตุ]\nเปิดหน้าแก้ไข: [ลิงก์]',
   overdue: 'D-0507 · งานค้างของคุณ [จำนวน] รายการ\n[รายการ]\n[ลิงก์]',
   weekly:  'D-0507 · สรุปงานค้างประจำสัปดาห์\n[รายการ]\n[ลิงก์]',
   expiry:  'D-0507 · หนังสือ [เลขที่] จะหมดอายุใน [เหลือ] วัน ([วันหมดอายุ])\n[ชื่อ] — [เรื่อง]\n[ลิงก์]',
@@ -741,7 +747,7 @@ function lnPaintPeople(){
   document.getElementById('lnPN').textContent = `ส่งถึงได้ ${has} คน`;
   host.innerHTML = L.map(u => {
     const p = LN.people[u.uid] || {}, v = p.line || '';
-    const roles = (u.roles || []).map(r => A.L(A.ROLE_N[r]) || r).join(' · ');
+    const roles = A.viewRoles(u).map(r => A.L(A.ROLE_N[r]) || r).join(' · ');
     return `<div class="lnrow" data-u="${A.esc(u.uid)}">
       <input type="checkbox" data-on ${p.on === false ? '' : 'checked'} title="ส่งถึงคนนี้">
       <div><div class="nm">${A.esc(u.name || u.email || u.uid)}</div><div class="sub2">${A.esc(roles || '—')}${(u.positions || []).length ? ' · ' + A.esc(u.positions.join(' · ')) : ''}</div></div>
@@ -1000,10 +1006,12 @@ async function users(force){
   } catch(e){
     host.innerHTML = `<p class="hint">อ่านไม่ได้: ${A.esc(e.code || e.message)}</p>`; return;
   }
-  const sel = document.getElementById('uRole');
+  const sel = document.getElementById('uRole'), was = sel.value;
+  [...sel.options].filter(o => o.value).forEach(o => o.remove());
+  ROLE_KEYS.forEach(k => sel.add(new Option(A.L(A.ROLE_N[k]) || k, k)));
+  sel.value = ROLE_KEYS.includes(was) ? was : '';
   if (!sel.dataset.wired){
     sel.dataset.wired = '1';
-    ROLE_KEYS.forEach(k => sel.add(new Option(A.L(A.ROLE_N[k]) || k, k)));
     sel.addEventListener('change', paintUsers);
     document.getElementById('uQ').addEventListener('input', paintUsers);
     document.getElementById('uRel').addEventListener('click', () => users(true));
@@ -1052,7 +1060,7 @@ async function orphans(){
    ถือหลายบทบาทเป็นเรื่องปกติในองค์กรขนาดนี้ (ครูที่เป็นผู้จัดการฝ่ายด้วย) */
 function seesCount(u){
   const seen = new Set();
-  (u.roles || []).forEach(r => A.formsFor(A.reg, r).forEach(f => seen.add(f.abbr)));
+  A.viewRoles(u).forEach(r => A.formsFor(A.reg, r).forEach(f => seen.add(f.abbr)));
   return seen.size;
 }
 
@@ -1064,6 +1072,7 @@ function paintTiles(){
   const t = [
     ['all',    USERS.length,                                              'ผู้ใช้ทั้งหมด', ''],
     ['admin',  USERS.filter(u => adm.includes(u.uid)).length,             'ผู้ดูแลระบบ',  ''],
+    ['qms',    USERS.filter(A.userCanQms).length,                         'ใช้ QMS ได้',  ''],
     ['norole', USERS.filter(u => !(u.roles||[]).length).length,           'ยังไม่มีบทบาท', 'warn'],
     ['off',    USERS.filter(u => u.active === false).length,              'ปิดใช้งาน',    'bad'],
   ];
@@ -1083,8 +1092,9 @@ function paintUsers(){
   const q = (document.getElementById('uQ').value || '').trim().toLowerCase();
   const adm = A.admins || [];
   let L = USERS.slice().sort((a,b) => (a.name||'').localeCompare(b.name||'', 'th'));
-  if (role) L = L.filter(u => (u.roles || []).includes(role));
+  if (role) L = L.filter(u => A.viewRoles(u).includes(role));
   if (UFILTER === 'admin')  L = L.filter(u => adm.includes(u.uid));
+  if (UFILTER === 'qms')    L = L.filter(A.userCanQms);
   if (UFILTER === 'norole') L = L.filter(u => !(u.roles||[]).length);
   if (UFILTER === 'off')    L = L.filter(u => u.active === false);
   if (q) L = L.filter(u => [u.name, u.email, u.cert].join(' ').toLowerCase().includes(q));
@@ -1103,9 +1113,10 @@ function paintUsers(){
           ${u.uid === A.user.uid ? '<span class="tag">คุณ</span>' : ''}</div>
         <div class="em">${A.esc(u.email || '—')}${u.cert ? ' · ' + A.esc(u.cert) : ''}</div>
         <div class="tg">
-          ${(u.roles || []).map(r => `<span class="tag rl">${A.esc(RN(r))}</span>`).join('')
+          ${A.viewRoles(u).map(r => `<span class="tag rl">${A.esc(RN(r))}</span>`).join('')
             || '<span class="tag warn">ยังไม่มีบทบาท — เข้ามาแล้วจะไม่เห็นฟอร์มอะไรเลย</span>'}
           ${(u.positions || []).map(x => `<span class="tag ps">${A.esc(x)}</span>`).join('')}
+          ${A.userCanQms(u) ? '<span class="tag">QMS</span>' : ''}
         </div>
       </div>
       <div class="rt2"><span class="sees">เห็นฟอร์ม ${seesCount(u)} ใบ</span>
@@ -1253,7 +1264,7 @@ document.getElementById('payRel') && document.getElementById('payRel').addEventL
 
 const ALOG_N = { view:'เปิดดูข้อมูลผู้ใช้', edit:'แก้ข้อมูลผู้ใช้', create:'เพิ่มผู้ใช้', pwreset:'ส่งลิงก์ตั้งรหัสผ่านใหม่',
                  pwtemp:'ตั้งรหัสผ่านชั่วคราว', merge:'รวมบัญชี', dirEdit:'แก้รายชื่อผู้รับฟอร์ม', dirAdd:'เพิ่มเข้ารายชื่อผู้รับฟอร์ม', dirRemove:'เอาออกจากรายชื่อผู้รับฟอร์ม',
-                 line:'แก้การแจ้งเตือน LINE', roleMenus:'แก้เมนูที่บทบาทเห็น', roleForms:'แก้ฟอร์มที่บทบาทเห็น', lineToken:'LINE token', pay:'แก้อัตราค่าตอบแทน', payCfg:'แก้กติกานับ per diem/ที่พัก' };
+                 line:'แก้การแจ้งเตือน LINE', qmsOn:'ให้ใช้ QMS', qmsOff:'เลิกให้ใช้ QMS', roleAdd:'เพิ่มบทบาท', roleEdit:'แก้ชื่อบทบาท', roleDel:'ลบบทบาท', roleMenus:'แก้เมนูที่บทบาทเห็น', roleForms:'แก้ฟอร์มที่บทบาทเห็น', lineToken:'LINE token', pay:'แก้อัตราค่าตอบแทน', payCfg:'แก้กติกานับ per diem/ที่พัก' };
 async function paintAdminLog(){
   const host = document.getElementById('alog'); if (!host) return;
   try {
@@ -1274,7 +1285,7 @@ async function paintAdminLog(){
 function editUser(uid, source=USERS){
   const u = source.find(x => x.uid === uid);
   if (!u) return;
-  const R = new Set(u.roles || []), P = new Set(u.positions || []);
+  const R = new Set(A.viewRoles(u)), P = new Set(u.positions || []);
   document.getElementById('udt').textContent = u.name || u.email || uid;
   document.getElementById('uds').textContent = u.email || '';
   document.getElementById('udb').innerHTML = `
@@ -1288,6 +1299,9 @@ function editUser(uid, source=USERS){
     <div class="fk-f"><label>ตำแหน่งในผังอนุมัติ</label>
       <p class="hint">ใบที่ส่งถึงตำแหน่งนี้จะเข้าคิวของคนนี้</p>
       <div class="fk-opts" id="ePos"></div></div>
+    <div class="fk-f"><label>QMS</label>
+      <div class="fk-opts"><button type="button" class="fk-opt" id="eQms" aria-describedby="eQmsH"></button></div>
+      <p class="hint" id="eQmsH"></p></div>
     <div class="fk-f"><label>สถานะ</label>
       <div class="fk-opts"><button type="button" class="fk-opt" id="eAct"
         aria-pressed="${u.active !== false}">ใช้งานอยู่</button></div>
@@ -1322,6 +1336,16 @@ function editUser(uid, source=USERS){
   document.getElementById('eCert').value = u.cert || '';
   chips(document.getElementById('eRoles'), ROLE_KEYS, R, RN);
   chips(document.getElementById('ePos'), POS_KEYS, P, k => k + ' · ' + POS_N[k]);
+  /* QMS — ได้จากตำแหน่งอยู่แล้วแก้ที่นี่ไม่ได้ · นอกนั้นเลือกให้เป็นรายคน */
+  let qms = A.qmsUids.includes(uid);
+  const qmsOwn = () => (A.admins || []).includes(uid) ? 'ผู้ดูแลระบบ' : [...P].filter(p => A.QMS_POS.includes(p)).join(' · ');
+  const paintQms = () => { const b = document.getElementById('eQms'), own = qmsOwn(), staff = [...R].some(r => A.STAFF_ROLES.includes(A.roleBase(r)));
+    b.disabled = !!own || !staff; b.setAttribute('aria-pressed', staff && (!!own || qms)); b.textContent = 'ใช้ QMS ได้';
+    document.getElementById('eQmsH').textContent = !staff ? 'ใช้ได้เฉพาะเจ้าหน้าที่ ให้บทบาทเจ้าหน้าที่ก่อน' : own ? 'ได้สิทธิ์อยู่แล้วจาก ' + own
+      : 'เห็นและแก้งาน โครงการ และวันหมดอายุได้ · ดูทะเบียนเครื่องบินได้แต่แก้ไม่ได้ · ไม่เห็นหน้ารายงาน'; };
+  document.getElementById('eQms').onclick = () => { qms = !qms; paintQms(); };
+  document.getElementById('eRoles').addEventListener('click', paintQms); document.getElementById('ePos').addEventListener('click', paintQms);
+  paintQms();
   /* รหัสชั่วคราว 10 ตัว — ตัดตัวที่อ่านสับสน (0/O · 1/l/I) เพราะต้องบอกกันด้วยปากหรือกระดาษ */
   const genTmp = () => { const AB = 'ABCDEFGHJKMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
     return [...crypto.getRandomValues(new Uint32Array(10))].map(x => AB[x % AB.length]).join(''); };
@@ -1394,9 +1418,17 @@ function editUser(uid, source=USERS){
     if (!name) { msg('ยังไม่ได้กรอกชื่อ', 'bad'); return; }
     if (!R.size) { msg('เลือกบทบาทอย่างน้อยหนึ่งอย่าง — ไม่งั้นเข้ามาแล้วไม่เห็นฟอร์มอะไรเลย', 'bad'); return; }
     msg('กำลังบันทึก…');
+    const packed = A.packRoles(R, u.roles), before = A.viewRoles(u);
     try {
       await A.db.collection('users').doc(uid).set(
-        { name, cert, roles: [...R], positions: [...P], active }, { merge: true });
+        { name, cert, ...packed, positions: [...P], active }, { merge: true });
+      const pickQms = qms && packed.roles.some(r => A.STAFF_ROLES.includes(r));
+      if (pickQms !== A.qmsUids.includes(uid)) {
+        const V = firebase.firestore.FieldValue;
+        await A.db.collection('config').doc('qmsAccess').set({ uids: pickQms ? V.arrayUnion(uid) : V.arrayRemove(uid), updatedAt: V.serverTimestamp(), byName: A.myName() }, { merge: true });
+        A.qmsUids = pickQms ? A.qmsUids.concat(uid) : A.qmsUids.filter(x => x !== uid);
+        await adminLog(pickQms ? 'qmsOn' : 'qmsOff', u, '');
+      }
 
       const sref = A.db.collection('staffDirectory').doc('current');
       const sdoc = await sref.get();
@@ -1414,11 +1446,11 @@ function editUser(uid, source=USERS){
     const ch = [];
     if ((u.name || '') !== name) ch.push('ชื่อ ' + (u.name || '—') + ' → ' + name);
     if ((u.cert || '') !== cert) ch.push('ตำแหน่ง(ข้อความ) ' + (u.cert || '—') + ' → ' + (cert || '—'));
-    if (String((u.roles || []).slice().sort()) !== String([...R].sort())) ch.push('บทบาท ' + ((u.roles || []).join(',') || '—') + ' → ' + [...R].join(','));
+    if (String(before.slice().sort()) !== String([...R].sort())) ch.push('บทบาท ' + (before.map(RN).join(', ') || '—') + ' → ' + [...R].map(RN).join(', '));
     if (String((u.positions || []).slice().sort()) !== String([...P].sort())) ch.push('ตำแหน่ง ' + ((u.positions || []).join(',') || '—') + ' → ' + ([...P].join(',') || '—'));
     if ((u.active !== false) !== active) ch.push(active ? 'เปิดใช้งาน' : 'ปิดใช้งาน');
     await adminLog('edit', Object.assign({}, u, { name }), ch.join(' · ') || 'ไม่มีการเปลี่ยนแปลง');
-    Object.assign(u, { name, cert, roles: [...R], positions: [...P], active });
+    Object.assign(u, { name, cert, ...packed, positions: [...P], active });
     log('users/' + uid + ' — แก้ไขแล้ว · ' + name + ' · ' + [...R].join(', '), 'green-600');
     paintAdminLog();
     document.getElementById('udlg').close();
@@ -1450,7 +1482,7 @@ function log(s, cls){
    ต้องเขียนทั้งคู่ ไม่งั้นคนใหม่ไม่โผล่ในตัวเลือกผู้รับฝั่งนักเรียน */
 async function saveProfile(uid, email, name, cert, roles, positions){
   await A.db.collection('users').doc(uid).set({
-    email, name, cert, roles, positions, active: true,
+    email, name, cert, ...A.packRoles(roles), positions, active: true,
   }, { merge: true });
   const sref = A.db.collection('staffDirectory').doc('current');
   const sdoc = await sref.get();
@@ -1504,7 +1536,7 @@ async function addStaff(){
 
   try {
     await saveProfile(uid, email, v('nName'), v('nCert'), [...NROLES], [...NPOS]);
-    await adminLog('create', { uid, name: v('nName'), email }, 'บทบาท ' + [...NROLES].join(',') + (NPOS.size ? ' · ตำแหน่ง ' + [...NPOS].join(',') : '')); paintAdminLog();
+    await adminLog('create', { uid, name: v('nName'), email }, 'บทบาท ' + [...NROLES].map(RN).join(', ') + (NPOS.size ? ' · ตำแหน่ง ' + [...NPOS].join(',') : '')); paintAdminLog();
   } catch (e) {
     btn.disabled = false;
     msg('สร้างบัญชีแล้วแต่บันทึกโปรไฟล์ไม่สำเร็จ: ' + (e.code || e.message), 'bad');
@@ -1536,9 +1568,9 @@ const rfCustom = (o, k) => !!(o && Array.isArray(o[k]));
 
 /* เมนูที่บทบาทนี้ใช้ได้อยู่แล้ว — เมนูของเจ้าหน้าที่ให้นักเรียนไม่ได้ และเมนูผู้ดูแลไม่ได้มาจากบทบาท */
 function rmGroups(role){
-  const N = RF_NAV(), staff = N.STAFF.includes(role);
-  return N.mainGroups.filter(g => g.access !== 'admin').map(g => ({ id:g.id, name:g.name, note:g.access === 'qms' ? 'ขึ้นเฉพาะผู้มีตำแหน่ง SM · MM · CMM · ACM · HT และผู้ดูแลระบบ · รายงานเฉพาะ CMM · ACM' : '',
-    items: g.items.map(([name, url, itemAccess]) => { const key = N.menuKey(g, url), access = g.access === 'qms' ? 'staff' : itemAccess;
+  const N = RF_NAV(), staff = N.STAFF.includes(A.roleBase(role));
+  return N.mainGroups.filter(g => g.access !== 'admin').map(g => ({ id:g.id, name:g.name, note:g.access === 'qms' ? 'ขึ้นเฉพาะผู้มีตำแหน่ง SM · MM · CMM · ACM · HT ผู้ที่เลือกให้ใช้ QMS (แก้ไขที่ผู้ใช้รายคน) และผู้ดูแลระบบ · รายงานเฉพาะ CMM · ACM' : g.access === 'finance' ? 'ขึ้นเฉพาะผู้ถือตำแหน่ง FA และผู้ดูแลระบบ' : '',
+    items: g.items.map(([name, url, itemAccess]) => { const key = N.menuKey(g, url), access = ['qms', 'finance'].includes(g.access) ? 'staff' : itemAccess;
       return { key, name, lock: N.ALWAYS.includes(key) ? 'หน้าแรก เห็นเสมอ' : access === 'staff' && !staff ? 'เฉพาะเจ้าหน้าที่' : '', off: access === 'staff' && !staff }; }) }));
 }
 const rmFree = role => rmGroups(role).flatMap(g => g.items).filter(x => !x.lock);
@@ -1595,16 +1627,22 @@ function rfDept(f){ return f.own || '—'; }
 
 async function roleForms(){
   if (!A.reg || !A.reg.forms.length) return;
-  await Promise.all([A.loadRoleForms(), A.loadRoleMenus()]);
+  await Promise.all([A.loadRoleForms(), A.loadRoleMenus(), A.loadCustomRoles()]);
+  syncRoles();
+  if (!ROLE_KEYS.includes(RF_ROLE)) { RF_ROLE = 'stu'; RF_SET = null; RM_SET = null; }
   if (!USERS.length) { try { await users(); } catch(e){} }   // เอาไว้นับว่าบทบาทนั้นมีกี่คนถือ
   const host = document.getElementById('rfRoles');
   host.innerHTML = ROLE_KEYS.map(k => {
     const n = rfForms().filter(f => A.roleSeesInLibrary(f, k)).length;
-    const u = USERS.filter(x => (x.roles||[]).includes(k)).length;
+    const u = USERS.filter(x => A.viewRoles(x).includes(k)).length;
     const custom = rfCustom(A.roleForms, k) || rfCustom(A.roleMenus, k);
     return `<button type="button" data-r="${k}" aria-pressed="${k===RF_ROLE}">
       <b>${A.esc(RN(k))}</b><span>${rmSeen(k)} เมนู · ${n} ใบ · ${u} คน${custom ? ' · ปรับเอง' : ''}</span></button>`;
-  }).join('');
+  }).join('') + (A.isAdmin() ? '<button type="button" id="rnAdd">+ เพิ่มบทบาท</button>' : '');
+  if (A.isAdmin()) document.getElementById('rnAdd').onclick = () => {
+    if (rfDirty() && !confirm('ยังไม่ได้บันทึกของบทบาท "' + RN(RF_ROLE) + '" เพิ่มบทบาทแล้วทิ้งสิ่งที่แก้ไว้?')) return;
+    roleEdit(''); };
+  paintRoleHead();
   host.querySelectorAll('[data-r]').forEach(b => b.onclick = () => {
     if (rfDirty() && !confirm('ยังไม่ได้บันทึกของบทบาท "' + RN(RF_ROLE) + '" เปลี่ยนบทบาทแล้วทิ้งสิ่งที่แก้ไว้?')) return;
     RF_ROLE = b.dataset.r; RF_SET = null; RM_SET = null; roleForms(); });
@@ -1612,6 +1650,67 @@ async function roleForms(){
   paintRoleMenus();
   paintRoleForms();
   paintPublic();
+}
+
+/* ── เพิ่ม · แก้ชื่อ · ลบบทบาท ── เก็บที่ config/customRoles · บทบาทมาตรฐานหกบทบาทแก้และลบไม่ได้ เพราะกติกาสิทธิ์อ้างถึง */
+function paintRoleHead(){
+  const host = document.getElementById('rnHead'), c = A.customRoles[RF_ROLE];
+  host.innerHTML = !c ? '' : `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px">
+    <span class="hint" style="flex:1;min-width:180px"><b>${A.esc(c.th)}</b> · บทบาทที่เพิ่มเอง ทำงานได้เหมือน ${A.esc(RN(c.base))}</span>
+    ${A.isAdmin() ? '<button type="button" class="fb" id="rnRen">แก้ชื่อ</button><button type="button" class="fb" id="rnDel">ลบบทบาท</button>' : ''}</div>`;
+  if (c && A.isAdmin()) { document.getElementById('rnRen').onclick = () => roleEdit(RF_ROLE); document.getElementById('rnDel').onclick = () => roleDelete(RF_ROLE); }
+}
+function roleEdit(key){
+  const c = A.customRoles[key], $ = id => document.getElementById(id);
+  $('udt').textContent = c ? 'แก้ชื่อบทบาท' : 'เพิ่มบทบาท'; $('uds').textContent = '';
+  $('udb').innerHTML = `
+    <div class="fk-f"><label for="rnTh">ชื่อบทบาท</label><input id="rnTh" type="text" maxlength="40" placeholder="เช่น เจ้าหน้าที่ Dispatch"></div>
+    <div class="fk-f"><label for="rnEn">ชื่ออังกฤษ (ไม่บังคับ)</label><input id="rnEn" type="text" maxlength="40"></div>
+    <div class="fk-f"><label for="rnBase">ทำงานได้เหมือน</label>
+      <select id="rnBase" ${c ? 'disabled' : ''}>${c ? '' : '<option value="">— เลือก —</option>'}${A.BASE_ROLES.map(k => `<option value="${k}">${A.esc(RN(k))}</option>`).join('')}</select>
+      <p class="hint">${c ? 'เปลี่ยนไม่ได้หลังสร้าง เพราะเป็นตัวกำหนดสิทธิ์ของคนที่ถืออยู่' : 'กำหนดว่าอ่านและบันทึกข้อมูลใดได้ บทบาทใหม่เริ่มจากเมนูและฟอร์มชุดเดียวกัน แล้วปรับต่อได้'}</p></div>
+    <div class="msg" id="rnMsg" role="alert"></div>`;
+  $('udf').innerHTML = `<button class="fb" value="cancel">ยกเลิก</button><button class="fb" id="rnSave" style="background:var(--navy-900);color:#fff;border-color:var(--navy-900)">${c ? 'บันทึก' : 'เพิ่มบทบาท'}</button>`;
+  $('rnTh').value = c ? c.th : ''; $('rnEn').value = c && c.en || ''; $('rnBase').value = c ? c.base : '';
+  $('rnSave').onclick = async e => {
+    e.preventDefault();
+    const th = $('rnTh').value.trim(), en = $('rnEn').value.trim(), base = $('rnBase').value, bad = (t, id) => { $('rnMsg').className = 'msg bad'; $('rnMsg').textContent = t; if (id) $(id).focus(); };
+    if (!th) return bad('ใส่ชื่อบทบาท', 'rnTh');
+    if (Object.keys(A.ROLE_N).some(k => k !== key && RN(k).toLowerCase() === th.toLowerCase())) return bad('มีบทบาทชื่อนี้แล้ว', 'rnTh');
+    if (!A.BASE_ROLES.includes(base)) return bad('เลือกว่าทำงานได้เหมือนบทบาทใด', 'rnBase');
+    const id = key || 'c_' + A.db.collection('config').doc().id.slice(0, 10), cfg = n => A.db.collection('config').doc(n), b = A.db.batch(), stamp = firebase.firestore.FieldValue.serverTimestamp();
+    b.set(cfg('customRoles'), { roles: { [id]: { th, en, base } }, updatedAt: stamp, byName: A.myName() }, { merge: true });
+    if (!key) for (const [n, o] of [['roleMenus', A.roleMenus], ['roleForms', A.roleForms]])
+      if (rfCustom(o, base)) b.set(cfg(n), { roles: { [id]: o[base] } }, { merge: true });
+    $('rnSave').disabled = true;
+    try { await b.commit(); } catch (err) { $('rnSave').disabled = false; return bad('บันทึกไม่ได้: ' + (err.code || err.message)); }
+    await adminLog(key ? 'roleEdit' : 'roleAdd', null, key ? c.th + ' → ' + th : th + ' · ทำงานได้เหมือน ' + RN(base));
+    $('udlg').close();
+    RF_ROLE = id; RF_SET = null; RM_SET = null; await roleForms(); await rolesChanged();
+    $('rfMsg').textContent = key ? 'แก้ชื่อแล้ว' : 'เพิ่มแล้ว · ตั้งเมนูและฟอร์มด้านล่าง แล้วกำหนดให้คนที่แท็บผู้ใช้';
+    [...document.querySelectorAll('#rfRoles [data-r]')].find(x => x.dataset.r === id).focus();
+  };
+  $('udlg').showModal(); $('rnTh').focus();
+}
+async function roleDelete(key){
+  const c = A.customRoles[key], msg = document.getElementById('rfMsg');
+  try { const s = await A.db.collection('users').get({ source: 'server' }); USERS = s.docs.map(d => Object.assign({ uid: d.id }, d.data())); }
+  catch (e) { msg.textContent = 'ลบไม่ได้: ' + (e.code || e.message); return; }
+  const who = USERS.filter(u => A.viewRoles(u).includes(key));
+  if (who.length) { alert('ยังลบไม่ได้ มี ' + who.length + ' คนถือบทบาทนี้:\n' + who.slice(0, 8).map(u => u.name || u.email).join('\n') + (who.length > 8 ? '\n…' : '') + '\n\nเปลี่ยนบทบาทของคนเหล่านี้ที่แท็บผู้ใช้ก่อน'); return; }
+  if (!confirm('ลบบทบาท "' + c.th + '" พร้อมเมนูและฟอร์มที่ตั้งไว้? กู้คืนไม่ได้')) return;
+  const gone = firebase.firestore.FieldValue.delete(), b = A.db.batch();
+  for (const n of ['customRoles', 'roleMenus', 'roleForms']) b.set(A.db.collection('config').doc(n), { roles: { [key]: gone } }, { merge: true });
+  try { await b.commit(); } catch (e) { msg.textContent = 'ลบไม่ได้: ' + (e.code || e.message); return; }
+  await adminLog('roleDel', null, c.th);
+  RF_ROLE = 'stu'; RF_SET = null; RM_SET = null; await roleForms(); await rolesChanged();
+  msg.textContent = 'ลบแล้ว'; document.getElementById('rnAdd').focus();
+}
+/* ช่องเลือกบทบาทในแท็บอื่นของหน้านี้ */
+async function rolesChanged(){
+  ROLES.forEach(r => ROLE_KEYS.includes(r) || ROLES.delete(r)); NROLES.forEach(r => ROLE_KEYS.includes(r) || NROLES.delete(r));
+  chips(document.getElementById('roles'), ROLE_KEYS, ROLES, RN); chips(document.getElementById('nRoles'), ROLE_KEYS, NROLES, RN);
+  await users(true); paintAdminLog();
 }
 
 function paintRoleForms(){
@@ -1624,11 +1723,11 @@ function paintRoleForms(){
   const dirty = forms.filter(f => RF_SET.has(f.abbr) !== base.has(f.abbr)).length;
   const by = {};
   forms.forEach(f => (by[rfDept(f)] = by[rfDept(f)] || []).push(f));
-  const canEdit = A.isAdmin(), stuNo = f => !A.STAFF_ROLES.includes(RF_ROLE) && !f.public && !f.unlisted;   // ทะเบียนเต็มอ่านได้เฉพาะเจ้าหน้าที่
+  const canEdit = A.isAdmin(), stuNo = f => !A.STAFF_ROLES.includes(A.roleBase(RF_ROLE)) && !f.public && !f.unlisted;   // ทะเบียนเต็มอ่านได้เฉพาะเจ้าหน้าที่
   box.innerHTML = `
     <div style="margin:10px 0"><b>${A.esc(RN(RF_ROLE))}</b>
       <span class="hint"> · เห็น <b id="rfN">${RF_SET.size}</b> ใบ จากทั้งหมด ${forms.length} ใบ ·
-        ${custom ? 'ปรับไว้เองแล้ว' : A.STAFF_ROLES.includes(RF_ROLE) ? 'ค่าเริ่มต้น เจ้าหน้าที่เห็นทุกใบ' : 'ค่าเริ่มต้น เห็นใบที่เปิดให้ทุกคน'}</span>
+        ${custom ? 'ปรับไว้เองแล้ว' : A.STAFF_ROLES.includes(A.roleBase(RF_ROLE)) ? 'ค่าเริ่มต้น เจ้าหน้าที่เห็นทุกใบ' : 'ค่าเริ่มต้น เห็นใบที่เปิดให้ทุกคน'}</span>
     </div>
     ${Object.keys(by).sort().map(d => {
       const on = by[d].filter(f => RF_SET.has(f.abbr)).length;
@@ -1641,7 +1740,7 @@ function paintRoleForms(){
           <label class="rfitem"><input type="checkbox" data-f="${A.esc(f.abbr)}"
               ${RF_SET.has(f.abbr)?'checked':''} ${canEdit && !stuNo(f)?'':'disabled'}>
             <span><b>${A.esc(f.abbr)}</b> ${A.esc(FN(f))}
-              ${stuNo(f) ? '<i>เฉพาะเจ้าหน้าที่</i>' : f.r && f.r[RF_ROLE] ? `<i>${A.esc(f.r[RF_ROLE])}</i>` : ''}</span></label>`).join('')}
+              ${stuNo(f) ? '<i>เฉพาะเจ้าหน้าที่</i>' : f.r && f.r[A.roleBase(RF_ROLE)] ? `<i>${A.esc(f.r[A.roleBase(RF_ROLE)])}</i>` : ''}</span></label>`).join('')}
         </div></div>`; }).join('')}
     ${canEdit ? `<div class="rbar">
       <span class="hint">${dirty ? '<b>ยังไม่ได้บันทึก ' + dirty + ' รายการ</b>' : 'ยังไม่มีอะไรเปลี่ยน'}</span>
@@ -1738,6 +1837,7 @@ function chips(el, keys, set, label){
 }
 
 async function boot(){
+  syncRoles();
   const ok = A.isStaff();
   document.getElementById('body').classList.toggle('hide', !ok);
   document.getElementById('gate').innerHTML = ok ? '' :
@@ -1746,6 +1846,7 @@ async function boot(){
   if (!ok) return;
   // ซ่อนเมนูอย่างเดียวไม่พอ — พิมพ์ URL ตรงก็เข้าได้ ต้องกันที่หน้าด้วย
   // (rules กันชั้นสุดท้ายอยู่แล้ว นี่คือให้ผู้ใช้เห็นเหตุผลแทนที่จะเจอ error)
+  if (!A.isAdmin() && A.canPay()) { tab('pay'); return; }   // ผู้ถือ FA ที่ไม่ใช่ผู้ดูแล เห็นหน้านี้หน้าเดียว
   if (!A.isAdmin()) {
     document.getElementById('body').classList.add('hide');
     document.getElementById('gate').innerHTML =
@@ -1766,7 +1867,7 @@ async function boot(){
       const v = d.data();
       document.getElementById('nm').value = v.name || '';
       document.getElementById('cert').value = v.cert || '';
-      (v.roles || []).forEach(r => ROLES.add(r));
+      A.viewRoles(v).forEach(r => ROLES.add(r));
     }
   } catch(e){ /* ยังไม่มี */ }
   if (!document.getElementById('nm').value)
@@ -2021,7 +2122,7 @@ document.getElementById('saveMe').addEventListener('click', async () => {
   const btn = document.getElementById('saveMe'); btn.disabled = true;
   try {
     await A.db.collection('users').doc(A.user.uid).set({
-      email: A.user.email, name, cert, roles: [...ROLES], active: true,
+      email: A.user.email, name, cert, ...A.packRoles(ROLES, A.profile && A.profile.roles), active: true,
       updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
     log('users/' + A.user.uid + ' — บันทึกแล้ว · บทบาท: ' + [...ROLES].join(', '), 'green-600');
 

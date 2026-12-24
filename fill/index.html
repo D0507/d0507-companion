@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="th"><head>
-<meta name="d0507-build" content="4086bbd76fb5"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
+<meta name="d0507-build" content="fedb06e46376"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>กรอกฟอร์ม — D-0507 Flight Training</title>
 <meta name="robots" content="noindex">
@@ -38,7 +38,7 @@ table.aftbl td.c{width:1%;text-align:right;font-weight:400;white-space:nowrap}
 table.aftbl tr:last-child th,table.aftbl tr:last-child td{border-bottom:0}
 @media print{ .afterbox{display:none} }
 </style>
-<link rel="stylesheet" href="../assets/contrast.css?v=1ab9585c"><script defer src="../assets/sidebar-compact.js?v=1e186422"></script><script src="../assets/signature-hints.js?v=24aec60a"></script><link rel="stylesheet" href="../assets/tailwind.css?v=1c0afc92"><meta name="d0507-counts" data-fill="40" data-pub="9"><link rel="stylesheet" href="../assets/workspace.css?v=fbd30d2f"><link rel="stylesheet" href="../assets/tabs-consistent.css?v=d60d7ec3"><link rel="stylesheet" href="../assets/look.css?v=1ca561e0"></head><body>
+<link rel="stylesheet" href="../assets/contrast.css?v=1ab9585c"><script defer src="../assets/sidebar-compact.js?v=1e186422"></script><link rel="stylesheet" href="../assets/mrf-paper.css?v=8313144c"><script defer src="../assets/mrf-paper.js?v=94408022"></script><script src="../assets/signature-hints.js?v=24aec60a"></script><link rel="stylesheet" href="../assets/tailwind.css?v=1c0afc92"><meta name="d0507-counts" data-fill="40" data-pub="9"><link rel="stylesheet" href="../assets/workspace.css?v=39518df6"><link rel="stylesheet" href="../assets/tabs-consistent.css?v=d60d7ec3"><link rel="stylesheet" href="../assets/look.css?v=802737ba"></head><body>
 <div class="topbar ws-top">
 <button class="ws-menu-btn" type="button" data-ws-menu aria-label="เปิดเมนู" aria-expanded="false" aria-controls="workspace-side">☰</button>
 <a class="ws-brand" href="../">D0507<small>FORMS & DOCUMENTS</small></a>
@@ -65,7 +65,7 @@ table.aftbl tr:last-child th,table.aftbl tr:last-child td{border-bottom:0}
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
-<script src="../assets/app.js?v=98b62948"></script><script src="../assets/workspace-model.js?v=71c9e009"></script><script src="../assets/publication-model.js?v=8df0929f"></script><script src="../assets/record-model.js?v=4ecbca78"></script><script src="../assets/navigation.js?v=083838b0"></script><script src="../assets/workspace.js?v=db267591"></script>
+<script src="../assets/app.js?v=718c7b7f"></script><script src="../assets/workspace-model.js?v=851ed2dd"></script><script src="../assets/publication-model.js?v=8df0929f"></script><script src="../assets/record-model.js?v=4ecbca78"></script><script src="../assets/navigation.js?v=d56233ad"></script><script src="../assets/workspace.js?v=cf434216"></script>
 <script>D0507.GAS_URL='https://script.google.com/macros/s/AKfycby7rFFVxd92wPImX4m8pv8nHqTrK3Iq0O32A34844DAg1rP8N3RfgKEyGvAUkQu-NXd/exec';</script>
 <script src="../assets/formkit.js?v=9a60ee32"></script>
 <script src="../assets/mrf-workspace.js?v=d08d0d09"></script>
@@ -78,7 +78,10 @@ const REG={"systems":{"here":{"n":"ระบบฟอร์มออนไลน
 const code=new URLSearchParams(location.search).get('c')||'';
 /* ฉบับแก้ไขของใบที่ออกไปแล้ว (?amend=<id ของใบเดิม>) — ร่างเก็บแยกจากร่างใบใหม่ของฟอร์มเดียวกัน */
 const AMEND_ID=(new URLSearchParams(location.search).get('amend')||'').replace(/[^A-Za-z0-9]/g,'');
-const DCODE=AMEND_ID ? code+'@amend-'+AMEND_ID : code;
+/* ใบที่ผู้ตรวจส่งกลับให้แก้ (?fix=<id ของใบ>) — แก้ใบเดิม เลขที่เดิม ไม่ใช่ใบใหม่ */
+const FIX_ID=AMEND_ID?'':(new URLSearchParams(location.search).get('fix')||'').replace(/[^A-Za-z0-9_-]/g,'');
+let FIX=null, FIX_ERR='', FIX_BUSY=false;
+const DCODE=AMEND_ID ? code+'@amend-'+AMEND_ID : FIX_ID ? code+'@fix-'+FIX_ID : code;
 let AMEND=null, AMEND_ERR='', AMEND_RUN=0;
 /* หน้านี้ฝังเฉพาะฟอร์มสาธารณะ (7 ใบ) ทะเบียนเต็มอยู่ Firestore อ่านได้เฉพาะเจ้าหน้าที่
    ฟอร์มของเจ้าหน้าที่อีก 12 ใบจึงต้องรอ hydrate ก่อน ไม่งั้นขึ้น "ไม่พบฟอร์มนี้"
@@ -87,7 +90,7 @@ let F=REG.forms.find(f=>f.abbr===code);
 const DEF=DEFS[code];
 let FK=null, DIR=[], PICK='';   // DIR = รายชื่อผู้รับฟอร์ม · PICK = คนที่เลือกไว้
 let FORM_OWNER=null, ARF_DETAILS_OPEN=null,SENDING=null,SENT=false,PROXY_USERS=null,AUTH_READY=false;
-const draftCode=()=>DCODE+':'+(authUser()?.uid||'public')+(code==='ARF'?':'+(SES_ID||'manual'):'');
+const draftCode=()=>DCODE+(FIX?'-'+(FIX.returnedAt?.toMillis?.()||0):'')+':'+(authUser()?.uid||'public')+(code==='ARF'?':'+(SES_ID||'manual'):'');
 let DRAFT_AT=0;                // เวลาที่บันทึกร่างไว้ ถ้ามีร่างค้าง
 
 /* แถบบอกสถานะเครือข่าย — ต้องเห็นตลอด ไม่ใช่รู้ตอนกดส่งแล้วไม่ผ่าน
@@ -307,7 +310,7 @@ firebase.auth().onAuthStateChanged(u=>{
   if(SENDING&&(owner===SENDING.owner||(SENDING.owner==='public'&&u?.isAnonymous))){SENDING.owner=owner;FORM_OWNER=owner;return;}
   if(FORM_OWNER!==null&&FORM_OWNER!==owner){
     AUTH_READY=false;FORM_OWNER=owner;FK=null;SENT=false;PROXY_USERS=null;DRAFT_AT=0;ARF_DETAILS_OPEN=null;
-    AMEND=null;AMEND_ERR='';AMEND_RUN++;REV=null;REV_RUN++;document.getElementById('revnote')?.replaceChildren();
+    AMEND=null;AMEND_ERR='';AMEND_RUN++;FIX=null;FIX_ERR='';FIX_BUSY=false;REV=null;REV_RUN++;document.getElementById('revnote')?.replaceChildren();
     document.getElementById('pxbar')?.remove();document.getElementById('netbar')?.remove();
     document.getElementById('form').replaceChildren();document.getElementById('foot').replaceChildren();
   }
@@ -361,7 +364,7 @@ function boot(){
   const owner=authUser()?.uid||'public';
   // Anonymous auth is a transport step of the same public submission.
   if(SENDING&&(owner===SENDING.owner||(SENDING.owner==='public'&&authUser()?.isAnonymous))){SENDING.owner=owner;FORM_OWNER=owner;return;}
-  if(FORM_OWNER!==owner){ FK=null; DRAFT_AT=0; ARF_DETAILS_OPEN=null; FORM_OWNER=owner;PROXY_USERS=null;SENT=false;AMEND=null;AMEND_ERR='';AMEND_RUN++;REV=null;REV_RUN++;document.getElementById('revnote')?.replaceChildren();document.getElementById('pxbar')?.remove();document.getElementById('netbar')?.remove(); }
+  if(FORM_OWNER!==owner){ FK=null; DRAFT_AT=0; ARF_DETAILS_OPEN=null; FORM_OWNER=owner;PROXY_USERS=null;SENT=false;AMEND=null;AMEND_ERR='';AMEND_RUN++;FIX=null;FIX_ERR='';FIX_BUSY=false;REV=null;REV_RUN++;document.getElementById('revnote')?.replaceChildren();document.getElementById('pxbar')?.remove();document.getElementById('netbar')?.remove(); }
   if(SENT)return;
   document.body.classList.toggle('ws-arf',code==='ARF');
   const head=document.getElementById('head');
@@ -414,6 +417,11 @@ function boot(){
   /* ใบที่หน้าแรกบอกว่าใช้ได้โดยไม่ต้องเข้าสู่ระบบ (ธง public — APF · APP · EFM · FRAE · GSP · SDF · SEF)
      และ ARF: ไม่บังคับ ให้เลือกเองว่าจะเข้าสู่ระบบ (ชื่อเติมให้) หรือกรอกโดยไม่เข้าสู่ระบบ
      PWR · VSR (ธง anon) เปิดเข้าใบทันทีเหมือนเดิม — คนกรอกไม่ใช่คนในระบบ / ต้องไม่ระบุตัว */
+  if(FIX_ID && !A.signedIn()){
+    document.getElementById('foot').innerHTML='';
+    A.authGate(document.getElementById('form'));
+    return;
+  }
   if(loginOptional() && !A.signedIn() && !(GUEST && authUser())){
     document.getElementById('foot').innerHTML='';
     arfChoose(document.getElementById('form'));
@@ -441,17 +449,18 @@ function boot(){
     return;
   }
   if(AMEND_ID && !amendGate()) return;
+  if(FIX_ID && !fixGate()) return;
   // เก็บคำตอบเดิมไว้เมื่อ boot ซ้ำ (เช่นตอนสลับภาษา หรือ auth เปลี่ยนสถานะ)
   /* boot แรกใช้ค่าที่ส่งมาทาง ?p= ถ้ามี แล้วทับด้วยร่างที่ค้างในเครื่อง
      นักบินกรอกบนเครื่องแล้วปิดแท็บ ลงมากรอกต่อได้ ค่าที่พิมพ์ไว้ต้องยังอยู่
      ร่างมาทีหลังเพราะเป็นสิ่งที่คนนี้พิมพ์เอง สำคัญกว่าค่าตั้งต้นจากลิงก์ */
-  let keep = FK ? FK.data : Object.assign(distSeed(), prefill(), sesSeed());
+  let keep = FK ? FK.data : FIX ? fixSeed() : Object.assign(distSeed(), prefill(), sesSeed());
   /* boot รอบแรกวิ่งก่อนใบแจกจ่ายมาถึงเสมอ (อ่านจาก Firestore ซึ่งเป็น async)
      พอมาถึงแล้ว boot รอบสองจะเข้าทาง FK.data ซึ่งไม่มีค่าพวกนี้ — ต้องเทใส่ตรงนี้
      ทับได้เลย เพราะเป็นช่องของผู้แจกจ่าย ผู้รับแก้ไม่ได้อยู่แล้ว */
   if (FK) Object.assign(keep, distSeed(), sesSeed());
   if (!FK) {
-    const old=A.draftLoad(code);
+    const old=FIX?null:A.draftLoad(code);
     if(['PWR','VSR','DRC'].includes(code)){A.draftClear(code);} // Unowned public data must not reappear for another visitor.
     else if(old&&A.signedIn()){
       const owner=old.byUid||old.ownerUid||old.data.submitterUid||old.data.uid;
@@ -477,9 +486,9 @@ function boot(){
   let instance;
   const current=()=>instance===FK&&FORM_OWNER===(authUser()?.uid||'public');
   FK=instance=new FormKit(DEF,{party:partyOf(),side:true,lang:A.lang,data:keep,isCurrent:current,amend:AMEND?{orig:AMEND.data||{}}:null,
-    onInput:()=>{if(current()&&!SENDING&&!SENT) A.draftSave(draftCode(),D0507SignatureHints.draft(instance));},
-    onChange:()=>{if(!current()||SENDING||SENT)return; A.draftSave(draftCode(),D0507SignatureHints.draft(instance)); renderFoot(); paintSide(); if(AMEND) amendNote();},
-    afterRender:(host,fk)=>{decorateAttendance();A.decorateMrf(host,fk);},
+    onInput:()=>{if(current()&&!SENDING&&!SENT) A.draftSave(draftCode(),D0507SignatureHints.draft(instance)); window.D0507MrfPaper?.paint(instance);},
+    onChange:()=>{if(!current()||SENDING||SENT)return; A.draftSave(draftCode(),D0507SignatureHints.draft(instance)); renderFoot(); paintSide(); window.D0507MrfPaper?.paint(instance); if(AMEND) amendNote();},
+    afterRender:(host,fk)=>{decorateAttendance();A.decorateMrf(host,fk); window.D0507MrfPaper?.paint(fk);},
     attachSub:()=>{if(!current()||!A.signedIn()) return null; if(code==='DRC' && receiptAccess?.assignment) return distributionTools.keyFor(DIST_ID,authUser().uid); if(!instance.data._sid){instance.data._sid=A.db.collection('submissions').doc().id;A.draftSave(draftCode(),D0507SignatureHints.draft(instance));}return instance.data._sid;},
     upload:async f=>{const r=await A.gas('attach',Object.assign({code:DEF.code},f));
       return r.ok?r.result:{error:r.error};},
@@ -487,6 +496,7 @@ function boot(){
   if(AMEND) FK.amendApply();
   FK.render(document.getElementById('form'));
   amendNote();
+  if(FIX) document.getElementById('revnote').innerHTML=`<div class="fk-gate warn" id="fixnote" style="margin:12px 0"><span><b>${A.esc(A.L({th:'ส่งกลับให้แก้โดย ',en:'Returned for revision by '}))}${A.esc(FIX.returnedBy||'')}</b> · ${A.esc(FIX.tracking||'')}<br>${A.esc(FIX.returnNote||'')}<br><small>${A.esc(A.L({th:'แก้ในใบเดิมได้เลย คำตอบเดิมอยู่ครบ · ลงนามใหม่แล้วกดส่ง',en:'Your answers are still here. Correct them, sign again and submit.'}))}</small></span></div>`;
   paintSide();
   proxyBar();
   renderFoot();
@@ -572,7 +582,7 @@ function selfFill(data){
    ตอนนั้น ref ระดับบนสุดยังถูกทิ้ง ตอนนี้รับแล้วทั้งสองทาง (ดู linkRef ข้างล่าง)
    ค่าที่เป็นคำตอบของฟอร์มยังต้องอยู่ "ข้างใน" p เหมือนเดิม */
 (function warnUnknownParams(){
-  const KNOWN=new Set(['c','p','ref','sys','d','rv']);
+  const KNOWN=new Set(['c','p','ref','sys','d','rv','fix','amend','openExternalBrowser']);
   const extra=[...new URLSearchParams(location.search).keys()].filter(k=>!KNOWN.has(k));
   if(extra.length) console.warn(
     '[fill] ทิ้ง query param ที่ไม่รู้จัก: '+extra.join(', ')+
@@ -699,6 +709,32 @@ function amendGate(){
     return false;
   }
   return true;
+}
+/* ── แก้ใบที่ถูกส่งกลับ ─────────────────────────────────── */
+function fixGate(){
+  const form=document.getElementById('form'); document.getElementById('foot').innerHTML='';
+  if(FIX_ERR){ form.innerHTML=`<div class="fk-gate warn" style="margin-top:18px"><span>${A.esc(FIX_ERR)}<br><a href="../view/?id=${encodeURIComponent(FIX_ID)}">${A.esc(A.L({th:'เปิดดูใบนี้',en:'Open this record'}))} →</a></span></div>`; return false; }
+  if(FIX) return true;
+  form.innerHTML=`<div class="note" style="margin-top:18px">${A.esc(A.L({th:'กำลังโหลดใบเดิม…',en:'Loading your record…'}))}</div>`;
+  if(FIX_BUSY) return false; FIX_BUSY=true;
+  const owner=authUser()?.uid, current=()=>owner===authUser()?.uid;
+  A.db.collection('submissions').doc(FIX_ID).get({source:'server'}).then(d=>{
+    if(!current()) return;
+    const x=d.exists?d.data():null;
+    if(!x||x.formCode!==F.abbr) FIX_ERR=A.L({th:'ไม่พบใบนี้',en:'Record not found'});
+    else if(x.submitterUid!==owner) FIX_ERR=A.L({th:'แก้ได้เฉพาะผู้ส่งใบนี้',en:'Only the person who submitted this record can revise it'});
+    else if(x.status!=='returned') FIX_ERR=A.L({th:'ใบนี้ไม่ได้อยู่ในสถานะส่งกลับให้แก้ — อาจส่งใหม่ไปแล้ว',en:'This record is not waiting for revision — it may have been sent already'});
+    else FIX=Object.assign({id:d.id},x);
+  }).catch(e=>{ if(current()) FIX_ERR=A.L({th:'เปิดใบเดิมไม่ได้: ',en:'Cannot open the record: '})+(e.code||e.message); })
+    .then(()=>{ if(current()){ FIX_BUSY=false; boot(); } });
+  return false;
+}
+/* คำตอบเดิมทั้งหมดของผู้ส่ง — ไม่เอาส่วนของผู้ตรวจ และให้ลงนามใหม่ เพราะลายเซ็นเดิมเป็นของเนื้อหาเดิม */
+function fixSeed(){
+  const out=JSON.parse(JSON.stringify(FIX.data||{})), first=partyOf();
+  (DEF.sections||[]).forEach(s=>(s.fields||[]).forEach(f=>{ if(s.party!==first||f.type==='sign') delete out[f.k]; }));
+  if(/^[A-Za-z0-9]{20}$/.test(FIX.id)) out._sid=FIX.id;
+  return out;
 }
 /* ข้อมูลตั้งต้นของฉบับแก้ไข — เฉพาะช่องของผู้เสนอ (ช่องของผู้ทบทวน/ผู้อนุมัติ/ปิดงานไม่ติดมา)
    ช่องลายเซ็นว่าง ผู้แก้ไขลงนามใหม่ · เอกสารแนบเดิมติดมาพร้อมเลขเดิม */
@@ -916,7 +952,8 @@ const PULL = {
     const all = q.docs.map(d => Object.assign({id:d.id}, d.data())).sort((a,b) => (a.date+a.vendor).localeCompare(b.date+b.vendor));
     /* เบิกได้เฉพาะใบที่ FA ตรวจผ่านแล้ว (ok) — ใบที่ยังไม่ผ่านบอกไว้ ไม่นับ
        pay = income คือผู้เบิกเลือกรับเป็นรายได้หลังถูกส่งกลับ — หมายเหตุลงท้าย WHT 3% ให้ compute นับเข้าฐานภาษี */
-    const free = all.filter(r => r.status === 'ok'), taken = all.filter(r => r.status === 'claimed' || r.status === 'posted');
+    const here = r => !!FIX && r.status === 'claimed' && r.claimId === FIX.id;   // ใบเสร็จที่อยู่ในใบเบิกที่กำลังแก้อยู่
+    const free = all.filter(r => r.status === 'ok' || here(r)), taken = all.filter(r => !here(r) && (r.status === 'claimed' || r.status === 'posted'));
     const waiting = all.filter(r => r.status === 'draft' || r.status === 'review' || r.status === 'returned');
     const INC = ' · INCOME (WHT 3%)';
     const M = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
@@ -1078,6 +1115,7 @@ function review(ready){
           encodeURIComponent(location.pathname + location.search)}">${A.esc(A.t('signIn'))}</a>`);
     return;
   }
+  if(FIX && mustPick && !PICK && DIR.some(x=>x.id===FIX.returnedByUid)) PICK=FIX.returnedByUid;   // ค่าตั้งต้นคือคนที่ส่งกลับ เปลี่ยนได้
   const picker = mustPick ? (DIR.length
     ? `<h4 class="rvh">${A.esc(A.L({th:'เลือกผู้รับขั้นถัดไป',en:'Choose the next recipient'}))} · ${A.esc(LL(nx?.n)||st1?.party||'')}</h4>
        <p class="hint" style="margin-bottom:8px">${A.esc(A.t('sendToWhoHint'))}</p>
@@ -1136,7 +1174,7 @@ async function send(){
     const isAtt=F.abbr==='ARF' && SES_ID;
     const SID=/^[A-Za-z0-9]{20}$/.test(FK.data._sid||'') ? FK.data._sid : '';
     const trackedReceipt=F.abbr==='DRC' && receiptAccess?.assignment;
-    const recordId=isAtt ? SES_ID+'_'+u.uid : trackedReceipt ? distributionTools.keyFor(DIST_ID,u.uid) : SID;
+    const recordId=FIX ? FIX.id : isAtt ? SES_ID+'_'+u.uid : trackedReceipt ? distributionTools.keyFor(DIST_ID,u.uid) : SID;
     const ref=recordId ? A.db.collection('submissions').doc(recordId) : A.db.collection('submissions').doc();
     const d=new Date(), p2=n=>String(n).padStart(2,'0');
     /* ?test=1 — ใบทดสอบของผู้ดูแลหรือบัญชีทดสอบ: เลขที่ขึ้นต้น TEST- เพื่อให้ dropTest เก็บกวาด
@@ -1145,7 +1183,7 @@ async function send(){
     // ท้ายเลขที่มาจาก id ของใบ — แต่ ARF ขึ้นต้นด้วย id ของคาบ ทุกคนในคาบจะได้เลขเดียวกัน
     // แล้วชีตตัดแถวที่เลขซ้ำทิ้ง จึงสุ่มใหม่ให้ ARF
     const rid=isAtt ? A.db.collection('submissions').doc().id : ref.id;
-    const trk=`${tst?'TEST-':''}${F.abbr}-${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}-${rid.slice(0,4).toUpperCase()}`;
+    const trk=FIX ? FIX.tracking : `${tst?'TEST-':''}${F.abbr}-${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}-${rid.slice(0,4).toUpperCase()}`;
     const ctx=instance.ctx();
     const steps=(DEF.route||[]).filter(r=>FormKit.evalCond(r.onlyIf,ctx));
     const done=steps.length<=1;
@@ -1175,21 +1213,27 @@ async function send(){
     // ขั้นอนุมัติเกิดทีหลัง คนละเครื่อง คนละคน ถ้าไม่ติดมากับใบ ตอนหัวหน้าครูฝึก
     // กดอนุมัติจะไม่มีอะไรบอกได้ว่าต้องแจ้งใครกลับ
     // (rules นับคีย์ไว้ที่ 22 — ใบนี้ 17 บวกสองยังอยู่ในนั้น)
-    const link=extLink();
+    const link=FIX?null:extLink();
     if(link){ sub.extRef=link.extRef; sub.extSystem=link.extSystem; }
     if(DIST_ID) sub.distId=DIST_ID;
     if(isAtt) sub.sessionId=SES_ID;
     if(u.isAnonymous && F.abbr!=='VSR') sub.guest=true;   // ไม่ได้เข้าสู่ระบบ — ชื่อพิมพ์เอง (ARF: rules ตรวจกับวิธีล็อกอินจริง)
     if(F.abbr==='ARF' && !isAtt) sub.selfReported=true;  // ไม่ผ่าน QR ของคาบ — ไม่มีครูรับรอง
-    if(REV_ID && F.abbr==='DRF') sub.revId=REV_ID;
+    if(REV_ID && F.abbr==='DRF' && !FIX) sub.revId=REV_ID;
     if(instance.data.forUid) sub.forUid=instance.data.forUid;
     /* ใบเสร็จ ใบเบิก และงานอนุมัติบันทึกใน batch เดียวกัน — ถ้าใบเสร็จถูกผูกกับใบอื่นไปแล้ว
        (เปิดสองแท็บ หรือ FA ทำแทนพร้อมกัน) ให้หยุดตรงนี้ ไม่ส่งใบที่เบิกใบเสร็จซ้ำ
        ถ้าบันทึกใบไม่สำเร็จหลังผูกแล้ว ใบเสร็จปลดกลับเป็นร่างได้จากหน้าใบเสร็จ (rules ตรวจว่าใบไม่มีอยู่จริง) */
-    const rids=(instance.data.rcptIds||[]).filter(Boolean),batch=A.db.batch();
-    if(F.abbr==='MRF')rids.forEach(id=>batch.update(A.db.collection('receipts').doc(id),{
+    const rids=(instance.data.rcptIds||[]).filter(Boolean),batch=A.db.batch(), had=(FIX&&FIX.data.rcptIds)||[];
+    if(had.some(id=>!rids.includes(id))) throw new Error(A.L({th:'ใบเสร็จที่เบิกไว้ในใบนี้ต้องอยู่ครบ — กดดึงข้อมูลของเดือนเดิมอีกครั้ง ถ้าต้องเอาใบเสร็จออก ให้ผู้ตรวจเลือกไม่อนุมัติแล้วทำใบใหม่',en:'Every receipt already on this claim must stay. Fetch the same month again; to remove one, have the claim rejected and start a new one.'}));
+    if(F.abbr==='MRF')rids.filter(id=>!had.includes(id)).forEach(id=>batch.update(A.db.collection('receipts').doc(id),{
       status:'claimed',claimId:ref.id,claimTrk:trk,claimedAt:firebase.firestore.FieldValue.serverTimestamp()}));
-    batch.set(ref,sub);
+    if(FIX){
+      if(done) throw new Error(A.L({th:'ใบที่ถูกส่งกลับต้องส่งให้ผู้ตรวจเหมือนเดิม — คำตอบที่เปลี่ยนทำให้ใบนี้ไม่มีผู้ตรวจ ให้กรอกใบใหม่แทน',en:'A returned record must go back to a reviewer. With these answers it has none — start a new record instead.'}));
+      batch.update(ref,{ status:'pending', step:sub.step, assigneeUid:sub.assigneeUid, assignTo:sub.assignTo, data:sub.data, computed:sub.computed,
+        issue:sub.issue, rev:sub.rev, defRev:sub.defRev, signedBy:[], resubmittedAt:firebase.firestore.FieldValue.serverTimestamp(),
+        chain:(FIX.chain||[]).concat([{ action:'resubmit', byUid:u.uid, byName:sub.submitterName, at:A.businessDate(), note:'' }]) });
+    } else batch.set(ref,sub);
     if(trackedReceipt) distributionTools.finishReceipt(A,batch,ref.id);
     if(!done){
       const who=DIR.find(x=>x.id===PICK)||{};

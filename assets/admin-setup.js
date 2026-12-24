@@ -107,14 +107,14 @@
   let loadRun = 0;
   async function show(name, editUser) {
     const run = ++loadRun;
-    if (!app.isAdmin()) return;
+    if (!app.isAdmin() && !(name === 'pay' && app.canPay())) return;
     body.classList.add('setup-root');
     window.scrollTo(0,0);
-    document.getElementById('setup-back').hidden = name === 'overview';
+    document.getElementById('setup-back').hidden = name === 'overview' || name === 'pay';
     if(name==='overview'){search.value='';search.oninput();}
     if(name==='roles') window.StagingPermissionMatrix?.paint();
     const item = rows.find(([,href]) => href.endsWith('#'+name));
-    title.textContent = item?.[0] || 'ตั้งค่าระบบ';
+    title.textContent = name === 'pay' ? 'อัตราค่าตอบแทน' : item?.[0] || 'ตั้งค่าระบบ';
     subtitle.textContent = name==='accounts' ? 'ใช้อีเมลเป็นชื่อเข้าใช้ เลือกบัญชีเพื่อตั้งรหัสชั่วคราวหรือขอรีเซ็ต' : item?.[2] || '';
     if (!['accounts','roles'].includes(name)) return;
     const host = name==='accounts' ? list : roleResult;
@@ -132,7 +132,7 @@
           const u=users[preview.selectedIndex];
           if(!u)return;
           const staff=u.roles?.some(r=>app.STAFF_ROLES.includes(r));
-          const groups=nav.groupsFor({signedIn:true, staff, admin:staff && app.admins?.includes(u.uid), positions:u.positions,active:u.active!==false,roles:u.roles,menus:app.roleMenus});
+          const groups=nav.groupsFor({signedIn:true, staff, admin:staff && app.admins?.includes(u.uid), positions:u.positions,active:u.active!==false,roles:app.viewRoles(u),menus:app.roleMenus,baseOf:app.roleBase,qms:app.qmsUids.includes(u.uid)});
           roleResult.innerHTML=groups.map(g=>`<p><b>${app.esc(g.name)}</b> · ${g.items.map(([label])=>app.esc(label)).join(' · ')}</p>`).join('');
         };
         preview.onchange();

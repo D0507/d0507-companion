@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="th"><head>
-<meta name="d0507-build" content="80fe193069eb"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
+<meta name="d0507-build" content="1ecfdd42c51f"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ดูใบที่ส่งแล้ว — D-0507 Flight Training</title>
 <meta name="robots" content="noindex">
@@ -48,7 +48,7 @@
   .fhero{border:1px solid #999}
 }
 </style>
-<link rel="stylesheet" href="../assets/contrast.css?v=1ab9585c"><script defer src="../assets/sidebar-compact.js?v=1e186422"></script><link rel="stylesheet" href="../assets/tailwind.css?v=1c0afc92"><meta name="d0507-counts" data-fill="40" data-pub="9"><link rel="stylesheet" href="../assets/workspace.css?v=fbd30d2f"><link rel="stylesheet" href="../assets/tabs-consistent.css?v=d60d7ec3"><link rel="stylesheet" href="../assets/look.css?v=1ca561e0"></head><body>
+<link rel="stylesheet" href="../assets/contrast.css?v=1ab9585c"><script defer src="../assets/sidebar-compact.js?v=1e186422"></script><link rel="stylesheet" href="../assets/tailwind.css?v=1c0afc92"><meta name="d0507-counts" data-fill="40" data-pub="9"><link rel="stylesheet" href="../assets/workspace.css?v=39518df6"><link rel="stylesheet" href="../assets/tabs-consistent.css?v=d60d7ec3"><link rel="stylesheet" href="../assets/look.css?v=802737ba"></head><body>
 <div class="topbar ws-top">
 <button class="ws-menu-btn" type="button" data-ws-menu aria-label="เปิดเมนู" aria-expanded="false" aria-controls="workspace-side">☰</button>
 <a class="ws-brand" href="../">D0507<small>FORMS & DOCUMENTS</small></a>
@@ -68,7 +68,7 @@
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
-<script src="../assets/app.js?v=98b62948"></script><script src="../assets/workspace-model.js?v=71c9e009"></script><script src="../assets/publication-model.js?v=8df0929f"></script><script src="../assets/record-model.js?v=4ecbca78"></script><script src="../assets/navigation.js?v=083838b0"></script><script src="../assets/workspace.js?v=db267591"></script>
+<script src="../assets/app.js?v=718c7b7f"></script><script src="../assets/workspace-model.js?v=851ed2dd"></script><script src="../assets/publication-model.js?v=8df0929f"></script><script src="../assets/record-model.js?v=4ecbca78"></script><script src="../assets/navigation.js?v=d56233ad"></script><script src="../assets/workspace.js?v=cf434216"></script>
 <script>D0507.GAS_URL='https://script.google.com/macros/s/AKfycby7rFFVxd92wPImX4m8pv8nHqTrK3Iq0O32A34844DAg1rP8N3RfgKEyGvAUkQu-NXd/exec';</script>
 <script src="../assets/formkit.js?v=9a60ee32"></script>
 <script src="../assets/amend.js?v=1605f347"></script>
@@ -276,6 +276,12 @@ async function load(){
 function outcomeNote(s){
   const rejected=s.status==='rejected',event=D0507RecordModel.rejectEvent(s),admin=s.adminAction==='close';
   let text;
+  if(s.status==='returned'){
+    const mine=s.submitterUid===A.user?.uid;
+    return '<div class="ws-soft ws-outcome"><strong>'+esc(L({th:'ส่งกลับให้แก้',en:'Returned for revision'}))+' · '+esc(s.returnedBy||'')+'</strong><p>'+esc(s.returnNote||'')+'</p>'
+      +(mine?'<a class="big pri" id="fixit" href="../fill/?c='+encodeURIComponent(s.formCode)+'&fix='+encodeURIComponent(s.id)+'">'+esc(L({th:'แก้ใบนี้แล้วส่งใหม่',en:'Revise and resubmit'}))+' →</a>'
+        :'<p>'+esc(L({th:'รอผู้ส่งแก้ไข: ',en:'Waiting for the submitter: '})+(s.submitterName||''))+'</p>')+'</div>';
+  }
   if(admin)text=L({th:'ปิดเชิงธุรการ — ไม่มีลายเซ็นอนุมัติและไม่ออก PDF ใหม่',en:'Administratively closed — no approval signature or new PDF'});
   else if(rejected)text=L({th:'ใบนี้ไม่อนุมัติและปิดแล้ว ผู้ส่งต้องกรอกใบใหม่',en:'This record is rejected and closed. The submitter must create a new record.'});
   else if(s.formCode==='ARF'&&s.selfReported)text=L({th:'ส่งบันทึกที่กรอกเองแล้ว · ไม่มีครูรับรอง ไม่มีขั้นอนุมัติ และไม่มี PDF รายคน',en:'Manual attendance submitted · no instructor certification, approval step or individual PDF.'});
@@ -292,11 +298,14 @@ function steps(S,DEF,currentTasks=[]){
   const route=A.recordRoute(DEF,S);
   const parties=(DEF&&DEF.parties)||[];
   const pn=k=>{ const p=parties.find(x=>x.k===k); return p?L(p.n):k; };
-  const chain=S.chain||[];
-  if(route.length<=1 && !chain.length) return '';   // ใบขั้นเดียว ไม่มีอะไรให้ตาม
+  const all=S.chain||[], lastBack=all.map(c=>c.action).lastIndexOf('return'), back=all[lastBack];
+  const chain=all.slice(lastBack+1);   // นับเฉพาะรอบล่าสุด — ลายเซ็นก่อนส่งกลับใช้กับเนื้อหาเดิม
+  if(route.length<=1 && !all.length) return '';   // ใบขั้นเดียว ไม่มีอะไรให้ตาม
   const items=[];
-  items.push({cls:'done', t:pn(route[0]&&route[0].party)||L({th:'ผู้ส่ง',en:'Submitter'}),
-              d:(S.submitterName||'')+(S.submittedAt?' · '+dt(S.submittedAt):'')});
+  items.push({cls:S.status==='returned'?'now':'done', t:pn(route[0]&&route[0].party)||L({th:'ผู้ส่ง',en:'Submitter'}),
+              d:(S.submitterName||'')+(S.submittedAt?' · '+dt(S.submittedAt):'')
+                +(back?' · '+L({th:'ส่งกลับให้แก้โดย ',en:'returned by '})+(back.byName||'')+' — '+(back.note||''):'')
+                +(S.status==='returned'?' · '+L({th:'รอแก้ไข',en:'awaiting revision'}):S.resubmittedAt?' · '+L({th:'ส่งใหม่ ',en:'resubmitted '})+dt(S.resubmittedAt):'')});
   route.slice(1).forEach((r,i)=>{
     const n=r.step;
     const history=chain.filter(c=>c.action==='approve'||c.action==='reject');

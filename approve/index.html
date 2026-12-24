@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="th"><head>
-<meta name="d0507-build" content="c46efccf69d1"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
+<meta name="d0507-build" content="87b90a7406f1"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>อนุมัติเอกสาร — D-0507 Flight Training</title>
 <meta name="robots" content="noindex">
@@ -20,7 +20,7 @@ dialog .df{padding:12px 20px;border-top:1px solid var(--g-100);display:flex;gap:
 .trail b{font-size:13.5px;font-family:var(--font-sans)}
 .trail span{display:block;font-size:12.5px;color:var(--g-500)}
 </style>
-<link rel="stylesheet" href="../assets/contrast.css?v=1ab9585c"><script defer src="../assets/sidebar-compact.js?v=1e186422"></script><script src="../assets/signature-hints.js?v=24aec60a"></script><link rel="stylesheet" href="../assets/tailwind.css?v=1c0afc92"><meta name="d0507-counts" data-fill="40" data-pub="9"><link rel="stylesheet" href="../assets/workspace.css?v=fbd30d2f"><link rel="stylesheet" href="../assets/tabs-consistent.css?v=d60d7ec3"><link rel="stylesheet" href="../assets/look.css?v=1ca561e0"></head><body>
+<link rel="stylesheet" href="../assets/contrast.css?v=1ab9585c"><script defer src="../assets/sidebar-compact.js?v=1e186422"></script><script src="../assets/signature-hints.js?v=24aec60a"></script><link rel="stylesheet" href="../assets/tailwind.css?v=1c0afc92"><meta name="d0507-counts" data-fill="40" data-pub="9"><link rel="stylesheet" href="../assets/workspace.css?v=39518df6"><link rel="stylesheet" href="../assets/tabs-consistent.css?v=d60d7ec3"><link rel="stylesheet" href="../assets/look.css?v=802737ba"></head><body>
 <div class="topbar ws-top">
 <button class="ws-menu-btn" type="button" data-ws-menu aria-label="เปิดเมนู" aria-expanded="false" aria-controls="workspace-side">☰</button>
 <a class="ws-brand" href="../">D0507<small>FORMS & DOCUMENTS</small></a>
@@ -45,7 +45,7 @@ dialog .df{padding:12px 20px;border-top:1px solid var(--g-100);display:flex;gap:
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
-<script src="../assets/app.js?v=98b62948"></script><script src="../assets/workspace-model.js?v=71c9e009"></script><script src="../assets/publication-model.js?v=8df0929f"></script><script src="../assets/record-model.js?v=4ecbca78"></script><script src="../assets/navigation.js?v=083838b0"></script><script src="../assets/workspace.js?v=db267591"></script>
+<script src="../assets/app.js?v=718c7b7f"></script><script src="../assets/workspace-model.js?v=851ed2dd"></script><script src="../assets/publication-model.js?v=8df0929f"></script><script src="../assets/record-model.js?v=4ecbca78"></script><script src="../assets/navigation.js?v=d56233ad"></script><script src="../assets/workspace.js?v=cf434216"></script>
 <script>D0507.GAS_URL='https://script.google.com/macros/s/AKfycby7rFFVxd92wPImX4m8pv8nHqTrK3Iq0O32A34844DAg1rP8N3RfgKEyGvAUkQu-NXd/exec';</script>
 <script src="../assets/formkit.js?v=9a60ee32"></script>
 <script src="../assets/amend.js?v=1605f347"></script>
@@ -171,6 +171,7 @@ function paint(){
                       en:'Review the draft before approving. Do not change the control code or effective date in the draft — close-out sets them from the effective date entered here. Rejected drafts are labelled and kept. '}))}
         <a href="https://docs.google.com/document/d/${A.esc(REV.draftId)}/edit" target="_blank" rel="noopener">${
           A.esc(A.L({th:'เปิดฉบับร่าง',en:'Open draft'}))} ↗</a></span></div>` : ''}${
+      lastReturn() ? `<div class="fk-gate info" style="margin:12px 0"><span><b>${A.esc(A.L({th:'ผู้ส่งแก้ไขแล้วส่งกลับมาใหม่',en:'Revised and resubmitted'}))}</b><br>${A.esc(A.L({th:'รอบก่อนขอให้แก้: ',en:'Requested last time: '}))}${A.esc(lastReturn().note||'')} · ${A.esc(lastReturn().byName||'')}</span></div>` : ''}${
       SUB.data && SUB.data.amend==1 ? FormKit.amendSummary(DEF,SUB.data,A.lang,SUB.data.amendOfUrl||('../view/?id='+encodeURIComponent(SUB.data.amendOfId||''))) : ''}`;
 
   const next=A.nextStep(DEF,FK.ctx(),STEPNO),party=(DEF.parties||[]).find(p=>p.k===FK.party);
@@ -193,15 +194,22 @@ function paint(){
     `<div class="acts">
       <button class="big ${miss.length||stop?'off':'pri'}" ${miss.length||stop?'disabled':''} id="ap">${A.esc(CLOSURE?A.L(CLOSE_LBL):A.t('doApprove'))}</button>
       <button class="big sec" id="dg">${A.esc(A.t('doDelegate'))}</button>
+      ${canReturn()?`<button class="big sec" id="rt">${A.esc(A.L(RETURN_LBL))}</button>`:''}
       ${CLOSURE?'':`<button class="big sec" id="rj">${A.esc(A.t('doReject'))}</button>`}
       <a class="big sec" href="../queue/">${A.esc(A.t('backToQueue'))}</a></div>`;
 
   const ap=document.getElementById('ap');
   if(ap&&!ap.disabled) ap.addEventListener('click',e=>{e.preventDefault();confirmApprove();});
   document.getElementById('dg').addEventListener('click',e=>{e.preventDefault();delegateDlg();});
+  document.getElementById('rt')?.addEventListener('click',e=>{e.preventDefault();rejectDlg(true);});
   const rj=document.getElementById('rj');
   if(rj) rj.addEventListener('click',e=>{e.preventDefault();rejectDlg();});
 }
+const RETURN_LBL={th:'ส่งกลับให้แก้',en:'Return for revision'};
+/* ส่งกลับได้เมื่อผู้ส่งมีบัญชีให้กลับมาแก้ — ผู้โดยสาร ผู้รายงานนิรภัย และคนที่ไม่ได้เข้าสู่ระบบเปิดใบเดิมไม่ได้
+   ฉบับแก้ไขของใบที่ออกแล้ว (amend) และขั้นปิดงานไม่ใช้ทางนี้ */
+function canReturn(){ return !CLOSURE && !SUB.guest && !(F&&F.anon) && !!SUB.submitterEmail && SUB.submitterUid && !(SUB.data&&SUB.data.amend==1); }
+const lastReturn=()=>[...(SUB.chain||[])].reverse().find(c=>c.action==='return');
 const CLOSE_LBL={th:'ยืนยันการปิดงาน',en:'Confirm closure'};
 
 /* ── อนุมัติ ─────────────────────────────────────────────── */
@@ -315,15 +323,37 @@ async function doDelegate(note){
 }
 
 /* ── ตีกลับ ──────────────────────────────────────────────── */
-function rejectDlg(){
-  modal(A.t('doReject'), A.t('rejectSub'),
-    `<div class="fk-f"><label for="rnote">${A.esc(A.t('reasonRequired'))}</label>
+function rejectDlg(back){
+  const act=back===true?A.L(RETURN_LBL):A.t('doReject');
+  modal(act, back===true?A.L({th:'ผู้ส่งจะแก้ใบเดิมแล้วส่งกลับมาใหม่ · เลขที่เดิม',en:'The submitter revises this same record and sends it again under the same number'}):A.t('rejectSub'),
+    `<div class="fk-f"><label for="rnote">${A.esc(back===true?A.L({th:'ต้องแก้อะไร (จำเป็น)',en:'What must be changed (required)'}):A.t('reasonRequired'))}</label>
       <textarea id="rnote"></textarea></div>`,
     `<button class="fb" value="cancel">${A.esc(A.t('goBack'))}</button>
-     <button class="big pri off" id="okrj" value="ok" disabled>${A.esc(A.t('doReject'))}</button>`);
+     <button class="big pri off" id="okrj" value="ok" disabled>${A.esc(act)}</button>`);
   const ta=document.getElementById('rnote'), okb=document.getElementById('okrj');
   ta.addEventListener('input',()=>{ okb.disabled=!ta.value.trim(); okb.classList.toggle('off',okb.disabled); });
-  okb.addEventListener('click',e=>{ e.preventDefault(); const n=ta.value.trim(); dlg.close(); finish('rejected','reject',n); });
+  okb.addEventListener('click',e=>{ e.preventDefault(); const n=ta.value.trim(); dlg.close(); if(back===true) doReturn(n); else finish('rejected','reject',n); });
+}
+
+/* ── ส่งกลับให้ผู้ส่งแก้ใบเดิม ───────────────────────────────
+   เนื้อหาก่อนแก้เก็บไว้ใน events ซึ่งแก้และลบไม่ได้ — ย้อนดูได้ว่ารอบก่อนเขียนว่าอะไร
+   สิ่งที่ผู้ตรวจพิมพ์ค้างไว้ในหน้านี้ไม่ถูกบันทึก เพราะต้องตรวจใหม่ทั้งใบเมื่อส่งกลับมา */
+async function doReturn(note){
+  const foot=document.getElementById('foot');
+  foot.innerHTML=`<div class="note">${A.esc(A.t('working'))}</div>`;
+  try{
+    const me=A.myName()||A.user.email, batch=A.db.batch();
+    batch.update(SUBREF,{ status:'returned', assigneeUid:'', assignTo:'', returnNote:note, returnedStep:STEPNO,
+      returnedBy:me, returnedByUid:A.user.uid, returnedAt:now(),
+      chain:firebase.firestore.FieldValue.arrayUnion({ action:'return', byUid:A.user.uid, byName:me, at:A.businessDate(), note, step:STEPNO, task:TASK.id }) });
+    batch.update(A.db.collection('tasks').doc(TASK.id),{ state:'done', closedAt:now(), note });
+    batch.set(SUBREF.collection('events').doc(),{ action:'return', byUid:A.user.uid, byName:me, note, at:now(), data:SUB.data||{}, computed:SUB.computed||{} });
+    await batch.commit(); lockCompleted();
+    A.notify([SUB.submitterUid],{ title:(TASK.formCode||'')+' ส่งกลับให้แก้ โดย '+me, body:((TASK.tracking||'')+' — '+note).slice(0,480), kind:'sub', ref:SUBREF.id,
+      link:'../fill/?c='+encodeURIComponent(SUB.formCode)+'&fix='+encodeURIComponent(SUBREF.id) });
+    foot.innerHTML=box('info',`<b>${A.esc(A.L({th:'ส่งกลับให้แก้แล้ว',en:'Returned for revision'}))}</b><br>${A.esc(SUB.submitterName||'')} · ${A.esc(note)}`)+
+      `<div class="acts"><a class="big pri" href="../queue/">${A.esc(A.t('backToQueue'))}</a></div>`;
+  }catch(e){ foot.innerHTML=box('stop',`<b>${A.esc(A.t('actionFailed'))}</b><br>${A.esc(e.code||e.message)}`); }
 }
 
 /* ── เขียนผลลัพธ์ ────────────────────────────────────────── */

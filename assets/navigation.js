@@ -14,8 +14,9 @@
   ];
   const active = profile => profile.active !== false;
   const canQms = profile => active(profile) && profile.signedIn && profile.staff !== false &&
-    (profile.admin === true || positions.some(position => profile.positions?.includes(position)));
+    (profile.admin === true || positions.some(position => profile.positions?.includes(position)) || (profile.staff === true && profile.qms === true));
   const canReport = profile => active(profile) && (profile.admin === true || ['CMM', 'ACM'].some(position => profile.positions?.includes(position))); 
+  const canPay = profile => active(profile) && (profile.admin === true || (profile.staff === true && !!profile.positions?.includes('FA')));
   const qmsLink = (page = 'today') => 'qms/#' + page;
 
   const mainGroups = [
@@ -25,7 +26,7 @@
         ['คิวงานรวม', ''],
         ['รอฉันลงนาม', '?work=sign'],
         ['รอตรวจ / อนุมัติ', '?work=review', 'staff'],
-        ['ส่งกลับให้แก้', '?work=returned', 'staff'],
+        ['ส่งกลับให้แก้', '?work=returned'],
         ['รอรับทราบ', '?work=ack'],
         ['คิวรับงาน Forms', 'queue/', 'staff'],
         ['ร่างและใบที่ส่งแล้ว', 'queue/?view=sent'],
@@ -55,6 +56,15 @@
       ],
     },
     {
+      id: 'money', name: 'การเบิกจ่าย', icon: 'money', href: 'receipts/?tab=summary', access: 'finance',
+      items: [
+        ['สรุปการเบิก', 'receipts/?tab=summary'],
+        ['ตรวจใบเสร็จ', 'receipts/?tab=review'],
+        ['รอลง FlowAccount', 'receipts/?tab=fa', 'admin'],
+        ['อัตราค่าตอบแทน', 'admin/setup/#pay', 'pay'],
+      ],
+    },
+    {
       id: 'qms', name: 'QMS', icon: 'tools', href: qmsLink(), access: 'qms',
       items: qmsPages.map(([label, id, permission]) => [label, qmsLink(id), permission]),
     },
@@ -71,7 +81,6 @@
       ['ทะเบียนใบรับเอกสาร', 'admin/drc/?t=reg', 'ดูใบรับที่ลงนามแล้ว · พิมพ์ทะเบียน'],
       ['แจ้งเตือน LINE', 'admin/setup/#notification', 'การเชื่อมต่อ · LINE user ID · ข้อความและนัดหมาย'],
       ['ผังผู้อนุมัติ', 'admin/approvals/', 'ตำแหน่ง · วิธีจ่ายงาน · เงื่อนไขส่งต่อ'],
-      ['อัตราค่าตอบแทน', 'admin/setup/#pay', 'เลือกตำแหน่ง · ตั้งอัตรารายคนและภารกิจ'],
     ]],
     ['เอกสารและระบบ', [
       ['ควบคุมเอกสาร', 'admin/setup/#control', 'ทะเบียนฟอร์มและเช็กลิสต์ · ฉบับ · วันที่มีผล'],
@@ -84,7 +93,7 @@
     items:[['ตั้งค่าระบบ','admin/setup/#overview'], ...adminSections.flatMap(([, rows])=>rows.map(([label, url])=>[label,url]))]};
   const EN = {
     'ผู้ใช้งานและตำแหน่ง':'Users and positions','ติดตามและเตือนใบรับ':'Receipt reminders','ตั้งค่าระบบ':'Admin setup', 'รหัสผ่านของผู้ใช้':'User passwords', 'บทบาทและสิทธิ์':'Roles and permissions',
-    'แจ้งเตือน LINE':'LINE notifications', 'ผังผู้อนุมัติ':'Approval workflow', 'อัตราค่าตอบแทน':'Pay rates',
+    'แจ้งเตือน LINE':'LINE notifications', 'ผังผู้อนุมัติ':'Approval workflow', 'อัตราค่าตอบแทน':'Pay rates', 'การเบิกจ่าย':'Claims and pay', 'สรุปการเบิก':'Claims summary', 'ตรวจใบเสร็จ':'Check receipts', 'รอลง FlowAccount':'To FlowAccount',
     'ออกแบบฟอร์มและเช็กลิสต์':'Design forms and checklists', 'โปรไฟล์ของฉัน':'My profile',
     'ระบบและทะเบียน':'System and register', 'คลังรายการที่ส่งแล้ว':'Submitted records',
     'เริ่มงานใหม่': 'Start new',
@@ -107,6 +116,8 @@
       case 'user': return active(profile) && profile.signedIn;
       case 'staff': return active(profile) && profile.staff;
       case 'admin': return active(profile) && profile.admin;
+      case 'pay': return canPay(profile);
+      case 'finance': return active(profile) && canPay(profile);
       case 'qms': return canQms(profile);
       case 'report': return canReport(profile);
       default: return true;
@@ -119,7 +130,7 @@
   // hidden only when every role that could use the item hides it; administrators always see everything
   function hidden(group, [, url, access], profile) {
     if (!profile.menus || profile.admin || ALWAYS.includes(menuKey(group, url))) return false;
-    const roles = (profile.roles || []).filter(role => (access !== 'staff' && group.access !== 'qms') || STAFF.includes(role));
+    const roles = (profile.roles || []).filter(role => (access !== 'staff' && !['qms', 'finance'].includes(group.access)) || STAFF.includes(profile.baseOf ? profile.baseOf(role) : role));
     return roles.length > 0 && roles.every(role => profile.menus[role]?.includes(menuKey(group, url)));
   }
 
@@ -139,6 +150,7 @@
     const query = new URLSearchParams(search);
     if (page === 'account' || (page === 'admin/setup' && hash === '#me')) return 'account';
     if (page === 'admin/drc' || page === 'admin/checklists') return 'docs';
+    if ((page === 'admin/setup' && hash === '#pay') || (page === 'receipts' && ['summary', 'review', 'fa'].includes(query.get('tab')))) return 'money';
     if (page.startsWith('admin/')) return 'admin';
     if (page === 'memo') {
       if (query.has('sig')) return 'account';

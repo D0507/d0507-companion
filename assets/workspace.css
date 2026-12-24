@@ -79,3 +79,5 @@ main.main{display:block;gap:0}.main #gate:empty,.main #log:empty,.main #bumpnote
 
 /* Record search remains reachable on desktop as well as mobile. */
 .ws-work-tabs{display:flex;flex-wrap:wrap}
+/* the page-wide margin reset pushed every dialog into the top left corner */
+dialog{margin:auto}

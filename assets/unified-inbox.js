@@ -14,10 +14,10 @@
     const model = app.workspace.model;
     const english = app.lang === 'en';
     const label = (th, en) => english ? en : th;
-    const supportsQms = app.isStaff() && (app.isAdmin() || app.profile?.positions?.some(position => ['SM', 'MM', 'CMM', 'ACM', 'HT'].includes(position)));
+    const supportsQms = app.canQms();
     const staff = app.isStaff();
     const enabledTabs = tabs.filter(([id]) => {
-      if (['all', 'ack', 'sign'].includes(id)) return true;
+      if (['all', 'ack', 'sign', 'returned'].includes(id)) return true;
       if (id === 'qms') return supportsQms;
       return staff || (id === 'review' && supportsQms);
     });
@@ -26,7 +26,7 @@
     const definitions = new Map();
     const names = new Map();
     const recipients = new Map();
-    const pending = new Set([...(staff ? ['forms', 'pools', 'memos'] : [])]);
+    const pending = new Set(['returned', ...(staff ? ['forms', 'pools', 'memos'] : [])]);
     const errors = new Map();
     const warnings = new Map();
     const sentPending = new Set(['submitted', 'onBehalf', ...(staff ? ['memos'] : [])]);
@@ -183,6 +183,19 @@
       };
     }
 
+    function readReturned(doc) {
+      const form = doc.data();
+      if (form.status !== 'returned' || form.submitterUid !== user.uid || (form.test && !app.profile?.test)) return null;
+      return {
+        key: 'form:' + doc.id, source: 'Forms', kind: 'returned', action: label('แก้ไข', 'Revise'),
+        title: form.title || form.formCode, details: form.tracking || '', sender: form.returnedBy,
+        senderLabel: label('ส่งกลับโดย', 'Returned by'), state: label('รอแก้ไข', 'Needs revision'), note: form.returnNote,
+        due: '', rank: 2, text: label('ส่งกลับให้แก้', 'Returned'), href: fixLink(form.formCode, doc.id),
+      };
+    }
+
+    function fixLink(code, id) { return '/d0507-companion/fill/?c=' + encodeURIComponent(code) + '&fix=' + encodeURIComponent(id); }
+
     function readPool(doc, recv) {
       const task = doc.data();
       if (task.state !== 'pool' || (task.pool && !app.poolHas(recv, task.pool)) ||
@@ -249,7 +262,8 @@
       return {
         id: 'form:' + doc.id, title: submission.title || submission.formCode || label('แบบฟอร์ม', 'Form'),
         tracking: submission.tracking || '', status: app.L(status.label),
-        active: status.k === 'wait', tone: status.k, holder, record: submission,
+        active: status.k === 'wait' || submission.status === 'returned', tone: status.k, holder,
+        needsFix: submission.status === 'returned' && submission.submitterUid === user.uid, fix: submission.status === 'returned' && submission.submitterUid === user.uid ? fixLink(submission.formCode, doc.id) : '', record: submission,
         time: millis(submission.closedAt || submission.submittedAt),
         href: '/d0507-companion/view/?id=' + encodeURIComponent(doc.id),
       };
@@ -323,7 +337,7 @@
         ${paintSteps(t.steps.slice(hiddenCount))}
         ${!isMemo && !definition && row.active ? `<p class="inbox-timeline-note">${label('ยังไม่พบลำดับขั้นถัดไปของฟอร์มนี้', 'Next steps for this form are unavailable')}</p>` : ''}
         <div class="inbox-timeline-actions">
-          ${t.revised ? `<a class="big pri" href="${esc(row.href.replace('?id=', '?edit='))}">${label('แก้ไขเอกสาร', 'Revise document')}</a>` : ''}
+          ${t.revised && (isMemo || row.fix) ? `<a class="big pri" href="${esc(row.fix || row.href.replace('?id=', '?edit='))}">${label('แก้ไขเอกสาร', 'Revise document')}</a>` : ''}
           <a class="big ${t.revised ? 'sec' : 'pri'}" href="${esc(row.href)}">${label('เปิดเอกสาร', 'Open document')} →</a>
         </div>`;
     }
@@ -409,7 +423,7 @@
       if (stop.signal.aborted || app.user?.uid !== user.uid) return;
       // A returned memo and an open task pointing to it occupy only one row.
       const byRecord = new Map();
-      for (const name of ['pools', 'forms', 'qms', 'memos']) {
+      for (const name of ['returned', 'pools', 'forms', 'qms', 'memos']) {
         for (const item of sections.get(name) || []) byRecord.set(item.key, item);
       }
       const all = [...byRecord.values()].sort((a, b) =>
@@ -541,6 +555,7 @@
           sentSections.set(name, snapshot.docs);
           sentPending.delete(name);
           sentErrors.delete(name);
+          if (name === 'submitted') { sections.set('returned', snapshot.docs.map(readReturned).filter(Boolean)); pending.delete('returned'); errors.delete('returned'); paint(); }
           if (name === 'memos') {
             sections.set('memos', snapshot.docs.map(readMemo).filter(Boolean));
             pending.delete('memos');
@@ -555,6 +570,7 @@
           sentSections.delete(name);
           sentPending.delete(name);
           sentErrors.add(name);
+          if (name === 'submitted') { sections.delete('returned'); pending.delete('returned'); errors.set('returned', label('โหลดใบที่ส่งกลับให้แก้ไม่สำเร็จ', 'Could not load returned forms')); paint(); }
           if (name === 'memos') {
             sections.delete('memos');
             pending.delete('memos');

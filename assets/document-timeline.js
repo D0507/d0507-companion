@@ -10,9 +10,18 @@
           [event.byName, event.toName].filter(Boolean).join(' → '), event.at));
       } else if (event.action === 'approve') {
         steps.push(step('done', label('อนุมัติแล้ว', 'Approved'), event.byName, event.at));
+      } else if (event.action === 'return') {
+        steps.push(step('done', label('ส่งกลับให้แก้', 'Returned for revision'), event.byName, event.at));
+      } else if (event.action === 'resubmit') {
+        steps.push(step('done', label('แก้ไขและส่งใหม่', 'Revised and resubmitted'), event.byName, event.at));
       }
     }
 
+    if (record.status === 'returned') {
+      steps.push(step('current', label('แก้ไขใบเดิม', 'Revise this record'), record.submitterName));
+      steps.push(step('next', label('ส่งใหม่เพื่อตรวจ', 'Resubmit for review'), ''));
+      return {steps, note: record.returnNote, revised: true};
+    }
     if (record.status === 'rejected') {
       const rejected = chain.findLast(event => event.action === 'reject');
       steps.push(step('stopped', label('ไม่อนุมัติ · ปิดเรื่อง', 'Rejected · Closed'),
