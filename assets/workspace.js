@@ -16,7 +16,7 @@ A.askText=function({title,label='เหตุผล',hint='',minLength=1}){retur
 document.body.classList.add('ws-auth-pending');
 const target=M.legacy(relative(),location.hash,location.search);if(target){location.replace(new URL(base+target,location.href).href);return;}
 let opened=M.route(relative(),location.hash,location.search),renderedUser=null,menuUser=null,unsubs=[];
-function profile(){return {signedIn:!!A.user,staff:A.isStaff(),admin:A.isAdmin(),positions:A.myPositions(),active:A.profile?.active!==false};}
+function profile(){return {signedIn:!!A.user,staff:A.isStaff(),admin:A.isAdmin(),positions:A.myPositions(),active:A.profile?.active!==false,roles:A.user?A.myRoles():[],menus:A.roleMenus};}
 function navHref(url){return url.startsWith('http')?url:base+url;}
 function canonical(u){const x=new URL(u,location.href);if(x.pathname.endsWith('/queue/')&&x.searchParams.get('view')==='acting')x.searchParams.delete('view');if(x.pathname.endsWith('/admin/setup/'))x.hash='#'+M.setupTab(x.hash);x.searchParams.sort();return (x.origin===location.origin?'':x.origin)+x.pathname+x.search+x.hash;}
 function mark(link){return canonical(link)===canonical(location.href)?' aria-current="page"':'';}

@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="th"><head>
-<meta name="d0507-build" content="0f6ab38028ca"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
+<meta name="d0507-build" content="2ab48c567df5"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>คลังฟอร์ม — D-0507 Flight Training</title>
 <meta name="robots" content="noindex">
@@ -39,7 +39,7 @@
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
-<script src="../assets/app.js?v=260988b1"></script><script src="../assets/workspace-model.js?v=71c9e009"></script><script src="../assets/publication-model.js?v=8df0929f"></script><script src="../assets/record-model.js?v=4ecbca78"></script><script src="../assets/navigation.js?v=050a220c"></script><script src="../assets/workspace.js?v=71554246"></script>
+<script src="../assets/app.js?v=98b62948"></script><script src="../assets/workspace-model.js?v=71c9e009"></script><script src="../assets/publication-model.js?v=8df0929f"></script><script src="../assets/record-model.js?v=4ecbca78"></script><script src="../assets/navigation.js?v=ef7ae28b"></script><script src="../assets/workspace.js?v=9bddb2ea"></script>
 <script>D0507.GAS_URL='https://script.google.com/macros/s/AKfycby7rFFVxd92wPImX4m8pv8nHqTrK3Iq0O32A34844DAg1rP8N3RfgKEyGvAUkQu-NXd/exec';</script>
 <script>
 "use strict";
@@ -75,7 +75,7 @@ function list(every){
   const FORMS = REG.forms.filter(f=>f.kind!=='ref');
   /* unlisted = อยู่ในชุดสาธารณะเพื่อให้เปิดจากลิงก์ได้ แต่ไม่ใช่ฟอร์มที่
      คนนอกเดินมาหยิบเอง จึงไม่ขึ้นเป็นการ์ดในคลัง */
-  let L = A.isStaff() ? FORMS.slice() : FORMS.filter(f=>f.public);
+  let L = FORMS.filter(f=>A.inLibrary(f));
   const chain=new URLSearchParams(location.search).get('chain');if(chain)L=L.filter(f=>f.chain===chain);
   if (GROUP!=='all') L = L.filter(f=>A.seesForm(f,GROUP));
   if (SYS!=='all')   L = L.filter(f=>f.sys===SYS);

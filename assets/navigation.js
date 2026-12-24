@@ -45,7 +45,7 @@
     ['ผู้ใช้และสิทธิ์', [
       ['รหัสผ่านของผู้ใช้', 'admin/setup/#accounts', 'อีเมลเข้าใช้ · รหัสชั่วคราว · ตั้งรหัสใหม่'],
       ['ผู้ใช้งานและตำแหน่ง', 'admin/setup/#users', 'เพิ่มผู้ใช้ · แก้ข้อมูลและตำแหน่ง · ระงับบัญชี'],
-      ['บทบาทและสิทธิ์', 'admin/setup/#roles', 'ฟอร์มที่มองเห็น · ตรวจเมนูตามผู้ใช้และตำแหน่ง'],
+      ['บทบาทและสิทธิ์', 'admin/setup/#roles', 'เห็นเมนูอะไร · เห็นฟอร์มอะไร · ตรวจเมนูรายคน'],
       ['โปรไฟล์ของฉัน', 'account/', 'ข้อมูลผู้ดูแล · เปลี่ยนรหัสผ่าน · ลายเซ็น'],
     ]],
     ['งานและการแจ้งเตือน', [
@@ -93,10 +93,25 @@
     }
   }
 
+  const STAFF = ['ins', 'mnt', 'ops', 'mgt', 'sms'];
+  const menuKey = (group, url) => group.id + ':' + url;
+  const ALWAYS = ['home:'];   // the page everyone lands on, with the work waiting for them
+  // hidden only when every role that could use the item hides it; administrators always see everything
+  function hidden(group, [, url, access], profile) {
+    if (!profile.menus || profile.admin || ALWAYS.includes(menuKey(group, url))) return false;
+    const roles = (profile.roles || []).filter(role => access !== 'staff' || STAFF.includes(role));
+    return roles.length > 0 && roles.every(role => profile.menus[role]?.includes(menuKey(group, url)));
+  }
+
   function groupsFor(profile, legacyAdmin = adminMenu) {
     return [...mainGroups, ...(legacyAdmin ? [legacyAdmin] : [])]
       .filter(group => visible(group.access, profile))
-      .map(group => ({...group, items: group.items.filter(([, , access]) => visible(access, profile))}));
+      .map(group => {
+        const allowed = group.items.filter(([, , access]) => visible(access, profile));
+        const items = allowed.filter(item => !hidden(group, item, profile));
+        return {...group, items, href: items.length && items[0] !== allowed[0] ? items[0][1] : group.href, empty: allowed.length > 0 && !items.length};
+      })
+      .filter(group => !group.empty);
   }
 
   function route(path, hash = '', search = '') {
@@ -131,5 +146,5 @@
     model.route = route;
     Object.assign(model.EN, EN);
   }
-  return {groupsFor, adminSections, mainGroups, route};
+  return {groupsFor, adminSections, mainGroups, route, menuKey, ALWAYS, STAFF};
 });

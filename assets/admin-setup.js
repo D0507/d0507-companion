@@ -44,6 +44,7 @@
   rolePane.insertAdjacentHTML('afterbegin', `<details class="setup-preview"><summary>ตรวจเมนูตามผู้ใช้และตำแหน่ง</summary>
     <select aria-label="เลือกบัญชีเพื่อตรวจสิทธิ์" id="role-preview"></select><div id="role-result"></div>
     <a class="fb" href="#users">แก้ตำแหน่งและบทบาทรายคน</a></details>`);
+  window.addEventListener('d0507:role-menus', () => preview.onchange?.());
   const preview = document.querySelector('#role-preview');
   const roleResult = document.querySelector('#role-result');
   const line = document.querySelector('[data-pane=notification]');
@@ -131,7 +132,7 @@
           const u=users[preview.selectedIndex];
           if(!u)return;
           const staff=u.roles?.some(r=>app.STAFF_ROLES.includes(r));
-          const groups=nav.groupsFor({signedIn:true, staff, admin:staff && app.admins?.includes(u.uid), positions:u.positions,active:u.active!==false});
+          const groups=nav.groupsFor({signedIn:true, staff, admin:staff && app.admins?.includes(u.uid), positions:u.positions,active:u.active!==false,roles:u.roles,menus:app.roleMenus});
           roleResult.innerHTML=groups.map(g=>`<p><b>${app.esc(g.name)}</b> · ${g.items.map(([label])=>app.esc(label)).join(' · ')}</p>`).join('');
         };
         preview.onchange();

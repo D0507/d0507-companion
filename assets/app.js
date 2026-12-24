@@ -244,12 +244,13 @@
       A.admins = null;
       A.adminsErr = false;
       A.roleForms = null;
+      A.roleMenus = null;
       if (A.user) {
         const d = await step('admins', again(() => A.db.collection('config').doc('admins').get(), 4));
         if (d) A.admins = (d.exists && d.data().uids) || [];
         if (!d && !A.stuck.length) { A.stuck = [A.profile ? 'admins' : 'profile']; A.stuckBar(); }   // never show a reduced menu without saying so
         if (!d) A.adminsErr = true;          // อ่านรายชื่อผู้ดูแลไม่ได้ ≠ ไม่มีรายชื่อ — ไม่เปิดเมนูผู้ดูแลให้
-        await step('roleForms', A.loadRoleForms());
+        await step('roleForms', Promise.all([A.loadRoleForms(), A.loadRoleMenus()]));
       }
       A.full = false;
       if (A.user && A.reg) await step('registry', A.hydrate());
@@ -599,6 +600,28 @@
     } catch (e) { A.roleForms = null; }
     return A.roleForms;
   };
+  /* บทบาทไหนไม่เห็นเมนูอะไร — config/roleMenus เก็บเฉพาะเมนูที่ซ่อน เมนูที่เพิ่มภายหลังจึงขึ้นเอง
+     ซ่อนลิงก์เท่านั้น ไม่ใช่ตัวกันข้อมูล (firestore.rules เป็นตัวกัน) */
+  A.roleMenus = null;
+  A.loadRoleMenus = async function () {
+    try {
+      const d = await A.db.collection('config').doc('roleMenus').get();
+      A.roleMenus = (d.exists && d.data().roles) || null;
+    } catch (e) { A.roleMenus = null; }
+    return A.roleMenus;
+  };
+  /* ใบที่บทบาทนี้เห็นในคลังฟอร์มจริง — บทบาทที่ยังไม่ได้ตั้งเอง: เจ้าหน้าที่เห็นทุกใบ นักเรียนเห็นใบที่ตั้ง public */
+  A.libraryDefault = (f, role) => A.STAFF_ROLES.indexOf(role) >= 0 || !!f.public;
+  A.roleSeesInLibrary = function (f, role) {
+    const ov = A.roleForms && A.roleForms[role];
+    return Array.isArray(ov) ? ov.indexOf(f.abbr) >= 0 : A.libraryDefault(f, role);
+  };
+  A.inLibrary = function (f) {
+    if (!A.signedIn()) return !!f.public;
+    if (A.isAdmin()) return true;
+    const mine = A.myRoles();
+    return mine.length ? mine.some(r => A.roleSeesInLibrary(f, r)) : !!f.public;
+  };
   A.seesForm = function (f, role) {
     if (!f || !role) return false;
     const ov = A.roleForms && A.roleForms[role];
@@ -612,7 +635,7 @@
      เจ้าหน้าที่ = ทุกใบในทะเบียน · ไม่ได้เข้าสู่ระบบหรือนักเรียน = ใบที่ตั้ง public
      เดิมแต่ละหน้านับเอง (บางหน้ารวมเอกสารอ้างอิง บางหน้าใช้จำนวนใน LEF) ตัวเลขจึงเปลี่ยนไปมาตามหน้า */
   A.fillForms = reg => ((reg || A.reg || (typeof REG !== 'undefined' ? REG : null) || {}).forms || []).filter(f => f.kind !== 'ref');
-  A.formCount = () => A.fillForms().filter(f => A.isStaff() || f.public).length;
+  A.formCount = () => A.fillForms().filter(f => A.inLibrary(f)).length;
   A.paintFormCount = function () {
     const has = !!A.reg || typeof REG !== 'undefined';
     const n = has ? A.formCount() : null;
