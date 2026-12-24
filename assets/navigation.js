@@ -3,7 +3,21 @@
   if (typeof module === 'object' && module.exports) module.exports = navigation;
   else root.D0507StagingNavigation = navigation;
 })(typeof window === 'undefined' ? globalThis : window, function () {
+  const positions = ['SM', 'MM', 'CMM', 'ACM', 'HT'];
+  const qmsPages = [
+    ['ภาพรวม QMS', 'today'],
+    ['งานและนัดหมาย', 'tasks'],
+    ['โครงการ', 'projects'],
+    ['ทะเบียนวันหมดอายุ', 'expiry'],
+    ['เครื่องบินและ CAMO', 'fleet'],
+    ['รายงาน', 'report', 'report'],
+  ];
   const active = profile => profile.active !== false;
+  const canQms = profile => active(profile) && profile.signedIn && profile.staff !== false &&
+    (profile.admin === true || positions.some(position => profile.positions?.includes(position)));
+  const canReport = profile => active(profile) && (profile.admin === true || ['CMM', 'ACM'].some(position => profile.positions?.includes(position))); 
+  const qmsLink = (page = 'today') => 'qms/#' + page;
+
   const mainGroups = [
     {
       id: 'home', name: 'งานของฉัน', icon: 'home', href: '', access: 'user',
@@ -39,6 +53,10 @@
         ['แจกจ่ายเอกสาร', 'admin/drc/', 'staff'],
         ['จัดการเช็กลิสต์', 'admin/checklists/', 'staff'],
       ],
+    },
+    {
+      id: 'qms', name: 'QMS', icon: 'tools', href: qmsLink(), access: 'qms',
+      items: qmsPages.map(([label, id, permission]) => [label, qmsLink(id), permission]),
     },
   ];
   const adminSections = [
@@ -89,6 +107,8 @@
       case 'user': return active(profile) && profile.signedIn;
       case 'staff': return active(profile) && profile.staff;
       case 'admin': return active(profile) && profile.admin;
+      case 'qms': return canQms(profile);
+      case 'report': return canReport(profile);
       default: return true;
     }
   }
@@ -99,7 +119,7 @@
   // hidden only when every role that could use the item hides it; administrators always see everything
   function hidden(group, [, url, access], profile) {
     if (!profile.menus || profile.admin || ALWAYS.includes(menuKey(group, url))) return false;
-    const roles = (profile.roles || []).filter(role => access !== 'staff' || STAFF.includes(role));
+    const roles = (profile.roles || []).filter(role => (access !== 'staff' && group.access !== 'qms') || STAFF.includes(role));
     return roles.length > 0 && roles.every(role => profile.menus[role]?.includes(menuKey(group, url)));
   }
 
@@ -125,6 +145,7 @@
       return query.has('new') || query.has('upload') || query.has('edit') ? 'start' : 'docs';
     }
     if (page === 'queue' && (hash === '#find' || query.get('view') === 'find')) return 'docs';
+    if (page === 'qms') return 'qms';
     if (['pubs', 'cl', 'flow', 'view'].includes(page)) return 'docs';
     if (['all', 'fill', 'submit', 'att', 'receipts'].includes(page) || page.startsWith('f/')) return 'start';
     return 'home';
@@ -146,5 +167,5 @@
     model.route = route;
     Object.assign(model.EN, EN);
   }
-  return {groupsFor, adminSections, mainGroups, route, menuKey, ALWAYS, STAFF};
+  return {groupsFor, adminSections, qmsPages, mainGroups, canQms, canReport, qmsLink, route, menuKey, ALWAYS, STAFF};
 });

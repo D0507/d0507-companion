@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="th"><head>
-<meta name="d0507-build" content="a2c98a7a2904"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../../";</script><meta charset="UTF-8">
+<meta name="d0507-build" content="362a3f21819b"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../../";</script><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ตั้งค่าระบบ — D-0507 Flight Training</title>
 <meta name="robots" content="noindex">
@@ -426,7 +426,7 @@ section[data-pane].off{display:none}
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
-<script src="../../assets/app.js?v=98b62948"></script><script src="../../assets/workspace-model.js?v=71c9e009"></script><script src="../../assets/publication-model.js?v=8df0929f"></script><script src="../../assets/record-model.js?v=4ecbca78"></script><script src="../../assets/navigation.js?v=ef7ae28b"></script><script src="../../assets/workspace.js?v=9bddb2ea"></script>
+<script src="../../assets/app.js?v=98b62948"></script><script src="../../assets/workspace-model.js?v=71c9e009"></script><script src="../../assets/publication-model.js?v=8df0929f"></script><script src="../../assets/record-model.js?v=4ecbca78"></script><script src="../../assets/navigation.js?v=083838b0"></script><script src="../../assets/workspace.js?v=db267591"></script>
 <script src="../../assets/admin-setup.js?v=d69e73a5"></script><script>D0507.GAS_URL='https://script.google.com/macros/s/AKfycby7rFFVxd92wPImX4m8pv8nHqTrK3Iq0O32A34844DAg1rP8N3RfgKEyGvAUkQu-NXd/exec';</script>
 <script>
 "use strict";
@@ -1537,8 +1537,8 @@ const rfCustom = (o, k) => !!(o && Array.isArray(o[k]));
 /* เมนูที่บทบาทนี้ใช้ได้อยู่แล้ว — เมนูของเจ้าหน้าที่ให้นักเรียนไม่ได้ และเมนูผู้ดูแลไม่ได้มาจากบทบาท */
 function rmGroups(role){
   const N = RF_NAV(), staff = N.STAFF.includes(role);
-  return N.mainGroups.filter(g => !g.access || g.access === 'user').map(g => ({ id:g.id, name:g.name,
-    items: g.items.map(([name, url, access]) => { const key = N.menuKey(g, url);
+  return N.mainGroups.filter(g => g.access !== 'admin').map(g => ({ id:g.id, name:g.name, note:g.access === 'qms' ? 'ขึ้นเฉพาะผู้มีตำแหน่ง SM · MM · CMM · ACM · HT และผู้ดูแลระบบ · รายงานเฉพาะ CMM · ACM' : '',
+    items: g.items.map(([name, url, itemAccess]) => { const key = N.menuKey(g, url), access = g.access === 'qms' ? 'staff' : itemAccess;
       return { key, name, lock: N.ALWAYS.includes(key) ? 'หน้าแรก เห็นเสมอ' : access === 'staff' && !staff ? 'เฉพาะเจ้าหน้าที่' : '', off: access === 'staff' && !staff }; }) }));
 }
 const rmFree = role => rmGroups(role).flatMap(g => g.items).filter(x => !x.lock);
@@ -1568,7 +1568,7 @@ function paintRoleMenus(){
   box.innerHTML = `
     <p class="hint" style="margin:10px 0"><b>${A.esc(RN(RF_ROLE))}</b> · เห็น <b>${total.filter(on).length}</b> เมนู จาก ${total.length} ·
       ${custom ? 'ปรับไว้เองแล้ว' : 'ค่าเริ่มต้น เห็นทุกเมนูของบทบาท'}</p>
-    ${groups.map(g => `<fieldset class="card rmset"><legend>${A.esc(g.name)}</legend><div class="rfgrid">${g.items.map(x => `
+    ${groups.map(g => `<fieldset class="card rmset"><legend>${A.esc(g.name)}</legend>${g.note ? `<p class="hint" style="margin:0 0 8px">${A.esc(g.note)}</p>` : ''}<div class="rfgrid">${g.items.map(x => `
       <label class="rfitem"><input type="checkbox" data-m="${A.esc(x.key)}" ${on(x)?'checked':''} ${x.lock?'disabled':''}>
         <span>${A.esc(x.name)}${x.lock ? `<i>${A.esc(x.lock)}</i>` : ''}</span></label>`).join('')}</div></fieldset>`).join('')}
     <p class="hint" style="margin:0 0 10px">ผู้ดูแลระบบเห็นทุกเมนูเสมอ เมนู Admin Setup มาจากรายชื่อผู้ดูแล ไม่ใช่บทบาท ·

@@ -5,6 +5,7 @@
     ['review', 'รอตรวจ / อนุมัติ', 'Review / approve'],
     ['returned', 'ส่งกลับให้แก้', 'Returned for revision'],
     ['ack', 'รอรับทราบ', 'Acknowledge'],
+    ['qms', 'งาน QMS', 'QMS tasks'],
   ];
 
   function mount(app, host) {
@@ -13,10 +14,11 @@
     const model = app.workspace.model;
     const english = app.lang === 'en';
     const label = (th, en) => english ? en : th;
-    const supportsQms = app.isAdmin() || app.profile?.positions?.some(position => ['SM', 'MM', 'CMM', 'ACM', 'HT'].includes(position));
+    const supportsQms = app.isStaff() && (app.isAdmin() || app.profile?.positions?.some(position => ['SM', 'MM', 'CMM', 'ACM', 'HT'].includes(position)));
     const staff = app.isStaff();
     const enabledTabs = tabs.filter(([id]) => {
       if (['all', 'ack', 'sign'].includes(id)) return true;
+      if (id === 'qms') return supportsQms;
       return staff || (id === 'review' && supportsQms);
     });
     const sections = new Map();
@@ -197,6 +199,38 @@
       };
     }
 
+    function readQms(doc) {
+      const d = doc.data().d, review = d.out?.pending && d.out.approver === user.uid;
+      const by = text => (d.hist || []).findLast(entry => entry.txt?.startsWith(text))?.txt.split('โดย ').pop() || '';
+      const task = {id: doc.id, title: d.title, due: d.due, priority: d.pr, status: d.st, kind: review ? 'review' : d.kind === 'meet' ? 'meeting' : 'task',
+        fromName: review ? by('ส่งให้') || by('สร้างงานโดย') : by('สร้างงานโดย'), fromRole: review ? 'requester' : d.kind === 'meet' ? 'organizer' : 'assigner'};
+      const senderLabels = {
+        assigner: label('มอบหมายโดย', 'Assigned by'),
+        organizer: label('ผู้จัดประชุม', 'Organizer'),
+        project: label('เจ้าของโครงการ', 'Project owner'),
+        requester: label('ส่งขออนุมัติโดย', 'Approval requested by'),
+      };
+      const states = {
+        todo: label('ต้องทำ', 'To do'),
+        doing: label('กำลังทำ', 'In progress'),
+        waiting: label('รอดำเนินการ', 'Waiting'),
+      };
+      return {
+        key: 'qms:' + task.id,
+        source: 'QMS',
+        kind: task.kind,
+        title: task.title,
+        sender: task.fromName,
+        senderLabel: senderLabels[task.fromRole] || label('ส่งงานโดย', 'Sent by'),
+        state: task.kind === 'review' ? label('รอตรวจ / อนุมัติ', 'Awaiting review / approval') : states[task.status],
+        details: task.due ? label('กำหนด ', 'Due ') + model.displayDate(task.due) : '',
+        due: task.due,
+        ...priority(task.due, task.priority),
+        action: task.kind === 'review' ? label('ตรวจ / อนุมัติ', 'Review / approve') : task.kind === 'meeting' ? label('เปิดนัดหมาย', 'Open meeting') : label('เปิดงาน', 'Open task'),
+        href: '/d0507-companion/qms/#task-' + task.id,
+      };
+    }
+
 
     function millis(value) {
       return value?.toMillis?.() || (value ? new Date(value).getTime() : 0) || 0;
@@ -370,12 +404,12 @@
     }
     let position = '';
     const meets = (row, id) => id === 'all' || (id === 'due' ? Boolean(row.due && row.due <= soon) : false) ||
-      (id === 'sign' ? row.signature : row.kind === id);
+      (id === 'qms' ? row.source === 'QMS' : id === 'sign' ? row.signature : row.kind === id);
     function paint() {
       if (stop.signal.aborted || app.user?.uid !== user.uid) return;
       // A returned memo and an open task pointing to it occupy only one row.
       const byRecord = new Map();
-      for (const name of ['pools', 'forms', 'memos']) {
+      for (const name of ['pools', 'forms', 'qms', 'memos']) {
         for (const item of sections.get(name) || []) byRecord.set(item.key, item);
       }
       const all = [...byRecord.values()].sort((a, b) =>
@@ -533,6 +567,22 @@
       ));
     }
 
+    function watchQms() {
+      if (!supportsQms) return;
+      pending.add('qms');
+      listeners.push(app.db.collection('qmsTasks').where('open', 'array-contains', user.uid).onSnapshot(snapshot => {
+        sections.set('qms', snapshot.docs.filter(doc => !doc.data().gone).map(readQms));
+        pending.delete('qms');
+        errors.delete('qms');
+        paint();
+      }, () => {
+        sections.delete('qms');
+        pending.delete('qms');
+        errors.set('qms', label('โหลดงาน QMS ไม่สำเร็จ · ลองเปิดหน้านี้ใหม่', 'Could not load QMS tasks · reopen this page'));
+        paint();
+      }));
+    }
+
     for (const button of host.querySelectorAll('[data-inbox-filter]')) {
       button.addEventListener('click', () => {
         filter = button.dataset.inboxFilter;
@@ -605,6 +655,7 @@
         paint();
       });
     }
+    watchQms();
     paint();
     paintOutbox();
     return [() => {
