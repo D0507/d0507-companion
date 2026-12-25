@@ -114,7 +114,7 @@
     if(name==='overview'){search.value='';search.oninput();}
     if(name==='roles') window.StagingPermissionMatrix?.paint();
     const item = rows.find(([,href]) => href.endsWith('#'+name));
-    title.textContent = name === 'pay' ? 'อัตราค่าตอบแทน' : item?.[0] || 'ตั้งค่าระบบ';
+    title.textContent = name === 'pay' ? 'กำหนดค่าตอบแทน' : item?.[0] || 'ตั้งค่าระบบ';
     subtitle.textContent = name==='accounts' ? 'ใช้อีเมลเป็นชื่อเข้าใช้ เลือกบัญชีเพื่อตั้งรหัสชั่วคราวหรือขอรีเซ็ต' : item?.[2] || '';
     if (!['accounts','roles'].includes(name)) return;
     const host = name==='accounts' ? list : roleResult;

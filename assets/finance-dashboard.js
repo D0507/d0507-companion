@@ -75,7 +75,7 @@
 
   function mount(app, host) {
     const esc = app.esc, label = (th, en) => app.lang === 'en' ? en : th, uid = app.user.uid, now = app.workspace.model.businessDate();
-    let items = [], receipts = [], names = new Map(), rated = [], live = [], run = 0, dead = false, estOn = false, estBusy = false;
+    let every = [], items = [], receipts = [], names = new Map(), rated = [], live = [], run = 0, dead = false, estOn = false, estBusy = false;
     const est = new Map();   // 'uid|month' → {items, total, flights, days, notes} or {error}
     let act = '', view = 'act', box = 'review', all = false;
     host.innerHTML = `<div class="fin">
@@ -89,6 +89,7 @@
       </div>
       <p class="fin-msg" role="status" data-msg>${label('กำลังโหลด…', 'Loading…')}</p>
       <div data-body hidden>
+        <nav class="fin-todo" aria-label="${label('งานการเงินที่ค้าง', 'Finance work waiting')}"></nav>
         <div class="home-stats fin-stats" role="group" aria-label="${label('ยอดแยกตามกิจกรรม', 'Totals by activity')}"></div>
         <div data-notes></div><div data-estimate role="status"></div>
         <div class="fin-charts" role="group" aria-label="${label('กราฟภาพรวม', 'Overview charts')}"></div>
@@ -115,7 +116,7 @@
         const rows = q => q.docs.map(d => ({...d.data(), id: d.id})), people = rows(users);
         names = new Map(people.map(u => [u.id, u.name || u.email || u.id]));
         rated = rows(rates).map(x => x.id).filter(id => people.some(u => u.id === id && u.active !== false));
-        receipts = rows(rc);
+        receipts = rows(rc); every = rows(claims).filter(s => !s.test);
         live = rows(claims).filter(s => !s.test && ['complete', 'pending'].includes(s.status)).map(s => ({...s, uid: s.forUid || s.submitterUid, month: claimMonth(s.data?.period)}));
         const inClaim = new Set(live.map(s => s.id));
         live.forEach(s => { if (!names.has(s.uid)) names.set(s.uid, s.data?.empName || s.submitterName || s.uid); });
@@ -131,7 +132,7 @@
       f('period').value = was; if (f('period').selectedIndex < 0) f('period').value = now.slice(0, 7);
       f('who').innerHTML = `<option value="">${label('ทุกคน', 'Everyone')}</option>` + [...new Set(items.map(x => x.uid).concat(rated))].sort((a, b) => name(a).localeCompare(name(b), 'th')).map(id => `<option value="${esc(id)}">${esc(name(id))}</option>`).join('');
       f('who').value = who; if (f('who').selectedIndex < 0) f('who').value = '';
-      $('[data-msg]').hidden = true; $('[data-body]').hidden = false; paint(); if (estOn) runEstimate();
+      $('[data-msg]').hidden = true; $('[data-body]').hidden = false; paintTodo(); paint(); if (estOn) runEstimate();
     }
 
     /* คน × เดือนที่ยังไม่มีใบเบิก ในช่วงที่เลือก */
@@ -168,6 +169,18 @@
     function group(list, key) { const m = new Map(); list.forEach(x => { const k = key(x); if (!m.has(k)) m.set(k, []); m.get(k).push(x); }); return [...m]; }
     const actName = k => { const a = ACTS.find(x => x[0] === k); return label(a[1], a[2]); };
 
+    /* งานที่ค้าง นับทุกเดือนเสมอ ไม่ขึ้นกับช่วงเวลาหรือคนที่เลือก */
+    function paintTodo() {
+      const rc = s => receipts.filter(r => r.status === s), claim = step => every.filter(s => s.status === 'pending' && (step === 3) === (s.step > 2 || s.assignTo === 'ACM')), due = l => l.reduce((a, s) => a + (Number(s.computed?.afterTax) || 0), 0);
+      const done = new Set(every.filter(s => s.status === 'complete').map(s => s.id)), post = rc('claimed').filter(r => done.has(r.claimId)), noRate = [...new Set(live.map(s => s.uid))].filter(id => !rated.includes(id));
+      const card = (href, l, title, note) => `<a href="/d0507-companion/${href}"${l.length ? ' class="due"' : ''}><span>${title}</span><b>${l.length}</b><em>${note}</em></a>`;
+      $('.fin-todo').innerHTML = card('receipts/?tab=review', rc('review'), label('ใบเสร็จรอตรวจ', 'Receipts to check'), money(sum(rc('review'))) + label(' บาท', ' baht'))
+        + card('receipts/?tab=summary', claim(2), label('ใบเบิกรอ FA อนุมัติ', 'Claims waiting for FA'), label('รับสุทธิ ', 'net ') + money(due(claim(2))))
+        + (!claim(3).length ? '' : card('receipts/?tab=summary&s=wait', claim(3), label('ใบเบิกรอ ACM อนุมัติ', 'Claims waiting for ACM'), label('รับสุทธิ ', 'net ') + money(due(claim(3)))))
+        + card('receipts/?tab=fa', post, label('รอลง FlowAccount', 'To post to FlowAccount'), money(sum(post)) + label(' บาท', ' baht'))
+        + card('receipts/?tab=review&s=returned', rc('returned'), label('ใบเสร็จรอผู้เบิกแก้', 'Receipts sent back'), money(sum(rc('returned'))) + label(' บาท', ' baht'))
+        + card('admin/setup/#pay', noRate, label('ผู้เบิกที่ยังไม่ตั้งค่าตอบแทน', 'Claimants without pay rates'), noRate.length ? noRate.slice(0, 2).map(name).map(esc).join(', ') + (noRate.length > 2 ? ' …' : '') : label('ครบแล้ว', 'all set'));
+    }
     function paint() {
       const period = f('period').value, range = period === 'range', who = f('who').value, from = f('from').value, to = f('to').value;
       host.querySelectorAll('[data-range]').forEach(x => x.hidden = !range);
@@ -317,6 +330,7 @@
     show(new URLSearchParams(location.search).get('tab') === 'finance' ? 'finance' : 'work');
     return [...stops, () => finance?.stop()];
   }
+  window.D0507Finance = mount;
   window.D0507Home = home;
   window.D0507ClaimItems = claimItems;
 })();

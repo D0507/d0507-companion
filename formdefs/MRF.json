@@ -70,8 +70,8 @@
   {
    "k": "adm",
    "n": {
-    "th": "ผู้ตรวจสอบ (ธุรการ)",
-    "en": "Verified by (Admin)"
+    "th": "ผู้ตรวจสอบ (ผังเดิม)",
+    "en": "Verified by (earlier route)"
    },
    "auth": "role:ops"
   },
@@ -81,7 +81,7 @@
     "th": "ผู้อนุมัติ",
     "en": "Approved by"
    },
-   "auth": "role:mgt"
+   "auth": "role:ops"
   }
  ],
  "sections": [
@@ -912,7 +912,8 @@
       "en": "Verifier signature"
      }
     }
-   ]
+   ],
+   "showIf": "admName"
   },
   {
    "k": "S7",
@@ -1177,10 +1178,11 @@
   },
   {
    "step": 2,
-   "party": "adm",
+   "party": "apv",
    "sign": true,
-   "assignedBy": "submitter",
-   "slaDays": 7
+   "assignedBy": "later",
+   "slaDays": 7,
+   "pool": "FA"
   },
   {
    "step": 3,
@@ -1188,7 +1190,9 @@
    "sign": true,
    "assignedBy": "later",
    "pool": "ACM",
-   "slaDays": 7
+   "slaDays": 7,
+   "onlyIf": "admName",
+   "legacy": true
   }
  ],
  "export": {

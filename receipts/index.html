@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="th"><head>
-<meta name="d0507-build" content="9e4237b5be0b"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
+<meta name="d0507-build" content="570bde60fa77"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ใบเสร็จของฉัน — D-0507 Flight Training</title>
 <meta name="robots" content="noindex">
@@ -75,7 +75,7 @@ pre.pl{font-size:11.5px;background:var(--g-50);border:1px solid var(--border-lig
 #dlg .bd{padding:8px;max-height:80vh;overflow:auto;text-align:center}
 #dlg .bd img{max-width:100%} #dlg .bd iframe{width:100%;height:75vh;border:0}
 </style>
-<link rel="stylesheet" href="../assets/contrast.css?v=1ab9585c"><script defer src="../assets/sidebar-compact.js?v=1e186422"></script><link rel="stylesheet" href="../assets/tailwind.css?v=1c0afc92"><meta name="d0507-counts" data-fill="40" data-pub="9"><link rel="stylesheet" href="../assets/workspace.css?v=39518df6"><link rel="stylesheet" href="../assets/tabs-consistent.css?v=d60d7ec3"><link rel="stylesheet" href="../assets/look.css?v=802737ba"></head><body>
+<link rel="stylesheet" href="../assets/contrast.css?v=1ab9585c"><script defer src="../assets/sidebar-compact.js?v=1e186422"></script><link rel="stylesheet" href="../assets/unified-inbox.css?v=5f4c3679"><script defer src="../assets/finance-dashboard.js?v=28fa7f23"></script><link rel="stylesheet" href="../assets/tailwind.css?v=1c0afc92"><meta name="d0507-counts" data-fill="40" data-pub="9"><link rel="stylesheet" href="../assets/workspace.css?v=39518df6"><link rel="stylesheet" href="../assets/tabs-consistent.css?v=d60d7ec3"><link rel="stylesheet" href="../assets/look.css?v=232a5f86"></head><body>
 <div class="topbar ws-top">
 <button class="ws-menu-btn" type="button" data-ws-menu aria-label="เปิดเมนู" aria-expanded="false" aria-controls="workspace-side">☰</button>
 <a class="ws-brand" href="../">D0507<small>FORMS & DOCUMENTS</small></a>
@@ -88,16 +88,17 @@ pre.pl{font-size:11.5px;background:var(--g-50);border:1px solid var(--border-lig
   <main class="main ws-receipts">
     <div class="greet">
       <div><p class="eyebrow"><span>แบบเบิกค่าใช้จ่ายรายเดือน</span> · <span>D-0507-MRF-001 · SECTION 4</span></p>
-        <h1>ใบเสร็จของฉัน</h1>
+        <h1>บันทึกใบเสร็จ</h1>
         <p class="sub">เก็บใบเสร็จทีละใบระหว่างเดือน ส่งให้ FA ตรวจ แล้วสิ้นเดือนกด "ดึงใบเสร็จของเดือนนี้" ในใบเบิก · ใบเสร็จที่ผ่านการตรวจไม่ถูกหักภาษี ณ ที่จ่าย 3%</p></div>
     </div>
     <div id="gate"></div>
     <div id="app" class="hide">
       <div class="tabs" id="tabs">
-        <button type="button" data-tab="mine" class="on">ใบเสร็จของฉัน</button>
-        <button type="button" data-tab="summary" class="hide">สรุปการเบิก</button>
+        <button type="button" data-tab="mine" class="on">บันทึกใบเสร็จ</button>
+        <button type="button" data-tab="dash" class="hide">ภาพรวมการเงิน</button>
         <button type="button" data-tab="review" class="hide">ตรวจใบเสร็จ<span class="cnt hide" id="revCnt"></span></button>
-        <button type="button" data-tab="fa" class="hide">รอลง FlowAccount<span class="cnt hide" id="faCnt"></span></button>
+        <button type="button" data-tab="summary" class="hide">อนุมัติเบิกจ่าย<span class="cnt hide" id="sumCnt"></span></button>
+        <button type="button" data-tab="fa" class="hide">ลง FlowAccount<span class="cnt hide" id="faCnt"></span></button>
       </div>
 
       <!-- ══ ใบเสร็จของฉัน ══ -->
@@ -106,7 +107,7 @@ pre.pl{font-size:11.5px;background:var(--g-50);border:1px solid var(--border-lig
         <label>เดือน<br><input type="month" id="month"></label>
         <label id="whoWrap" class="hide">ของ<br><select id="who"></select></label>
         <button type="button" class="big pri" id="addBtn">+ เพิ่มใบเสร็จ</button>
-        <a class="big sec" id="mrfLink" href="../fill/?c=MRF">ไปที่ใบเบิก (MRF) →</a>
+        <a class="big sec" id="mrfLink" href="../fill/?c=MRF">ทำใบเบิกจ่าย →</a>
       </div>
       <div id="proxyNote" class="fk-gate info hide" style="margin-bottom:12px"><span></span></div>
       <p class="hint" style="margin:0 0 10px">ขั้นตอน: บันทึกใบเสร็จ → <b>ส่งให้ FA ตรวจ</b> → FA ตรวจผ่าน (เบิกได้) หรือส่งกลับพร้อมเหตุผล → สิ้นเดือนดึงใบที่ผ่านแล้วเข้าใบเบิก · ใบที่ถูกส่งกลับ แก้แล้วส่งใหม่ หรือเลือกรับเป็นรายได้ (หัก ณ ที่จ่าย 3%)</p>
@@ -157,12 +158,14 @@ pre.pl{font-size:11.5px;background:var(--g-50);border:1px solid var(--border-lig
       <div id="list"></div>
       </div>
 
-      <!-- ══ สรุปการเบิก (FA · ผู้ดูแล) ══ -->
+      <div id="vDash" class="ws-unified hide"></div>
+
+      <!-- ══ อนุมัติเบิกจ่าย (FA · ผู้ดูแล) ══ -->
       <div id="vSummary" class="hide">
         <div class="bar">
           <label>เดือนที่เบิก<br><select id="sMonth"></select></label>
           <label>ผู้เบิก<br><select id="sWho"><option value="">ทุกคน</option></select></label>
-          <label>สถานะ<br><select id="sStat"><option value="">ทั้งหมด</option><option value="wait">รออนุมัติ</option><option value="ok">อนุมัติแล้ว</option><option value="no">ส่งกลับ / ไม่อนุมัติ</option><option value="none">ยังไม่ส่งใบเบิก</option></select></label>
+          <label>สถานะ<br><select id="sStat"><option value="">ทั้งหมด</option><option value="todo">รอฉันอนุมัติ</option><option value="wait">รออนุมัติทั้งหมด</option><option value="ok">อนุมัติแล้ว</option><option value="no">ส่งกลับ / ไม่อนุมัติ</option><option value="none">ยังไม่ส่งใบเบิก</option></select></label>
           <button type="button" class="big sec" id="sCsv">ดาวน์โหลด CSV</button>
         </div>
         <div class="sum" id="sSum"></div>
@@ -212,7 +215,7 @@ pre.pl{font-size:11.5px;background:var(--g-50);border:1px solid var(--border-lig
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
-<script src="../assets/app.js?v=718c7b7f"></script><script src="../assets/workspace-model.js?v=851ed2dd"></script><script src="../assets/publication-model.js?v=8df0929f"></script><script src="../assets/record-model.js?v=4ecbca78"></script><script src="../assets/navigation.js?v=d56233ad"></script><script src="../assets/workspace.js?v=cf434216"></script>
+<script src="../assets/app.js?v=b0c0af8b"></script><script src="../assets/workspace-model.js?v=851ed2dd"></script><script src="../assets/publication-model.js?v=8df0929f"></script><script src="../assets/record-model.js?v=4ecbca78"></script><script src="../assets/navigation.js?v=44a99000"></script><script src="../assets/workspace.js?v=f2014997"></script>
 <script>D0507.GAS_URL='https://script.google.com/macros/s/AKfycby7rFFVxd92wPImX4m8pv8nHqTrK3Iq0O32A34844DAg1rP8N3RfgKEyGvAUkQu-NXd/exec';</script>
 <script>
 "use strict";
@@ -238,7 +241,7 @@ const ST = { draft:['draft','ร่าง — ยังไม่ส่งตร�
              returned:['returned','ส่งกลับให้แก้'], claimed:['claimed','อยู่ในใบเบิก'], posted:['posted','ลง FlowAccount แล้ว'] };
 const stOf = r => r.status === 'ok' && r.pay === 'income' ? ['income','รับเป็นรายได้ · หัก 3%'] : (ST[r.status] || [r.status, r.status]);
 let RECEIPT_OWNER=null, RECEIPT_LOAD=0, RECEIPT_REVIEW=0, RECEIPT_FA=0, RECEIPT_BOOT=0;
-let ROWS = [], EDIT = null, FILE = null, TARGET = '', USERS = [], TAB = 'mine', RROWS = [], AROWS = [], CLAIMS = [], CLAIMS_ERR = '', FROWS = [], SUBS = {};
+let ROWS = [], EDIT = null, FILE = null, TARGET = '', USERS = [], TAB = 'mine', RROWS = [], AROWS = [], CLAIMS = [], CLAIMS_ERR = '', CTASKS = {}, RECV = [], DASH = null, FROWS = [], SUBS = {};
 const TS = () => firebase.firestore.FieldValue.serverTimestamp(), DEL = () => firebase.firestore.FieldValue.delete();
 
 A.initAuth({
@@ -268,7 +271,7 @@ const faUids = () => { const fa = USERS.filter(u => (u.positions || []).indexOf(
 
 async function boot(){
   const generation=++RECEIPT_BOOT,uid=A.user?.uid,current=()=>generation===RECEIPT_BOOT&&uid===A.user?.uid;
-  if(RECEIPT_OWNER!==uid){RECEIPT_OWNER=uid;RECEIPT_LOAD++;RECEIPT_REVIEW++;RECEIPT_FA++;TARGET='';ROWS=[];RROWS=[];FROWS=[];SUBS={};USERS=[];EDIT=FILE=null;TAB='mine';for(const id of ['list','rList','faList','sum','pv'])$(id).replaceChildren();$('pform').classList.add('hide');$('whoWrap').classList.add('hide');if($('ask').open)$('ask').close();if($('dlg').open)$('dlg').close();document.querySelectorAll('#tabs [data-tab]:not([data-tab=mine])').forEach(b=>b.classList.add('hide'));showTab('mine');}
+  if(RECEIPT_OWNER!==uid){RECEIPT_OWNER=uid;RECEIPT_LOAD++;RECEIPT_REVIEW++;RECEIPT_FA++;TARGET='';ROWS=[];RROWS=[];FROWS=[];SUBS={};CLAIMS=[];CTASKS={};RECV=[];DASH?.stop();DASH=null;$('vDash').replaceChildren();USERS=[];EDIT=FILE=null;TAB='mine';for(const id of ['list','rList','faList','sum','pv'])$(id).replaceChildren();$('pform').classList.add('hide');$('whoWrap').classList.add('hide');if($('ask').open)$('ask').close();if($('dlg').open)$('dlg').close();document.querySelectorAll('#tabs [data-tab]:not([data-tab=mine])').forEach(b=>b.classList.add('hide'));showTab('mine');}
   const gate = $('gate');
   if (!A.signedIn()){
     $('app').classList.add('hide');
@@ -319,16 +322,19 @@ async function boot(){
   document.querySelectorAll('#rBulk [data-act]').forEach(b => b.onclick = () => reviewAct(b.dataset.act));
   document.querySelectorAll('#rBulk .faonly').forEach(b => b.classList.toggle('hide', !isProxy()));
   $('rWho').innerHTML = '<option value="">ทุกคน</option>' + USERS.map(u => `<option value="${esc(u.id)}">${esc(u.name)}</option>`).join('');
-  $('tabs').querySelector('[data-tab="fa"]').classList.toggle('hide', !A.isAdmin());
+  $('tabs').querySelector('[data-tab="fa"]').classList.toggle('hide', !isProxy());
+  $('tabs').querySelector('[data-tab="dash"]').classList.toggle('hide', !isProxy());
   load();
   loadReview();
-  if (A.isAdmin()) loadFa();
+  if (isProxy()) loadFa();
   if (isProxy()) loadClaims();
   $('tabs').querySelector('[data-tab="summary"]').classList.toggle('hide', !isProxy());
   ['sMonth','sWho','sStat'].forEach(id => $(id).onchange = renderSummary);
   $('sCsv').onclick = summaryCsv;
   $('rOne').onclick = () => openReview(reviewRows().filter(r => r.status === 'review' && !ownRow(r)));
-  const t = Q.get('tab'); if (t === 'review' || (t === 'fa' && A.isAdmin()) || (t === 'summary' && isProxy())) showTab(t);
+  if (Q.get('tab') === 'summary' && Q.get('s') === 'wait'){ WAIT = true; $('sStat').value = 'wait'; }
+  if (Q.get('tab') === 'review' && Q.get('s') === 'returned') $('rStat').value = 'returned';
+  const t = Q.get('tab'); if (t === 'review' || (['fa', 'summary', 'dash'].includes(t) && isProxy())) showTab(t);
 }
 
 function showTab(t){
@@ -338,7 +344,9 @@ function showTab(t){
   $('vReview').classList.toggle('hide', t !== 'review');
   $('vFa').classList.toggle('hide', t !== 'fa');
   $('vSummary').classList.toggle('hide', t !== 'summary');
-  document.querySelector('.ws-receipts .greet h1').textContent = { summary:'สรุปการเบิก', review:'ตรวจใบเสร็จ', fa:'รอลง FlowAccount' }[t] || 'ใบเสร็จของฉัน';
+  $('vDash').classList.toggle('hide', t !== 'dash');
+  if (t === 'dash') DASH ? DASH.load() : DASH = window.D0507Finance(A, $('vDash'));
+  document.querySelector('.ws-receipts .greet h1').textContent = { dash:'ภาพรวมการเงิน', summary:'อนุมัติเบิกจ่าย', review:'ตรวจใบเสร็จ', fa:'ลง FlowAccount' }[t] || 'บันทึกใบเสร็จ';
   document.querySelector('.ws-receipts .greet .sub').classList.toggle('hide', t !== 'mine');
   const u = new URL(location.href); if (t === 'mine') u.searchParams.delete('tab'); else u.searchParams.set('tab', t);
   history.replaceState(null, '', u); A.workspace.renderMenus();
@@ -823,15 +831,31 @@ function claimMonth(v){
   return /^\d{4}-\d{2}$/.test(s) ? s : '';
 }
 const monthName = m => m ? MON[+m.slice(5) - 1] + ' ' + m.slice(0, 4) : 'ไม่ระบุเดือน';
+let SEEN = false, WAIT = false;   // WAIT = เปิดจากภาพรวม ให้เห็นใบที่รออนุมัติทุกเดือน
 async function loadClaims(){
   const uid = A.user.uid; CLAIMS_ERR = '';
   try {
     const q = await A.db.collection('submissions').where('formCode', '==', 'MRF').get();
     if (uid !== A.user?.uid || !isProxy()) return;
+    // งานที่ยังเปิดของใบเบิก — บอกว่าใบอยู่ที่ใคร และใบไหนฉันกดอนุมัติได้
+    const waiting = q.docs.filter(d => d.data().status === 'pending' && !d.data().test).map(d => d.id), T = await A.tasksOfForms(waiting);
+    try { const d = await A.db.collection('publicDirectory').doc('instructors').get(); RECV = (((d.exists && d.data().list) || []).find(x => x.id === uid) || {}).recv || []; } catch (e) { RECV = []; }
+    if (uid !== A.user?.uid) return;
+    CTASKS = {}; T.docs.map(d => Object.assign({ id:d.id }, d.data())).filter(t => ['open', 'pool'].includes(t.state)).forEach(t => CTASKS[t.subId] = t);
     CLAIMS = q.docs.map(d => Object.assign({ id:d.id }, d.data())).filter(s => !s.test).map(s => ({ s, id:s.id, uid:s.forUid || s.submitterUid,
       name:(s.data || {}).empName || uname(s.forUid || s.submitterUid), month:claimMonth((s.data || {}).period), c:s.computed || {} }));
   } catch (e) { CLAIMS = []; CLAIMS_ERR = e.message || String(e); }
   renderSummary(true);
+}
+/* ใบที่ฉันทำต่อได้: งานที่อยู่กับฉัน หรือกองรอของตำแหน่งฉัน · กองรอ FA ผู้ดูแลรับแทนได้ ส่วนขั้น ACM ต้องเป็นผู้ถือตำแหน่ง */
+const claimTask = x => { const t = x.s && x.s.status === 'pending' && CTASKS[x.id]; return t && !A.ownClaim(x.s) && (t.state === 'open' ? t.assigneeUid === A.user.uid : (t.pool === 'FA' && isProxy() && !CLAIMS.some(c => c.id === x.id && c.s.assignTo === 'ACM')) || (t.pool && A.poolHas(RECV, t.pool))) ? t : null; };
+async function takeClaim(b, t){
+  if (b.disabled) return; b.disabled = true; b.textContent = 'กำลังเปิด…';
+  try {
+    if (t.state === 'pool') await A.db.runTransaction(async tx => { const ref = A.db.collection('tasks').doc(t.id), d = await tx.get(ref);
+      if (d.data().state !== 'pool') throw new Error('มีคนรับใบนี้ไปแล้ว'); tx.update(ref, { assigneeUid:A.user.uid, assigneeName:A.myName(), state:'open', claimedAt:TS() }); });
+    location.href = '../approve/?t=' + encodeURIComponent(t.id);
+  } catch (e) { alert('เปิดใบนี้ไม่ได้ — ' + (e.message || e.code)); loadClaims(); }
 }
 const claimKind = x => ({ complete:'ok', pending:'wait' })[x.s.status] || 'no';
 /* ค่าที่แสดงในตาราง: ใบเบิก และคนที่มีใบเสร็จแต่ยังไม่ส่งใบเบิกของเดือนนั้น */
@@ -843,35 +867,41 @@ function summaryRows(){
   Object.values(loose).forEach(rc => { const has = live.some(x => x.uid === rc[0].uid && x.month === rc[0].month);
     rows.push({ id:'', uid:rc[0].uid, name:uname(rc[0].uid), month:rc[0].month, kind:'none', rc, has }); });
   rows.forEach(x => x.dup = x.id && x.kind !== 'no' && live.filter(y => y.uid === x.uid && y.month === x.month).length > 1);
-  return rows.filter(x => (!who || x.uid === who) && (!st || x.kind === st))
+  return rows.filter(x => (!who || x.uid === who) && (!st || (st === 'todo' ? !!claimTask(x) : x.kind === st)))
     .sort((a, b) => b.month.localeCompare(a.month) || a.name.localeCompare(b.name, 'th') || (a.id ? -1 : 1));
 }
 const rcSum = l => l.reduce((a, r) => a + Number(r.amount || 0), 0);
-const claimAt = s => s.status !== 'pending' ? '' : s.assigneeUid ? 'อยู่ที่ ' + uname(s.assigneeUid) : s.assignTo ? 'กองรอ ' + s.assignTo : '';
+const claimAt = (s, id) => s.status !== 'pending' ? '' : CTASKS[id] ? CTASKS[id].state === 'pool' ? 'กองรอ ' + (CTASKS[id].pool || '—') : 'อยู่ที่ ' + (uname(CTASKS[id].assigneeUid) || CTASKS[id].assigneeName) : s.assigneeUid ? 'อยู่ที่ ' + uname(s.assigneeUid) : s.assignTo ? 'กองรอ ' + s.assignTo : '';
 function renderSummary(first){
   const months = [...new Set(CLAIMS.map(x => x.month).concat(AROWS.map(r => r.month)))].filter(Boolean).sort().reverse(), was = $('sMonth').value;
   $('sMonth').innerHTML = '<option value="*">ทุกเดือน</option>' + months.map(m => `<option value="${esc(m)}">${esc(monthName(m))}</option>`).join('') + (CLAIMS.some(x => !x.month) ? '<option value="">ไม่ระบุเดือน</option>' : '');
   const start = CLAIMS.map(x => x.month).filter(Boolean).sort().pop() || months[0] || '*';
-  $('sMonth').value = first === true || !was ? start : was; if ($('sMonth').selectedIndex < 0) $('sMonth').value = '*';
+  // มีใบรอฉันอนุมัติ เปิดมาเห็นใบเหล่านั้นทุกเดือนก่อน
+  const due = CLAIMS.filter(claimTask), open1 = first === true && !SEEN && (SEEN = true);
+  if (open1 && due.length && !WAIT) $('sStat').value = 'todo';
+  $('sumCnt').textContent = due.length; $('sumCnt').classList.toggle('hide', !due.length);
+  $('sMonth').value = open1 && (WAIT || due.length) ? '*' : open1 || !was ? start : was; if ($('sMonth').selectedIndex < 0) $('sMonth').value = '*';
   const w = $('sWho').value, people = new Map(CLAIMS.map(x => [x.uid, x.name]).concat(AROWS.map(r => [r.uid, uname(r.uid)])));
   $('sWho').innerHTML = '<option value="">ทุกคน</option>' + [...people].sort((a, b) => a[1].localeCompare(b[1], 'th')).map(([k, n]) => `<option value="${esc(k)}">${esc(n)}</option>`).join(''); $('sWho').value = w; if ($('sWho').selectedIndex < 0) $('sWho').value = '';
   const rows = summaryRows(), cl = k => rows.filter(x => x.kind === k), tot = l => l.reduce((a, x) => a + Number(x.c.totalIncome || 0), 0), net = l => l.reduce((a, x) => a + Number(x.c.afterTax || 0), 0);
   const todo = RROWS.filter(r => r.status === 'review');
-  $('sSum').innerHTML = `<div><span>ยอดเบิก (รออนุมัติ + อนุมัติแล้ว)</span><b>${money(tot(cl('ok').concat(cl('wait'))))}</b></div>
+  $('sSum').innerHTML = `<button type="button" id="sDue"><span>รอฉันอนุมัติ (ทุกเดือน)</span><b>${due.length} · ${money(tot(due))}</b></button><div><span>ยอดเบิก (รออนุมัติ + อนุมัติแล้ว)</span><b>${money(tot(cl('ok').concat(cl('wait'))))}</b></div>
     <div><span>อนุมัติแล้ว ${cl('ok').length} ใบ · รับสุทธิ</span><b>${money(net(cl('ok')))}</b></div>
     <div><span>รออนุมัติ ${cl('wait').length} ใบ · รับสุทธิ</span><b>${money(net(cl('wait')))}</b></div>
     <button type="button" id="sTodo"><span>ใบเสร็จรอตรวจ (ทุกเดือน) — กดเพื่อตรวจ</span><b>${todo.length} · ${money(rcSum(todo))}</b></button>`;
+  $('sDue').onclick = () => { $('sMonth').value = '*'; $('sWho').value = ''; $('sStat').value = 'todo'; renderSummary(); };
   $('sTodo').onclick = () => { ['rMonth','rWho','rMine'].forEach(id => $(id).value = ''); $('rStat').value = 'review'; renderReview(); showTab('review'); };
   if (CLAIMS_ERR){ $('sList').innerHTML = `<div class="empty">อ่านใบเบิกไม่ได้ — ${esc(CLAIMS_ERR)}</div>`; return; }
-  if (!rows.length){ $('sList').innerHTML = '<div class="empty">ไม่มีใบเบิกหรือใบเสร็จตามที่เลือก</div>'; return; }
+  if (!rows.length){ $('sList').innerHTML = `<div class="empty">${$('sStat').value === 'todo' ? 'ไม่มีใบเบิกรอคุณอนุมัติ' : 'ไม่มีใบเบิกหรือใบเสร็จตามที่เลือก'}</div>`; return; }
   const n = v => v === undefined || v === '' ? '—' : money(v);
   $('sList').innerHTML = `<div class="twrap"><table class="ml"><thead><tr><th>ผู้เบิก</th><th>เดือน</th><th style="text-align:right">ยอดเบิก</th><th style="text-align:right">หักภาษี 3%</th><th style="text-align:right">รับสุทธิ</th><th>ใบเสร็จ</th><th>สถานะ</th><th></th></tr></thead><tbody>${rows.map((x, i) => {
     const s = x.s, state = s ? A.subStatus(s) : null, cnt = k => x.rc.filter(r => r.status === k).length;
     return `<tr data-s="${i}"><td><b>${esc(x.name)}</b>${s ? `<br><span class="hint mono" style="margin:0">${esc(s.tracking || '')}</span>` : ''}${s && s.forUid && s.forUid !== s.submitterUid ? '<br><span class="hint" style="margin:0">ทำแทนโดย ' + esc(s.submitterName || uname(s.submitterUid)) + '</span>' : ''}</td>
       <td>${esc(monthName(x.month))}</td><td class="n">${s ? n(x.c.totalIncome) : '—'}</td><td class="n">${s ? n(x.c.whtAmt) : '—'}</td><td class="n"><b>${s ? n(x.c.afterTax) : '—'}</b></td>
       <td>${x.rc.length ? x.rc.length + ' ใบ · ' + money(rcSum(x.rc)) : 'ไม่มี'}${s ? '' : '<br><span class="hint" style="margin:0">' + [['review','รอตรวจ'],['ok','ผ่านแล้ว'],['returned','ส่งกลับ']].filter(k => cnt(k[0])).map(k => k[1] + ' ' + cnt(k[0])).join(' · ') + '</span>'}</td>
-      <td>${s ? `<span class="st ${x.kind === 'ok' ? 'ok' : x.kind === 'wait' ? 'review' : 'returned'}">${esc(A.L(state.label))}</span>${claimAt(s) ? '<br><span class="hint" style="margin:0">' + esc(claimAt(s)) + '</span>' : ''}` : `<span class="st draft">${x.has ? 'ยังไม่อยู่ในใบเบิก' : 'ยังไม่ส่งใบเบิก'}</span>`}${x.dup ? '<div class="why">มีใบเบิกเดือนนี้มากกว่าหนึ่งใบ</div>' : ''}</td>
-      <td><div class="acts2"><button type="button" data-more="${i}" aria-expanded="false">รายละเอียด</button>${s ? `<a class="fb" href="../view/?id=${encodeURIComponent(x.id)}">เปิดใบเบิก</a>` : ''}</div></td></tr>`; }).join('')}</tbody></table></div>`;
+      <td>${s ? `<span class="st ${x.kind === 'ok' ? 'ok' : x.kind === 'wait' ? 'review' : 'returned'}">${esc(A.L(state.label))}</span>${claimAt(s, x.id) ? '<br><span class="hint" style="margin:0">' + esc(claimAt(s, x.id)) + '</span>' : ''}` : `<span class="st draft">${x.has ? 'ยังไม่อยู่ในใบเบิก' : 'ยังไม่ส่งใบเบิก'}</span>`}${s && x.kind === 'wait' && A.ownClaim(s) ? '<div class="why">ใบของคุณ — ' + (s.assignTo === 'ACM' ? 'รอ ACM อนุมัติ' : 'ต้องให้คนอื่นอนุมัติ') + '</div>' : ''}${x.dup ? '<div class="why">มีใบเบิกเดือนนี้มากกว่าหนึ่งใบ</div>' : ''}</td>
+      <td><div class="acts2"><button type="button" data-more="${i}" aria-expanded="false">รายละเอียด</button>${claimTask(x) ? `<button type="button" class="pri" data-take="${i}">ตรวจและอนุมัติ</button>` : ''}${s ? `<a class="fb" href="../view/?id=${encodeURIComponent(x.id)}">เปิดใบเบิก</a>` : ''}</div></td></tr>`; }).join('')}</tbody></table></div>`;
+  document.querySelectorAll('#sList [data-take]').forEach(b => b.onclick = () => takeClaim(b, claimTask(rows[+b.dataset.take])));
   document.querySelectorAll('#sList [data-more]').forEach(b => b.onclick = () => {
     const tr = b.closest('tr'), open = b.getAttribute('aria-expanded') === 'true', x = rows[+b.dataset.more], c = x.c || {};
     b.setAttribute('aria-expanded', String(!open));
@@ -887,7 +917,7 @@ function summaryCsv(){
   // ขึ้นต้นด้วย = + - @ โปรแกรมตารางจะอ่านเป็นสูตร จึงเติม ' ให้เป็นข้อความ
   const cell = v => typeof v === 'number' ? v : '"' + String(v ?? '').replace(/^[=+\-@\t\r]/, "'$&").replace(/"/g, '""') + '"', num = v => v === undefined || v === '' ? '' : Number(v);
   const out = [['ผู้เบิก','เดือน','เลขที่','ค่าตอบแทน','ที่พัก','Per diem','ค่าใช้จ่ายตามใบเสร็จ','ยอดเบิก','หักภาษี','รับสุทธิ','จำนวนใบเสร็จ','ยอดใบเสร็จ','สถานะ','อยู่ที่']]
-    .concat(summaryRows().map(x => { const c = x.c || {}; return [x.name, monthName(x.month), x.s ? x.s.tracking : '', ...['payTotal','accomTotal','perDiemTotal','expTotal','totalIncome','whtAmt','afterTax'].map(k => num(c[k])), x.rc.length, rcSum(x.rc), x.s ? A.L(A.subStatus(x.s).label) : 'ยังไม่ส่งใบเบิก', x.s ? claimAt(x.s) : '']; }));
+    .concat(summaryRows().map(x => { const c = x.c || {}; return [x.name, monthName(x.month), x.s ? x.s.tracking : '', ...['payTotal','accomTotal','perDiemTotal','expTotal','totalIncome','whtAmt','afterTax'].map(k => num(c[k])), x.rc.length, rcSum(x.rc), x.s ? A.L(A.subStatus(x.s).label) : 'ยังไม่ส่งใบเบิก', x.s ? claimAt(x.s, x.id) : '']; }));
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + out.map(r => r.map(cell).join(',')).join('\r\n')], { type:'text/csv;charset=utf-8' }));
   a.download = 'claims-' + ($('sMonth').value === '*' ? 'all' : $('sMonth').value || 'no-month') + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
@@ -911,7 +941,7 @@ function faPayload(r, sub){
   return o;
 }
 async function loadFa(){
-  const generation=++RECEIPT_FA,uid=A.user?.uid,current=()=>generation===RECEIPT_FA&&uid===A.user?.uid&&A.isAdmin();
+  const generation=++RECEIPT_FA,uid=A.user?.uid,current=()=>generation===RECEIPT_FA&&uid===A.user?.uid&&isProxy();
   try {
     const q = await A.db.collection('receipts').where('status', '==', 'claimed').get();
     if(!current())return;
@@ -923,7 +953,7 @@ async function loadFa(){
   } catch (e) { $('faList').innerHTML = `<div class="empty">อ่านไม่ได้ — ${esc(e.message || e)}</div>`; return; }
   if(!current())return;
   const ready = FROWS.filter(r => SUBS[r.claimId] && SUBS[r.claimId].status === 'complete').length;
-  $('tabs').querySelector('[data-tab="fa"]').classList.toggle('hide', !A.isAdmin());
+  $('tabs').querySelector('[data-tab="fa"]').classList.toggle('hide', !isProxy());
   $('faCnt').textContent = ready; $('faCnt').classList.toggle('hide', !ready);
   renderFa();
 }

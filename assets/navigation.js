@@ -39,7 +39,6 @@
         ['สร้างบันทึกข้อความ', 'memo/?new', 'staff'],
         ['PDF ให้ลงนาม', 'memo/?upload', 'staff'],
         ['คาบเรียน · QR', 'att/', 'staff'],
-        ['ใบเสร็จและใบเบิก', 'receipts/', 'staff'],
       ],
     },
     {
@@ -56,12 +55,15 @@
       ],
     },
     {
-      id: 'money', name: 'การเบิกจ่าย', icon: 'money', href: 'receipts/?tab=summary', access: 'finance',
+      id: 'money', name: 'การเบิกจ่าย', icon: 'money', href: 'receipts/', access: 'staff',
       items: [
-        ['สรุปการเบิก', 'receipts/?tab=summary'],
-        ['ตรวจใบเสร็จ', 'receipts/?tab=review'],
-        ['รอลง FlowAccount', 'receipts/?tab=fa', 'admin'],
-        ['อัตราค่าตอบแทน', 'admin/setup/#pay', 'pay'],
+        ['บันทึกใบเสร็จ', 'receipts/', 'staff', 'ผู้เบิก'],
+        ['ทำใบเบิกจ่าย', 'fill/?c=MRF', 'staff', 'ผู้เบิก'],
+        ['ภาพรวมการเงิน', 'receipts/?tab=dash', 'finance', 'การเงิน (FA)'],
+        ['ตรวจใบเสร็จ', 'receipts/?tab=review', 'finance', 'การเงิน (FA)'],
+        ['อนุมัติเบิกจ่าย', 'receipts/?tab=summary', 'finance', 'การเงิน (FA)'],
+        ['ลง FlowAccount', 'receipts/?tab=fa', 'finance', 'การเงิน (FA)'],
+        ['กำหนดค่าตอบแทน', 'admin/setup/#pay', 'pay', 'การเงิน (FA)'],
       ],
     },
     {
@@ -93,7 +95,7 @@
     items:[['ตั้งค่าระบบ','admin/setup/#overview'], ...adminSections.flatMap(([, rows])=>rows.map(([label, url])=>[label,url]))]};
   const EN = {
     'ผู้ใช้งานและตำแหน่ง':'Users and positions','ติดตามและเตือนใบรับ':'Receipt reminders','ตั้งค่าระบบ':'Admin setup', 'รหัสผ่านของผู้ใช้':'User passwords', 'บทบาทและสิทธิ์':'Roles and permissions',
-    'แจ้งเตือน LINE':'LINE notifications', 'ผังผู้อนุมัติ':'Approval workflow', 'อัตราค่าตอบแทน':'Pay rates', 'การเบิกจ่าย':'Claims and pay', 'สรุปการเบิก':'Claims summary', 'ตรวจใบเสร็จ':'Check receipts', 'รอลง FlowAccount':'To FlowAccount',
+    'แจ้งเตือน LINE':'LINE notifications', 'ผังผู้อนุมัติ':'Approval workflow', 'กำหนดค่าตอบแทน':'Pay rates', 'การเบิกจ่าย':'Claims and pay', 'บันทึกใบเสร็จ':'Record receipts', 'ทำใบเบิกจ่าย':'Make a claim', 'ภาพรวมการเงิน':'Finance dashboard', 'ตรวจใบเสร็จ':'Check receipts', 'อนุมัติเบิกจ่าย':'Approve claims', 'ลง FlowAccount':'Post to FlowAccount', 'ผู้เบิก':'Claimant', 'การเงิน (FA)':'Finance (FA)',
     'ออกแบบฟอร์มและเช็กลิสต์':'Design forms and checklists', 'โปรไฟล์ของฉัน':'My profile',
     'ระบบและทะเบียน':'System and register', 'คลังรายการที่ส่งแล้ว':'Submitted records',
     'เริ่มงานใหม่': 'Start new',
@@ -125,12 +127,13 @@
   }
 
   const STAFF = ['ins', 'mnt', 'ops', 'mgt', 'sms'];
-  const menuKey = (group, url) => group.id + ':' + url;
+  // receipts/ moved here from 'start': it keeps its old key so a role that hides it still does
+  const menuKey = (group, url) => (url === 'receipts/' ? 'start' : group.id) + ':' + url;
   const ALWAYS = ['home:'];   // the page everyone lands on, with the work waiting for them
   // hidden only when every role that could use the item hides it; administrators always see everything
   function hidden(group, [, url, access], profile) {
     if (!profile.menus || profile.admin || ALWAYS.includes(menuKey(group, url))) return false;
-    const roles = (profile.roles || []).filter(role => (access !== 'staff' && !['qms', 'finance'].includes(group.access)) || STAFF.includes(profile.baseOf ? profile.baseOf(role) : role));
+    const roles = (profile.roles || []).filter(role => (access !== 'staff' && !['finance', 'pay'].includes(access) && group.access !== 'qms') || STAFF.includes(profile.baseOf ? profile.baseOf(role) : role));
     return roles.length > 0 && roles.every(role => profile.menus[role]?.includes(menuKey(group, url)));
   }
 
@@ -150,7 +153,7 @@
     const query = new URLSearchParams(search);
     if (page === 'account' || (page === 'admin/setup' && hash === '#me')) return 'account';
     if (page === 'admin/drc' || page === 'admin/checklists') return 'docs';
-    if ((page === 'admin/setup' && hash === '#pay') || (page === 'receipts' && ['summary', 'review', 'fa'].includes(query.get('tab')))) return 'money';
+    if ((page === 'admin/setup' && hash === '#pay') || page === 'receipts' || (page === 'fill' && query.get('c') === 'MRF')) return 'money';
     if (page.startsWith('admin/')) return 'admin';
     if (page === 'memo') {
       if (query.has('sig')) return 'account';
@@ -159,7 +162,7 @@
     if (page === 'queue' && (hash === '#find' || query.get('view') === 'find')) return 'docs';
     if (page === 'qms') return 'qms';
     if (['pubs', 'cl', 'flow', 'view'].includes(page)) return 'docs';
-    if (['all', 'fill', 'submit', 'att', 'receipts'].includes(page) || page.startsWith('f/')) return 'start';
+    if (['all', 'fill', 'submit', 'att'].includes(page) || page.startsWith('f/')) return 'start';
     return 'home';
   }
 

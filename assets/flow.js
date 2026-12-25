@@ -35,7 +35,7 @@
     const L = o => (typeof o === 'string' ? o : (o && (o[lang || 'th'] || o.th || o.en)) || '');
     const own = (wf.forms || {})[form.abbr] || {};
     const chain = (wf.defaults || {})[form.chain] || {};
-    const route = (def && def.route) || [];
+    const route = ((def && def.route) || []).filter(r => !r.legacy);
 
     let steps, src, confirmed;
     // เอกสารอ้างอิง / เช็กลิสต์ — ไม่มีการส่งต่อ ไม่แสดงผังของสายงานแทน

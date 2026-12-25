@@ -25,7 +25,7 @@
       <header><h2 id="home-shortcuts-title">${text('เริ่มงานใหม่', 'Start new work')}</h2><a href="/d0507-companion/all/">${text('ฟอร์มทั้งหมด', 'All forms')} →</a></header>
       <ul class="home-start">${pick(app).filter(code => shown(app, code)).map(code => `<li><div><b>${title(code)}</b><span>${code}</span></div><a class="big sec" href="/d0507-companion/fill/?c=${code}" aria-label="${text('เริ่มกรอก', 'Start')} ${title(code)}">${text('เริ่มกรอก', 'Start')}</a></li>`).join('')}</ul>
       <nav class="home-reference-links" aria-label="${text('ทางลัด', 'Shortcuts')}">
-        ${[['att/', text('คาบเรียน · QR', 'Class · QR')], ['receipts/', text('ใบเสร็จและใบเบิก', 'Receipts and claims')], ['memo/?new', text('บันทึกข้อความ', 'Memo')], ['pubs/?tab=normal', 'Checklist'], ['pubs/?tab=all', 'Publication']].filter(([href]) => menu(app, href)).map(([href, name]) => `<a class="big sec" href="/d0507-companion/${href}">${name}</a>`).join('')}
+        ${[['att/', text('คาบเรียน · QR', 'Class · QR')], ['receipts/', text('บันทึกใบเสร็จ', 'Record receipts')], ['memo/?new', text('บันทึกข้อความ', 'Memo')], ['pubs/?tab=normal', 'Checklist'], ['pubs/?tab=all', 'Publication']].filter(([href]) => menu(app, href)).map(([href, name]) => `<a class="big sec" href="/d0507-companion/${href}">${name}</a>`).join('')}
         ${app.signedIn() ? `<a class="big sec" href="/d0507-companion/?work=ack#inbox-heading" data-home-ack>${text('เอกสารรอรับทราบ', 'Documents to acknowledge')}<span data-home-ack-count hidden></span></a>` : `<a class="big pri home-sign-in" href="/d0507-companion/staff-login/">${text('เข้าสู่ระบบ', 'Sign in')}</a>`}
       </nav>
     </section>`;

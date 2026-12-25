@@ -198,7 +198,7 @@
 
     function readPool(doc, recv) {
       const task = doc.data();
-      if (task.state !== 'pool' || (task.pool && !app.poolHas(recv, task.pool)) ||
+      if (app.ownClaim?.(task) || task.state !== 'pool' || (task.pool && !app.poolHas(recv, task.pool)) ||
           (task.test && !app.profile?.test) || task.app === 'audit' || !task.subId) return null;
       const due = dueOf(task.dueAt || task.deadline || task.due);
       return {

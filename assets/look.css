@@ -105,3 +105,10 @@ main input[type=password]{min-height:44px;padding:8px 12px;border:1px solid #cbd
 .fin-tip{position:absolute;z-index:5;pointer-events:none;max-width:280px;background:#fff;border:1px solid #cfd6de;border-radius:5px;box-shadow:0 4px 14px rgba(25,33,43,.14);padding:8px 11px;font-size:12px;color:var(--p-muted)}.fin-tip strong{display:block;color:var(--ws-ink);margin-bottom:3px}.fin-tip p{margin:2px 0}.fin-tip i{display:inline-block;width:12px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}.fin-tip b{color:var(--ws-ink);font-weight:600}
 .fin-table{font-size:12px;color:var(--p-muted)}.fin-table summary{cursor:pointer;min-height:28px;line-height:28px}.fin-table>div{overflow-x:auto;max-height:260px}.fin-table table{border-collapse:collapse;width:100%}.fin-table :is(th,td){padding:4px 8px;border-bottom:1px solid var(--ws-line);text-align:right;font-variant-numeric:tabular-nums}.fin-table tbody th{text-align:left;font-weight:400;white-space:nowrap}
 @media(max-width:900px){.fin-charts{grid-template-columns:minmax(0,1fr)}}@media(max-width:760px){.fin-chart[data-chart=day]{display:none}}
+
+/* การเบิกจ่าย: หัวข้อย่อยในเมนู และงานการเงินที่ค้าง */
+.ws-children .ws-part{display:block;padding:8px 12px 2px;font-size:11px;color:#596473}
+.fin-todo{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:0 0 16px}
+.fin-todo a{display:block;padding:10px 12px;border:1px solid #dfe4ea;border-radius:5px;color:#19212b;text-decoration:none;font-size:13px}.fin-todo a:hover{background:#f7f9fb}
+.fin-todo b{display:block;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}.fin-todo em{display:block;font-style:normal;font-size:12px;color:#596473}
+.fin-todo a.due{border-left:3px solid #b7791f}

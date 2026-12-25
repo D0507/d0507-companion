@@ -600,6 +600,8 @@
     && ((A.admins || []).indexOf(u.uid) >= 0 || A.qmsByPosition(u) || A.qmsUids.indexOf(u.uid) >= 0);
   A.canQms = () => A.isStaff() && (A.isAdmin() || A.userCanQms({ uid: A.user.uid, roles: A.roles, positions: A.myPositions() }));
   /* อัตราค่าตอบแทน — ผู้ถือตำแหน่ง FA และผู้ดูแลระบบ */
+  /* ใบเบิก (MRF) ที่ฉันส่งเองหรือเป็นคนรับเงิน อนุมัติเองไม่ได้ — firestore.rules กันซ้ำ */
+  A.ownClaim = s => !!(A.user && s && s.formCode === 'MRF' && (s.submitterUid === A.user.uid || s.forUid === A.user.uid || (!s.submitterUid && s.fromUid === A.user.uid && !(s.step > 2))));
   A.canPay = () => A.isAdmin() || A.isStaff() && A.myPositions().indexOf('FA') >= 0;
   A.roleBase = r => (A.customRoles[r] && A.customRoles[r].base) || r;
   A.viewRoles = function (u) {
