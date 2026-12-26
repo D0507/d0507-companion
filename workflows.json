@@ -29,16 +29,14 @@
      "act": "กรอกและลงนามก่อนทำการบิน",
      "days": 1,
      "sign": true,
-     "reject": "back",
-     "actEn": "Complete and sign before the flight"
+     "reject": "back"
     },
     {
      "by": "FI",
      "act": "ตรวจและอนุญาตให้ทำการบิน",
      "days": 1,
      "sign": true,
-     "reject": "back",
-     "actEn": "Check and authorise the flight"
+     "reject": "back"
     }
    ]
   },
@@ -51,18 +49,26 @@
      "act": "จัดทำเอกสารและตรวจความครบถ้วน",
      "days": 1,
      "sign": true,
-     "reject": "back",
-     "actEn": "Prepare the document and check it is complete"
+     "reject": "back"
     },
     {
      "by": "PIC",
      "act": "รับเอกสารและยืนยันก่อนออกเดินทาง",
      "days": 1,
      "sign": true,
-     "reject": "back",
-     "actEn": "Accept the document and confirm before departure"
+     "reject": "back"
     }
-   ]
+   ],
+   "en": {
+    "1": {
+     "label": "Prepare document",
+     "text": "Flight Operations shall prepare the document and check that it is complete."
+    },
+    "2": {
+     "label": "Accept document",
+     "text": "The PIC shall accept the document and confirm it before departure."
+    }
+   }
   },
   "maint": {
    "confirmed": false,
@@ -73,18 +79,28 @@
      "act": "บันทึกงานที่ทำและชิ้นส่วนที่ใช้",
      "days": 1,
      "sign": true,
-     "reject": "back",
-     "actEn": "Record the work done and parts used"
+     "reject": "back"
     },
     {
      "by": "CAMO",
      "act": "ตรวจรับงานและปล่อยอากาศยานกลับเข้าประจำการ",
      "days": 2,
      "sign": true,
-     "reject": "back",
-     "actEn": "Accept the work and release the aircraft to service"
+     "reject": "back"
     }
-   ]
+   ],
+   "en": {
+    "1": {
+     "label": "Record maintenance work",
+     "text": "The Maintenance Engineer shall record the work carried out and the parts used."
+    },
+    "2": {
+     "label": "Accept and release",
+     "text": "The airworthiness release authority shall accept the work and release the aircraft to service.",
+     "owner": "Release authority",
+     "role": "Airworthiness release authority"
+    }
+   }
   },
   "training": {
    "confirmed": false,
@@ -95,16 +111,14 @@
      "act": "บันทึกผลการฝึกและข้อสังเกต",
      "days": 3,
      "sign": true,
-     "reject": "back",
-     "actEn": "Record the training result and remarks"
+     "reject": "back"
     },
     {
      "by": "HT",
      "act": "รับรองผลและเก็บเข้าแฟ้มประวัติการฝึก",
      "days": 5,
      "sign": true,
-     "reject": "back",
-     "actEn": "Endorse the result and file in the training record"
+     "reject": "back"
     }
    ]
   },
@@ -117,16 +131,14 @@
      "act": "ตรวจสมรรถนะและให้เกรดตามเกณฑ์ ECA",
      "days": 3,
      "sign": true,
-     "reject": "back",
-     "actEn": "Check competence and grade against the ECA criteria"
+     "reject": "back"
     },
     {
      "by": "HT",
      "act": "รับรองผล · ไม่ผ่านให้เปิดการอบรมแก้ไข (RTR)",
      "days": 5,
      "sign": true,
-     "reject": "end",
-     "actEn": "Endorse the result; open remedial training (RTR) on a fail"
+     "reject": "end"
     }
    ]
   },
@@ -139,24 +151,21 @@
      "act": "รายงานเหตุ/อันตรายที่พบ",
      "days": 1,
      "sign": false,
-     "reject": "end",
-     "actEn": "Report the event or hazard"
+     "reject": "end"
     },
     {
      "by": "SM",
      "act": "รับเรื่อง ประเมินความเสี่ยง และกำหนดมาตรการ",
      "days": 7,
      "sign": true,
-     "reject": "back",
-     "actEn": "Receive, assess the risk and set mitigation"
+     "reject": "back"
     },
     {
      "by": "ACM",
      "act": "อนุมัติมาตรการและสั่งการ",
      "days": 14,
      "sign": true,
-     "reject": "2",
-     "actEn": "Approve the mitigation and direct action"
+     "reject": "2"
     }
    ]
   },
@@ -169,26 +178,39 @@
      "act": "ตรวจและบันทึกข้อบกพร่องที่พบ",
      "days": 3,
      "sign": true,
-     "reject": "back",
-     "actEn": "Audit and record the findings"
+     "reject": "back"
     },
     {
      "by": "หน่วยรับตรวจ",
      "act": "เสนอสาเหตุรากและแผนแก้ไขพร้อมกำหนดเวลา",
      "days": 14,
      "sign": true,
-     "reject": "back",
-     "actEn": "Propose root cause and corrective action plan with due dates"
+     "reject": "back"
     },
     {
      "by": "CMM",
      "act": "ตรวจผลการแก้ไขและปิดข้อบกพร่อง",
      "days": 30,
      "sign": true,
-     "reject": "2",
-     "actEn": "Verify the corrective action and close the finding"
+     "reject": "2"
     }
-   ]
+   ],
+   "en": {
+    "1": {
+     "label": "Record findings",
+     "text": "The auditor shall complete the audit and record the findings."
+    },
+    "2": {
+     "label": "Propose corrective action",
+     "text": "The auditee shall propose the root cause and a corrective action plan with due dates.",
+     "check": "Accepted?"
+    },
+    "3": {
+     "label": "Verify and close",
+     "text": "The CMM shall verify the corrective action and close the finding.",
+     "check": "Verified?"
+    }
+   }
   },
   "doccontrol": {
    "confirmed": false,
@@ -199,26 +221,37 @@
      "act": "เสนอการแก้ไขพร้อมเหตุผล",
      "days": 1,
      "sign": true,
-     "reject": "end",
-     "actEn": "Propose the change with reasons"
+     "reject": "end"
     },
     {
      "by": "CMM",
      "act": "ตรวจผลกระทบต่อคู่มือและเลขฉบับ",
      "days": 7,
      "sign": true,
-     "reject": "back",
-     "actEn": "Check the effect on manuals and issue numbers"
+     "reject": "back"
     },
     {
      "by": "ACM",
      "act": "อนุมัติให้ออกฉบับใหม่",
      "days": 14,
      "sign": true,
-     "reject": "2",
-     "actEn": "Approve the new issue"
+     "reject": "2"
     }
-   ]
+   ],
+   "en": {
+    "1": {
+     "label": "Propose change",
+     "text": "The requester shall propose the change and state the reasons."
+    },
+    "2": {
+     "label": "Check effect on manuals",
+     "text": "The CMM shall check the effect of the change on the manuals and on the issue and revision numbers."
+    },
+    "3": {
+     "label": "Approve new issue",
+     "text": "The Accountable Manager shall approve the issue of the new edition."
+    }
+   }
   },
   "admin": {
    "confirmed": false,
@@ -229,24 +262,21 @@
      "act": "กรอกคำขอและแนบเอกสารประกอบ",
      "days": 1,
      "sign": true,
-     "reject": "end",
-     "actEn": "Complete the request and attach documents"
+     "reject": "end"
     },
     {
      "by": "AD",
      "act": "ตรวจความครบถ้วนของเอกสาร",
      "days": 3,
      "sign": false,
-     "reject": "back",
-     "actEn": "Check the documents are complete"
+     "reject": "back"
     },
     {
      "by": "ACM",
      "act": "พิจารณาอนุมัติ",
      "days": 7,
      "sign": true,
-     "reject": "end",
-     "actEn": "Decide on approval"
+     "reject": "end"
     }
    ]
   }
@@ -263,7 +293,21 @@
     "back"
    ],
    "desc": "ประเมินความเสี่ยงก่อนทำการบินทุกเที่ยว นักเรียนต้องให้ครูผู้อนุญาตรับรองก่อนออก ส่วนครูที่ทำการบินเองจบในขั้นเดียว",
-   "confirmedOn": "12 NOV 2026"
+   "confirmedOn": "12 NOV 2026",
+   "en": {
+    "1": {
+     "label": "Assess flight risk",
+     "text": "The assessor shall complete and sign the risk assessment before the flight.",
+     "owner": "PIC / student",
+     "role": "Assessor (PIC or student)"
+    },
+    "2": {
+     "label": "Authorise flight",
+     "text": "The authorising FI or the HT shall review the assessment and authorise the flight by signature before departure.",
+     "owner": "FI / HT",
+     "role": "Authorising FI or Head of Training (HT)"
+    }
+   }
   },
   "PWR": {
    "confirmed": true,
@@ -276,7 +320,19 @@
     "back"
    ],
    "desc": "ผู้โดยสารที่ไม่ใช่บุคลากรลงนามสละสิทธิ์เรียกร้องก่อนขึ้นเครื่อง แล้วหัวหน้าครูฝึกอนุมัติเป็นลายลักษณ์อักษร (OMA A.8.2)",
-   "confirmedOn": "12 NOV 2026"
+   "confirmedOn": "12 NOV 2026",
+   "en": {
+    "1": {
+     "label": "Sign waiver",
+     "text": "The passenger shall complete and sign the waiver before boarding. The parent or guardian shall sign for a minor.",
+     "owner": "Passenger",
+     "role": "Passenger, or parent / guardian of a minor"
+    },
+    "2": {
+     "label": "Approve passenger",
+     "text": "The HT shall review the record and approve the carriage of the passenger in writing."
+    }
+   }
   },
   "DRC": {
    "confirmed": true,
@@ -287,12 +343,35 @@
     "end"
    ],
    "desc": "ผู้ดูแลเอกสารบันทึกว่าประกาศรอบนี้แจกเอกสารอะไร แล้วออกลิงก์เดียวไปกับประกาศ ผู้รับแต่ละคนกรอกชื่อตัวเองและลงนามรับ ควรลงนามครบภายในเจ็ดวันทำการนับจากวันประกาศ",
-   "confirmedOn": "12 NOV 2026"
+   "confirmedOn": "12 NOV 2026",
+   "en": {
+    "1": {
+     "label": "Acknowledge receipt",
+     "text": "The recipient shall open the link in the announcement, complete the recipient details and sign for receipt of the listed documents.",
+     "owner": "Recipient",
+     "role": "Recipient"
+    }
+   },
+   "notesEn": [
+    "The document controller records the documents distributed in each announcement before the link is issued."
+   ]
   },
   "VSR": {
    "confirmed": true,
    "desc": "รายงานนิรภัยโดยสมัครใจ — เปิดให้ทุกคนรายงานโดยไม่ต้องระบุตัวตน ผู้จัดการนิรภัยรับเรื่องตามกำหนดในผัง",
-   "confirmedOn": "12 NOV 2026"
+   "confirmedOn": "12 NOV 2026",
+   "en": {
+    "1": {
+     "label": "Report safety concern",
+     "text": "The reporter shall describe the event or concern. The report may be submitted without identification.",
+     "owner": "Reporter",
+     "role": "Reporter"
+    },
+    "2": {
+     "label": "Review report",
+     "text": "The Safety Manager shall receive and review the report."
+    }
+   }
   },
   "APF": {
    "confirmed": true,
@@ -313,35 +392,134 @@
     }
    },
    "totalTh": "แจ้งผลภายใน 21 วันปฏิทิน",
-   "noteEn": {
-    "1": "Submit within 14 calendar days of the decision (OMM 13.11)"
+   "en": {
+    "1": {
+     "label": "Submit appeal",
+     "text": "The appellant shall submit the appeal within 14 calendar days of the decision.",
+     "owner": "Appellant",
+     "role": "Appellant"
+    },
+    "2": {
+     "label": "Decide appeal",
+     "text": "The Accountable Manager shall decide the appeal. The outcome shall be communicated in writing within 21 calendar days.",
+     "day": "21 days",
+     "when": "calendar",
+     "whenLong": "Within 21 calendar days"
+    }
    }
   },
   "AFM": {
    "confirmed": true,
-   "src": "OMA A.4.1–A.4.4 (p.A-17/18) · B.5.5 Layer 4 (p.B-9) · FSOP 9.1.3 · กระดาษ AFM",
-   "desc": "ใบอนุญาตทำการบินรายวัน (Operations Dispatch) — ทุกเที่ยวต้องได้รับอนุญาตก่อนออกบิน กรอกใน AeroFBO · HT อนุญาต หรือมอบ CFI (ทุกประเภท) / FI (dual และ solo ยกเว้น initial) ตาม A.4.2",
+   "src": "OMA A.4.1–A.4.4 (p.A-17/18) · A.5 (D-1) · B.5.5 Layer 4 (p.B-9) · FSOP 9.1.3 · กระดาษ AFM",
+   "desc": "ใบอนุญาตทำการบินรายวัน (Operations Dispatch) — ทุกเที่ยวต้องได้รับอนุญาตก่อนออกบิน กรอกใน AeroFBO · HT อนุญาต หรือมอบตาม A.4.2: CFI = ทุกประเภท · FI = dual, solo (ยกเว้น Initial D/N) และ Check Rider flight · FI restrict = dual และ solo (ยกเว้น First Solo และ First Solo XC) · D = วันบิน",
    "steps": [
     {
      "by": "OPS",
-     "act": "ลงตารางบินรายวันใน AeroFBO ระบุ PIC ทุกเที่ยว",
-     "days": 0,
+     "act": "ลงเที่ยวบินของวันถัดไปใน AeroFBO และกำหนด PIC ทุกเที่ยว",
      "sign": false,
-     "reject": "end",
-     "actEn": "Enter the daily flight schedule in AeroFBO, naming the PIC of every flight"
+     "reject": "none"
     },
     {
      "by": "HT",
-     "act": "ตรวจตาม A.4.4 (ใบอนุญาต แพทย์ currency การวางแผน FDP) และ MR บน Status Board/AeroFBO แล้วทำเครื่องหมาย APPROVED รายเที่ยวก่อนออกบิน — มอบ CFI/FI ได้ตาม A.4.2",
-     "days": 0,
+     "act": "ตรวจว่า PIC มีใบอนุญาตและใบสำคัญแพทย์ที่ยังใช้ได้ มีศักย์การบินและ currency ในแบบเครื่อง สื่อสารได้และใช้ระบบกับอุปกรณ์ที่จำเป็นได้ ผ่านการตรวจสอบการบินที่กำหนด ได้รับอนุญาตให้ทำบทฝึกตามแผน วางแผนการบินแล้ว และไม่เกินข้อจำกัดเวลาปฏิบัติหน้าที่ · อากาศยานมี Maintenance Release ที่ยังใช้ได้ — ไม่ครบไปขั้นที่ 5",
+     "sign": false,
+     "reject": 5
+    },
+    {
+     "by": "HT",
+     "act": "ครบทุกข้อ ทำเครื่องหมาย APPROVED ใน AeroFBO — เที่ยวบินที่ยังไม่ได้รับอนุญาตห้ามออก",
      "sign": true,
-     "reject": "end",
-     "actEn": "Check each flight per A.4.4 (licence, medical, currency, planning, FDP) and the MR, then mark it APPROVED before departure",
-     "noteEn": "May be delegated to CFI (all flights) or FI (dual, and solo except initial) — A.4.2"
+     "reject": "none"
+    },
+    {
+     "by": "OPS",
+     "act": "ดูแลให้บันทึกการอนุญาตใน AeroFBO ครบถ้วนและเก็บรักษาไว้",
+     "sign": false,
+     "reject": "none"
+    },
+    {
+     "by": "HT",
+     "act": "เมื่อมีข้อใดไม่ครบ ไม่อนุญาต ปิดคำขอ และแจ้งผู้ยื่น",
+     "sign": false,
+     "reject": "end"
     }
    ],
-   "confirmedOn": "12 NOV 2026",
-   "srcEn": "OMA A.4.1–A.4.4 (p.A-17/18) · B.5.5 Layer 4 (p.B-9) · FSOP 9.1.3 · paper form AFM"
+   "confirmedOn": "26 DEC 2026",
+   "srcEn": "OMA A.4.1–A.4.4 (p.A-17/18) · A.5 (D-1) · B.5.5 Layer 4 (p.B-9) · FSOP 9.1.3 · paper form AFM",
+   "en": {
+    "1": {
+     "label": "Schedule flights",
+     "text": "Flight Operations shall enter the flights for the next day in AeroFBO and shall designate a Pilot in Command (PIC) for each flight.",
+     "owner": "Flt Ops",
+     "role": "Flight Operations (Flt Ops)",
+     "day": "D-1",
+     "when": "",
+     "whenLong": "Working day before the flight"
+    },
+    "2": {
+     "label": "Verify requirements",
+     "text": "The HT shall verify that the PIC holds a valid licence and medical certificate, is rated and current on the aircraft type, is able to communicate and to use the required systems and equipment, has passed the required flight checks, is authorised for the planned exercises, has completed the flight planning, and complies with the duty period limits. The HT shall also verify that the aircraft has a valid Maintenance Release.",
+     "owner": "HT",
+     "role": "Head of Training (HT)",
+     "day": "D",
+     "when": "before departure",
+     "whenLong": "Before departure",
+     "check": "All met?"
+    },
+    "3": {
+     "label": "Authorise flight",
+     "text": "When all requirements are met, the HT shall mark the flight APPROVED in AeroFBO. No flight shall depart without this authorisation.",
+     "owner": "HT",
+     "role": "Head of Training (HT)",
+     "day": "D",
+     "when": "before departure",
+     "whenLong": "Before departure",
+     "focal": true
+    },
+    "4": {
+     "label": "Record in AeroFBO",
+     "text": "Flight Operations shall ensure that the authorisation record in AeroFBO is complete and retained.",
+     "owner": "Flt Ops",
+     "role": "Flight Operations (Flt Ops)",
+     "day": "D",
+     "when": "same day",
+     "whenLong": "Same day"
+    },
+    "5": {
+     "label": "Do not authorise",
+     "text": "When any requirement is not met, the HT shall withhold authorisation, close the request and inform the person who submitted it.",
+     "owner": "HT",
+     "role": "Head of Training (HT)",
+     "day": "D",
+     "when": "same day",
+     "whenLong": "Same day",
+     "branch": true
+    }
+   },
+   "titleEn": "Flight Authorisation Process",
+   "captionEn": "Figure 1: Flight authorisation process",
+   "descEn": "Flight Operations schedules flights on D-1, the Head of Training verifies requirements and authorises each flight before departure on D, and Flight Operations keeps the record in AeroFBO; a flight is not authorised when a requirement is not met.",
+   "notesEn": [
+    "D is the day of the flight.",
+    "The HT may delegate activities 2, 3 and 5 to the Chief Flight Instructor, or to a Flight Instructor within the authorisation limits of that instructor."
+   ],
+   "when": {
+    "1": {
+     "th": "D-1 · วันทำการก่อนวันบิน"
+    },
+    "2": {
+     "th": "D · ก่อนออกบิน"
+    },
+    "3": {
+     "th": "D · ก่อนออกบิน"
+    },
+    "4": {
+     "th": "D · ภายในวันเดียวกัน"
+    },
+    "5": {
+     "th": "D · ภายในวันเดียวกัน"
+    }
+   }
   },
   "FPL": {
    "confirmed": true,
@@ -353,29 +531,40 @@
      "act": "จัดทำแผนการนำทาง W&B และน้ำมัน แล้วลงนามใน Dispatch",
      "days": 0,
      "sign": true,
-     "reject": "end",
-     "actEn": "Prepare navigation plan, W&B and fuel, then sign in Dispatch"
+     "reject": "end"
     },
     {
      "by": "FI",
      "act": "ตรวจแผนของนักเรียนก่อนทำการบิน (เฉพาะเที่ยวของนักเรียน)",
      "days": 0,
      "sign": true,
-     "reject": "back",
-     "actEn": "Check the student's plan before the flight",
-     "noteEn": "Student flights only"
+     "reject": "back"
     },
     {
      "by": "OPS",
      "act": "รับสำเนาเข้าแฟ้มเที่ยวบิน · ยื่น ATS plan ไม่น้อยกว่า 1 ชั่วโมงก่อน ETD",
      "days": 0,
      "sign": false,
-     "reject": "back",
-     "actEn": "File a copy in the flight folder; file the ATS plan at least 1 hour before ETD"
+     "reject": "back"
     }
    ],
    "confirmedOn": "12 NOV 2026",
-   "srcEn": "OMA B.8.2 (p.B-20) · FSOP 9.3, 18.3"
+   "srcEn": "OMA B.8.2 (p.B-20) · FSOP 9.3, 18.3",
+   "en": {
+    "1": {
+     "label": "Prepare flight plan",
+     "text": "The PIC shall prepare the navigation plan, the weight and balance and the fuel calculation, and shall sign in Dispatch."
+    },
+    "2": {
+     "label": "Check student plan",
+     "text": "The FI shall check the flight plan of the student before the flight. This activity applies only to flights of students.",
+     "only": "student flights only"
+    },
+    "3": {
+     "label": "File flight documents",
+     "text": "Flight Operations shall place a copy in the flight folder and shall file the ATS flight plan at least 1 hour before ETD."
+    }
+   }
   },
   "MER": {
    "confirmed": true,
@@ -387,28 +576,41 @@
      "act": "จัดทำรายงานการประชุมประเมินของฝ่ายบริหาร",
      "days": 7,
      "sign": true,
-     "reject": "end",
-     "actEn": "Prepare the management evaluation meeting report"
+     "reject": "end"
     },
     {
      "by": "CMM",
      "act": "ทบทวนความถูกต้องและครบถ้วน",
      "days": 4,
      "sign": true,
-     "reject": "back",
-     "actEn": "Review for accuracy and completeness"
+     "reject": "back"
     },
     {
      "by": "ACM",
      "act": "อนุมัติรายงาน",
      "days": 3,
      "sign": true,
-     "reject": "back",
-     "actEn": "Approve the report"
+     "reject": "back"
     }
    ],
    "confirmedOn": "12 NOV 2026",
-   "srcEn": "OMM 5.2.3 (p.5-7/8) · paper form MER"
+   "srcEn": "OMM 5.2.3 (p.5-7/8) · paper form MER",
+   "en": {
+    "1": {
+     "label": "Prepare meeting report",
+     "text": "The meeting secretary shall prepare the report of the management evaluation meeting.",
+     "owner": "Secretary",
+     "role": "Meeting secretary"
+    },
+    "2": {
+     "label": "Review report",
+     "text": "The CMM shall review the report for accuracy and completeness."
+    },
+    "3": {
+     "label": "Approve report",
+     "text": "The Accountable Manager shall approve the report."
+    }
+   }
   },
   "CAP": {
    "confirmed": true,
@@ -420,28 +622,41 @@
      "act": "เสนอสาเหตุรากและแผนแก้ไขพร้อมกำหนดเวลา",
      "days": 7,
      "sign": true,
-     "reject": "end",
-     "actEn": "Propose root cause and corrective action plan with due dates"
+     "reject": "end"
     },
     {
      "by": "CMM",
      "act": "ตรวจรับแผน",
      "days": 7,
      "sign": true,
-     "reject": "back",
-     "actEn": "Accept the plan"
+     "reject": "back"
     },
     {
      "by": "ACM",
      "act": "อนุมัติแผน",
      "days": 7,
      "sign": true,
-     "reject": "back",
-     "actEn": "Approve the plan"
+     "reject": "back"
     }
    ],
    "confirmedOn": "12 NOV 2026",
-   "srcEn": "OMM 5.5 · paper form CAP"
+   "srcEn": "OMM 5.5 · paper form CAP",
+   "en": {
+    "1": {
+     "label": "Propose action plan",
+     "text": "The responsible manager shall propose the root cause and the corrective action plan with due dates.",
+     "owner": "Action owner",
+     "role": "Responsible manager"
+    },
+    "2": {
+     "label": "Review plan",
+     "text": "The CMM shall review the plan and decide on its acceptance."
+    },
+    "3": {
+     "label": "Approve plan",
+     "text": "The Accountable Manager shall approve the plan."
+    }
+   }
   },
   "IAC": {
    "confirmed": false,
@@ -453,32 +668,28 @@
      "act": "ตรวจและบันทึกข้อบกพร่องที่พบ",
      "days": 5,
      "sign": true,
-     "reject": "back",
-     "actEn": "Audit and record the findings"
+     "reject": "back"
     },
     {
      "by": "หน่วยรับตรวจ",
      "act": "เสนอสาเหตุรากและแผนแก้ไข (CAP)",
      "days": 7,
      "sign": true,
-     "reject": "back",
-     "actEn": "Propose root cause and corrective action plan (CAP)"
+     "reject": "back"
     },
     {
      "by": "CMM",
      "act": "ตรวจผลการแก้ไขและปิดข้อบกพร่อง",
      "days": 0,
      "sign": true,
-     "reject": "2",
-     "actEn": "Verify the corrective action and close the finding"
+     "reject": "2"
     },
     {
      "by": "ACM",
      "act": "ลงนามรับสรุปผลการตรวจ",
      "days": 7,
      "sign": true,
-     "reject": "back",
-     "actEn": "Sign to accept the audit summary"
+     "reject": "back"
     }
    ],
    "srcEn": "OMM 5.5.3 · 5.5 CAPA time frame",
@@ -488,7 +699,30 @@
      "en": "Closure target: 60 days"
     }
    },
-   "totalTh": "เป้าปิดภายใน 60 วัน"
+   "totalTh": "เป้าปิดภายใน 60 วัน",
+   "en": {
+    "1": {
+     "label": "Record findings",
+     "text": "The auditor shall complete the audit and record the findings."
+    },
+    "2": {
+     "label": "Propose corrective action",
+     "text": "The auditee shall propose the root cause and the corrective action plan (CAP).",
+     "check": "Accepted?"
+    },
+    "3": {
+     "label": "Verify and close",
+     "text": "The CMM shall verify the corrective action and close the finding.",
+     "check": "Verified?",
+     "day": "60 days",
+     "when": "closure target",
+     "whenLong": "Closure target: 60 days"
+    },
+    "4": {
+     "label": "Accept audit summary",
+     "text": "The Accountable Manager shall sign to accept the summary of the audit results."
+    }
+   }
   },
   "FCV": {
    "confirmed": true,
@@ -500,21 +734,29 @@
      "act": "ตรวจรับประสิทธิผลและตัดสินปิด",
      "days": 14,
      "sign": true,
-     "reject": "back",
-     "actEn": "Verify effectiveness and decide on closure"
+     "reject": "back"
     },
     {
      "by": "ACM",
      "act": "ลงนาม (เฉพาะข้อบกพร่องระดับ 1)",
      "days": 7,
      "sign": true,
-     "reject": "back",
-     "actEn": "Sign the closure",
-     "noteEn": "Level 1 findings only"
+     "reject": "back"
     }
    ],
    "confirmedOn": "12 NOV 2026",
-   "srcEn": "Document register (IAM Part 11.1)"
+   "srcEn": "Document register (IAM Part 11.1)",
+   "en": {
+    "1": {
+     "label": "Verify effectiveness",
+     "text": "The CMM shall verify the effectiveness of the corrective action and decide on closure."
+    },
+    "2": {
+     "label": "Sign closure",
+     "text": "The Accountable Manager shall sign the closure. This activity applies only to Level 1 findings.",
+     "only": "Level 1 findings only"
+    }
+   }
   },
   "SAC": {
    "confirmed": false,
@@ -526,27 +768,38 @@
      "act": "ตรวจตามรายการและลงนาม",
      "days": 3,
      "sign": true,
-     "reject": "end",
-     "actEn": "Inspect against the checklist and sign"
+     "reject": "end"
     },
     {
      "by": "SM",
      "act": "ทบทวนผลและกำหนดมาตรการ",
      "days": 7,
      "sign": true,
-     "reject": "back",
-     "actEn": "Review the result and set actions"
+     "reject": "back"
     },
     {
      "by": "ACM",
      "act": "รับทราบและอนุมัติ",
      "days": 7,
      "sign": true,
-     "reject": "back",
-     "actEn": "Acknowledge and approve"
+     "reject": "back"
     }
    ],
-   "srcEn": "paper form SAC"
+   "srcEn": "paper form SAC",
+   "en": {
+    "1": {
+     "label": "Inspect",
+     "text": "The auditor shall complete the inspection against the checklist and sign it."
+    },
+    "2": {
+     "label": "Review and set actions",
+     "text": "The Safety Manager shall review the result and set the actions required."
+    },
+    "3": {
+     "label": "Approve result",
+     "text": "The Accountable Manager shall acknowledge and approve the result."
+    }
+   }
   },
   "SSC": {
    "confirmed": false,
@@ -558,27 +811,38 @@
      "act": "ตรวจตามรายการและลงนาม",
      "days": 1,
      "sign": true,
-     "reject": "end",
-     "actEn": "Inspect against the checklist and sign"
+     "reject": "end"
     },
     {
      "by": "SM",
      "act": "ทบทวนผล",
      "days": 7,
      "sign": true,
-     "reject": "back",
-     "actEn": "Review the result"
+     "reject": "back"
     },
     {
      "by": "HT",
      "act": "รับทราบ",
      "days": 7,
      "sign": true,
-     "reject": "back",
-     "actEn": "Acknowledge"
+     "reject": "back"
     }
    ],
-   "srcEn": "paper form SSC"
+   "srcEn": "paper form SSC",
+   "en": {
+    "1": {
+     "label": "Perform spot check",
+     "text": "The observer shall complete the spot check against the checklist and sign it."
+    },
+    "2": {
+     "label": "Review result",
+     "text": "The Safety Manager shall review the result."
+    },
+    "3": {
+     "label": "Acknowledge result",
+     "text": "The HT shall acknowledge the result."
+    }
+   }
   },
   "VAC": {
    "confirmed": false,
@@ -590,27 +854,40 @@
      "act": "ตรวจตามรายการ",
      "days": 3,
      "sign": true,
-     "reject": "end",
-     "actEn": "Audit against the checklist"
+     "reject": "end"
     },
     {
      "by": "ผู้แทนผู้ให้บริการ",
      "act": "ลงนามรับทราบผล",
      "days": 3,
      "sign": true,
-     "reject": "back",
-     "actEn": "Sign to acknowledge the result"
+     "reject": "back"
     },
     {
      "by": "CMM",
      "act": "ทบทวนและปิดรายงาน",
      "days": 7,
      "sign": true,
-     "reject": "back",
-     "actEn": "Review and close the report"
+     "reject": "back"
     }
    ],
-   "srcEn": "paper form VAC"
+   "srcEn": "paper form VAC",
+   "en": {
+    "1": {
+     "label": "Audit vendor",
+     "text": "The auditor shall audit the vendor against the checklist."
+    },
+    "2": {
+     "label": "Acknowledge result",
+     "text": "The vendor representative shall sign to acknowledge the result.",
+     "owner": "Vendor",
+     "role": "Vendor representative"
+    },
+    "3": {
+     "label": "Review and close report",
+     "text": "The CMM shall review and close the report."
+    }
+   }
   },
   "SEF": {
    "confirmed": true,
@@ -622,20 +899,28 @@
      "act": "ประเมินโดยไม่ระบุตัว",
      "days": 1,
      "sign": false,
-     "reject": "end",
-     "actEn": "Complete the evaluation anonymously"
+     "reject": "end"
     },
     {
      "by": "CMM",
      "act": "ทบทวนผลร่วมกับ CFI/CTKI แล้วรายงานต่อ HT",
      "days": 14,
      "sign": false,
-     "reject": "back",
-     "actEn": "Review with the CFI / CTKI and report to the Head of Training"
+     "reject": "back"
     }
    ],
    "confirmedOn": "12 NOV 2026",
-   "srcEn": "TM (p.1-54)"
+   "srcEn": "TM (p.1-54)",
+   "en": {
+    "1": {
+     "label": "Submit evaluation",
+     "text": "The student shall complete the evaluation anonymously."
+    },
+    "2": {
+     "label": "Review evaluation",
+     "text": "The CMM shall review the results with the CFI or the CTKI and shall report to the Head of Training."
+    }
+   }
   },
   "RTR": {
    "confirmed": true,
@@ -647,28 +932,43 @@
      "act": "บันทึกการฝึกแก้ไขและผล",
      "days": 3,
      "sign": true,
-     "reject": "end",
-     "actEn": "Record the remedial training and its result"
+     "reject": "end"
     },
     {
      "by": "ครูผู้รับการฝึก",
      "act": "ลงนามรับทราบ",
      "days": 2,
      "sign": true,
-     "reject": "back",
-     "actEn": "Sign to acknowledge"
+     "reject": "back"
     },
     {
      "by": "HT",
      "act": "รับรองผล",
      "days": 5,
      "sign": true,
-     "reject": "back",
-     "actEn": "Endorse the result"
+     "reject": "back"
     }
    ],
    "confirmedOn": "12 NOV 2026",
-   "srcEn": "OMA D.2.7 (p.D-23)"
+   "srcEn": "OMA D.2.7 (p.D-23)",
+   "en": {
+    "1": {
+     "label": "Record training",
+     "text": "The training conductor shall record the remedial training and its result.",
+     "owner": "Conductor",
+     "role": "Training conductor"
+    },
+    "2": {
+     "label": "Acknowledge training",
+     "text": "The instructor shall sign to acknowledge the training.",
+     "owner": "Instructor",
+     "role": "Instructor under training"
+    },
+    "3": {
+     "label": "Endorse result",
+     "text": "The HT shall endorse the result."
+    }
+   }
   },
   "PCK": {
    "confirmed": false,
@@ -680,8 +980,7 @@
      "act": "ตรวจตามรายการก่อนเริ่มงานและลงนาม",
      "days": 0,
      "sign": true,
-     "reject": "end",
-     "actEn": "Complete the pre-inspection checklist and sign"
+     "reject": "end"
     }
    ],
    "srcEn": "MMSOP 7.4 · paper form PCK"
@@ -696,20 +995,28 @@
      "act": "บันทึกเวลาบินและข้อบกพร่องรายเที่ยว",
      "days": 0,
      "sign": true,
-     "reject": "end",
-     "actEn": "Record flight time and defects for each flight"
+     "reject": "end"
     },
     {
      "by": "LAE",
      "act": "บันทึกการแก้ไขข้อบกพร่อง การตรวจประจำวัน และรับรองปล่อยอากาศยาน (CRS)",
      "days": 1,
      "sign": true,
-     "reject": "back",
-     "actEn": "Record rectification and daily inspection; issue the release to service (CRS)"
+     "reject": "back"
     }
    ],
    "confirmedOn": "12 NOV 2026",
-   "srcEn": "MMSOP 7.1, 7.7"
+   "srcEn": "MMSOP 7.1, 7.7",
+   "en": {
+    "1": {
+     "label": "Record flight and defects",
+     "text": "The PIC shall record the flight time and the defects of each flight."
+    },
+    "2": {
+     "label": "Rectify and release",
+     "text": "The Licensed Aircraft Engineer shall record the rectification of defects and the daily inspection, and shall issue the Certificate of Release to Service (CRS)."
+    }
+   }
   },
   "MTC": {
    "confirmed": true,
@@ -721,28 +1028,39 @@
      "act": "ออกใบสั่งงาน",
      "days": 1,
      "sign": true,
-     "reject": "end",
-     "actEn": "Issue the work order"
+     "reject": "end"
     },
     {
      "by": "ช่าง",
      "act": "ปฏิบัติงานและบันทึก",
      "days": 2,
      "sign": true,
-     "reject": "back",
-     "actEn": "Carry out the work and record it"
+     "reject": "back"
     },
     {
      "by": "LAE",
      "act": "ตรวจอิสระและรับรองปล่อยอากาศยาน (CRS)",
      "days": 1,
      "sign": true,
-     "reject": "back",
-     "actEn": "Independent inspection and release to service (CRS)"
+     "reject": "back"
     }
    ],
    "confirmedOn": "12 NOV 2026",
-   "srcEn": "MMSOP 7.4, 7.7"
+   "srcEn": "MMSOP 7.4, 7.7",
+   "en": {
+    "1": {
+     "label": "Issue work order",
+     "text": "The Maintenance Manager shall issue the work order."
+    },
+    "2": {
+     "label": "Carry out work",
+     "text": "The technician shall carry out the work and record it."
+    },
+    "3": {
+     "label": "Inspect and release",
+     "text": "The Licensed Aircraft Engineer shall perform the independent inspection and issue the Certificate of Release to Service (CRS)."
+    }
+   }
   },
   "AUR": {
    "confirmed": true,
@@ -754,20 +1072,28 @@
      "act": "จัดทำรายงานจากสมุดปูม",
      "days": 2,
      "sign": true,
-     "reject": "end",
-     "actEn": "Prepare the report from the technical log"
+     "reject": "end"
     },
     {
      "by": "MM",
      "act": "ตรวจและลงนามก่อนส่งออก",
      "days": 2,
      "sign": true,
-     "reject": "back",
-     "actEn": "Check and sign before it is sent out"
+     "reject": "back"
     }
    ],
    "confirmedOn": "12 NOV 2026",
-   "srcEn": "Document register (not set by a manual)"
+   "srcEn": "Document register (not set by a manual)",
+   "en": {
+    "1": {
+     "label": "Prepare report",
+     "text": "The Maintenance Engineer shall prepare the report from the technical log."
+    },
+    "2": {
+     "label": "Check and sign report",
+     "text": "The Maintenance Manager shall check and sign the report before it is sent out."
+    }
+   }
   },
   "APP": {
    "confirmed": true,
@@ -779,28 +1105,40 @@
      "act": "กรอกใบสมัครและแนบเอกสาร",
      "days": 1,
      "sign": false,
-     "reject": "end",
-     "actEn": "Complete the application and attach documents"
+     "reject": "end"
     },
     {
      "by": "AD",
      "act": "ตรวจความครบถ้วนของเอกสาร",
      "days": 3,
      "sign": false,
-     "reject": "back",
-     "actEn": "Check the documents are complete"
+     "reject": "back"
     },
     {
      "by": "HT",
      "act": "พิจารณาร่วมกับฝ่ายธุรการ (ใบสมัครงาน: CFI/CTKI และ ACM ร่วมพิจารณา)",
      "days": 7,
      "sign": true,
-     "reject": "end",
-     "actEn": "Decide with Administration (job applications: with CFI / CTKI and ACM)"
+     "reject": "end"
     }
    ],
    "confirmedOn": "12 NOV 2026",
-   "srcEn": "TM (p.1-8) · OMA D.2.2 (p.D-11/12)"
+   "srcEn": "TM (p.1-8) · OMA D.2.2 (p.D-11/12)",
+   "en": {
+    "1": {
+     "label": "Submit application",
+     "text": "The applicant shall complete the application and attach the documents required."
+    },
+    "2": {
+     "label": "Check documents",
+     "text": "Administration shall check that the documents are complete.",
+     "check": "Complete?"
+    },
+    "3": {
+     "label": "Decide application",
+     "text": "The HT shall decide the application with Administration. An application for employment shall be considered with the CFI or the CTKI and the Accountable Manager."
+    }
+   }
   },
   "EFM": {
    "confirmed": true,
@@ -812,12 +1150,17 @@
      "act": "ประเมินและลงนาม",
      "days": 3,
      "sign": true,
-     "reject": "end",
-     "actEn": "Evaluate and sign"
+     "reject": "end"
     }
    ],
    "confirmedOn": "12 NOV 2026",
-   "srcEn": "OMA D.2.2 · TM 1.7.4 · paper form EFM"
+   "srcEn": "OMA D.2.2 · TM 1.7.4 · paper form EFM",
+   "en": {
+    "1": {
+     "label": "Evaluate and sign",
+     "text": "The evaluator shall complete the evaluation and sign it."
+    }
+   }
   },
   "GSP": {
    "confirmed": true,
@@ -829,20 +1172,28 @@
      "act": "บันทึกผลการฝึกและลงนามร่วมกับนักเรียน",
      "days": 1,
      "sign": true,
-     "reject": "end",
-     "actEn": "Record the training result and sign with the student"
+     "reject": "end"
     },
     {
      "by": "HT",
      "act": "ตรวจและเก็บเข้าแฟ้ม",
      "days": 5,
      "sign": true,
-     "reject": "back",
-     "actEn": "Check and file"
+     "reject": "back"
     }
    ],
    "confirmedOn": "12 NOV 2026",
-   "srcEn": "TM 1.2.3"
+   "srcEn": "TM 1.2.3",
+   "en": {
+    "1": {
+     "label": "Record training result",
+     "text": "The FI shall record the training result and sign it together with the student."
+    },
+    "2": {
+     "label": "Verify and file",
+     "text": "The HT shall verify the record and file it."
+    }
+   }
   },
   "CAR": {
    "confirmed": true,
@@ -861,7 +1212,26 @@
      "en": "Closure target: 60 days"
     }
    },
-   "totalTh": "เป้าปิดภายใน 60 วัน"
+   "totalTh": "เป้าปิดภายใน 60 วัน",
+   "en": {
+    "1": {
+     "label": "Record findings",
+     "text": "The auditor shall complete the audit and record the findings."
+    },
+    "2": {
+     "label": "Propose corrective action",
+     "text": "The auditee shall propose the root cause and a corrective action plan with due dates.",
+     "check": "Accepted?"
+    },
+    "3": {
+     "label": "Verify and close",
+     "text": "The CMM shall verify the corrective action and close the finding.",
+     "check": "Verified?",
+     "day": "60 days",
+     "when": "closure target",
+     "whenLong": "Closure target: 60 days"
+    }
+   }
   },
   "NCHR": {
    "confirmed": true,
@@ -880,7 +1250,26 @@
      "en": "Closure target: 60 days"
     }
    },
-   "totalTh": "เป้าปิดภายใน 60 วัน"
+   "totalTh": "เป้าปิดภายใน 60 วัน",
+   "en": {
+    "1": {
+     "label": "Record findings",
+     "text": "The auditor shall complete the audit and record the findings."
+    },
+    "2": {
+     "label": "Propose corrective action",
+     "text": "The auditee shall propose the root cause and a corrective action plan with due dates.",
+     "check": "Accepted?"
+    },
+    "3": {
+     "label": "Verify and close",
+     "text": "The CMM shall verify the corrective action and close the finding.",
+     "check": "Verified?",
+     "day": "60 days",
+     "when": "closure target",
+     "whenLong": "Closure target: 60 days"
+    }
+   }
   },
   "ECA": {
    "ref": true,
@@ -920,65 +1309,283 @@
   },
   "ASF": {
    "confirmed": true,
-   "confirmedOn": "12 NOV 2026"
+   "confirmedOn": "12 NOV 2026",
+   "en": {
+    "1": {
+     "label": "Authorise solo flight",
+     "text": "The student and the FI shall complete the form. The FI shall authorise the solo flight by signature.",
+     "owner": "Student + FI",
+     "role": "Student and authorising Flight Instructor (FI)"
+    },
+    "2": {
+     "label": "Authorise initial solo",
+     "text": "The CFI or the HT shall review the record and authorise the initial solo flight by signature.",
+     "owner": "CFI / HT",
+     "role": "Chief Flight Instructor (CFI) or Head of Training (HT)"
+    }
+   }
   },
   "SDF": {
    "confirmed": true,
-   "confirmedOn": "12 NOV 2026"
+   "confirmedOn": "12 NOV 2026",
+   "en": {
+    "1": {
+     "label": "Submit declaration",
+     "text": "The declarer shall complete the declaration and sign it.",
+     "owner": "Declarer",
+     "role": "Declarer"
+    },
+    "2": {
+     "label": "Review declaration",
+     "text": "The reviewer shall review the declaration and sign it."
+    }
+   }
   },
   "EFC": {
    "confirmed": true,
-   "confirmedOn": "12 NOV 2026"
+   "confirmedOn": "12 NOV 2026",
+   "en": {
+    "1": {
+     "label": "Report course result",
+     "text": "The reporter or evaluator shall record the results of the course or stage and sign the report.",
+     "owner": "Evaluator",
+     "role": "Reporter / Evaluator"
+    },
+    "2": {
+     "label": "Approve result",
+     "text": "The approver shall review the report and approve or deny the result."
+    }
+   }
   },
   "DRF": {
    "confirmed": true,
-   "confirmedOn": "12 NOV 2026"
+   "confirmedOn": "12 NOV 2026",
+   "en": {
+    "1": {
+     "label": "Request revision",
+     "text": "The requester shall complete the revision request, state the reasons and submit the draft.",
+     "owner": "Requester",
+     "role": "Requester"
+    },
+    "2": {
+     "label": "Review revision",
+     "text": "The CMM shall review the revision for regulatory compliance and operational impact."
+    },
+    "3": {
+     "label": "Approve revision",
+     "text": "The Accountable Manager shall approve the revision."
+    }
+   }
   },
   "PCR-FI": {
    "confirmed": true,
-   "confirmedOn": "12 NOV 2026"
+   "confirmedOn": "12 NOV 2026",
+   "en": {
+    "1": {
+     "label": "Conduct proficiency check",
+     "text": "The conductor shall carry out the proficiency check, record the grades and the outcome, and sign the record.",
+     "owner": "Conductor",
+     "role": "Conductor (HT / CFI / CTKI)"
+    },
+    "2": {
+     "label": "Acknowledge result",
+     "text": "The FI shall review the result and sign to acknowledge it.",
+     "owner": "FI",
+     "role": "Flight Instructor (FI)"
+    },
+    "3": {
+     "label": "Endorse result",
+     "text": "The HT shall review the record and endorse it by signature."
+    }
+   }
   },
   "PCR-TKI": {
    "confirmed": true,
-   "confirmedOn": "12 NOV 2026"
+   "confirmedOn": "12 NOV 2026",
+   "en": {
+    "1": {
+     "label": "Conduct proficiency check",
+     "text": "The conductor shall carry out the proficiency check, record the grades and the outcome, and sign the record.",
+     "owner": "Conductor",
+     "role": "Conductor (HT / CFI / CTKI)"
+    },
+    "2": {
+     "label": "Acknowledge result",
+     "text": "The TKI shall review the result and sign to acknowledge it.",
+     "owner": "TKI",
+     "role": "Theoretical Knowledge Instructor (TKI)"
+    },
+    "3": {
+     "label": "Endorse result",
+     "text": "The HT shall review the record and endorse it by signature."
+    }
+   }
   },
   "MOC": {
    "confirmed": true,
-   "confirmedOn": "12 NOV 2026"
+   "confirmedOn": "12 NOV 2026",
+   "en": {
+    "1": {
+     "label": "Propose change",
+     "text": "The submitter shall describe the change, assess the initial and residual risk, and prepare the action plan.",
+     "owner": "Submitter",
+     "role": "Submitter"
+    },
+    "2": {
+     "label": "Review compliance",
+     "text": "The CMM shall review the content of the change and its regulatory compliance."
+    },
+    "3": {
+     "label": "Review safety risk",
+     "text": "The Safety Manager shall review the risk assessment and the mitigation measures."
+    },
+    "4": {
+     "label": "Approve change",
+     "text": "The Accountable Manager shall approve the change."
+    },
+    "5": {
+     "label": "Confirm closure",
+     "text": "The Safety Manager shall enter the closure evidence for every action, confirm the residual risk and sign.",
+     "day": "5 days",
+     "when": "after last action",
+     "whenLong": "Within 5 working days after the last action is completed"
+    },
+    "6": {
+     "label": "Verify closure",
+     "text": "The CMM shall verify the closure evidence and sign.",
+     "day": "5 days",
+     "when": "after previous step",
+     "whenLong": "Within 5 working days of the previous activity"
+    }
+   },
+   "notesEn": [
+    "An amendment to an approved record requires only the approval of the Accountable Manager (activity 4)."
+   ],
+   "when": {
+    "5": {
+     "th": "5 วันทำการหลังรายการสุดท้ายในแผนเสร็จ"
+    },
+    "6": {
+     "th": "5 วันทำการหลังขั้นที่ 5"
+    }
+   },
+   "totalTh": "รวม 17 วันทำการถึงการอนุมัติ"
   },
   "HIF": {
    "confirmed": true,
-   "confirmedOn": "12 NOV 2026"
+   "confirmedOn": "12 NOV 2026",
+   "en": {
+    "1": {
+     "label": "Report hazard",
+     "text": "The reporter shall describe the hazard and submit the form.",
+     "owner": "Reporter",
+     "role": "Reporter"
+    },
+    "2": {
+     "label": "Assess risk",
+     "text": "The Safety Manager shall assess the risk, set the mitigation measures and sign."
+    },
+    "3": {
+     "label": "Endorse accepted risk",
+     "text": "The Accountable Manager shall endorse the acceptance of the risk."
+    }
+   }
   },
   "DAF": {
    "confirmed": true,
-   "confirmedOn": "12 NOV 2026"
+   "confirmedOn": "12 NOV 2026",
+   "en": {
+    "1": {
+     "label": "Record disciplinary case",
+     "text": "The issuing manager shall record the infringement and the proposed action. The subject shall acknowledge the record.",
+     "owner": "Manager",
+     "role": "Issuing manager"
+    },
+    "2": {
+     "label": "Decide disciplinary case",
+     "text": "The case shall be reviewed and decided by the authority for the subject. The HT acts as chairman of the School Discipline Board."
+    }
+   }
   },
   "ARF": {
    "confirmed": true,
    "confirmedOn": "12 NOV 2026",
-   "noteEn": {
-    "1": "The instructor opens the session and shows the QR code (TM 1.2.2)"
-   }
+   "en": {
+    "1": {
+     "label": "Sign attendance",
+     "text": "The attendee shall scan the QR code at the end of the session and sign the attendance record.",
+     "owner": "Attendee",
+     "role": "Attendee"
+    }
+   },
+   "notesEn": [
+    "The instructor opens the session, provides the QR code and confirms the list of attendees when the session is closed."
+   ]
   },
   "BCK": {
    "confirmed": true,
-   "confirmedOn": "12 NOV 2026"
+   "confirmedOn": "12 NOV 2026",
+   "en": {
+    "1": {
+     "label": "Brief the student",
+     "text": "The FI shall brief the student against the checklist before the flight. The FI and the student shall sign the record.",
+     "owner": "FI",
+     "role": "Flight Instructor (FI)"
+    }
+   }
   },
   "MRF": {
    "confirmed": true,
    "confirmedOn": "12 NOV 2026",
-   "noteEn": {
-    "2": "A claim sent by or paying the FA goes to the ACM (or another FA)"
-   }
+   "en": {
+    "1": {
+     "label": "Submit claim",
+     "text": "The employee shall complete the claim, attach the verified receipts and sign it.",
+     "owner": "Employee",
+     "role": "Employee"
+    },
+    "2": {
+     "label": "Approve claim",
+     "text": "Finance and Accounting shall review the claim and approve it."
+    }
+   },
+   "notesEn": [
+    "A claim sent by, or payable to, the holder of the FA position is approved by another FA, or by the Accountable Manager when there is no other FA."
+   ]
   },
   "FTR": {
    "confirmed": true,
-   "confirmedOn": "12 NOV 2026"
+   "confirmedOn": "12 NOV 2026",
+   "en": {
+    "1": {
+     "label": "Report flight test",
+     "text": "The test pilot shall record the test items and the result, and sign the report.",
+     "owner": "Test pilot",
+     "role": "Test pilot"
+    },
+    "2": {
+     "label": "Accept report",
+     "text": "The Maintenance Engineer shall review the report and sign to accept it."
+    }
+   }
   },
   "STR": {
    "confirmed": true,
-   "confirmedOn": "12 NOV 2026"
+   "confirmedOn": "12 NOV 2026",
+   "en": {
+    "1": {
+     "label": "Certify standardisation",
+     "text": "The assessor shall record the evidence relied upon, the outcome and the scope released, and sign the record.",
+     "owner": "HT / ISM",
+     "role": "Assessor (HT / ISM)"
+    },
+    "2": {
+     "label": "Acknowledge record",
+     "text": "The instructor shall review the record and sign to acknowledge it.",
+     "owner": "Instructor",
+     "role": "Instructor"
+    }
+   }
   },
   "ACI": {
    "ref": true,

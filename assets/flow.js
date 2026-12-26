@@ -49,8 +49,8 @@
           n: i + 1,
           by: r.pool || partyPos(p) || L(p.n) || r.party,
           who: L(p.n) || r.party,
-          act: lang === 'en' ? (i === 0 ? 'Complete and submit' : r.closure ? 'Confirm closure and sign' : 'Review and sign') : i === 0 ? 'กรอกและส่งฟอร์ม' : r.closure ? 'ยืนยันการปิดงานและลงนาม' : 'ตรวจและลงนามอนุมัติ',
-          note: (own.noteEn || {})[String(i + 1)] || '', sys: true,
+          act: i === 0 ? 'กรอกและส่งฟอร์ม' : r.closure ? 'ยืนยันการปิดงานและลงนาม' : 'ตรวจและลงนามอนุมัติ',
+          sys: true,
           closure: r.closure === true,
           days: pick(own.days, i, r.slaDays),
           sign: r.sign !== false,
@@ -63,15 +63,16 @@
       src = 'default';
       const list = own.steps || chain.steps || [];
       steps = list.map((s, i) => ({
-        n: i + 1, by: s.by, who: s.by, act: (lang === 'en' && s.actEn) || s.act, note: s.noteEn || '',
+        n: i + 1, by: s.by, who: s.by, act: s.act,
         days: pick(own.days, i, s.days), sign: s.sign !== false,
         reject: pick(own.reject, i, s.reject || (i === 0 ? 'end' : 'back')), onlyIf: '',
       }));
       confirmed = own.confirmed === true && !!own.steps;
     }
-    steps.forEach(s => { const t = (own.when || {})[String(s.n)]; if (t) s.when = lang === 'en' ? t.en : t.th; });
+    const EN = own.en || chain.en || {};   // ข้อความอังกฤษต่อขั้น: label · text · owner · role · day · when · whenLong · only · check · focal · branch
+    steps.forEach(s => { s.en = EN[String(s.n)] || {}; const t = (own.when || {})[String(s.n)]; if (t) s.when = t; });
     return {
-      totalText: own.totalTh || '',
+      totalText: own.totalTh || '', title: own.titleEn || '', caption: own.captionEn || '', titleDesc: own.descEn || '', notes: own.notesEn || [],
       steps, src, confirmed,
       desc: own.desc || chain.desc || '',
       srcRef: (lang === 'en' && own.srcEn) || own.src || '',
@@ -88,188 +89,141 @@
     return m ? m[1] : '';
   }
 
-  /**
-   * ผังมาตรฐานสามคอลัมน์ — ผู้รับผิดชอบ · ระยะเวลา · ขั้นตอน (สัญลักษณ์ตาม ISO 5807)
-   * X = วันที่เริ่มเรื่อง · X+n นับวันทำการสะสมจากจำนวนวันของแต่ละขั้น ขั้นที่ไม่ได้กำหนดวันไม่เดาให้
-   */
-  F.lanes = function (flow, meta) {
-    const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    const W = 900, C1 = 230, C2 = 150, CX = C1 + C2 + 200, INK = '#19212b', NAVY = '#173e63', LINE = '#c9d1da';
-    const wrap = (t, n) => { const seg = global.Intl && Intl.Segmenter ? [...new Intl.Segmenter('th', { granularity: 'word' }).segment(String(t || ''))].map(x => x.segment) : String(t || '').split(/(?<= )/); const out = ['']; seg.forEach(w => { if ((out[out.length - 1] + w).length > n && out[out.length - 1]) out.push(w.trimStart()); else out[out.length - 1] += w; }); return out.slice(0, 3); };
-    const text = (x, y, lines, o) => lines.map((t, i) => `<text x="${x}" y="${y + (i - (lines.length - 1) / 2) * 17 + 4}" text-anchor="middle" font-size="${(o && o.s) || 13}" fill="${(o && o.f) || INK}"${o && o.b ? ' font-weight="600"' : ''}>${esc(t)}</text>`).join('');
-    const arrow = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${INK}" stroke-width="1.3" marker-end="url(#d0a)"/>`;
-    let y = 118, day = 0, known = true, body = '', shapes = '';
-    shapes += `<ellipse cx="${CX}" cy="${y + 26}" rx="52" ry="18" fill="#fff" stroke="${INK}"/>` + text(CX, y + 26, ['เริ่ม']);
-    let from = y + 44; const rows = []; rows.push([y, 58]); y += 58;
-    flow.steps.forEach((s, i) => {
-      const dec = i > 0 && !s.closure, h = dec ? 158 : 82, top = y + 14, bh = 46; const span = !s.days ? (i === 0 ? 'X' : '—') : known ? `X${day ? '+' + day : ''} → X+${day + Number(s.days)}` : `ภายใน ${s.days} วัน`;
-      if (i > 0 && !s.days) known = false; day += Number(s.days) || 0;
-      body += text(C1 / 2, y + (dec ? h / 2 - 8 : h / 2), wrap(s.who && s.who !== s.by ? s.who : F.posName(s.by), 26), { b: 1 }) + (s.who && s.who !== s.by && /^[A-Z/]+$/.test(s.by) ? text(C1 / 2, y + (dec ? h / 2 + 26 : h / 2 + 28), ['ตำแหน่ง ' + s.by], { s: 11, f: '#596473' }) : '');
-      body += text(C1 + C2 / 2, y + h / 2 - (s.days || i === 0 ? 8 : 0), [span], { b: 1 }) + (i === 0 ? text(C1 + C2 / 2, y + h / 2 + 12, ['วันที่เริ่มเรื่อง'], { s: 11, f: '#596473' }) : s.days ? text(C1 + C2 / 2, y + h / 2 + 12, [s.days + ' วันทำการ'], { s: 11, f: '#596473' }) : '');
-      shapes += arrow(CX, from, CX, top - 1);
-      const box = i === 0 ? `<path d="M${CX - 118} ${top}H${CX + 138}L${CX + 118} ${top + bh}H${CX - 138}Z" fill="#fff" stroke="${INK}"/>` : `<rect x="${CX - 128}" y="${top}" width="256" height="${bh}" fill="#fff" stroke="${INK}"${s.onlyIf ? ' stroke-dasharray="6 4"' : ''}/>`;
-      shapes += box + text(CX, top + bh / 2 - (s.onlyIf ? 7 : 0), wrap(s.act, 32)) + (s.onlyIf ? text(CX, top + bh / 2 + 12, ['เฉพาะเมื่อเข้าเงื่อนไข'], { s: 10.5, f: '#596473' }) : '');
-      from = top + bh;
-      if (dec) { const dy = top + bh + 48; shapes += arrow(CX, from, CX, dy - 28) + `<path d="M${CX} ${dy - 27}L${CX + 62} ${dy}L${CX} ${dy + 27}L${CX - 62} ${dy}Z" fill="#fff" stroke="${INK}"/>` + text(CX, dy, ['ผ่าน?']);
-        shapes += arrow(CX + 62, dy, CX + 146, dy) + text(CX + 100, dy - 12, ['ไม่ผ่าน'], { s: 11, f: '#a72d28' }) + `<rect x="${CX + 147}" y="${dy - 24}" width="150" height="48" rx="3" fill="#fdf3f2" stroke="#a72d28"/>` + text(CX + 222, dy, s.reject === 'back' ? ['ย้อนกลับไปแก้', 'แล้วส่งใหม่'] : s.reject === 'new' ? ['ปิดใบ', 'ผู้ส่งกรอกใบใหม่'] : ['ปิดเรื่อง', 'แจ้งผลผู้ยื่น'], { s: 11.5, f: '#7d211d' });
-        shapes += text(CX + 24, dy + 36, ['ผ่าน'], { s: 11, f: '#26704b' }); from = dy + 27; }
-      rows.push([y, h]); y += h;
-    });
-    shapes += arrow(CX, from, CX, y + 19) + `<ellipse cx="${CX}" cy="${y + 38}" rx="92" ry="18" fill="#fff" stroke="${INK}"/>` + text(CX, y + 38, ['เสร็จ · เก็บเข้าแฟ้ม']); rows.push([y, 66]); y += 66;
-    const H = y + 34, head = ['ผู้รับผิดชอบ', 'ระยะเวลา', 'ขั้นตอน'], cx = [C1 / 2, C1 + C2 / 2, CX];
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="ผังขั้นตอน ${esc(meta.title)}" font-family="'Noto Sans Thai',Thonburi,Tahoma,sans-serif"><defs><marker id="d0a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="${INK}"/></marker></defs><rect width="${W}" height="${H}" fill="#fff"/>` +
-      text(W / 2, 22, [meta.title], { s: 18, b: 1 }) + text(W / 2, 46, [meta.line], { s: 12, f: '#596473' }) + text(W / 2, 65, [meta.eff], { s: 12, f: '#596473' }) +
-      `<rect x=".5" y="80" width="${C1}" height="${y - 80}" fill="#f1f6fc"/><rect x="${C1}" y="80" width="${C2}" height="${y - 80}" fill="#f9fafb"/>` + head.map((t, i) => text(cx[i], 98, [t], { b: 1, f: NAVY })).join('') +
-      rows.map(r => `<line x1="0" y1="${r[0]}" x2="${W}" y2="${r[0]}" stroke="${LINE}"/>`).join('') + `<line x1="${C1}" y1="80" x2="${C1}" y2="${y}" stroke="${LINE}"/><line x1="${C1 + C2}" y1="80" x2="${C1 + C2}" y2="${y}" stroke="${LINE}"/><rect x=".5" y="80" width="${W - 1}" height="${y - 80}" fill="none" stroke="${LINE}"/>` + body + shapes +
-      text(W / 2, H - 14, [meta.foot], { s: 10.5, f: '#596473' }) + '</svg>';
-  };
-
-  /* ── English diagram (design: diagram-design skill, flowchart type) ─────────────
-     No table frame. One spine of step cards; who and when sit to the left as plain text,
-     the not-approved outcome to the right. Shape carries type; blue marks the final
-     approving authority, red the not-approved outcome, amber a conditional step. */
-  F.POS_EN = { ACM: 'Accountable Manager', HT: 'Head of Training', CMM: 'Compliance Monitoring Manager', SM: 'Safety Manager',
-    CFI: 'Chief Flight Instructor', CTKI: 'Chief Theoretical Knowledge Instructor', FI: 'Flight Instructor', FIE: 'Flight Instructor Examiner',
-    TKI: 'Theoretical Knowledge Instructor', ME: 'Maintenance Engineer', MM: 'Maintenance Manager', LAE: 'Licensed Aircraft Engineer', AME: 'Aircraft Maintenance Engineer',
-    CAMO: 'Airworthiness release authority', OPS: 'Flight Operations', AD: 'Administration', PIC: 'Pilot in Command', FA: 'Finance & Accounting', 'CFI/HT': 'CFI or Head of Training' };
-  F.ROLE_EN = { 'ผู้รายงาน': 'Reporter', 'ผู้ตรวจ': 'Auditor', 'หน่วยรับตรวจ': 'Auditee', 'ผู้ขอ': 'Requester', 'ผู้ยื่น': 'Applicant', 'เลขานุการที่ประชุม': 'Meeting secretary',
-    'ผู้รับผิดชอบ': 'Responsible manager', 'ผู้สังเกตการณ์': 'Observer', 'ผู้แทนผู้ให้บริการ': 'Vendor representative', 'นักเรียน': 'Student', 'ผู้ดำเนินการฝึก': 'Training conductor',
-    'ครูผู้รับการฝึก': 'Instructor under training', 'ช่าง': 'Technician', 'ผู้สมัคร': 'Applicant', 'ผู้ประเมิน': 'Evaluator' };
-  F.WHEN_EN = { "riskLevel != 'L' && residualOk == 'yes'": 'Only when a risk above Low is accepted', "youAre != 'instructor'": 'declarer is not an instructor', "youAre == 'instructor'": 'declarer is an instructor',
-    "role == 'Student'": 'Student flights only — a PIC’s own flight ends at step 1', "soloType == 'initial'": 'Initial solo only', "courseType == 'ground'": 'ground course', "courseType == 'flight'": 'flight course',
-    "subType == 'student'": 'subject is a student', "subType != 'student'": 'subject is an employee', 'amend != 1': '' };
-  const altPair = (a, b) => { const m = x => /^(\w+) (==|!=) '([^']*)'$/.exec(x || ''); const p = m(a), q = m(b); return !!(p && q && p[1] === q[1] && (p[2] !== q[2] ? p[3] === q[3] : p[2] === '==' && p[3] !== q[3])); };
-
-  F.diagram = function (flow, meta) {
-    const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    const INK = '#1d1d1f', MUTED = '#6e6e73', SOFT = '#86868b', RULE = '#d2d2d7', BLUE = '#0066cc', TINT = '#e8f2fd', RED = '#d70015', AMBER = '#a05a00', GREEN = '#248a3d';
-    const W = 960, LX = 312, BX = 344, BW = 320, CX = BX + BW / 2, NX = 700, GAP = 28, FONT = "-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Arial,'Noto Sans Thai',sans-serif";
-    const wrap = (t, n, max) => { const out = ['']; String(t || '').split(/\s+/).forEach(w => { const c = out[out.length - 1]; if (c && (c + ' ' + w).length > n) out.push(w); else out[out.length - 1] = c ? c + ' ' + w : w; }); if (out.length > max) { out.length = max; out[max - 1] = out[max - 1].replace(/\s+\S*$/, '') + ' …'; } return out; };
-    const T = (x, y, t, o) => `<text x="${x}" y="${y}" font-size="${o.s || 13}" fill="${o.f || INK}"${o.a ? ` text-anchor="${o.a}"` : ''}${o.w ? ` font-weight="${o.w}"` : ''}${o.ls ? ` letter-spacing="${o.ls}"` : ''}>${esc(t)}</text>`;
-    const role = s => F.POS_EN[s.by] || F.ROLE_EN[s.by] || (s.who && !/[\u0e00-\u0e7f]/.test(s.who) ? s.who : s.by), code = s => F.POS_EN[s.by] && s.by !== 'CFI/HT' ? s.by : '';
-    /* rows: alternatives (either/or reviewers) become one row */
-    const rows = []; flow.steps.forEach((s, i) => { const last = rows[rows.length - 1]; if (last && s.onlyIf && last.steps[0].onlyIf && altPair(last.steps[last.steps.length - 1].onlyIf, s.onlyIf) && last.steps[0].act === s.act) last.steps.push(s); else rows.push({ steps: [s], first: i === 0 }); });
-    const approving = rows.map((r, i) => i).filter(i => i > 0 && !rows[i].steps[0].closure), focal = approving.length ? approving[approving.length - 1] : -1;
-    let day = 0, known = true, y = 0, body = '';
-    const sub = wrap(['Effective ' + (meta.eff || 'not stated'), flow.srcRef ? 'Source: ' + flow.srcRef : ''].filter(Boolean).join('  ·  '), 118, 2);
-    body += T(40, 44, meta.line.toUpperCase(), { s: 11, f: MUTED, w: 600, ls: '.06em' }) + T(40, 76, meta.title, { s: 24, w: 600 }) + sub.map((t, i) => T(40, 100 + i * 17, t, { s: 12, f: MUTED })).join('');
-    y = 116 + sub.length * 17;
-    const oval = (cy, t, c) => { const w = Math.max(96, Math.round(t.length * 7.4 + 40) & ~3); return `<rect x="${CX - w / 2}" y="${cy - 18}" width="${w}" height="36" rx="18" fill="${c ? '#e6f6ea' : '#fff'}" stroke="${c || INK}" stroke-width="1.2"/>` + T(CX, cy + 4.5, t, { a: 'middle', w: 600, f: c || INK }); };
-    const arrow = (y1, y2) => `<line x1="${CX}" y1="${y1}" x2="${CX}" y2="${y2 - 2}" stroke="${SOFT}" stroke-width="1.4" marker-end="url(#d0f-a)"/>`;
-    body += oval(y + 18, 'Start'); let from = y + 36; y += 36 + GAP;
-    rows.forEach((r, ri) => {
-      const s = r.steps[0], alt = r.steps.length > 1, cond = !alt && s.onlyIf && F.WHEN_EN[s.onlyIf] !== '' ? (F.WHEN_EN[s.onlyIf] || 'Conditional step') : '', isFocal = ri === focal;
-      const eyebrow = s.closure ? ['CLOSURE', BLUE] : alt ? ['ONE REVIEWER', MUTED] : cond || /only$/i.test(s.note || '') ? ['CONDITIONAL', AMBER] : null;
-      const act = wrap(s.sys && ri === focal ? 'Approve and sign' : s.act, 33, 4);
-      /* left: who and when */
-      const who = alt ? r.steps.map(x => (code(x) || role(x)) + ' — ' + (F.WHEN_EN[x.onlyIf] || 'conditional')) : wrap(role(s), 34, 2);
-      const d = Number(s.days) || 0, when = s.when ? s.when : r.first ? (d ? `Day X → X+${d}  ·  ${d} working day${d > 1 ? 's' : ''}` : 'Day X') : s.days == null ? '' : d === 0 ? 'Same day' : known ? `X${day ? '+' + day : ''} → X+${day + d}  ·  ${d} working day${d > 1 ? 's' : ''}` : `Within ${d} working day${d > 1 ? 's' : ''}`;
-      if (s.when || (!r.first && s.days == null)) known = false; day += d;
-      const meta2 = [alt ? '' : code(s), when].filter(Boolean).join('  ·  ');
-      /* right: the not-approved outcome, and any note */
-      const rj = r.first || s.closure ? '' : s.sys ? (meta.noReturn ? 'Not approved: record closed, reason recorded' : 'Returned for revision on the same record, or not approved and closed') : s.reject === 'back' ? 'Returned to the previous step for correction' : /^\d+$/.test(String(s.reject)) ? 'Back to step ' + s.reject + ' for correction' : 'Closed; the originator is informed';
-      const rjL = rj ? wrap(rj, 38, 2) : [], noteL = wrap(cond || s.note || '', 38, 3).filter(Boolean);
-      const rightH = (rjL.length ? 16 + rjL.length * 15 : 0) + (noteL.length ? (rjL.length ? 10 : 0) + noteL.length * 15 : 0);
-      const h = Math.max(56, (24 + act.length * 18 + (eyebrow ? 16 : 0) + 3) & ~3, (who.length * 17 + (meta2 ? 18 : 0) + 12 + 3) & ~3, (rightH + 12 + 3) & ~3), cy = y + h / 2;
-      body += arrow(from, y);
-      body += `<rect x="${BX}" y="${y}" width="${BW}" height="${h}" rx="10" fill="${isFocal ? '#f2f8ff' : '#fff'}" stroke="${isFocal ? BLUE : RULE}" stroke-width="${isFocal ? 1.6 : 1.2}"${eyebrow && eyebrow[0] === 'CONDITIONAL' ? ' stroke-dasharray="5 4"' : ''}/>`;
-      body += `<circle cx="${BX + 28}" cy="${cy}" r="12" fill="${isFocal ? BLUE : TINT}"/>` + T(BX + 28, cy + 4.5, ri + 1, { a: 'middle', s: 12.5, w: 600, f: isFocal ? '#fff' : BLUE });
-      let ty = cy - ((act.length * 18 + (eyebrow ? 16 : 0)) / 2) + 13;
-      if (eyebrow) { body += T(BX + 52, ty - 2, eyebrow[0], { s: 10, w: 600, f: eyebrow[1], ls: '.08em' }); ty += 16; }
-      body += act.map((t, i) => T(BX + 52, ty + i * 18, t, { s: 13.5, w: 600 })).join('');
-      let ly = cy - ((who.length * 17 + (meta2 ? 18 : 0)) / 2) + 12;
-      body += who.map((t, i) => T(LX, ly + i * 17, t, { a: 'end', s: 13, w: alt ? 400 : 600 })).join(''); if (meta2) body += T(LX, ly + who.length * 17 + 2, meta2, { a: 'end', s: 11.5, f: MUTED });
-      if (rightH) { let ry = cy - rightH / 2 + 10;
-        if (rjL.length) { const sy = ry - 4; body += `<line x1="${BX + BW + 8}" y1="${sy}" x2="${NX - 12}" y2="${sy}" stroke="${RED}" stroke-width="1" stroke-dasharray="3 3"/><circle cx="${NX - 12}" cy="${sy}" r="2.5" fill="${RED}"/>` + T(NX, ry, 'IF NOT APPROVED', { s: 10, w: 600, f: RED, ls: '.08em' }) + rjL.map((t, i) => T(NX, ry + 16 + i * 15, t, { s: 11.5, f: MUTED })).join(''); ry += 16 + rjL.length * 15 + 10; }
-        body += noteL.map((t, i) => T(NX, ry + i * 15, t, { s: 11.5, f: cond || !rjL.length ? AMBER : MUTED })).join(''); }
-      from = y + h; y += h + GAP;
-    });
-    body += arrow(from, y) + oval(y + 18, 'Complete · record filed', GREEN); y += 36;
-    const H = y + 56, foot = ['X = the day the record is opened; working days', flow.confirmed ? '' : 'DRAFT — not yet confirmed by the process owner'].filter(Boolean).join('   ·   ');
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="d0f-title d0f-desc" font-family="${FONT}"><title id="d0f-title">${esc(meta.title)} — workflow</title><desc id="d0f-desc">${esc(rows.length + ' steps from submission to filing: ' + rows.map(r => role(r.steps[0])).join(', ') + '.')}</desc><defs><marker id="d0f-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="${SOFT}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect width="${W}" height="${H}" fill="#fff"/>` + body +
-      T(40, H - 22, foot, { s: 10.5, f: flow.confirmed ? SOFT : AMBER }) + T(W - 40, H - 22, 'D-0507 Flight Training Co., Ltd.', { s: 10.5, f: SOFT, a: 'end' }) + '</svg>';
-  };
-
   F.rejectText = (r, lang) => {
     const th = { new:'ไม่อนุมัติ · ปิดใบ · ผู้ส่งกรอกใบใหม่', back: 'ย้อนกลับให้แก้แล้วส่งใหม่', end: 'ปิดเรื่อง · แจ้งผลผู้ยื่น' };
     const en = { new:'Rejected · record closed · submitter creates a new record', back: 'back for correction', end: 'closed · applicant informed' };
+    if (r === 'none') return '—';
     const M = (lang === 'en') ? en : th;
     if (M[r]) return M[r];
     return (lang === 'en' ? 'go to step ' : 'ไปขั้นที่ ') + r;
   };
 
-  /**
-   * ผังงานเป็น SVG — กล่องเรียงลงล่าง มีลูกศรเดินหน้า และลูกศรย้อนเมื่อไม่ผ่าน
-   * วาดเองไม่ใช้ไลบรารี เพราะต้องพิมพ์ลงกระดาษ A4 ได้และต้องอยู่ในไฟล์เดียว
-   * ตอนส่งออกเป็นชุดเอกสาร
-   */
-  F.svg = function (flow, opt) {
-    opt = opt || {};
-    const W = opt.width || 620, BW = 380, BH = 62, GAP = 42, X = 120;
-    const n = flow.steps.length;
-    const H = 56 + n * (BH + GAP) + 30;
-    const esc = s => String(s == null ? '' : s)
-      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    let out = '';
+  /* ── English flow page (R-33) · หน้าตายึดตาม flow-redesign/afm-flow.html ที่ผู้ใช้อนุมัติ ──
+     F.spec   ข้อมูลของผังหนึ่งใบ (แถว จุดตัดสินใจ หมายเหตุ) สร้างจากผลของ F.resolve(…, 'en')
+     F.figure วาดผังจาก spec · dens = ระยะห่างสามระดับ ตัวหนังสือไม่เปลี่ยนขนาด
+     F.plan   เลือกระยะสำหรับฉบับคู่มือให้จบใน A4 หนึ่งหน้า (คืน null = ต้องแบ่งเป็นสองผัง)
+     F.list · F.table · F.tableText  คำอธิบายขั้นตอนบนหน้าเว็บ และตารางสำหรับวางใน Word */
+  const ROLE_EN = { ACM: 'Accountable Manager', HT: 'Head of Training', CMM: 'Compliance Monitoring Manager', SM: 'Safety Manager',
+    CFI: 'Chief Flight Instructor', CTKI: 'Chief Theoretical Knowledge Instructor', FI: 'Flight Instructor', FIE: 'Flight Instructor Examiner',
+    ME: 'Maintenance Engineer', MM: 'Maintenance Manager', LAE: 'Licensed Aircraft Engineer', AME: 'Aircraft Maintenance Engineer',
+    CAMO: 'Airworthiness release authority', OPS: 'Flight Operations', AD: 'Administration', PIC: 'Pilot in Command', FA: 'Finance and Accounting' };
+  const SHORT = { OPS: 'Flt Ops', AD: 'Admin' };
+  const NAME_EN = { 'ผู้รายงาน': 'Reporter', 'ผู้ตรวจ': 'Auditor', 'หน่วยรับตรวจ': 'Auditee', 'ผู้ขอ': 'Requester', 'ผู้ยื่น': 'Applicant', 'เลขานุการที่ประชุม': 'Secretary',
+    'ผู้รับผิดชอบ': 'Action owner', 'ผู้สังเกตการณ์': 'Observer', 'ผู้แทนผู้ให้บริการ': 'Vendor', 'นักเรียน': 'Student', 'ผู้ดำเนินการฝึก': 'Conductor',
+    'ครูผู้รับการฝึก': 'Instructor', 'ช่าง': 'Technician', 'ผู้สมัคร': 'Applicant', 'ผู้ประเมิน': 'Evaluator' };
+  /* เงื่อนไขของ route: [ข้อความสั้นในผัง, ประโยคในคำอธิบาย] · ช่องว่าง = ไม่ใช่เงื่อนไขของใบปกติ */
+  const WHEN = { "riskLevel != 'L' && residualOk == 'yes'": ['only if a risk above Low is accepted', 'a risk above Low is accepted'],
+    "youAre != 'instructor'": ['declarer is not an instructor', 'the declarer is not an instructor'], "youAre == 'instructor'": ['declarer is an instructor', 'the declarer is an instructor'],
+    "role == 'Student'": ['student flights only', 'the assessor is a student; a PIC’s own assessment is complete at activity 1'], "soloType == 'initial'": ['initial solo only', 'the flight is an initial solo'],
+    "courseType == 'ground'": ['ground course', 'the course is a ground course'], "courseType == 'flight'": ['flight course', 'the course is a flight course'],
+    "subType == 'student'": ['subject is a student', 'the subject is a student'], "subType != 'student'": ['subject is an employee', 'the subject is an employee'], 'amend != 1': null };
+  const altPair = (a, b) => { const m = x => /^(\w+) (==|!=) '([^']*)'$/.exec(x || ''), p = m(a), q = m(b); return !!(p && q && p[1] === q[1] && (p[2] !== q[2] ? p[3] === q[3] : p[2] === '==' && p[3] !== q[3])); };
+  const X = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const role1 = s => s.en.role || (ROLE_EN[s.by] ? ROLE_EN[s.by] + ' (' + (SHORT[s.by] || s.by) + ')' : NAME_EN[s.by] || s.who || s.by);
+  const own1 = s => s.en.owner || SHORT[s.by] || NAME_EN[s.by] || s.by;
+  const days = n => n + ' working day' + (n > 1 ? 's' : '');
 
-    out += `<rect x="${X + BW / 2 - 60}" y="8" width="120" height="26" rx="13" fill="#1b3a5c"/>`;
-    out += `<text x="${X + BW / 2}" y="26" text-anchor="middle" font-size="12.5" fill="#fff"
-              font-weight="700">เริ่ม</text>`;
-
-    flow.steps.forEach((s, i) => {
-      const y = 56 + i * (BH + GAP);
-      out += `<line x1="${X + BW / 2}" y1="${y - GAP + 4}" x2="${X + BW / 2}" y2="${y - 6}"
-                stroke="#1b3a5c" stroke-width="1.6" marker-end="url(#ar)"/>`;
-      out += `<rect x="${X}" y="${y}" width="${BW}" height="${BH}" rx="9"
-                fill="#fff" stroke="#1b3a5c" stroke-width="1.6"/>`;
-      out += `<circle cx="${X + 22}" cy="${y + BH / 2}" r="13" fill="#1b3a5c"/>`;
-      out += `<text x="${X + 22}" y="${y + BH / 2 + 4.5}" text-anchor="middle" font-size="12.5"
-                fill="#fff" font-weight="700">${s.n}</text>`;
-      out += `<text x="${X + 44}" y="${y + 24}" font-size="13" font-weight="700"
-                fill="#0d1b2a">${esc(s.by)}</text>`;
-      out += `<text x="${X + 44}" y="${y + 42}" font-size="11.5" fill="#456">${esc(cut(s.act, 44))}</text>`;
-      if (s.days) {
-        out += `<rect x="${X + BW - 66}" y="${y + 12}" width="54" height="20" rx="10"
-                  fill="#eaf2fb" stroke="#2a6fbe" stroke-width=".8"/>`;
-        out += `<text x="${X + BW - 39}" y="${y + 26}" text-anchor="middle" font-size="10.5"
-                  fill="#2a6fbe" font-weight="700">${s.days} วัน</text>`;
+  F.spec = function (flow, meta) {
+    const rows = [];
+    flow.steps.forEach(s => { s.en = s.en || {}; const l = rows[rows.length - 1];
+      if (l && s.onlyIf && l.all[0].onlyIf && altPair(l.all[l.all.length - 1].onlyIf, s.onlyIf)) l.all.push(s); else rows.push({ s: s, all: [s], n: rows.length + 1 }); });
+    let sum = 0, known = true, anyDay = false;
+    rows.forEach((r, i) => {
+      const s = r.s, alt = r.all.length > 1, w = alt ? null : s.en.only ? [s.en.only, ''] : WHEN[s.onlyIf], d = Number(s.days) || 0, x = s.en;
+      r.label = x.label || s.act; r.owner = alt ? r.all.map(own1).join(' or ') : own1(s); r.role = alt ? r.all.map(role1).join(' or ') : role1(s);
+      if (x.day != null) { r.day = x.day; r.when = x.when || ''; r.whenLong = x.whenLong || ''; known = false; }
+      else if (i === 0) { r.day = 'X' + (d ? '+' + d : ''); r.when = d ? days(d) : ''; r.whenLong = d ? 'Within ' + days(d) : 'Day the record is opened'; anyDay = true; sum = d; }
+      else if (s.days == null) { r.day = ''; r.when = ''; r.whenLong = 'Not set'; known = false; }
+      else if (known) { sum += d; r.day = 'X' + (sum ? '+' + sum : ''); r.when = d ? days(d) : 'same day'; r.whenLong = d ? 'Within ' + days(d) : 'Same day'; }
+      else { r.day = d ? d + (d > 1 ? ' days' : ' day') : 'Same day'; r.when = d ? 'after previous step' : ''; r.whenLong = d ? 'Within ' + days(d) + ' of the previous activity' : ''; }
+      r.cond = alt ? r.all.map(a => own1(a) + ': ' + WHEN[a.onlyIf][0]) : w ? [w[0]] : [];
+      const extra = alt ? r.all.map(a => 'The ' + ROLE_EN[a.by] + ' shall act when ' + WHEN[a.onlyIf][1] + '.') : s.onlyIf && w ? ['This activity applies only when ' + w[1] + '.'] : [];
+      /* ทางเมื่อไม่ผ่าน — ข้อมูลเดียวกับที่ระบบหรือ workflows.json กำหนด */
+      const rj = String(s.reject), num = /^\d+$/.test(rj) ? Number(rj) : 0;
+      if (i > 0 && !s.closure && !x.branch && rj !== 'none' && !(num > r.n)) {
+        r.check = x.check || (s.sys ? 'Approved?' : 'Accepted?');
+        if (s.sys && !meta.noReturn) { r.fail = { go: 1, sub: 'or not approved: close' }; extra.push('When the record is not approved, it shall be returned to activity 1 for revision on the same record, or closed with the reason recorded.'); }
+        else if (s.sys) { r.fail = { label: 'Close record' }; extra.push('When the record is not approved, it shall be closed with the reason recorded.'); }
+        else if (rj === 'end') { r.fail = { label: 'Close record', sub: 'inform the originator' }; extra.push('When not accepted, the record shall be closed and the originator shall be informed.'); }
+        else { r.fail = { go: num || r.n - 1 }; extra.push('When not accepted, the record shall be returned to activity ' + r.fail.go + ' for correction.'); }
       }
-      if (s.sign) {
-        out += `<text x="${X + BW - 39}" y="${y + 50}" text-anchor="middle" font-size="9.5"
-                  fill="#777">ลงนาม</text>`;
-      }
-      /* ลูกศรย้อนเมื่อไม่ผ่าน — วาดทางซ้ายของกล่อง ไม่ให้ทับเส้นเดินหน้า */
-      if (s.reject === 'back' && i > 0) {
-        const yb = y + BH / 2, yt = y - GAP - BH / 2;
-        out += `<path d="M${X} ${yb} H${X - 46} V${yt} H${X - 4}"
-                  fill="none" stroke="#b23" stroke-width="1.3" stroke-dasharray="4 3"
-                  marker-end="url(#arr)"/>`;
-        out += `<text x="${X - 50}" y="${(yb + yt) / 2}" text-anchor="end" font-size="9.5"
-                  fill="#b23" transform="rotate(-90 ${X - 50} ${(yb + yt) / 2})">ไม่ผ่าน</text>`;
-      }
+      r.text = [x.text].concat(extra).filter(Boolean).join(' ');
     });
-
-    const ey = 56 + n * (BH + GAP);
-    out += `<line x1="${X + BW / 2}" y1="${ey - GAP + 4}" x2="${X + BW / 2}" y2="${ey - 6}"
-              stroke="#1b3a5c" stroke-width="1.6" marker-end="url(#ar)"/>`;
-    out += `<rect x="${X + BW / 2 - 70}" y="${ey}" width="140" height="26" rx="13" fill="#1fa35a"/>`;
-    out += `<text x="${X + BW / 2}" y="${ey + 18}" text-anchor="middle" font-size="12.5"
-              fill="#fff" font-weight="700">เสร็จ · เก็บเข้าแฟ้ม</text>`;
-
-    return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;height:auto"
-      xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,sans-serif">
-      <defs>
-        <marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7"
-          orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#1b3a5c"/></marker>
-        <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6"
-          orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#b23"/></marker>
-      </defs>${out}</svg>`;
+    rows.forEach(r => { const g = Number(r.s.reject); if (g > r.n) { r.check = r.s.en.check || 'Accepted?'; r.fail = { row: rows[g - 1] }; rows[g - 1].branch = true; } });
+    const main = rows.filter(r => !r.branch), app = main.filter((r, i) => i > 0 && !r.s.closure), f = main.find(r => r.s.en.focal) || (flow.steps.some(s => s.en.branch) ? null : app[app.length - 1]);
+    if (f) f.focal = true;
+    const notes = (anyDay ? ['X is the day the record is opened. Days are working days unless stated otherwise.'] : []).concat(flow.notes || [], flow.confirmed ? [] : ['DRAFT. This process has not been confirmed by the process owner.']);
+    const slug = 'flow-' + String(meta.abbr || 'form').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    return { slug: slug, title: flow.title || meta.title, meta: meta.line, caption: flow.caption || 'Figure 1: ' + (flow.title || meta.title) + ' process', draft: !flow.confirmed,
+      desc: flow.titleDesc || rows.map(r => r.n + '. ' + r.label + ' (' + r.role + ')').join('; ') + '.', rows: rows, main: main, notes: notes };
   };
 
-  function cut(s, n) {
-    s = String(s || '');
-    return s.length > n ? s.slice(0, n - 1) + '…' : s;
-  }
+  const W = 640, BX = 128, BW = 256, CX = 256, DX = 404, FX = 432, FW = 200, INK = '#0D1B2A', BLUE = '#1f62a8', RED = '#b03326', GREY = '#555555', AMBER = '#8a4b00', LINE = '#2e4c76';
+  F.DENS = { normal: [44, 28, 72, 40], compact: [36, 20, 56, 28], dense: [32, 16, 48, 24] };   // กล่อง · ช่องไฟ · ข้าวหลามตัด · ช่องไฟหลัง Yes
+  const wrapN = (t, n) => { const o = ['']; String(t).split(' ').forEach(w => { const c = o[o.length - 1]; if (c && (c + ' ' + w).length > n) o.push(w); else o[o.length - 1] = c ? c + ' ' + w : w; }); return o; };
+  const side = r => [].concat.apply([], r.cond.map(c => wrapN(c, 31)));
+  const boxH = (r, b) => { const o = wrapN(r.owner, 12).length, k = side(r).length + (r.day ? 1 : 0); return Math.max(b, k > 1 ? 18 * k + 8 : 0, o > 1 ? 18 * o + 8 : 0); };
+
+  F.height = (sp, dens) => { const q = F.DENS[dens]; let h = 16 + (sp.draft ? 24 : 0); sp.main.forEach((r, i) => { const last = i === sp.main.length - 1; h += boxH(r, q[0]) + (r.check ? q[1] + q[2] + q[3] + (last ? q[0] : 0) : last ? 0 : q[1]); }); return h; };
+  F.figure = function (sp, dens, font) {
+    const q = F.DENS[dens || 'normal'], b = q[0], g = q[1], d = q[2], yg = q[3], id = sp.slug, ln = [], bx = []; let y = 8;
+    const t = (x, yy, s, o) => `<text x="${x}" y="${yy}" font-size="${(o && o.s) || 14}" fill="${(o && o.f) || INK}"${o && o.w ? ' font-weight="700"' : ''}${o && o.a ? ' text-anchor="middle"' : ''}>${X(s)}</text>`;
+    const day = (r, x, yy) => r.day ? `<text x="${x}" y="${yy}" font-size="14" fill="${INK}"><tspan font-weight="700">${X(r.day)}</tspan>${r.when ? `<tspan dx="6" fill="${GREY}">${X(r.when)}</tspan>` : ''}</text>` : '';
+    const own = (r, x, c) => { const o = wrapN(r.owner, 12), y0 = c + 5 - (o.length - 1) * 9; return `<text x="${x}" y="${y0}" font-size="14" fill="${INK}"><tspan font-weight="700" fill="${BLUE}">${r.n}</tspan>${o.map((w, i) => `<tspan x="${x + 24}" y="${y0 + i * 18}">${X(w)}</tspan>`).join('')}</text>`; };
+    const down = (y1, y2) => ln.push(`<line x1="${CX}" y1="${y1}" x2="${CX}" y2="${y2}" marker-end="url(#${id}-arrow)"/>`);
+    sp.main.forEach((r, i) => {
+      const last = i === sp.main.length - 1, h = boxH(r, b), c = y + h / 2, dash = r.cond.length && r.all.length === 1;
+      bx.push(`<rect x="${BX}" y="${y}" width="${BW}" height="${h}" rx="6" fill="${r.focal ? BLUE : '#ffffff'}" stroke="${r.focal ? BLUE : INK}"${dash && !r.focal ? ' stroke-dasharray="4,3"' : ''}/>` + t(CX, c + 5, r.label, { s: 15, w: 1, a: 1, f: r.focal ? '#ffffff' : INK }));
+      bx.push(own(r, 0, c)); const sd = side(r), k = sd.length + (r.day ? 1 : 0), y0 = c + 5 - (k - 1) * 9;
+      bx.push(day(r, DX, y0)); sd.forEach((w, j) => bx.push(t(DX, y0 + (j + (r.day ? 1 : 0)) * 18, w, { f: AMBER })));
+      y += h;
+      if (r.check) {
+        down(y, y + g); y += g; const m = y + d / 2, f = r.fail, ret = !!f.go, br = f.row;
+        bx.push(`<polygon points="${CX},${y} ${CX + 88},${m} ${CX},${y + d} ${CX - 88},${m}" fill="#ffffff" stroke="${INK}"/>` + t(CX, m + 5, r.check, { w: 1, a: 1 }));
+        ln.push(`<line x1="${CX + 88}" y1="${m}" x2="${FX}" y2="${m}" stroke="${RED}" marker-end="url(#${id}-red)"/>`); bx.push(t((CX + 88 + FX) / 2 - 4, m - 10, 'No', { f: RED, a: 1 }));
+        bx.push(`<rect x="${FX}" y="${m - b / 2}" width="${FW}" height="${b}" rx="6" fill="#ffffff" stroke="${RED}"${ret ? ' stroke-dasharray="4,3"' : ''}/>` + t(FX + FW / 2, m + 5, ret ? 'Return to step ' + f.go : br ? br.label : f.label, { w: 1, a: 1, f: RED }));
+        const ty = m + b / 2 + 20; if (br) bx.push(own(br, FX, ty - 5) + day(br, FX + 32 + 8 * br.owner.length + 12, ty)); else if (f.sub) bx.push(t(FX + FW / 2, ty, f.sub, { f: GREY, a: 1 }));
+        y += d; down(y, y + yg); bx.push(t(CX + 12, y + yg / 2 + 3, 'Yes')); y += yg;
+        if (last) { bx.push(`<rect x="${CX - 72}" y="${y}" width="144" height="${b}" rx="${b / 2}" fill="#ffffff" stroke="${INK}"/>` + t(CX, y + b / 2 + 5, 'Record filed', { w: 1, a: 1 })); y += b; }
+      } else if (!last) { down(y, y + g); y += g; }
+    });
+    if (sp.draft) { bx.push(t(CX, y + 22, 'DRAFT — not yet confirmed', { f: AMBER, a: 1, w: 1 })); y += 24; }
+    const H = y + 8, mk = (n, c) => `<marker id="${id}-${n}" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="${c}"/></marker>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="${id}-title ${id}-desc" font-family="${font || "-apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,sans-serif"}"><title id="${id}-title">${X(sp.title)}</title><desc id="${id}-desc">${X(sp.desc)}</desc><defs>${mk('arrow', LINE)}${mk('red', RED)}</defs><rect width="100%" height="100%" fill="#ffffff"/><g fill="none" stroke="${LINE}" stroke-width="1.5">${ln.join('')}</g>${bx.join('')}</svg>`;
+  };
+
+  /* A4 ขอบ 25 มม. = 247 มม. · หัวเรื่อง 13 · คำบรรยายรูป 9 · 1 หน่วย = 0.25 มม. */
+  const COLS = [10, 27, 28, 25, 70], HEAD = ['No.', 'Activity', 'Responsible', 'Day', 'Procedure'];
+  F.plan = function (sp) {
+    const n = (t, mm) => Math.ceil(String(t).length * 1.52 / (mm - 3.2));
+    let tab = 14; sp.rows.forEach(r => { tab += Math.max(n(r.text, COLS[4]), 1 + n(r.whenLong, COLS[3]), n(r.role, COLS[2]), n(r.label, COLS[1])) * 3.75 + 1.8; }); sp.notes.forEach(x => { tab += n(x, 155) * 3.75 + 1; });
+    const all = Object.keys(F.DENS), fit = extra => all.find(k => 22 + F.height(sp, k) * 0.25 + extra <= 247);
+    return fit(tab) || fit(0) || null;
+  };
+  F.list = sp => sp.rows.map(r => `<details><summary><span class="no">${r.n}</span><span class="act"><b>${X(r.label)}</b><span>${X(r.role)}</span></span><span class="day"><b>${X(r.day || '—')}</b><span>${X(r.whenLong)}</span></span><i class="chev"></i></summary><p class="txt">${X(r.text)}</p></details>`).join('');
+  F.notes = sp => sp.notes.map((x, i) => `<p>Note ${i + 1}: ${X(x)}</p>`).join('');
+  F.table = function (sp) {
+    const td = 'border:1pt solid #9AA5B1;padding:2.5pt 4.5pt;vertical-align:top;font:9pt Arial;color:#0D1B2A;', cell = (t, w, c, x) => `<${t} width="${Math.round(w * 3.78)}" style="${td}width:${Math.round(w * 2.835)}pt;${x || ''}">${c}</${t}>`;
+    return `<table cellspacing="0" style="border-collapse:collapse;width:454pt;table-layout:fixed"><thead><tr>${HEAD.map((h, i) => cell('th', COLS[i], `<b>${h}</b>`, 'background:#E8EEF5;text-align:left;')).join('')}</tr></thead><tbody>` +
+      sp.rows.map(r => '<tr>' + cell('td', COLS[0], r.n, 'text-align:center;') + cell('td', COLS[1], `<b>${X(r.label)}</b>`) + cell('td', COLS[2], X(r.role)) + cell('td', COLS[3], (r.day ? `<b style="font-size:11pt;color:${BLUE}">${X(r.day)}</b><br>` : '') + X(r.whenLong)) + cell('td', COLS[4], X(r.text)) + '</tr>').join('') +
+      `</tbody></table>` + sp.notes.map((x, i) => `<p style="font:9pt Arial;color:#0D1B2A;margin:4pt 0 0"><b>Note ${i + 1}:</b> ${X(x)}</p>`).join('');
+  };
+  F.tableText = sp => [HEAD.join('\t')].concat(sp.rows.map(r => [r.n, r.label, r.role, (r.day + ' ' + r.whenLong).trim(), r.text].join('\t')), sp.notes.map((x, i) => 'Note ' + (i + 1) + ': ' + x)).join('\n');
+
+  F.CSS = `.flowp{max-width:760px;color:#1d1d1f;font:17px/1.47 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Arial,'Noto Sans Thai',sans-serif}
+.flowp *{box-sizing:border-box}.flowp h1{font-size:40px;line-height:1.1;font-weight:600;letter-spacing:-.02em;text-wrap:balance;margin:0;color:#1d1d1f}.flowp .fmeta{color:#6e6e73;margin:10px 0 0}
+.flowp .bar{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}.flowp h2{font-size:28px;line-height:1.15;font-weight:600;letter-spacing:-.01em;margin:0;color:#1d1d1f}
+.flowp .fig{margin:40px 0 64px}.flowp .scroll{overflow-x:auto}.flowp .scroll svg{display:block;width:100%;height:auto;min-width:640px}.flowp .fig .bar{margin-top:24px;color:#6e6e73;font-size:14px}
+.flowp .acts{display:flex;gap:2px;margin:0 -10px 0 0;flex-wrap:wrap}.flowp .acts button{font:400 14px/1 inherit;font-size:14px;color:#0066cc;background:none;border:0;border-radius:8px;padding:9px 10px;min-height:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.flowp .acts button:hover{background:#f5f5f7}.flowp .acts button:disabled{opacity:.45;cursor:default}.flowp :is(button,summary):focus-visible{outline:2px solid #0071e3;outline-offset:2px}.flowp .acts svg{width:14px;height:14px}
+.flowp .list{margin:20px -16px 0}.flowp details{border-radius:14px}.flowp details[open]{background:#f5f5f7}.flowp details+details{margin-top:4px}
+.flowp summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:24px 1fr 150px 16px;gap:4px 12px;align-items:center;padding:14px 16px;border-radius:14px}.flowp summary::-webkit-details-marker{display:none}.flowp summary:hover{background:#f5f5f7}
+.flowp .no{color:#6e6e73}.flowp .act b{display:block;font-weight:600}.flowp .act span,.flowp .day span{display:block;font-size:14px;line-height:1.35;color:#6e6e73}.flowp .day b{font-weight:600}
+.flowp .chev{width:9px;height:9px;border:solid #6e6e73;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);justify-self:center}.flowp details[open] .chev{transform:rotate(-135deg)}
+.flowp .txt{padding:0 44px 20px 52px;margin:0;max-width:680px}.flowp .notes{margin-top:32px;font-size:14px;color:#6e6e73}.flowp .notes p{margin:0}.flowp .notes p+p{margin-top:6px}.flowp .src{margin-top:32px;font-size:13px;color:#6e6e73}.flowp .src p{margin:0 0 6px}
+@media(max-width:600px){.flowp .acts{margin-left:-10px}.flowp .day b,.flowp .day span{display:inline}.flowp .day span{margin-left:6px}.flowp h1{font-size:32px}.flowp h2{font-size:24px}.flowp .list{margin-inline:-12px}.flowp summary{grid-template-columns:20px 1fr 16px}.flowp .day{grid-column:2;grid-row:2}.flowp .chev{grid-column:3;grid-row:1}.flowp .txt{padding:0 20px 18px 48px}}
+@page{size:A4 portrait;margin:20mm}
+@media print{.flowp{font-size:11px;max-width:none}.flowp h1{font-size:22px}.flowp h2{font-size:15px}.flowp .acts,.flowp .chev{display:none}.flowp .scroll{overflow:visible}.flowp .fig{margin:14px 0 18px;break-inside:avoid}.flowp .scroll svg{min-width:0;max-height:225mm}.flowp :is(.act span,.day span,.notes,.src){font-size:10px}.flowp details{break-inside:avoid;background:none!important}.flowp summary{padding:4px 16px}.flowp .txt{padding-bottom:6px}.flowp .notes,.flowp .src{margin-top:12px}}`;
 
   global.Flow = F;
 })(window);
