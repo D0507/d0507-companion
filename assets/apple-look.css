@@ -1,0 +1,100 @@
+/* หน้าตาแนว Apple วางทับชุดเดิม — ตัวอักษรของระบบ พื้นขาว แถบข้างเทาอ่อน ปุ่มมน แท็บแบบ segmented สีเน้นน้ำเงินเดียว
+   เฉพาะบนจอ: การพิมพ์และ PDF ไม่เปลี่ยน · ถอดไฟล์นี้ออกจาก build.py ได้ หน้าตาเดิมกลับมาทั้งหมด
+   สีน้ำเงิน #0066cc ใช้ทั้งปุ่มและตัวหนังสือ เพราะตัดกับพื้นขาว 5.6:1 */
+@media screen{
+:root{
+  --ap-bg:#f5f5f7;--ap-ink:#1d1d1f;--ap-ink2:#6e6e73;--ap-ink3:#86868b;--ap-line:#d2d2d7;--ap-hair:rgba(0,0,0,.09);--ap-fill:#e8e8ed;--ap-blue:#0066cc;--ap-blue2:#0058b0;--ap-tint:#e8f2fd;
+  --ap-font:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Helvetica Neue','Noto Sans Thai','Leelawadee UI',Thonburi,Arial,sans-serif;
+  --navy-950:#000;--navy-900:#1d1d1f;--navy-800:#2c2c2e;--navy-700:#3a3a3c;--navy-600:#48484a;--navy-500:#636366;--navy-400:#6e6e73;--navy-300:#86868b;
+  --sky-600:#0066cc;--sky-500:#0071e3;--sky-400:#2997ff;--sky-300:#7cc0ff;--sky-200:#cfe4fb;--sky-100:#e8f2fd;
+  --g-900:#1d1d1f;--g-700:#424245;--g-600:#6e6e73;--g-500:#6e6e73;--g-400:#86868b;--g-300:#b0b0b5;--g-200:#d2d2d7;--g-150:#e0e0e5;--g-100:#ededf0;--g-50:#f5f5f7;
+  --amber-600:#a05a00;--amber-500:#ff9f0a;--amber-100:#fff4e0;--green-600:#248a3d;--green-500:#34c759;--green-100:#e6f6ea;--red-600:#d70015;--red-500:#ff3b30;--red-100:#ffecee;
+  --bg-page:#fff;--fg-1:#1d1d1f;--fg-2:#6e6e73;--fg-3:#86868b;--border-light:rgba(0,0,0,.09);--border-med:#d2d2d7;
+  --thai:'Noto Sans Thai','Leelawadee UI',Thonburi;--font-display:var(--ap-font);--font-sans:var(--ap-font);
+  --sh-xs:0 1px 2px rgba(0,0,0,.04);--sh-sm:0 2px 8px rgba(0,0,0,.06);--sh-md:0 4px 18px rgba(0,0,0,.08);--sh-lg:0 12px 40px rgba(0,0,0,.14);
+  --ws-top:52px;--ws-ink:#1d1d1f;--ws-line:rgba(0,0,0,.09);--ws-blue:rgba(0,0,0,.05);--ws-accent:#0066cc;--ws-accent-2:#0058b0;
+  --p-muted:#6e6e73;--p-soft:#e8f2fd;--p-softline:#cfe4fb;--p-green:#248a3d;--p-amber:#a05a00;--p-red:#d70015;
+}
+html body{background:#fff;color:var(--ap-ink);font-family:var(--ap-font);font-size:14px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body :is(button,input,select,textarea,a.big,table,dialog){font-family:var(--ap-font)}
+:is(main,.main) a:not([class]){color:var(--ap-blue)}
+:is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid #0071e3;outline-offset:2px}
+
+/* แถบบน: โปร่งแสงเบลอ */
+html .topbar.ws-top{background:rgba(255,255,255,.78);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--ap-hair)}
+.ws-brand{font-weight:600;letter-spacing:0;color:var(--ap-ink)}.ws-brand small{letter-spacing:.04em;color:var(--ap-ink3);font-weight:400}
+html .ws-topnav a{border-radius:980px;padding:6px 14px;font-size:13px;color:var(--ap-ink)}html .ws-topnav a:hover{background:rgba(0,0,0,.05);color:var(--ap-ink)}
+html .ws-topnav a[aria-current=page]{background:var(--ap-ink);color:#fff;font-weight:500}
+.ws-top .langsw button{border-radius:980px;border-color:transparent;background:transparent;color:var(--ap-ink2)}.ws-top .langsw button[aria-pressed=true]{background:var(--ap-fill);color:var(--ap-ink)}
+.ws-menu-btn{border-radius:10px;border-color:var(--ap-hair)}
+
+/* แถบข้าง: เทาอ่อน ไอคอนสีน้ำเงิน รายการที่เลือกเป็นแถบมน */
+html .rail.ws-side{background:var(--ap-bg);border-right:1px solid var(--ap-hair);padding:16px 10px}
+.ws-side .lab{color:var(--ap-ink3);font:600 11px var(--ap-font)}
+html .rail.ws-side .ws-group-toggle{border-radius:8px;color:var(--ap-ink);font-size:13.5px;min-height:36px;padding:7px 10px}html .rail.ws-side .ws-group-toggle:hover{background:rgba(0,0,0,.04)}
+html .rail.ws-side .ws-group-toggle[aria-expanded=true]{color:var(--ap-ink);font-weight:600}.ws-group-toggle .ws-icon{color:var(--ap-blue)}.ws-chevron{color:var(--ap-ink3)}
+html .ws-children{border-left:0;margin:2px 0 8px 0;padding-left:28px}
+html .rail.ws-side .ws-children a{border-left:0;border-radius:8px;padding:6px 10px;color:var(--ap-ink);font-size:13px;min-height:30px}html .rail.ws-side .ws-children a:hover{background:rgba(0,0,0,.04)}
+html .rail.ws-side .ws-children a[aria-current=page]{background:rgba(0,0,0,.08);color:var(--ap-ink);font-weight:500}
+.ws-children .ws-part{color:var(--ap-ink3);font-weight:600;padding:10px 10px 2px}
+.ws-count{border-radius:980px;background:var(--ap-blue);color:#fff}
+.ws-side-account{border-top:1px solid var(--ap-hair)}
+
+/* เนื้อหา */
+html .main{padding:28px 32px}html .main h1{font-size:26px;font-weight:600;letter-spacing:-.01em;color:var(--ap-ink)}html .main :is(h2,h3){font-weight:600;color:var(--ap-ink)}
+.ws-breadcrumb{color:var(--ap-ink3);font-size:12px}.main .sub,.main .hint{color:var(--ap-ink2)}
+:is(main,.main) :is(.card,.fk-sec,.rmset){border:1px solid var(--ap-hair);border-radius:14px;box-shadow:none}
+html .ws-fill .fk-sec{border-radius:14px;padding:18px}html .ws-fill .fk-sec h3{font-size:15px}
+:is(main,.main) :is(.ws-soft,.stat,.ws-arf-summary){border:0;border-radius:12px;background:var(--ap-bg)}
+:is(main,.main) :is(.note,.warn,.fk-gate,.why){border-left-width:0;border-radius:12px}:is(main,.main) .note{background:var(--ap-bg)}
+
+/* ปุ่มทั่วไปที่ไม่มีแบบของตัวเอง */
+html :is(main,.main,dialog) :is(button,select):not([role=tab]){border-radius:10px}
+html :is(main,.main,dialog) button.pri:not([role=tab]){background:var(--ap-blue);border-color:var(--ap-blue);color:#fff}
+
+/* ปุ่ม: มนเต็ม หลักเป็นน้ำเงิน รองเป็นเทา */
+html body :is(main,.main) :is(.big,.fb,.obtn),html body dialog :is(.big,.fb,.obtn),.acts2 button,.bulk button,.mp-head button{border-radius:980px}
+html body :is(main,.main) :is(.big.pri,button.big.pri,.ws-primary),html body dialog .big.pri,.acts2 button.pri,.bulk button.pri{background:var(--ap-blue);border-color:var(--ap-blue);color:#fff;font-weight:500}
+html body :is(main,.main) :is(.big.pri,.ws-primary):hover,html body dialog .big.pri:hover{background:var(--ap-blue2);border-color:var(--ap-blue2)}
+html body :is(main,.main) .big.sec,html body dialog .big.sec,html body :is(main,.main) .fb,.acts2 button:not(.pri),.bulk button:not(.pri),.mp-head button{background:var(--ap-fill);border-color:transparent;color:var(--ap-ink);font-weight:400}
+html body :is(main,.main) .big.sec:hover,html body dialog .big.sec:hover,html body :is(main,.main) .fb:hover,.acts2 button:not(.pri):hover,.bulk button:not(.pri):hover{background:#dcdce1;border-color:transparent}
+:is(main,.main) :is(.big,.fb,button):disabled{opacity:.45}
+html body :is(main,.main) .acts .big{min-height:44px;font-weight:500}
+
+/* แท็บ: segmented control */
+html body :is(main,.main) :is(.fk-tabbar,.dtabs,.stabs,.ptabs,.other-pubs,.inbox-tabs,.ws-mrf-items [role=tablist],.ws-receipts .tabs,.ws-work-tabs,.d0-tabs){display:flex;width:fit-content;max-width:100%;overflow-x:auto;gap:2px;padding:2px;border:0;border-radius:10px;background:var(--ap-fill);margin-bottom:16px;scrollbar-width:none}
+html body :is(main,.main) :is(.fk-tabbar,.dtabs,.stabs,.ptabs,.other-pubs,.inbox-tabs,.ws-mrf-items [role=tablist],.ws-receipts .tabs,.ws-work-tabs,.d0-tabs) > :is(button,a){flex:none;min-height:32px;margin:0;padding:5px 14px;border:0;border-radius:8px;background:transparent;color:var(--ap-ink);font:400 13px/1.35 var(--ap-font);white-space:nowrap}
+html body :is(main,.main) :is(.fk-tabbar,.dtabs,.stabs,.ptabs,.other-pubs,.inbox-tabs,.ws-mrf-items [role=tablist],.ws-receipts .tabs,.ws-work-tabs,.d0-tabs) > :is(button,a):is([aria-selected=true],[aria-pressed=true],[aria-current=page],.on){background:#fff;border:0;color:var(--ap-ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.05)}
+html body :is(main,.main) :is(.fk-tabbar,.dtabs,.stabs,.ptabs,.other-pubs,.inbox-tabs,.ws-mrf-items [role=tablist],.ws-receipts .tabs,.ws-work-tabs,.d0-tabs) > :is(button,a):hover:not(:disabled,[aria-selected=true],[aria-pressed=true],[aria-current=page],.on){background:rgba(0,0,0,.04);color:var(--ap-ink)}
+
+/* ช่องกรอก */
+html body :is(main,.main,dialog) :is(input:not([type=checkbox],[type=radio],[type=file],[type=range],[type=color]),select,textarea){border:1px solid var(--ap-line);border-radius:10px;background-color:#fff;color:var(--ap-ink)}
+html body :is(main,.main,dialog) :is(input:not([type=checkbox],[type=radio]),select,textarea):focus{outline:0;border-color:#0071e3;box-shadow:0 0 0 4px rgba(0,113,227,.2)}
+:is(main,.main,dialog) :is(input[type=checkbox],input[type=radio]){accent-color:#0071e3}
+:is(main,.main) .fk-f label{color:var(--ap-ink)}
+
+/* ป้ายสถานะ ตาราง กล่องโต้ตอบ */
+:is(main,.main) :is(.st,.tag,.badge){border-radius:980px;font-weight:500}
+:is(main,.main) .twrap{border:1px solid var(--ap-hair);border-radius:12px}:is(main,.main) table.ml th{background:transparent;color:var(--ap-ink2);font-weight:500;font-size:12px}
+html dialog{border:0;border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.28);color:var(--ap-ink)}dialog::backdrop{background:rgba(0,0,0,.32);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+
+/* หน้าแรก การเงิน */
+.home-stats,.fin-stats{border:0;gap:8px}.home-stats button,.fin-stats button{border:0;border-radius:12px;background:var(--ap-bg)}
+.fin-todo a{border:0;border-radius:12px;background:var(--ap-bg)}.fin-todo a.due{border-left:0}.fin-todo a.due b{color:var(--amber-600)}.fin-todo a:hover{background:var(--ap-fill)}
+.fin-boxes button{border-radius:12px}
+
+/* ส่วนที่เหลือของหน้าแรกและแถบข้าง */
+html .rail.ws-side .ws-group-toggle[aria-expanded=true]{background:transparent;box-shadow:none}
+html body :is(main,.main) :is(.big:not(.pri),.home-chips button,.fin-boxes button){background:var(--ap-fill);border-color:transparent;color:var(--ap-ink);border-radius:980px;font-weight:400}
+html body :is(main,.main) :is(.big:not(.pri),.home-chips button):hover{background:#dcdce1}
+html body :is(main,.main) .home-chips button[aria-pressed=true]{background:var(--ap-ink);color:#fff}
+.home-chips select{border-radius:10px}
+html body :is(main,.main) .home-shortcuts{background:var(--ap-bg);border:0;border-radius:14px;padding:16px 18px}.home-shortcuts h2{color:var(--ap-ink)}.home-start li{border-bottom-color:var(--ap-hair)}
+html body :is(main,.main) .home-shortcuts .big:not(.pri){background:#fff;color:var(--ap-blue)}
+:is(main,.main) :is(.home-side > section,.home-side > div):not(.home-shortcuts){border-radius:14px;border-color:var(--ap-hair)}
+
+/* มือถือ */
+.ws-bottom,#workspace-bottom{background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--ap-hair)}
+#workspace-bottom a[aria-current=page]{color:var(--ap-blue);background:transparent;font-weight:500}
+@media(max-width:760px){html .main{padding:18px 16px 88px}html .main h1{font-size:22px}}
+}

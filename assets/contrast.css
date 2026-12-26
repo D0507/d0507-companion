@@ -267,7 +267,7 @@ body :is(#d0507-npanel,#d0507-amenu) {
 .ws-sidebar-toggle {display:none}
 @media(min-width:761px){
   .ws-sidebar-toggle {display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;flex:none;padding:6px;border:0;border-radius:5px;background:transparent;color:#4f6574;cursor:pointer}
-  .ws-sidebar-toggle:hover,.ws-sidebar-toggle:focus-visible {background:#e8eff5;color:#173e63}
+  .ws-sidebar-toggle:hover,.ws-sidebar-toggle:focus-visible {background:#e8eff5;color:var(--ws-accent)}
   .ws-sidebar-toggle svg {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5}
   .ws-sidebar-toggle .sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
   .ws-sidebar-collapsed {--ws-side:0px}
