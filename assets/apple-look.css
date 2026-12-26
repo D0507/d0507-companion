@@ -42,7 +42,7 @@ html .rail.ws-side .ws-children a[aria-current=page]{background:rgba(0,0,0,.08);
 
 /* เนื้อหา */
 html .main{padding:28px 32px}html .main h1{font-size:26px;font-weight:600;letter-spacing:-.01em;color:var(--ap-ink)}html .main :is(h2,h3){font-weight:600;color:var(--ap-ink)}
-.ws-breadcrumb{color:var(--ap-ink3);font-size:12px}.main .sub,.main .hint{color:var(--ap-ink2)}
+.ws-breadcrumb{color:var(--ap-ink3);font-size:12px}.ws-breadcrumb a{display:inline-block;padding:6px 4px;margin:-6px -4px;border-radius:6px;color:#0066cc;text-decoration:none}.ws-breadcrumb a:hover{text-decoration:underline}.main .sub,.main .hint{color:var(--ap-ink2)}
 :is(main,.main) :is(.card,.fk-sec,.rmset){border:1px solid var(--ap-hair);border-radius:14px;box-shadow:none}
 html .ws-fill .fk-sec{border-radius:14px;padding:18px}html .ws-fill .fk-sec h3{font-size:15px}
 :is(main,.main) :is(.ws-soft,.stat,.ws-arf-summary){border:0;border-radius:12px;background:var(--ap-bg)}

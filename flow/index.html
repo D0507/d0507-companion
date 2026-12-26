@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="th"><head>
-<meta name="d0507-build" content="f8abbb17c935"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
+<meta name="d0507-build" content="d01e8f6c1237"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ผังงานของฟอร์ม — D-0507 Flight Training</title>
 <link rel="stylesheet" href="../assets/app.css?v=e61af4c9">
@@ -7,11 +7,9 @@
 .draft{background:#fff7e6;border:1px solid rgba(214,158,46,.4);color:#7a5312;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.6;margin:20px 0 0}
 .tag.amb{background:var(--amber-100);color:var(--amber-600);border-color:transparent}.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0 0}.meta .tag{display:inline-flex;align-items:center;min-height:24px;line-height:1.3}
 #pmsg:empty{display:none}
-#flow-back{display:inline-flex;align-items:center;gap:4px;min-height:36px;margin:0 0 8px -6px;padding:0 10px 0 4px;border-radius:8px;color:#0066cc;font-size:14px;text-decoration:none}
-#flow-back:hover{background:#f5f5f7}#flow-back:focus-visible{outline:2px solid #0071e3;outline-offset:2px}#flow-back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media print{.topbar,.rail,.botnav,#gate,#pmsg,#flow-back,.meta,footer{display:none !important}.body{display:block}.main{padding:0 !important}}
+@media print{.topbar,.rail,.botnav,#gate,#pmsg,.meta,footer{display:none !important}.body{display:block}.main{padding:0 !important}}
 </style>
-<link rel="stylesheet" href="../assets/contrast.css?v=418e7246"><script defer src="../assets/sidebar-compact.js?v=1e186422"></script><link rel="stylesheet" href="../assets/tailwind.css?v=1c0afc92"><meta name="d0507-counts" data-fill="39" data-pub="9"><link rel="stylesheet" href="../assets/workspace.css?v=23ccd5ea"><link rel="stylesheet" href="../assets/tabs-consistent.css?v=d60d7ec3"><link rel="stylesheet" href="../assets/look.css?v=80946396"><link rel="stylesheet" href="../assets/apple-look.css?v=2f9bcece"></head><body>
+<link rel="stylesheet" href="../assets/contrast.css?v=418e7246"><script defer src="../assets/sidebar-compact.js?v=1e186422"></script><link rel="stylesheet" href="../assets/tailwind.css?v=1c0afc92"><meta name="d0507-counts" data-fill="39" data-pub="9"><link rel="stylesheet" href="../assets/workspace.css?v=23ccd5ea"><link rel="stylesheet" href="../assets/tabs-consistent.css?v=d60d7ec3"><link rel="stylesheet" href="../assets/look.css?v=80946396"><link rel="stylesheet" href="../assets/apple-look.css?v=65edbb7a"></head><body>
 <div class="topbar ws-top">
 <button class="ws-menu-btn" type="button" data-ws-menu aria-label="เปิดเมนู" aria-expanded="false" aria-controls="workspace-side">☰</button>
 <a class="ws-brand" href="../">D0507<small>FORMS & DOCUMENTS</small></a>
@@ -23,7 +21,6 @@
 <div class="ws-overlay" id="workspace-overlay" aria-hidden="true"></div>
   <main class="main">
     <div id="gate"></div>
-    <a id="flow-back" href="../all/"></a>
     <div id="body"></div>
     <p class="note" id="pmsg" role="status" style="margin-top:10px"></p>
   </main>
@@ -34,7 +31,7 @@
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
-<script src="../assets/app.js?v=2f613c84"></script><script src="../assets/workspace-model.js?v=851ed2dd"></script><script src="../assets/publication-model.js?v=8df0929f"></script><script src="../assets/record-model.js?v=4ecbca78"></script><script src="../assets/navigation.js?v=44a99000"></script><script src="../assets/workspace.js?v=f2014997"></script>
+<script src="../assets/app.js?v=2f613c84"></script><script src="../assets/workspace-model.js?v=b2c8785f"></script><script src="../assets/publication-model.js?v=8df0929f"></script><script src="../assets/record-model.js?v=4ecbca78"></script><script src="../assets/navigation.js?v=44a99000"></script><script src="../assets/workspace.js?v=55d5ca84"></script>
 <script src="../assets/flow.js?v=103f4a41"></script>
 <script src="../assets/zip.js?v=f43f2602"></script>
 <script>
@@ -59,9 +56,7 @@ A.onLang.push(() => paint());
 addEventListener('DOMContentLoaded', () => paint());
 
 function paint(){
-  const host = document.getElementById('body'), bk = document.getElementById('flow-back');
-  bk.href = window.BASE + (F ? 'f/' + encodeURIComponent(F.abbr) + '/' : 'all/');
-  bk.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>' + A.esc(A.L(F ? { th: 'กลับไปหน้าฟอร์ม ' + F.abbr, en: 'Back to form ' + F.abbr } : { th: 'กลับไปคลังฟอร์ม', en: 'Back to all forms' }));
+  const host = document.getElementById('body');
   if (!F) {
     host.innerHTML = '<div class="warn"><b>ไม่พบฟอร์มนี้ในทะเบียน</b></div>';
     return;
