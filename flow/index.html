@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="th"><head>
-<meta name="d0507-build" content="f70ca20252fe"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
+<meta name="d0507-build" content="f8abbb17c935"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ผังงานของฟอร์ม — D-0507 Flight Training</title>
 <link rel="stylesheet" href="../assets/app.css?v=e61af4c9">
@@ -7,7 +7,9 @@
 .draft{background:#fff7e6;border:1px solid rgba(214,158,46,.4);color:#7a5312;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.6;margin:20px 0 0}
 .tag.amb{background:var(--amber-100);color:var(--amber-600);border-color:transparent}.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0 0}.meta .tag{display:inline-flex;align-items:center;min-height:24px;line-height:1.3}
 #pmsg:empty{display:none}
-@media print{.topbar,.rail,.botnav,#gate,#pmsg,.meta,footer{display:none !important}.body{display:block}.main{padding:0 !important}}
+#flow-back{display:inline-flex;align-items:center;gap:4px;min-height:36px;margin:0 0 8px -6px;padding:0 10px 0 4px;border-radius:8px;color:#0066cc;font-size:14px;text-decoration:none}
+#flow-back:hover{background:#f5f5f7}#flow-back:focus-visible{outline:2px solid #0071e3;outline-offset:2px}#flow-back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media print{.topbar,.rail,.botnav,#gate,#pmsg,#flow-back,.meta,footer{display:none !important}.body{display:block}.main{padding:0 !important}}
 </style>
 <link rel="stylesheet" href="../assets/contrast.css?v=418e7246"><script defer src="../assets/sidebar-compact.js?v=1e186422"></script><link rel="stylesheet" href="../assets/tailwind.css?v=1c0afc92"><meta name="d0507-counts" data-fill="39" data-pub="9"><link rel="stylesheet" href="../assets/workspace.css?v=23ccd5ea"><link rel="stylesheet" href="../assets/tabs-consistent.css?v=d60d7ec3"><link rel="stylesheet" href="../assets/look.css?v=80946396"><link rel="stylesheet" href="../assets/apple-look.css?v=2f9bcece"></head><body>
 <div class="topbar ws-top">
@@ -21,8 +23,9 @@
 <div class="ws-overlay" id="workspace-overlay" aria-hidden="true"></div>
   <main class="main">
     <div id="gate"></div>
+    <a id="flow-back" href="../all/"></a>
     <div id="body"></div>
-    <p class="note" id="pmsg" style="margin-top:10px"></p>
+    <p class="note" id="pmsg" role="status" style="margin-top:10px"></p>
   </main>
 </div>
 <nav class="ws-botnav" id="workspace-bottom" aria-label="เมนูหลักบนมือถือ"></nav>
@@ -32,7 +35,7 @@
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
 <script src="../assets/app.js?v=2f613c84"></script><script src="../assets/workspace-model.js?v=851ed2dd"></script><script src="../assets/publication-model.js?v=8df0929f"></script><script src="../assets/record-model.js?v=4ecbca78"></script><script src="../assets/navigation.js?v=44a99000"></script><script src="../assets/workspace.js?v=f2014997"></script>
-<script src="../assets/flow.js?v=38aae71e"></script>
+<script src="../assets/flow.js?v=103f4a41"></script>
 <script src="../assets/zip.js?v=f43f2602"></script>
 <script>
 "use strict";
@@ -56,7 +59,9 @@ A.onLang.push(() => paint());
 addEventListener('DOMContentLoaded', () => paint());
 
 function paint(){
-  const host = document.getElementById('body');
+  const host = document.getElementById('body'), bk = document.getElementById('flow-back');
+  bk.href = window.BASE + (F ? 'f/' + encodeURIComponent(F.abbr) + '/' : 'all/');
+  bk.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>' + A.esc(A.L(F ? { th: 'กลับไปหน้าฟอร์ม ' + F.abbr, en: 'Back to form ' + F.abbr } : { th: 'กลับไปคลังฟอร์ม', en: 'Back to all forms' }));
   if (!F) {
     host.innerHTML = '<div class="warn"><b>ไม่พบฟอร์มนี้ในทะเบียน</b></div>';
     return;
@@ -90,8 +95,8 @@ function paint(){
       ${flow.totalText ? `<span class="tag">${A.esc(flow.totalText)}</span>` : flow.total ? `<span class="tag">รวม ${flow.total} วันทำการ</span>` : ''}</div>
     ${flow.confirmed ? '' : `<div class="draft"><b>ฉบับร่าง — ยังไม่ได้ผ่านการยืนยันจากผู้รับผิดชอบ</b></div>`}
     <div class="fig"><div class="scroll d0-chart">${Flow.figure(sp, 'normal')}</div>
-      <div class="bar"><span>${A.esc(sp.caption)}</span><div class="acts">${btn('copyFig','Copy diagram',ICON)}${btn('dpng','Save PNG')}${btn('dsvg','Save SVG')}${btn('print','Print')}${btn('pkg','Download package')}</div></div></div>
-    <div class="bar"><h2>Procedure Description</h2><div class="acts">${btn('toggle','Expand all')}${btn('copyTable','Copy table',ICON)}</div></div>
+      <div class="bar"><span>${A.esc(sp.caption)}</span><div class="acts">${btn('copyFig','Copy diagram')}${btn('dpng','Save PNG')}${btn('dsvg','Save SVG')}${btn('print','Print')}${btn('pkg','Download package')}</div></div></div>
+    <div class="bar"><h2>Procedure Description</h2><div class="acts">${btn('toggle','Expand all')}${btn('copyTable','Copy table')}</div></div>
     <div class="list">${Flow.list(sp)}</div>
     <div class="notes">${Flow.notes(sp)}</div>
     ${flow.desc || src ? `<div class="src">${flow.desc ? `<p>${A.esc(flow.desc)}</p>` : ''}${src ? `<p>Source: ${A.esc(src)}</p>` : ''}</div>` : ''}</div>`;
@@ -99,8 +104,18 @@ function paint(){
   wire(host);
 }
 let SP = null, PLAN = 'normal';
-const ICON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="2"/><path d="M10.5 3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1"/></svg>';
-const btn = (id, t, ic) => `<button type="button" id="${id}">${ic || ''}<span>${t}</span></button>`;
+const IC = {
+  copyFig: '<rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 5.5v-.5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.500 5v9A1.500 1.500 0 0 0 5 15.500h.5"/><path d="M11.500 12h6M14.500 12v2.500M12 17h5"/>',
+  dpng: '<path d="M12 2.500v8.500M8.500 7.500L12 11l3.500-3.500"/><text x="12" y="21">PNG</text>',
+  dsvg: '<path d="M12 2.500v8.500M8.500 7.500L12 11l3.500-3.500"/><text x="12" y="21">SVG</text>',
+  print: '<path d="M7 8.500v-5h10v5M7 17H5a1.500 1.500 0 0 1-1.500-1.500V10A1.500 1.500 0 0 1 5 8.500h14a1.500 1.500 0 0 1 1.500 1.500v5.500A1.500 1.500 0 0 1 19 17h-2"/><path d="M7 14h10v6.500H7z"/>',
+  pkg: '<path d="M4 8.500h16v10.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 19zM4 8.500l2-5h12l2 5M12 11.500v5.500M9.500 14.500L12 17l2.500-2.500"/>',
+  toggle: '<path d="M7 5l5 5 5-5M7 13l5 5 5-5"/>', fold: '<path d="M7 11l5-5 5 5M7 19l5-5 5 5"/>',
+  copyTable: '<rect x="3.500" y="4.500" width="17" height="15" rx="2"/><path d="M3.500 9.500h17M3.500 14.500h17M9.500 4.500v15"/>',
+  ok: '<path d="M5 12.500l4.500 4.500L19 7.500"/>', bad: '<path d="M6 6l12 12M18 6L6 18"/>' };
+const svgIc = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+const face = (b, k, t) => { b.innerHTML = svgIc(k); b.dataset.tip = t; b.setAttribute('aria-label', t); };
+const btn = (id, t) => `<button type="button" id="${id}" data-tip="${t}" aria-label="${t}">${svgIc(id)}</button>`;
 const say = t => { document.getElementById('pmsg').textContent = t; };
 const titleBlock = sp => `<h1>${A.esc(sp.title)}</h1><p class="fmeta">${A.esc(sp.meta)}</p>`;
 function spec(){ return Flow.spec(Flow.resolve(F, DEFS[F.abbr], WF, 'en'), { abbr: F.abbr, title: F.t || F.th, line: [(WF.forms[F.abbr] || {}).titleEn ? F.t : '', F.doc || F.abbr, F.code].filter(Boolean).join(' · '), noReturn: !!F.anon }); }
@@ -110,9 +125,9 @@ function png(){ return new Promise((ok, no) => { const im = new Image(), v = Flo
 function dpi(u, ppm){ const k = new Uint8Array(21), d = new DataView(k.buffer); d.setUint32(0, 9); k.set([112, 72, 89, 115], 4); d.setUint32(8, ppm); d.setUint32(12, ppm); k[16] = 1; let c = ~0; for (let i = 4; i < 17; i++) { c ^= k[i]; for (let j = 0; j < 8; j++) c = c & 1 ? (c >>> 1) ^ 0xEDB88320 : c >>> 1; } d.setUint32(17, ~c >>> 0); return new Blob([u.slice(0, 33), k, u.slice(33)], { type: 'image/png' }); }
 function wire(host){
   const $ = id => document.getElementById(id), all = [...host.querySelectorAll('details')];
-  const sync = () => { $('toggle').textContent = all.every(d => d.open) ? 'Collapse all' : 'Expand all'; };
+  const sync = () => { const o = all.every(d => d.open); face($('toggle'), o ? 'fold' : 'toggle', o ? 'Collapse all' : 'Expand all'); };
   $('toggle').onclick = () => { const o = !all.every(d => d.open); all.forEach(d => d.open = o); sync(); }; all.forEach(d => d.addEventListener('toggle', sync));
-  const done = (b, good) => { const t = b.querySelector('span'), was = b.dataset.t || (b.dataset.t = t.textContent); t.textContent = good ? 'Copied' : 'Copy failed'; clearTimeout(b.tm); b.tm = setTimeout(() => t.textContent = was, 1800); };
+  const NAME = { copyFig: 'Copy diagram', copyTable: 'Copy table' }, done = (b, good) => { face(b, good ? 'ok' : 'bad', good ? 'Copied' : 'Copy failed'); b.classList.add('say'); clearTimeout(b.tm); b.tm = setTimeout(() => { b.classList.remove('say'); face(b, b.id, NAME[b.id]); }, 1800); };
   $('copyTable').onclick = async ev => { const b = ev.currentTarget, h = Flow.table(SP);
     try { await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([h], { type: 'text/html' }), 'text/plain': new Blob([Flow.tableText(SP)], { type: 'text/plain' }) })]); done(b, true); }
     catch (e) { const d = document.createElement('div'); d.innerHTML = h; d.style.cssText = 'position:fixed;left:-9999px;background:#fff'; document.body.append(d); const r = document.createRange(), q = getSelection(); r.selectNodeContents(d); q.removeAllRanges(); q.addRange(r); const good = document.execCommand('copy'); q.removeAllRanges(); d.remove(); done(b, good); } };
