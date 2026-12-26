@@ -15,18 +15,18 @@
   "tabs": [
    {
     "k": "T1",
-    "th": "ผู้อุทธรณ์",
-    "en": "Appellant"
+    "th": "ผู้อุทธรณ์และคำตัดสินเดิม",
+    "en": "Appellant & decision"
    },
    {
     "k": "T2",
-    "th": "คำวินิจฉัยที่อุทธรณ์",
-    "en": "Decision"
+    "th": "เหตุผลและลงนาม",
+    "en": "Grounds & sign"
    },
    {
     "k": "T3",
-    "th": "เหตุผลและลงนาม",
-    "en": "Grounds & sign"
+    "th": "ผลอุทธรณ์",
+    "en": "Outcome"
    }
   ]
  },
@@ -58,7 +58,7 @@
     "en": "Appellant details"
    },
    "desc": {
-    "th": "ผู้ที่ได้รับผลกระทบจากคำวินิจฉัยของ ATO มีสิทธิยื่นอุทธรณ์ ต้องยื่นภายใน 14 วันนับจากวันที่มีคำวินิจฉัย",
+    "th": "ผู้ที่ได้รับผลกระทบจากคำตัดสินของ ATO มีสิทธิยื่นอุทธรณ์ ต้องยื่นภายใน 14 วันนับจากวันที่มีคำตัดสิน",
     "en": "Anyone adversely affected by a decision of the ATO may appeal. Must be lodged within 14 calendar days of the original decision."
    },
    "fields": [
@@ -128,10 +128,10 @@
   },
   {
    "k": "B",
-   "tab": "T2",
+   "tab": "T1",
    "party": "app",
    "title": {
-    "th": "คำวินิจฉัยที่ขออุทธรณ์",
+    "th": "คำตัดสินเดิมที่ไม่เห็นด้วย",
     "en": "Decision being appealed"
    },
    "fields": [
@@ -140,7 +140,7 @@
      "type": "text",
      "req": true,
      "label": {
-      "th": "คำวินิจฉัยเรื่องใด",
+      "th": "คำตัดสินเดิมเรื่องใด",
       "en": "Nature of decision"
      }
     },
@@ -150,7 +150,7 @@
      "req": true,
      "half": true,
      "label": {
-      "th": "วันที่มีคำวินิจฉัย",
+      "th": "วันที่มีคำตัดสินเดิม",
       "en": "Decision date"
      }
     },
@@ -160,7 +160,7 @@
      "req": true,
      "half": true,
      "label": {
-      "th": "ผู้มีคำวินิจฉัย",
+      "th": "ผู้ตัดสินเดิม",
       "en": "Decision made by"
      }
     },
@@ -220,11 +220,15 @@
       "en": "Other — specify"
      }
     }
-   ]
+   ],
+   "desc": {
+    "th": "คำตัดสินที่ออกไปแล้วและต้องการให้ทบทวน เช่น ผลสอบหรือบทลงโทษ — ไม่ใช่ผลของการอุทธรณ์ ผลอุทธรณ์อยู่ในหัวข้อที่ 3",
+    "en": "The decision already made that you want reviewed, such as an examination result or a penalty. It is not the outcome of this appeal, which is reported in part 3."
+   }
   },
   {
    "k": "C",
-   "tab": "T3",
+   "tab": "T2",
    "party": "app",
    "title": {
     "th": "เหตุผลในการอุทธรณ์",
@@ -252,7 +256,7 @@
   },
   {
    "k": "D",
-   "tab": "T3",
+   "tab": "T2",
    "party": "app",
    "title": {
     "th": "คำรับรองและลงนาม",
@@ -264,7 +268,7 @@
      "type": "check",
      "req": true,
      "label": {
-      "th": "ข้าพเจ้าขอรับรองว่าข้อมูลในคำอุทธรณ์นี้เป็นความจริงและครบถ้วน และเข้าใจว่าต้องยื่นภายใน 14 วันนับจากวันที่มีคำวินิจฉัย",
+      "th": "ข้าพเจ้าขอรับรองว่าข้อมูลในคำอุทธรณ์นี้เป็นความจริงและครบถ้วน และเข้าใจว่าต้องยื่นภายใน 14 วันนับจากวันที่มีคำตัดสินเดิม",
       "en": "I declare that the information provided is truthful and complete, and I understand an appeal must be submitted within 14 calendar days of the original decision."
      }
     },
@@ -303,12 +307,21 @@
    "k": "E",
    "tab": "T3",
    "party": "acm",
-   "hideOthers": true,
    "title": {
-    "th": "ผลการพิจารณา",
+    "th": "ผลการพิจารณาอุทธรณ์",
     "en": "Appeal outcome"
    },
    "fields": [
+    {
+     "k": "minRef",
+     "type": "text",
+     "req": true,
+     "lockIf": "minRef != '#'",
+     "label": {
+      "th": "บันทึกผลการประชุมพิจารณาอุทธรณ์",
+      "en": "Appeal meeting report (memo no.)"
+     }
+    },
     {
      "k": "outcome",
      "type": "select",
@@ -378,7 +391,11 @@
       "en": "Signature"
      }
     }
-   ]
+   ],
+   "desc": {
+    "th": "ผู้จัดการฝ่ายรับผิดชอบ (ACM) บันทึกผลตามบันทึกข้อความรายงานผลการประชุมพิจารณาอุทธรณ์ที่ออกแล้ว จากนั้นรายงานกลับผู้อุทธรณ์เป็นลายลักษณ์อักษรภายใน 21 วันปฏิทินนับจากวันที่รับเรื่อง · ผู้อุทธรณ์ที่ไม่ได้เข้าสู่ระบบ ต้องแจ้งผลทางอีเมลที่ให้ไว้",
+    "en": "The Accountable Manager records the outcome stated in the issued memorandum of the appeal meeting and reports it to the appellant in writing within 21 calendar days of receipt. An appellant without an account is informed at the email address given."
+   }
   }
  ],
  "gates": [
@@ -386,7 +403,7 @@
    "when": "decDate != '' && appDate != ''",
    "level": "info",
    "msg": {
-    "th": "ต้องยื่นอุทธรณ์ภายใน 14 วันนับจากวันที่มีคำวินิจฉัย — ตรวจวันที่ทั้งสองช่องให้ตรงกับความเป็นจริงก่อนส่ง",
+    "th": "ต้องยื่นอุทธรณ์ภายใน 14 วันนับจากวันที่มีคำตัดสินเดิม — ตรวจวันที่ทั้งสองช่องให้ตรงกับความเป็นจริงก่อนส่ง",
     "en": "An appeal must be lodged within 14 calendar days of the decision. Check both dates before submitting."
    }
   }
@@ -410,5 +427,10 @@
  "export": {
   "docx": "D-0507-APF-001.docx",
   "lockUntilComplete": true
+ },
+ "report": {
+  "step": 2,
+  "field": "outcome",
+  "memo": "minRef"
  }
 }

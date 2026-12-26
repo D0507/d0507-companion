@@ -9,7 +9,7 @@
         steps.push(step('done', label('มอบหมายต่อ', 'Reassigned'),
           [event.byName, event.toName].filter(Boolean).join(' → '), event.at));
       } else if (event.action === 'approve') {
-        steps.push(step('done', label('อนุมัติแล้ว', 'Approved'), event.byName, event.at));
+        steps.push(step('done', record.formCode === 'APF' ? label('แจ้งผลแล้ว', 'Outcome reported') : label('อนุมัติแล้ว', 'Approved'), event.byName, event.at));
       } else if (event.action === 'return') {
         steps.push(step('done', label('ส่งกลับให้แก้', 'Returned for revision'), event.byName, event.at));
       } else if (event.action === 'resubmit') {

@@ -383,12 +383,20 @@
     "end",
     "end"
    ],
-   "desc": "ผู้ยื่นอุทธรณ์ผลการประเมินหรือคำสั่ง คณะผู้พิจารณาที่เป็นอิสระจากผู้ตัดสินเดิมพิจารณา และแจ้งผลเป็นลายลักษณ์อักษรภายใน 21 วัน (OMM 13.11)",
+   "desc": "ผู้ยื่นอุทธรณ์คำตัดสินเดิมภายใน 14 วัน ที่ประชุมซึ่งเป็นอิสระจากผู้ตัดสินเดิมพิจารณาและออกบันทึกข้อความรายงานผลการประชุม แล้วผู้จัดการฝ่ายรับผิดชอบรายงานผลกลับผู้อุทธรณ์เป็นลายลักษณ์อักษรภายใน 21 วันปฏิทิน (OMM 13.11)",
    "confirmedOn": "12 NOV 2026",
    "when": {
     "2": {
-     "th": "21 วันปฏิทิน",
-     "en": "Within 21 calendar days"
+     "th": "ก่อนครบ 21 วันปฏิทิน",
+     "en": "Before the 21-day limit"
+    },
+    "3": {
+     "th": "21 วันปฏิทินนับจากวันรับเรื่อง",
+     "en": "Within 21 calendar days of receipt"
+    },
+    "1": {
+     "th": "14 วันปฏิทินนับจากวันที่มีคำตัดสิน",
+     "en": "Within 14 calendar days of the decision"
     }
    },
    "totalTh": "แจ้งผลภายใน 21 วันปฏิทิน",
@@ -397,15 +405,38 @@
      "label": "Submit appeal",
      "text": "The appellant shall submit the appeal within 14 calendar days of the decision.",
      "owner": "Appellant",
-     "role": "Appellant"
+     "role": "Appellant",
+     "day": "14 days",
+     "when": "calendar",
+     "whenLong": "Within 14 calendar days of the decision"
     },
     "2": {
-     "label": "Decide appeal",
-     "text": "The Accountable Manager shall decide the appeal. The outcome shall be communicated in writing within 21 calendar days.",
+     "label": "Meet and issue report",
+     "text": "A panel independent of the original decision-maker shall consider the appeal at a meeting. The result shall be recorded in an internal memorandum linked to the appeal. The memorandum shall be signed and issued before activity 3.",
+     "owner": "Appeal panel",
+     "role": "Appeal panel, independent of the original decision-maker",
+     "day": "",
+     "when": "",
+     "whenLong": "Before the 21-day limit"
+    },
+    "3": {
+     "label": "Report outcome",
+     "text": "The Accountable Manager shall record the outcome stated in the issued memorandum, sign the form and report the outcome to the appellant in writing within 21 calendar days of receipt.",
      "day": "21 days",
      "when": "calendar",
-     "whenLong": "Within 21 calendar days"
+     "whenLong": "Within 21 calendar days of receipt",
+     "focal": true
     }
+   },
+   "extra": [
+    {
+     "after": 1,
+     "by": "ที่ประชุมพิจารณาอุทธรณ์",
+     "act": "นำเรื่องอุทธรณ์เข้าประชุม โดยผู้พิจารณาที่เป็นอิสระจากผู้ตัดสินเดิม แล้วออกบันทึกข้อความรายงานผลการประชุม"
+    }
+   ],
+   "actTh": {
+    "3": "บันทึกผลตามบันทึกข้อความรายงานผลการประชุม ลงนาม และรายงานผลกลับผู้อุทธรณ์"
    }
   },
   "AFM": {

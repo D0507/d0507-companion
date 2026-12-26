@@ -85,9 +85,18 @@
    "Received by (Admin):\n___________________________": {
     "tok": "{{recvBy}}",
     "head": "Received by (Admin):\n"
+   },
+   "☐ Assessment result    ☐ Examination failure    ☐ Enrolment decision    ☐ Disciplinary action    ☐ Other: _______________": {
+    "tok": "{{decOther}}",
+    "head": "☐ Assessment result    ☐ Examination failure    ☐ Enrolment decision    ☐ Disciplinary action    ☐ Other: "
    }
   },
-  "_why_cells": "ป้ายลายเซ็น/วันที่ยื่น/ผู้รับเรื่อง อยู่เซลล์เดียวกับเส้นว่าง ไม่มีเซลล์ว่างข้าง ๆ ให้ตัววางหาเจอ"
+  "_why_cells": "ป้ายลายเซ็น/วันที่ยื่น/ผู้รับเรื่อง อยู่เซลล์เดียวกับเส้นว่าง ไม่มีเซลล์ว่างข้าง ๆ ให้ตัววางหาเจอ",
+  "labels": {
+   "State the specific grounds on which this appeal is based (cite relevant regulations, procedures, or facts):": "{{grounds}}",
+   "List any documents, records, or evidence attached in support of this appeal:": "{{evidence}}"
+  },
+  "_why_labels": "หัวข้อเหตุผลและหลักฐานยาวเกิน 90 ตัวอักษร ตัวจับคู่จึงข้าม ค่าเลยไปอยู่ตารางท้ายเอกสารทั้งที่ช่องบนกระดาษว่าง"
  },
  "DRC": {
   "_why": "เหตุผลเดียวกับ APF — ข้อความรับรองการรับเอกสารเป็นความเรียง ช่องติ๊กในกระดาษมีแค่ Hard Copy / Digital",

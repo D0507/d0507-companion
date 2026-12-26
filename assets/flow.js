@@ -54,10 +54,14 @@
           closure: r.closure === true,
           days: pick(own.days, i, r.slaDays),
           sign: r.sign !== false,
-          reject: i===0?'end':'new',
+          reject: i===0?'end':def.report&&def.report.step===r.step?'none':'new',   // ขั้นรายงานผลไม่มีทางไม่อนุมัติ
           onlyIf: r.onlyIf || '',
         };
       });
+      /* งานที่ทำนอกระบบแต่เป็นส่วนหนึ่งของขั้นตอน (APF: ประชุมพิจารณา) แทรกหลังขั้นของ route แล้วไล่เลขใหม่ */
+      (own.extra || []).slice().sort((a, b) => b.after - a.after).forEach(x => steps.splice(x.after, 0,
+        { by: x.by, who: x.by, act: x.act, sys: false, days: x.days, sign: false, reject: 'none', onlyIf: '' }));
+      steps.forEach((s, i) => { s.n = i + 1; s.act = (own.actTh || {})[String(s.n)] || s.act; });
       confirmed = own.confirmed === true;
     } else {
       src = 'default';

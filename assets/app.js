@@ -620,14 +620,56 @@
   /* สถานะของใบที่ส่งแล้ว — ใช้คำเดียวกันทุกหน้า (งานของฉัน · หน้าดูใบ)
      complete ที่ไม่มีใครอนุมัติ (ใบขั้นเดียว) = "ส่งแล้ว" ไม่ใช่ "อนุมัติแล้ว"
      เรียกว่าอนุมัติทั้งที่ไม่มีใครดูคือคำที่ไม่จริง */
+  /* วันที่แบบเอกสารควบคุม DD MMM YYYY เวลาไทย — รับ Timestamp หรือ YYYY-MM-DD */
+  A.dateDoc = v => { const d = v && v.toDate ? new Date(v.toDate().getTime() + 7 * 3600e3) : /^\d{4}-\d\d-\d\d$/.test(v || '') ? new Date(v + 'T00:00:00Z') : null;
+    return d ? String(d.getUTCDate()).padStart(2, '0') + ' ' + ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'][d.getUTCMonth()] + ' ' + d.getUTCFullYear() : ''; };
+  /* บันทึกข้อความที่ออกจากใบนี้ (APF: รายงานผลการประชุมพิจารณาอุทธรณ์) — memos.forSub.id = เลขเอกสารของใบ
+     เจ้าหน้าที่เท่านั้นที่อ่านบันทึกข้อความได้ ผู้อุทธรณ์เห็นแค่เลขที่ */
+  A.MEMO_DONE = ['issued', 'recorded'];
+  A.MEMO_ST = { draft: ['ร่าง', 'Draft'], submitted: ['รอผู้เสนอลงนาม', 'Awaiting proposer'], returned: ['ส่งกลับแก้ไข', 'Returned'], proposed: ['รอผู้สั่งการลงนาม', 'Awaiting endorser'], routing: ['รอลงนาม', 'Awaiting signatures'], signed: ['ลงนามครบ · รอออกเลข', 'Signed, not numbered'], issued: ['ออกแล้ว', 'Issued'], recorded: ['ฉบับกระดาษ', 'Paper copy'], declined: ['ไม่อนุมัติ', 'Not approved'], cancelled: ['ยกเลิก', 'Cancelled'], superseded: ['ถูกแทน', 'Superseded'] };
+  A.memosFor = async subId => (await A.db.collection('memos').where('forSub.id', '==', subId).get()).docs.map(d => Object.assign({ id: d.id }, d.data())).filter(m => m.status !== 'cancelled');
+  A.memoRow = m => { const st = A.MEMO_ST[m.status] || [m.status, m.status];
+    return `<a href="${A.esc(window.BASE || '')}memo/?id=${encodeURIComponent(m.id)}" target="_blank" rel="noopener">${A.esc(m.number || A.L({ th: 'ยังไม่ออกเลข', en: 'No number yet' }))} ↗</a> · ${A.esc(m.subject || '')} · <b>${A.esc(A.L({ th: st[0], en: st[1] }))}</b>`; };
+  A.memoNewLink = subId => `<a class="fb" id="minNew" target="_blank" rel="noopener" href="${A.esc(window.BASE || '')}memo/?new=GEN&for=${encodeURIComponent(subId)}">${A.esc(A.L({ th: 'สร้างบันทึกผลการประชุม', en: 'Write the meeting report' }))} ↗</a>`;
+
+  /* อุทธรณ์อยู่ขั้นไหน ต้องทำอะไรต่อ ใครทำ — mins = null เมื่อผู้ดูอ่านบันทึกข้อความไม่ได้ (ผู้อุทธรณ์)
+     กำหนด 21 วันปฏิทินนับจากวันที่ส่ง ตามที่พิมพ์ไว้บนแบบฟอร์ม */
+  A.appealNext = function (s, mins, chosen) {
+    const L = A.L, sent = s.submittedAt && s.submittedAt.toDate ? new Date(s.submittedAt.toDate().getTime() + 21 * 864e5) : null;
+    const due = sent ? A.dateDoc({ toDate: () => sent }) : '', over = !!sent && Date.now() > sent.getTime();
+    const list = (mins || []).filter(m => !['declined', 'superseded'].includes(m.status)), m = list.find(x => A.MEMO_DONE.includes(x.status) && x.number) || list[0];
+    const g = (m && m.signers) || {}, nm = p => (p && p.name) || '', by = (m && m.createdByName) || '';
+    let at, text, who = '';
+    if (s.status === 'complete') { at = 5; text = L({ th: 'แจ้งผลแล้ว ไม่มีขั้นต่อไป อ่านผลและหมายเหตุได้ในใบนี้', en: 'The outcome has been reported. There is no further step; read the outcome in this record.' }); }
+    else if (!mins) { at = 2; who = L({ th: 'ที่ประชุมพิจารณาอุทธรณ์ แล้ว ACM', en: 'Appeal panel, then the ACM' }); text = s.guest ? L({ th: 'จดเลขที่ไว้ คุณยังไม่ต้องทำอะไร เรื่องจะเข้าที่ประชุมพิจารณา แล้ว ACM แจ้งผลทางอีเมลที่ให้ไว้', en: 'Keep the reference number. You do not need to do anything now. The panel considers the appeal, then the ACM sends the outcome to your email address.' }) : L({ th: 'คุณยังไม่ต้องทำอะไร เรื่องจะเข้าที่ประชุมพิจารณา แล้ว ACM แจ้งผลกลับมาที่ใบนี้', en: 'You do not need to do anything now. The panel considers the appeal, then the ACM reports the outcome in this record.' }); }
+    else if (chosen || (m && A.MEMO_DONE.includes(m.status) && m.number)) { at = 4; who = 'ACM'; text = L({ th: 'เลือกผลตามบันทึกในส่วน "ผลการพิจารณาอุทธรณ์" ลงนาม แล้วกด "บันทึกและแจ้งผล"', en: 'In "Appeal outcome", select the outcome stated in the report, sign, then press "Record and report outcome".' }); }
+    else if (!m) { at = 2; who = L({ th: 'ACM หรือผู้ที่ได้รับมอบหมายให้จัดประชุม', en: 'ACM, or the person assigned to arrange the meeting' }); text = L({ th: 'นำเรื่องเข้าประชุม แล้วกด "สร้างบันทึกผลการประชุม"', en: 'Hold the meeting, then press "Write the meeting report".' }); }
+    else {
+      at = 3;
+      const cur = m.mode === 'upload' ? (m.usigners || [])[m.cur || 0] : null, dirs = (m.directors || []).filter(d => d.uid && !(m.dsigs || {})[d.uid]).map(d => d.name).join(', ');
+      if (m.status === 'draft' || m.status === 'returned') { who = by; text = L({ th: 'กรอกบันทึกผลการประชุมให้ครบ แล้วส่งให้ผู้เสนอลงนาม', en: 'Complete the meeting report and send it for signature.' }); }
+      else if (m.status === 'submitted') { who = nm(g.proposer); text = L({ th: 'ลงนามเสนอบันทึกผลการประชุม', en: 'Sign the meeting report as proposer.' }); }
+      else if (m.status === 'signed') { who = by; text = L({ th: 'ออกเลขและลงวันที่บันทึกผลการประชุม', en: 'Number and date the meeting report.' }); }
+      else { who = (cur && cur.name) || (m.board && dirs) || nm(g.endorser); text = L({ th: 'ลงนามสั่งการในบันทึกผลการประชุม', en: 'Sign the meeting report.' }); }
+    }
+    /* ผู้อุทธรณ์อ่านสถานะบันทึกไม่ได้ จึงบอกแค่สามช่วงที่บอกได้จริง */
+    const names = mins ? [['ยื่นอุทธรณ์', 'Appeal sent'], ['ประชุมพิจารณา', 'Meeting'], ['บันทึกลงนามครบ', 'Report issued'], ['ACM แจ้งผล', 'Outcome reported']] : [['ยื่นอุทธรณ์', 'Appeal sent'], ['กำลังพิจารณา', 'Under consideration'], ['แจ้งผล', 'Outcome reported']];
+    return `<div class="ws-soft ap-next" data-at="${at}" style="margin:12px 0"><p style="display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 8px;font-size:13px">${names.map((n, i) => { const k = i + 1, now = k === at; return `<span${now ? ' aria-current="step"' : ''} style="${now ? 'font-weight:600;color:#0b5cad' : 'color:#4a5563'}">${k < at ? '✓' : k} ${A.esc(L({ th: n[0], en: n[1] }))}</span>`; }).join('')}</p>
+      <strong>${A.esc(at === 5 ? L({ th: 'เสร็จสิ้น', en: 'Finished' }) : L({ th: 'ขั้นต่อไป', en: 'Next step' }))}</strong><p style="margin:4px 0 0">${A.esc(text)}</p>
+      ${who || (at < 5 && due) ? `<small>${who ? A.esc(L({ th: 'ผู้ดำเนินการ: ', en: 'By: ' }) + who) : ''}${who && at < 5 && due ? ' · ' : ''}${at < 5 && due ? A.esc(L({ th: over ? 'เลยกำหนดแจ้งผลแล้ว: ' : 'ต้องแจ้งผลภายใน ', en: over ? 'Overdue since ' : 'Outcome due by ' }) + due) : ''}</small>` : ''}</div>`;
+  };
+
+  /* ใบที่ผู้รับรายงานผล ไม่ใช่อนุมัติคำขอ — คำว่าอนุมัติแล้วผิดความหมายเมื่อผลคือยกอุทธรณ์ */
+  A.reports = code => code === 'APF';
   A.subStatus = function (s) {
     const approved = (s.chain || []).some(c => c.action === 'approve');
     if (s.status === 'returned') return { k: 'no',   cls: 'no',   label: { th: 'ส่งกลับให้แก้', en: 'Returned for revision' } };
     if (s.status === 'rejected') return { k: 'no',   cls: 'no',   label: { th: 'ไม่อนุมัติ', en: 'Rejected' } };
-    if (s.status === 'complete') return approved
+    if (s.status === 'complete') return approved && A.reports(s.formCode)
+      ? { k: 'ok', cls: 'ok', label: { th: 'แจ้งผลแล้ว', en: 'Outcome reported' } } : approved
       ? { k: 'ok', cls: 'ok', label: { th: 'อนุมัติแล้ว', en: 'Approved' } }
       : { k: 'ok', cls: 'ok', label: { th: 'ส่งแล้ว', en: 'Submitted' } };
-    return { k: 'wait', cls: 'wait', label: { th: 'รออนุมัติ', en: 'Awaiting approval' } };
+    return { k: 'wait', cls: 'wait', label: A.reports(s.formCode) ? { th: 'กำลังพิจารณา', en: 'Under consideration' } : { th: 'รออนุมัติ', en: 'Awaiting approval' } };
   };
 
   /* ── บทบาทไหนเห็นฟอร์มอะไร ────────────────────────────────

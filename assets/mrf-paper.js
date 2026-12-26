@@ -1,8 +1,8 @@
-/* กล่องใบเบิกด้านขวาของหน้ากรอก MRF (เฉพาะจอ ≥ 1200 px)
-   หน้าตาถอดจาก tools/build_mrf.py (กระดาษ D-0507-MRF-001 ISSUE 01 / REVISION 01) ค่าในช่องตรงกับแผนที่ของแม่แบบ PDF
+/* กล่องตัวอย่างกระดาษด้านขวาของหน้ากรอก MRF และ APF (เฉพาะจอ ≥ 1200 px) · เพิ่มใบอื่นที่ PAPERS
+   APF ถอดจาก D-0507-APF-001.docx (ISSUE 01 / REVISION 00) · MRF ถอดจาก tools/build_mrf.py (กระดาษ D-0507-MRF-001 ISSUE 01 / REVISION 01) ค่าในช่องตรงกับแผนที่ของแม่แบบ PDF
    แก้กระดาษแล้วต้องแก้ที่นี่ด้วย · อ่านจาก FK.data และ FK.computed() อย่างเดียว ไม่เขียนข้อมูล */
 (() => {
-  const MON = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'], KEY = 'd0507.mrf-paper', ROWS = 22;
+  const MON = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'], ROWS = 22;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const num = v => v === '' || v == null || isNaN(Number(String(v).replace(/,/g, ''))) ? null : Number(String(v).replace(/,/g, ''));
   const money = v => { const n = num(v); return n === null ? '' : n.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); };
@@ -44,9 +44,30 @@
       ${extra.length ? `<h5>ADDITIONAL</h5>${extra.map(x => `<p class="mp-add"><b>${x[0]}</b>\n${esc(x[1])}</p>`).join('')}` : ''}${foot(2)}</article>`;
   }
 
+  /* Appeal Form: one page, one label row over one answer row, as on the paper. The ACM signature has no place on this sheet */
+  function appeal(d, c, meta) {
+    const cols = w => `<colgroup>${w.map(x => `<col style="width:${x}%">`).join('')}</colgroup>`, three = cols([50, 25, 25]);
+    const cell = (k, text, attr = '') => `<td data-k="${k}"${attr}>${esc(text)}</td>`, pair = (...f) => `<tr>${f.map(x => `<th>${x[0]}</th>`).join('')}</tr><tr>${f.map(x => cell(x[1], x[2] ? day(d[x[1]]) : d[x[1]])).join('')}</tr>`;
+    const tick = (k, list) => list.map(([v, label]) => `<span data-k="${k}-${v}">${d[k] === v ? '☑' : '☐'} ${label}</span>`).join(''), img = /^data:image\/(png|jpeg|webp);base64,[\w+/=]+$/.test(d.appSign || '') ? `<img alt="Signature" src="${d.appSign}">` : '';
+    return `<article class="mp-page mp-apf"><header><div><b>D-0507 Flight Training Co., Ltd.</b><br>Approved Training Organisation (ATO)</div><div>${esc(meta.control)} &nbsp; EFF: ${esc(meta.eff)}<br><i>Administration (AD) · D-0507 ATO</i></div></header>
+      <h3>APPEAL FORM</h3><p class="ap-sub">Submit a formal appeal against a decision of the ATO</p>
+      <div class="ap-right"><b>RIGHT OF APPEAL</b><br>Any student, trainee, or personnel member who is adversely affected by a decision of D-0507 Flight Training Co., Ltd. has the right to lodge a formal appeal. Appeals shall be submitted within fourteen (14) calendar days of the date of the decision. The appeal shall be considered by a panel independent of the original decision-maker. The outcome of the appeal shall be communicated in writing within twenty-one (21) calendar days of receipt.</div>
+      <table data-sec="T1">${three}${pair(['Full Name:', 'appName'], ['ID / Licence No.:', 'appId'], ['Date of Appeal:', 'appDate', 1])}${pair(['Role / Course:', 'appRole'], ['Contact No.:', 'appPhone'], ['Email:', 'appEmail'])}</table>
+      <table>${three}${pair(['Nature of Decision:', 'decNature'], ['Decision Date:', 'decDate', 1], ['Decision Made by:', 'decBy'])}<tr><th colspan="3">Category:</th></tr><tr><td colspan="3" class="ap-tick">${tick('decCat', [['assessment', 'Assessment result'], ['exam', 'Examination failure'], ['enrolment', 'Enrolment decision'], ['disciplinary', 'Disciplinary action'], ['other', 'Other:']])}<u data-k="decOther">${d.decCat === 'other' ? esc(d.decOther) : ''}</u></td></tr></table>
+      <table data-sec="T2"><tr><th class="ap-ask">State the specific grounds on which this appeal is based (cite relevant regulations, procedures, or facts):</th></tr><tr>${cell('grounds', d.grounds, ' class="ap-long"')}</tr><tr><th class="ap-ask">List any documents, records, or evidence attached in support of this appeal:</th></tr><tr>${cell('evidence', d.evidence, ' class="ap-long"')}</tr></table>
+      <p class="ap-say">I declare that the information provided in this appeal is truthful and complete. I understand that an appeal must be submitted within 14 calendar days of the original decision.</p>
+      <table class="ap-sign">${cols([33.3, 33.3, 33.4])}<tr><th>Appellant Signature:<div data-k="appSign">${img}</div></th><th>Date Submitted:<div data-k="submitDate">${esc(day(d.submitDate))}</div></th><th>Received by (Admin):<div data-k="recvBy">${esc(d.recvBy)}</div></th></tr></table>
+      <table data-sec="T3">${three}<tr><th>Outcome:</th><th>Date Notified:</th><th>Decided by:</th></tr><tr><td class="ap-tick">${tick('outcome', [['upheld', 'Appeal Upheld'], ['partly', 'Appeal Partly Upheld'], ['dismissed', 'Appeal Dismissed']])}</td>${cell('notifyDate', day(d.notifyDate))}${cell('decidedBy', d.decidedBy)}</tr><tr><th colspan="3">Remarks / Action Taken:</th></tr><tr>${cell('acmRemark', d.acmRemark, ' colspan="3" class="ap-remark"')}</tr></table>${d.minRef ? `<h5>ADDITIONAL</h5><p class="mp-add"><b>Appeal meeting report (memo no.)</b>\n<span data-k="minRef">${esc(d.minRef)}</span></p>` : ''}
+      <p class="mp-foot">D-0507 Flight Training Co., Ltd. | APPEAL FORM | ${esc(meta.control)} EFF: ${esc(meta.eff)} | Controlled Copy — Uncontrolled when printed</p></article>`;
+  }
+  const PAPERS = {
+    MRF: {html: paper, key: 'd0507.mrf-paper', name: ['ใบเบิก', 'Claim form'], mine: ['ใบเบิกของคุณ', 'Your claim form']},
+    APF: {html: appeal, key: 'd0507.apf-paper', name: ['ใบอุทธรณ์', 'Appeal form'], mine: ['ใบอุทธรณ์ของคุณ', 'Your appeal form']}
+  }, P = () => PAPERS[last.def.code];
+
   let main, box, form, last, tab, frame, timer, before = new Map();
   const wide = matchMedia('(min-width:1200px)'), t = (th, en) => window.D0507.lang === 'en' ? en : th;
-  const closed = () => { try { return localStorage.getItem(KEY) === 'closed'; } catch { return false; } };
+  const closed = () => { try { return localStorage.getItem(P().key) === 'closed'; } catch { return false; } };
   const live = () => !!last && last.isCurrent() && !!form?.querySelector('.fk-tabbar');
   function place() {   // the column only keeps the room; the box itself is fixed to the screen
     if (box.hidden) return;
@@ -55,19 +76,19 @@
   }
   function build() {
     main = document.getElementById('mainw'); form = document.getElementById('form'); box = document.createElement('aside');
-    box.id = 'mpaper'; box.hidden = true; box.setAttribute('aria-label', t('ตัวอย่างใบเบิก', 'Claim form preview')); main.append(box);
+    box.id = 'mpaper'; box.hidden = true; box.setAttribute('aria-label', t('ตัวอย่าง' + P().name[0], P().name[1] + ' preview')); main.append(box);
     new MutationObserver(draw).observe(form, {childList: true});   // signed out, sent, another account: the form goes and so does the paper
     new ResizeObserver(place).observe(main); addEventListener('resize', draw); wide.addEventListener('change', draw);
   }
   function draw() {
     cancelAnimationFrame(frame); frame = requestAnimationFrame(() => {
-      const show = wide.matches && live(), off = closed();
+      const show = wide.matches && live(), off = !!last && closed();
       if (box.hidden === show || main.classList.contains('paper-off') !== (show && off)) { box.hidden = !show; main.classList.toggle('withpaper', show); main.classList.toggle('paper-off', show && off); box.replaceChildren(); }
       if (!show) { box.replaceChildren(); before.clear(); return; }
       if (!box.firstElementChild) frameBox(off);
       place(); if (off) return;
       const host = box.querySelector('.mp-scroll'), first = !host.firstElementChild, D = last.def;
-      host.innerHTML = paper(last.data, last.computed(), {control: D.control, issue: D.issue, rev: D.rev, eff: D.eff, doc: D.doc});
+      host.innerHTML = P().html(last.data, last.computed(), {control: D.control, issue: D.issue, rev: D.rev, eff: D.eff, doc: D.doc});
       const now = new Map([...host.querySelectorAll('[data-k]')].map(x => [x.dataset.k, x.querySelector('img')?.src || x.textContent])), changed = first ? [] : [...now].filter(([k, x]) => before.get(k) !== undefined && before.get(k) !== x).map(x => x[0]);
       before = now;
       if (last.tab !== tab || first) { tab = last.tab; go(host, host.querySelector(`[data-sec="${tab}"]`), 'start'); }
@@ -83,19 +104,19 @@
     else if (a.top < b.top + 10 || a.bottom > b.bottom - 10) host.scrollTop += a.top - b.top - b.height / 3;
   }
   function frameBox(off) {
-    const set = v => { try { v ? localStorage.setItem(KEY, 'closed') : localStorage.removeItem(KEY); } catch { /* private window */ } box.replaceChildren(); main.classList.toggle('paper-off', v); draw(); };
-    if (off) { box.innerHTML = `<button type="button" class="mp-open" aria-expanded="false"><span aria-hidden="true">«</span><span>${t('ดูใบเบิก', 'Show the form')}</span></button>`; box.firstElementChild.onclick = () => { closing(false); }; }
+    const set = v => { try { v ? localStorage.setItem(P().key, 'closed') : localStorage.removeItem(P().key); } catch { /* private window */ } box.replaceChildren(); main.classList.toggle('paper-off', v); draw(); };
+    if (off) { box.innerHTML = `<button type="button" class="mp-open" aria-expanded="false"><span aria-hidden="true">«</span><span>${t('ดู' + P().name[0], 'Show the form')}</span></button>`; box.firstElementChild.onclick = () => { closing(false); }; }
     else {
-      box.innerHTML = `<div class="mp-box"><div class="mp-head"><b>${t('ใบเบิกของคุณ', 'Your claim form')}</b><span>${t('ตัวอย่าง · เปลี่ยนตามที่กรอก', 'Preview · follows what you type')}</span><button type="button" data-big>${t('ขยาย', 'Enlarge')}</button><button type="button" data-hide aria-label="${t('ซ่อนใบเบิก', 'Hide the form')}">»</button></div><div class="mp-scroll" tabindex="0" role="region" aria-label="${t('ใบเบิก', 'Claim form')}"></div></div>`;
+      box.innerHTML = `<div class="mp-box"><div class="mp-head"><b>${t(...P().mine)}</b><span>${t('ตัวอย่าง · เปลี่ยนตามที่กรอก', 'Preview · follows what you type')}</span><button type="button" data-big>${t('ขยาย', 'Enlarge')}</button><button type="button" data-hide aria-label="${t('ซ่อน' + P().name[0], 'Hide the form')}">»</button></div><div class="mp-scroll" tabindex="0" role="region" aria-label="${t(...P().name)}"></div></div>`;
       box.querySelector('[data-hide]').onclick = () => closing(true); box.querySelector('[data-big]').onclick = big;
     }
     function closing(v) { set(v); requestAnimationFrame(() => requestAnimationFrame(() => box.querySelector(v ? '.mp-open' : '[data-hide]')?.focus())); }
   }
   function big() {
-    const dlg = document.createElement('dialog'); dlg.className = 'mp-dialog'; dlg.setAttribute('aria-label', t('ใบเบิก', 'Claim form'));
-    dlg.innerHTML = `<div class="mp-head"><b>${t('ใบเบิกของคุณ', 'Your claim form')}</b><span>${t('ตัวอย่างก่อนส่ง', 'Preview before sending')}</span><button type="button" autofocus>${t('ปิด', 'Close')}</button></div><div class="mp-scroll"></div>`;
+    const dlg = document.createElement('dialog'); dlg.className = 'mp-dialog'; dlg.setAttribute('aria-label', t(...P().name));
+    dlg.innerHTML = `<div class="mp-head"><b>${t(...P().mine)}</b><span>${t('ตัวอย่างก่อนส่ง', 'Preview before sending')}</span><button type="button" autofocus>${t('ปิด', 'Close')}</button></div><div class="mp-scroll"></div>`;
     dlg.lastElementChild.innerHTML = box.querySelector('.mp-scroll').innerHTML; dlg.querySelector('button').onclick = () => dlg.close(); dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
     dlg.onclose = () => { dlg.remove(); box.querySelector('[data-big]')?.focus(); }; document.body.append(dlg); dlg.showModal();
   }
-  window.D0507MrfPaper = {paint(fk) { if (fk.def.code !== 'MRF') return; if (!box) build(); last = fk; draw(); }, html: paper};
+  window.D0507MrfPaper = {paint(fk) { if (!PAPERS[fk.def.code]) return; last = fk; if (!box) build(); draw(); }, html: paper};
 })();

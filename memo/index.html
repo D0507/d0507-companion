@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="th"><head>
-<meta name="d0507-build" content="c2897b5c9855"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
+<meta name="d0507-build" content="df3c411574a9"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>บันทึกข้อความ — D-0507 Flight Training</title>
 <meta name="robots" content="noindex">
@@ -125,7 +125,7 @@ table.ml tr:last-child td{border-bottom:0}
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
-<script src="../assets/app.js?v=2f613c84"></script><script src="../assets/workspace-model.js?v=b2c8785f"></script><script src="../assets/publication-model.js?v=8df0929f"></script><script src="../assets/record-model.js?v=4ecbca78"></script><script src="../assets/navigation.js?v=44a99000"></script><script src="../assets/workspace.js?v=55d5ca84"></script>
+<script src="../assets/app.js?v=44244a49"></script><script src="../assets/workspace-model.js?v=b2c8785f"></script><script src="../assets/publication-model.js?v=8df0929f"></script><script src="../assets/record-model.js?v=4ecbca78"></script><script src="../assets/navigation.js?v=44a99000"></script><script src="../assets/workspace.js?v=55d5ca84"></script>
 <script>D0507.GAS_URL='https://script.google.com/macros/s/AKfycby7rFFVxd92wPImX4m8pv8nHqTrK3Iq0O32A34844DAg1rP8N3RfgKEyGvAUkQu-NXd/exec';</script>
 <script>
 "use strict";
@@ -200,6 +200,15 @@ async function boot(){
   if(generation!==MEMO_LOAD||uid!==A.user?.uid)return;
   if(Q.get('id')) return viewMemo(Q.get('id'));
   if(Q.get('edit')) return editMemo(Q.get('edit'));
+  if(Q.get('new')&&Q.get('for')){
+    /* ออกจากใบในระบบฟอร์ม (APF) — ผูก forSub ไว้กับใบ · มีฉบับที่ยังใช้ได้อยู่แล้วเปิดฉบับนั้น ไม่สร้างซ้ำ */
+    try{ const id=Q.get('for'), had=(await A.memosFor(id)).find(m=>!['declined','superseded'].includes(m.status)), s=await A.db.collection('submissions').doc(id).get();
+      if(generation!==MEMO_LOAD||uid!==A.user?.uid)return;
+      if(had) return viewMemo(had.id);
+      if(!s.exists||s.data().formCode!=='APF'||s.data().status!=='pending') throw Error('ใบนี้ไม่ได้รอพิจารณาอุทธรณ์');
+      FORSUB=Object.assign({id},s.data());
+    }catch(e){ $('app').innerHTML='<div class="empty">เปิดใบอุทธรณ์ไม่ได้: '+esc(e.code||e.message)+'</div>'; return; }
+  }
   if(Q.get('new')) return formMemo(Q.get('new'), null);
   if(Q.get('paper')!==null && A.isAdmin()) return paperForm();
   if(Q.get('upload')!==null) return uploadForm(null);
@@ -402,6 +411,16 @@ async function editMemo(id){
   if(!ok){ location.href='?id='+encodeURIComponent(id); return; }
   formMemo(m.type, m);
 }
+let FORSUB=null;
+/* โครงรายงานผลการประชุม — อ้างเลขที่ใบ ไม่ใส่ชื่อผู้อุทธรณ์ · ช่องในวงเล็บเหลี่ยมต้องกรอกก่อนส่ง */
+function meetingDraft(s){ const d=s.data||{};
+  return { subjectText:'Appeal meeting report — '+(s.tracking||''), purposeSel:'approve', refText:'D-0507-APF-001 · '+(s.tracking||''),
+    bodyText:['A meeting was held on [DATE] to consider appeal '+(s.tracking||'')+' against the decision made by '+(d.decBy||'[DECISION-MAKER]')+(d.decDate?' on '+long(d.decDate):'')+'.',
+      'Panel members (independent of the original decision-maker): [NAMES AND POSITIONS]','Matters considered: [GROUNDS AND EVIDENCE CONSIDERED]',
+      'Result: [APPEAL UPHELD / PARTLY UPHELD / DISMISSED]','Reasons and action to be taken: [REASONS AND ACTION]'].join('\n\n') }; }
+const forOf=m=>m&&m.forSub?m.forSub:FORSUB?{id:FORSUB.id,code:FORSUB.formCode,tracking:FORSUB.tracking||''}:null;
+const FORNEXT={ draft:'กรอกให้ครบแล้วส่งให้ผู้เสนอลงนาม', returned:'แก้ตามที่ส่งกลับแล้วส่งใหม่', submitted:'รอผู้เสนอลงนาม', proposed:'รอผู้รับทราบ / สั่งการลงนาม', signed:'ลงนามครบแล้ว ให้ผู้จัดทำออกเลขและลงวันที่', issued:'ให้ ACM เปิดใบอุทธรณ์แล้วแจ้งผลกลับผู้อุทธรณ์', declined:'บันทึกนี้ไม่อนุมัติ ให้สร้างบันทึกฉบับใหม่จากใบอุทธรณ์' };
+const forLink=(x,st)=>`<div class="ws-soft noprint" id="forbox" style="margin:0 0 12px"><strong>ผูกกับใบอุทธรณ์ ${esc(x.tracking)}</strong>${FORNEXT[st]?`<p>ขั้นต่อไป: ${esc(FORNEXT[st])}</p>`:''}<p><a href="../view/?id=${encodeURIComponent(x.id)}">เปิดใบอุทธรณ์ →</a></p></div>`;
 function formMemo(type, existing){
   const cfg=MT[type]; if(!cfg){ $('app').innerHTML='<div class="empty">ไม่รู้จักประเภทนี้</div>'; return; }
   EDIT=existing; F={};
@@ -487,6 +506,8 @@ function formMemo(type, existing){
   }
   $('dirAdd').addEventListener('click',()=>{ DIRS.push({uid:'',name:'',title:'Director',mode:'system'}); paintDirs(type); });
   paintDirs(type);
+  if(forOf(existing)) $('app').insertAdjacentHTML('afterbegin',forLink(forOf(existing),existing?existing.status:'draft'));
+  if(FORSUB&&!existing) Object.entries(meetingDraft(FORSUB)).forEach(([k,v])=>{ $('f_'+k).value=v; });
   readForm(type, true);
   if(existing && existing.signers){
     retainSigner($('s_proposer'),existing.signers.proposer);
@@ -609,6 +630,7 @@ async function checks(type){
     if(x.req && (v==null||v===''||v===false)) errors.push('ยังไม่ได้กรอก: '+A.L(x.label));
     if(x.pattern && v && !new RegExp(x.pattern).test(v)) errors.push(A.L(x.label)+' ต้องอยู่ในรูปแบบ '+(x.ph||x.pattern));
   });
+  if(forOf(EDIT) && /\[[A-Z][^\]]*\]/.test(F.bodyText||'')) errors.push('ยังมีช่องในวงเล็บ [ ] ที่ยังไม่ได้กรอก');
   const p=signerOf('proposer'), e=signerOf('endorser'), ben=F.beneficiary;
   if(!p) errors.push('ยังไม่ได้เลือกผู้เสนอ');
   if(!e) errors.push('ยังไม่ได้เลือกผู้รับทราบ / สั่งการ');
@@ -698,6 +720,7 @@ async function saveMemo(type, submit){
       if(EDIT.signer!==undefined) await ref.update({signer:firebase.firestore.FieldValue.delete()}).catch(()=>{});
     } else {
       data.test=!!($('isTest')&&$('isTest').checked);
+      if(FORSUB) data.forSub=forOf(null);
       ref=await A.db.collection('memos').add(Object.assign(data,{ createdBy:A.user.uid, createdByName:me, createdAt:now(),
         chain:[{action:act, byUid:A.user.uid, byName:me, at:bkkToday()}] }));
     }
@@ -816,6 +839,7 @@ ${acts.includes('endorse')?'':`<details class="ws-memo-document"${acts.some(x=>[
     <div class="noprint" id="filebox" style="margin-top:18px"></div>
     <div class="noprint" id="ackbox" style="margin-top:18px"></div>
     <details class="ws-memo-history noprint"><summary>ประวัติการดำเนินการ</summary><div id="hist"></div></details>`;
+  if(M.forSub) $('app').insertAdjacentHTML('afterbegin',forLink(M.forSub,M.status));
   if($('mkpdf')) $('mkpdf').addEventListener('click',()=>makePdf(true));
   if(!acts.includes('endorse')) showPdfPages();
   paintFile();
@@ -991,7 +1015,14 @@ async function closeTasksFor(id, uid){
        for(const d of ts.docs){ const t=d.data(); if(t.state==='open' && t.assigneeUid===uid) await d.ref.update({state:'done', closedAt:now()}); } }catch(e){}
 }
 /* หนังสือเวียนที่ออกแล้ว: งานรับทราบให้ทุกคนในรายชื่อ + ประกาศในระบบแจกจ่าย (distributions) */
+async function tellAppeal(){   // บันทึกออกแล้ว — คนที่ถืองานแจ้งผลอุทธรณ์ได้กระดิ่งพร้อมลิงก์
+  if(!M.forSub) return;
+  try{ const ts=(await A.db.collection('tasks').where('subId','==',M.forSub.id).get()).docs.map(d=>Object.assign({id:d.id},d.data())).filter(t=>t.state==='open'&&t.assigneeUid);
+    for(const t of ts) await A.notify([t.assigneeUid],{title:'บันทึกผลการประชุมออกแล้ว — ขั้นต่อไป: แจ้งผลอุทธรณ์ '+M.forSub.tracking, body:(M.number||'')+' · '+(M.subject||''), kind:'sub', ref:M.forSub.id, link:'../approve/?t='+encodeURIComponent(t.id)});
+  }catch(e){ console.warn('[memo] tellAppeal',e.code||e.message); }
+}
 async function circulate(){
+  await tellAppeal();
   const aero=M.ackChannel==='aerofbo';
   if(!M.circular || M.distId || (!aero && !(M.recipients||[]).length)) return;
   const me=A.myName()||A.user.email;
