@@ -29,14 +29,16 @@
      "act": "กรอกและลงนามก่อนทำการบิน",
      "days": 1,
      "sign": true,
-     "reject": "back"
+     "reject": "back",
+     "actEn": "Complete and sign before the flight"
     },
     {
      "by": "FI",
      "act": "ตรวจและอนุญาตให้ทำการบิน",
      "days": 1,
      "sign": true,
-     "reject": "back"
+     "reject": "back",
+     "actEn": "Check and authorise the flight"
     }
    ]
   },
@@ -49,14 +51,16 @@
      "act": "จัดทำเอกสารและตรวจความครบถ้วน",
      "days": 1,
      "sign": true,
-     "reject": "back"
+     "reject": "back",
+     "actEn": "Prepare the document and check it is complete"
     },
     {
      "by": "PIC",
      "act": "รับเอกสารและยืนยันก่อนออกเดินทาง",
      "days": 1,
      "sign": true,
-     "reject": "back"
+     "reject": "back",
+     "actEn": "Accept the document and confirm before departure"
     }
    ]
   },
@@ -69,14 +73,16 @@
      "act": "บันทึกงานที่ทำและชิ้นส่วนที่ใช้",
      "days": 1,
      "sign": true,
-     "reject": "back"
+     "reject": "back",
+     "actEn": "Record the work done and parts used"
     },
     {
      "by": "CAMO",
      "act": "ตรวจรับงานและปล่อยอากาศยานกลับเข้าประจำการ",
      "days": 2,
      "sign": true,
-     "reject": "back"
+     "reject": "back",
+     "actEn": "Accept the work and release the aircraft to service"
     }
    ]
   },
@@ -89,14 +95,16 @@
      "act": "บันทึกผลการฝึกและข้อสังเกต",
      "days": 3,
      "sign": true,
-     "reject": "back"
+     "reject": "back",
+     "actEn": "Record the training result and remarks"
     },
     {
      "by": "HT",
      "act": "รับรองผลและเก็บเข้าแฟ้มประวัติการฝึก",
      "days": 5,
      "sign": true,
-     "reject": "back"
+     "reject": "back",
+     "actEn": "Endorse the result and file in the training record"
     }
    ]
   },
@@ -109,14 +117,16 @@
      "act": "ตรวจสมรรถนะและให้เกรดตามเกณฑ์ ECA",
      "days": 3,
      "sign": true,
-     "reject": "back"
+     "reject": "back",
+     "actEn": "Check competence and grade against the ECA criteria"
     },
     {
      "by": "HT",
      "act": "รับรองผล · ไม่ผ่านให้เปิดการอบรมแก้ไข (RTR)",
      "days": 5,
      "sign": true,
-     "reject": "end"
+     "reject": "end",
+     "actEn": "Endorse the result; open remedial training (RTR) on a fail"
     }
    ]
   },
@@ -129,21 +139,24 @@
      "act": "รายงานเหตุ/อันตรายที่พบ",
      "days": 1,
      "sign": false,
-     "reject": "end"
+     "reject": "end",
+     "actEn": "Report the event or hazard"
     },
     {
      "by": "SM",
      "act": "รับเรื่อง ประเมินความเสี่ยง และกำหนดมาตรการ",
      "days": 7,
      "sign": true,
-     "reject": "back"
+     "reject": "back",
+     "actEn": "Receive, assess the risk and set mitigation"
     },
     {
      "by": "ACM",
      "act": "อนุมัติมาตรการและสั่งการ",
      "days": 14,
      "sign": true,
-     "reject": "2"
+     "reject": "2",
+     "actEn": "Approve the mitigation and direct action"
     }
    ]
   },
@@ -156,21 +169,24 @@
      "act": "ตรวจและบันทึกข้อบกพร่องที่พบ",
      "days": 3,
      "sign": true,
-     "reject": "back"
+     "reject": "back",
+     "actEn": "Audit and record the findings"
     },
     {
      "by": "หน่วยรับตรวจ",
      "act": "เสนอสาเหตุรากและแผนแก้ไขพร้อมกำหนดเวลา",
      "days": 14,
      "sign": true,
-     "reject": "back"
+     "reject": "back",
+     "actEn": "Propose root cause and corrective action plan with due dates"
     },
     {
      "by": "CMM",
      "act": "ตรวจผลการแก้ไขและปิดข้อบกพร่อง",
      "days": 30,
      "sign": true,
-     "reject": "2"
+     "reject": "2",
+     "actEn": "Verify the corrective action and close the finding"
     }
    ]
   },
@@ -183,21 +199,24 @@
      "act": "เสนอการแก้ไขพร้อมเหตุผล",
      "days": 1,
      "sign": true,
-     "reject": "end"
+     "reject": "end",
+     "actEn": "Propose the change with reasons"
     },
     {
      "by": "CMM",
      "act": "ตรวจผลกระทบต่อคู่มือและเลขฉบับ",
      "days": 7,
      "sign": true,
-     "reject": "back"
+     "reject": "back",
+     "actEn": "Check the effect on manuals and issue numbers"
     },
     {
      "by": "ACM",
      "act": "อนุมัติให้ออกฉบับใหม่",
      "days": 14,
      "sign": true,
-     "reject": "2"
+     "reject": "2",
+     "actEn": "Approve the new issue"
     }
    ]
   },
@@ -210,21 +229,24 @@
      "act": "กรอกคำขอและแนบเอกสารประกอบ",
      "days": 1,
      "sign": true,
-     "reject": "end"
+     "reject": "end",
+     "actEn": "Complete the request and attach documents"
     },
     {
      "by": "AD",
      "act": "ตรวจความครบถ้วนของเอกสาร",
      "days": 3,
      "sign": false,
-     "reject": "back"
+     "reject": "back",
+     "actEn": "Check the documents are complete"
     },
     {
      "by": "ACM",
      "act": "พิจารณาอนุมัติ",
      "days": 7,
      "sign": true,
-     "reject": "end"
+     "reject": "end",
+     "actEn": "Decide on approval"
     }
    ]
   }
@@ -283,7 +305,17 @@
     "end"
    ],
    "desc": "ผู้ยื่นอุทธรณ์ผลการประเมินหรือคำสั่ง คณะผู้พิจารณาที่เป็นอิสระจากผู้ตัดสินเดิมพิจารณา และแจ้งผลเป็นลายลักษณ์อักษรภายใน 21 วัน (OMM 13.11)",
-   "confirmedOn": "12 NOV 2026"
+   "confirmedOn": "12 NOV 2026",
+   "when": {
+    "2": {
+     "th": "21 วันปฏิทิน",
+     "en": "Within 21 calendar days"
+    }
+   },
+   "totalTh": "แจ้งผลภายใน 21 วันปฏิทิน",
+   "noteEn": {
+    "1": "Submit within 14 calendar days of the decision (OMM 13.11)"
+   }
   },
   "AFM": {
    "confirmed": true,
@@ -295,17 +327,21 @@
      "act": "ลงตารางบินรายวันใน AeroFBO ระบุ PIC ทุกเที่ยว",
      "days": 0,
      "sign": false,
-     "reject": "end"
+     "reject": "end",
+     "actEn": "Enter the daily flight schedule in AeroFBO, naming the PIC of every flight"
     },
     {
      "by": "HT",
      "act": "ตรวจตาม A.4.4 (ใบอนุญาต แพทย์ currency การวางแผน FDP) และ MR บน Status Board/AeroFBO แล้วทำเครื่องหมาย APPROVED รายเที่ยวก่อนออกบิน — มอบ CFI/FI ได้ตาม A.4.2",
      "days": 0,
      "sign": true,
-     "reject": "end"
+     "reject": "end",
+     "actEn": "Check each flight per A.4.4 (licence, medical, currency, planning, FDP) and the MR, then mark it APPROVED before departure",
+     "noteEn": "May be delegated to CFI (all flights) or FI (dual, and solo except initial) — A.4.2"
     }
    ],
-   "confirmedOn": "12 NOV 2026"
+   "confirmedOn": "12 NOV 2026",
+   "srcEn": "OMA A.4.1–A.4.4 (p.A-17/18) · B.5.5 Layer 4 (p.B-9) · FSOP 9.1.3 · paper form AFM"
   },
   "FPL": {
    "confirmed": true,
@@ -317,24 +353,29 @@
      "act": "จัดทำแผนการนำทาง W&B และน้ำมัน แล้วลงนามใน Dispatch",
      "days": 0,
      "sign": true,
-     "reject": "end"
+     "reject": "end",
+     "actEn": "Prepare navigation plan, W&B and fuel, then sign in Dispatch"
     },
     {
      "by": "FI",
      "act": "ตรวจแผนของนักเรียนก่อนทำการบิน (เฉพาะเที่ยวของนักเรียน)",
      "days": 0,
      "sign": true,
-     "reject": "back"
+     "reject": "back",
+     "actEn": "Check the student's plan before the flight",
+     "noteEn": "Student flights only"
     },
     {
      "by": "OPS",
      "act": "รับสำเนาเข้าแฟ้มเที่ยวบิน · ยื่น ATS plan ไม่น้อยกว่า 1 ชั่วโมงก่อน ETD",
      "days": 0,
      "sign": false,
-     "reject": "back"
+     "reject": "back",
+     "actEn": "File a copy in the flight folder; file the ATS plan at least 1 hour before ETD"
     }
    ],
-   "confirmedOn": "12 NOV 2026"
+   "confirmedOn": "12 NOV 2026",
+   "srcEn": "OMA B.8.2 (p.B-20) · FSOP 9.3, 18.3"
   },
   "MER": {
    "confirmed": true,
@@ -346,28 +387,32 @@
      "act": "จัดทำรายงานการประชุมประเมินของฝ่ายบริหาร",
      "days": 7,
      "sign": true,
-     "reject": "end"
+     "reject": "end",
+     "actEn": "Prepare the management evaluation meeting report"
     },
     {
      "by": "CMM",
      "act": "ทบทวนความถูกต้องและครบถ้วน",
      "days": 4,
      "sign": true,
-     "reject": "back"
+     "reject": "back",
+     "actEn": "Review for accuracy and completeness"
     },
     {
      "by": "ACM",
      "act": "อนุมัติรายงาน",
      "days": 3,
      "sign": true,
-     "reject": "back"
+     "reject": "back",
+     "actEn": "Approve the report"
     }
    ],
-   "confirmedOn": "12 NOV 2026"
+   "confirmedOn": "12 NOV 2026",
+   "srcEn": "OMM 5.2.3 (p.5-7/8) · paper form MER"
   },
   "CAP": {
    "confirmed": true,
-   "src": "OMM 5.5.3 (p.5-49/50) · MMSOP Part 9 · กระดาษ CAP",
+   "src": "OMM 5.5 · กระดาษ CAP",
    "desc": "แผนการแก้ไข — หัวหน้าแผนกที่รับผิดชอบเสนอภายใน 7 วันทำการ",
    "steps": [
     {
@@ -375,60 +420,75 @@
      "act": "เสนอสาเหตุรากและแผนแก้ไขพร้อมกำหนดเวลา",
      "days": 7,
      "sign": true,
-     "reject": "end"
+     "reject": "end",
+     "actEn": "Propose root cause and corrective action plan with due dates"
     },
     {
      "by": "CMM",
      "act": "ตรวจรับแผน",
      "days": 7,
      "sign": true,
-     "reject": "back"
+     "reject": "back",
+     "actEn": "Accept the plan"
     },
     {
      "by": "ACM",
      "act": "อนุมัติแผน",
      "days": 7,
      "sign": true,
-     "reject": "back"
+     "reject": "back",
+     "actEn": "Approve the plan"
     }
    ],
-   "confirmedOn": "12 NOV 2026"
+   "confirmedOn": "12 NOV 2026",
+   "srcEn": "OMM 5.5 · paper form CAP"
   },
   "IAC": {
-   "confirmed": true,
-   "src": "OMM 5.5.3",
+   "confirmed": false,
+   "src": "OMM 5.5.3 · 5.5 CAPA time frame",
    "desc": "การตรวจติดตามภายใน — สรุปผลส่ง ACM ลงนาม",
    "steps": [
     {
      "by": "ผู้ตรวจ",
      "act": "ตรวจและบันทึกข้อบกพร่องที่พบ",
-     "days": 3,
+     "days": 5,
      "sign": true,
-     "reject": "back"
+     "reject": "back",
+     "actEn": "Audit and record the findings"
     },
     {
      "by": "หน่วยรับตรวจ",
      "act": "เสนอสาเหตุรากและแผนแก้ไข (CAP)",
      "days": 7,
      "sign": true,
-     "reject": "back"
+     "reject": "back",
+     "actEn": "Propose root cause and corrective action plan (CAP)"
     },
     {
      "by": "CMM",
      "act": "ตรวจผลการแก้ไขและปิดข้อบกพร่อง",
-     "days": 30,
+     "days": 0,
      "sign": true,
-     "reject": "2"
+     "reject": "2",
+     "actEn": "Verify the corrective action and close the finding"
     },
     {
      "by": "ACM",
      "act": "ลงนามรับสรุปผลการตรวจ",
      "days": 7,
      "sign": true,
-     "reject": "back"
+     "reject": "back",
+     "actEn": "Sign to accept the audit summary"
     }
    ],
-   "confirmedOn": "12 NOV 2026"
+   "srcEn": "OMM 5.5.3 · 5.5 CAPA time frame",
+   "when": {
+    "3": {
+     "th": "เป้าปิดภายใน 60 วัน",
+     "en": "Closure target: 60 days"
+    }
+   },
+   "totalTh": "เป้าปิดภายใน 60 วัน"
   },
   "FCV": {
    "confirmed": true,
@@ -440,17 +500,21 @@
      "act": "ตรวจรับประสิทธิผลและตัดสินปิด",
      "days": 14,
      "sign": true,
-     "reject": "back"
+     "reject": "back",
+     "actEn": "Verify effectiveness and decide on closure"
     },
     {
      "by": "ACM",
      "act": "ลงนาม (เฉพาะข้อบกพร่องระดับ 1)",
      "days": 7,
      "sign": true,
-     "reject": "back"
+     "reject": "back",
+     "actEn": "Sign the closure",
+     "noteEn": "Level 1 findings only"
     }
    ],
-   "confirmedOn": "12 NOV 2026"
+   "confirmedOn": "12 NOV 2026",
+   "srcEn": "Document register (IAM Part 11.1)"
   },
   "SAC": {
    "confirmed": false,
@@ -462,23 +526,27 @@
      "act": "ตรวจตามรายการและลงนาม",
      "days": 3,
      "sign": true,
-     "reject": "end"
+     "reject": "end",
+     "actEn": "Inspect against the checklist and sign"
     },
     {
      "by": "SM",
      "act": "ทบทวนผลและกำหนดมาตรการ",
      "days": 7,
      "sign": true,
-     "reject": "back"
+     "reject": "back",
+     "actEn": "Review the result and set actions"
     },
     {
      "by": "ACM",
      "act": "รับทราบและอนุมัติ",
      "days": 7,
      "sign": true,
-     "reject": "back"
+     "reject": "back",
+     "actEn": "Acknowledge and approve"
     }
-   ]
+   ],
+   "srcEn": "paper form SAC"
   },
   "SSC": {
    "confirmed": false,
@@ -490,23 +558,27 @@
      "act": "ตรวจตามรายการและลงนาม",
      "days": 1,
      "sign": true,
-     "reject": "end"
+     "reject": "end",
+     "actEn": "Inspect against the checklist and sign"
     },
     {
      "by": "SM",
      "act": "ทบทวนผล",
      "days": 7,
      "sign": true,
-     "reject": "back"
+     "reject": "back",
+     "actEn": "Review the result"
     },
     {
      "by": "HT",
      "act": "รับทราบ",
      "days": 7,
      "sign": true,
-     "reject": "back"
+     "reject": "back",
+     "actEn": "Acknowledge"
     }
-   ]
+   ],
+   "srcEn": "paper form SSC"
   },
   "VAC": {
    "confirmed": false,
@@ -518,23 +590,27 @@
      "act": "ตรวจตามรายการ",
      "days": 3,
      "sign": true,
-     "reject": "end"
+     "reject": "end",
+     "actEn": "Audit against the checklist"
     },
     {
      "by": "ผู้แทนผู้ให้บริการ",
      "act": "ลงนามรับทราบผล",
      "days": 3,
      "sign": true,
-     "reject": "back"
+     "reject": "back",
+     "actEn": "Sign to acknowledge the result"
     },
     {
      "by": "CMM",
      "act": "ทบทวนและปิดรายงาน",
      "days": 7,
      "sign": true,
-     "reject": "back"
+     "reject": "back",
+     "actEn": "Review and close the report"
     }
-   ]
+   ],
+   "srcEn": "paper form VAC"
   },
   "SEF": {
    "confirmed": true,
@@ -546,17 +622,20 @@
      "act": "ประเมินโดยไม่ระบุตัว",
      "days": 1,
      "sign": false,
-     "reject": "end"
+     "reject": "end",
+     "actEn": "Complete the evaluation anonymously"
     },
     {
      "by": "CMM",
-     "act": "ทบทวนผลร่วมกับ CFI/CTKI",
+     "act": "ทบทวนผลร่วมกับ CFI/CTKI แล้วรายงานต่อ HT",
      "days": 14,
      "sign": false,
-     "reject": "back"
+     "reject": "back",
+     "actEn": "Review with the CFI / CTKI and report to the Head of Training"
     }
    ],
-   "confirmedOn": "12 NOV 2026"
+   "confirmedOn": "12 NOV 2026",
+   "srcEn": "TM (p.1-54)"
   },
   "RTR": {
    "confirmed": true,
@@ -568,24 +647,28 @@
      "act": "บันทึกการฝึกแก้ไขและผล",
      "days": 3,
      "sign": true,
-     "reject": "end"
+     "reject": "end",
+     "actEn": "Record the remedial training and its result"
     },
     {
      "by": "ครูผู้รับการฝึก",
      "act": "ลงนามรับทราบ",
      "days": 2,
      "sign": true,
-     "reject": "back"
+     "reject": "back",
+     "actEn": "Sign to acknowledge"
     },
     {
      "by": "HT",
      "act": "รับรองผล",
      "days": 5,
      "sign": true,
-     "reject": "back"
+     "reject": "back",
+     "actEn": "Endorse the result"
     }
    ],
-   "confirmedOn": "12 NOV 2026"
+   "confirmedOn": "12 NOV 2026",
+   "srcEn": "OMA D.2.7 (p.D-23)"
   },
   "PCK": {
    "confirmed": false,
@@ -597,9 +680,11 @@
      "act": "ตรวจตามรายการก่อนเริ่มงานและลงนาม",
      "days": 0,
      "sign": true,
-     "reject": "end"
+     "reject": "end",
+     "actEn": "Complete the pre-inspection checklist and sign"
     }
-   ]
+   ],
+   "srcEn": "MMSOP 7.4 · paper form PCK"
   },
   "ALR": {
    "confirmed": true,
@@ -611,17 +696,20 @@
      "act": "บันทึกเวลาบินและข้อบกพร่องรายเที่ยว",
      "days": 0,
      "sign": true,
-     "reject": "end"
+     "reject": "end",
+     "actEn": "Record flight time and defects for each flight"
     },
     {
      "by": "LAE",
      "act": "บันทึกการแก้ไขข้อบกพร่อง การตรวจประจำวัน และรับรองปล่อยอากาศยาน (CRS)",
      "days": 1,
      "sign": true,
-     "reject": "back"
+     "reject": "back",
+     "actEn": "Record rectification and daily inspection; issue the release to service (CRS)"
     }
    ],
-   "confirmedOn": "12 NOV 2026"
+   "confirmedOn": "12 NOV 2026",
+   "srcEn": "MMSOP 7.1, 7.7"
   },
   "MTC": {
    "confirmed": true,
@@ -633,24 +721,28 @@
      "act": "ออกใบสั่งงาน",
      "days": 1,
      "sign": true,
-     "reject": "end"
+     "reject": "end",
+     "actEn": "Issue the work order"
     },
     {
      "by": "ช่าง",
      "act": "ปฏิบัติงานและบันทึก",
      "days": 2,
      "sign": true,
-     "reject": "back"
+     "reject": "back",
+     "actEn": "Carry out the work and record it"
     },
     {
      "by": "LAE",
      "act": "ตรวจอิสระและรับรองปล่อยอากาศยาน (CRS)",
      "days": 1,
      "sign": true,
-     "reject": "back"
+     "reject": "back",
+     "actEn": "Independent inspection and release to service (CRS)"
     }
    ],
-   "confirmedOn": "12 NOV 2026"
+   "confirmedOn": "12 NOV 2026",
+   "srcEn": "MMSOP 7.4, 7.7"
   },
   "AUR": {
    "confirmed": true,
@@ -662,17 +754,20 @@
      "act": "จัดทำรายงานจากสมุดปูม",
      "days": 2,
      "sign": true,
-     "reject": "end"
+     "reject": "end",
+     "actEn": "Prepare the report from the technical log"
     },
     {
      "by": "MM",
      "act": "ตรวจและลงนามก่อนส่งออก",
      "days": 2,
      "sign": true,
-     "reject": "back"
+     "reject": "back",
+     "actEn": "Check and sign before it is sent out"
     }
    ],
-   "confirmedOn": "12 NOV 2026"
+   "confirmedOn": "12 NOV 2026",
+   "srcEn": "Document register (not set by a manual)"
   },
   "APP": {
    "confirmed": true,
@@ -684,24 +779,28 @@
      "act": "กรอกใบสมัครและแนบเอกสาร",
      "days": 1,
      "sign": false,
-     "reject": "end"
+     "reject": "end",
+     "actEn": "Complete the application and attach documents"
     },
     {
      "by": "AD",
      "act": "ตรวจความครบถ้วนของเอกสาร",
      "days": 3,
      "sign": false,
-     "reject": "back"
+     "reject": "back",
+     "actEn": "Check the documents are complete"
     },
     {
      "by": "HT",
      "act": "พิจารณาร่วมกับฝ่ายธุรการ (ใบสมัครงาน: CFI/CTKI และ ACM ร่วมพิจารณา)",
      "days": 7,
      "sign": true,
-     "reject": "end"
+     "reject": "end",
+     "actEn": "Decide with Administration (job applications: with CFI / CTKI and ACM)"
     }
    ],
-   "confirmedOn": "12 NOV 2026"
+   "confirmedOn": "12 NOV 2026",
+   "srcEn": "TM (p.1-8) · OMA D.2.2 (p.D-11/12)"
   },
   "EFM": {
    "confirmed": true,
@@ -713,10 +812,12 @@
      "act": "ประเมินและลงนาม",
      "days": 3,
      "sign": true,
-     "reject": "end"
+     "reject": "end",
+     "actEn": "Evaluate and sign"
     }
    ],
-   "confirmedOn": "12 NOV 2026"
+   "confirmedOn": "12 NOV 2026",
+   "srcEn": "OMA D.2.2 · TM 1.7.4 · paper form EFM"
   },
   "GSP": {
    "confirmed": true,
@@ -728,39 +829,58 @@
      "act": "บันทึกผลการฝึกและลงนามร่วมกับนักเรียน",
      "days": 1,
      "sign": true,
-     "reject": "end"
+     "reject": "end",
+     "actEn": "Record the training result and sign with the student"
     },
     {
      "by": "HT",
      "act": "ตรวจและเก็บเข้าแฟ้ม",
      "days": 5,
      "sign": true,
-     "reject": "back"
+     "reject": "back",
+     "actEn": "Check and file"
     }
    ],
-   "confirmedOn": "12 NOV 2026"
+   "confirmedOn": "12 NOV 2026",
+   "srcEn": "TM 1.2.3"
   },
   "CAR": {
    "confirmed": true,
-   "src": "OMM 5.5.3",
+   "src": "OMM 5.5.3 · 5.5 CAPA time frame",
    "days": [
-    3,
+    5,
     7,
-    30
+    null
    ],
    "desc": "หน่วยรับตรวจเสนอแผนแก้ไขภายใน 7 วันทำการ (OMM 5.5.3)",
-   "confirmedOn": "12 NOV 2026"
+   "confirmedOn": "12 NOV 2026",
+   "srcEn": "OMM 5.5.3 · 5.5 CAPA time frame",
+   "when": {
+    "3": {
+     "th": "เป้าปิดภายใน 60 วัน",
+     "en": "Closure target: 60 days"
+    }
+   },
+   "totalTh": "เป้าปิดภายใน 60 วัน"
   },
   "NCHR": {
    "confirmed": true,
-   "src": "OMM 5.5.3",
+   "src": "OMM 5.5.3 · 5.5 CAPA time frame",
    "days": [
-    3,
+    5,
     7,
-    30
+    null
    ],
    "desc": "หน่วยรับตรวจเสนอแผนแก้ไขภายใน 7 วันทำการ (OMM 5.5.3)",
-   "confirmedOn": "12 NOV 2026"
+   "confirmedOn": "12 NOV 2026",
+   "srcEn": "OMM 5.5.3 · 5.5 CAPA time frame",
+   "when": {
+    "3": {
+     "th": "เป้าปิดภายใน 60 วัน",
+     "en": "Closure target: 60 days"
+    }
+   },
+   "totalTh": "เป้าปิดภายใน 60 วัน"
   },
   "ECA": {
    "ref": true,
@@ -836,7 +956,10 @@
   },
   "ARF": {
    "confirmed": true,
-   "confirmedOn": "12 NOV 2026"
+   "confirmedOn": "12 NOV 2026",
+   "noteEn": {
+    "1": "The instructor opens the session and shows the QR code (TM 1.2.2)"
+   }
   },
   "BCK": {
    "confirmed": true,
@@ -844,7 +967,10 @@
   },
   "MRF": {
    "confirmed": true,
-   "confirmedOn": "12 NOV 2026"
+   "confirmedOn": "12 NOV 2026",
+   "noteEn": {
+    "2": "A claim sent by or paying the FA goes to the ACM (or another FA)"
+   }
   },
   "FTR": {
    "confirmed": true,
@@ -855,8 +981,8 @@
    "confirmedOn": "12 NOV 2026"
   },
   "ACI": {
-   "confirmed": true,
-   "confirmedOn": "12 NOV 2026"
+   "ref": true,
+   "desc": "เอกสารอ้างอิง / เช็กลิสต์ — ไม่มีการส่งต่อหรืออนุมัติ"
   },
   "ATJ": {
    "confirmed": true,

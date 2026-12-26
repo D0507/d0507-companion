@@ -279,7 +279,7 @@
       const d = await A.db.collection('registry').doc('current').get();
       if (!d.exists) return;
       const full = d.data();
-      if (full.forms) { A.reg.forms.length = 0; full.forms.forEach(f => A.reg.forms.push(f)); }
+      if (full.forms) { A.reg.forms.length = 0; full.forms.forEach(f => A.reg.forms.push(f.abbr === 'ACI' ? Object.assign({}, f, { kind: 'ref', awaiting: true }) : f)); /* ACI เป็นเช็กลิสต์ในเว็บนี้ — ทะเบียนในฐานข้อมูลใช้ร่วมกับเว็บเดิม จึงไม่แก้ที่นั่น */ }
       if (full.status) Object.assign(A.reg.status, full.status);
       if (full.lefcount) Object.assign(A.reg.lefcount, full.lefcount);
       A.full = true;

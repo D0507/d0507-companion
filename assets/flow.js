@@ -49,7 +49,8 @@
           n: i + 1,
           by: r.pool || partyPos(p) || L(p.n) || r.party,
           who: L(p.n) || r.party,
-          act: i === 0 ? 'กรอกและส่งฟอร์ม' : r.closure ? 'ยืนยันการปิดงานและลงนาม' : 'ตรวจและลงนามอนุมัติ',
+          act: lang === 'en' ? (i === 0 ? 'Complete and submit' : r.closure ? 'Confirm closure and sign' : 'Review and sign') : i === 0 ? 'กรอกและส่งฟอร์ม' : r.closure ? 'ยืนยันการปิดงานและลงนาม' : 'ตรวจและลงนามอนุมัติ',
+          note: (own.noteEn || {})[String(i + 1)] || '', sys: true,
           closure: r.closure === true,
           days: pick(own.days, i, r.slaDays),
           sign: r.sign !== false,
@@ -62,16 +63,18 @@
       src = 'default';
       const list = own.steps || chain.steps || [];
       steps = list.map((s, i) => ({
-        n: i + 1, by: s.by, who: s.by, act: s.act,
+        n: i + 1, by: s.by, who: s.by, act: (lang === 'en' && s.actEn) || s.act, note: s.noteEn || '',
         days: pick(own.days, i, s.days), sign: s.sign !== false,
         reject: pick(own.reject, i, s.reject || (i === 0 ? 'end' : 'back')), onlyIf: '',
       }));
       confirmed = own.confirmed === true && !!own.steps;
     }
+    steps.forEach(s => { const t = (own.when || {})[String(s.n)]; if (t) s.when = lang === 'en' ? t.en : t.th; });
     return {
+      totalText: own.totalTh || '',
       steps, src, confirmed,
       desc: own.desc || chain.desc || '',
-      srcRef: own.src || '',
+      srcRef: (lang === 'en' && own.srcEn) || own.src || '',
       total: steps.reduce((t, s) => t + (Number(s.days) || 0), 0),
     };
   };
@@ -119,6 +122,72 @@
       `<rect x=".5" y="80" width="${C1}" height="${y - 80}" fill="#f1f6fc"/><rect x="${C1}" y="80" width="${C2}" height="${y - 80}" fill="#f9fafb"/>` + head.map((t, i) => text(cx[i], 98, [t], { b: 1, f: NAVY })).join('') +
       rows.map(r => `<line x1="0" y1="${r[0]}" x2="${W}" y2="${r[0]}" stroke="${LINE}"/>`).join('') + `<line x1="${C1}" y1="80" x2="${C1}" y2="${y}" stroke="${LINE}"/><line x1="${C1 + C2}" y1="80" x2="${C1 + C2}" y2="${y}" stroke="${LINE}"/><rect x=".5" y="80" width="${W - 1}" height="${y - 80}" fill="none" stroke="${LINE}"/>` + body + shapes +
       text(W / 2, H - 14, [meta.foot], { s: 10.5, f: '#596473' }) + '</svg>';
+  };
+
+  /* ── English diagram (design: diagram-design skill, flowchart type) ─────────────
+     No table frame. One spine of step cards; who and when sit to the left as plain text,
+     the not-approved outcome to the right. Shape carries type; blue marks the final
+     approving authority, red the not-approved outcome, amber a conditional step. */
+  F.POS_EN = { ACM: 'Accountable Manager', HT: 'Head of Training', CMM: 'Compliance Monitoring Manager', SM: 'Safety Manager',
+    CFI: 'Chief Flight Instructor', CTKI: 'Chief Theoretical Knowledge Instructor', FI: 'Flight Instructor', FIE: 'Flight Instructor Examiner',
+    TKI: 'Theoretical Knowledge Instructor', ME: 'Maintenance Engineer', MM: 'Maintenance Manager', LAE: 'Licensed Aircraft Engineer', AME: 'Aircraft Maintenance Engineer',
+    CAMO: 'Airworthiness release authority', OPS: 'Flight Operations', AD: 'Administration', PIC: 'Pilot in Command', FA: 'Finance & Accounting', 'CFI/HT': 'CFI or Head of Training' };
+  F.ROLE_EN = { 'ผู้รายงาน': 'Reporter', 'ผู้ตรวจ': 'Auditor', 'หน่วยรับตรวจ': 'Auditee', 'ผู้ขอ': 'Requester', 'ผู้ยื่น': 'Applicant', 'เลขานุการที่ประชุม': 'Meeting secretary',
+    'ผู้รับผิดชอบ': 'Responsible manager', 'ผู้สังเกตการณ์': 'Observer', 'ผู้แทนผู้ให้บริการ': 'Vendor representative', 'นักเรียน': 'Student', 'ผู้ดำเนินการฝึก': 'Training conductor',
+    'ครูผู้รับการฝึก': 'Instructor under training', 'ช่าง': 'Technician', 'ผู้สมัคร': 'Applicant', 'ผู้ประเมิน': 'Evaluator' };
+  F.WHEN_EN = { "riskLevel != 'L' && residualOk == 'yes'": 'Only when a risk above Low is accepted', "youAre != 'instructor'": 'declarer is not an instructor', "youAre == 'instructor'": 'declarer is an instructor',
+    "role == 'Student'": 'Student flights only — a PIC’s own flight ends at step 1', "soloType == 'initial'": 'Initial solo only', "courseType == 'ground'": 'ground course', "courseType == 'flight'": 'flight course',
+    "subType == 'student'": 'subject is a student', "subType != 'student'": 'subject is an employee', 'amend != 1': '' };
+  const altPair = (a, b) => { const m = x => /^(\w+) (==|!=) '([^']*)'$/.exec(x || ''); const p = m(a), q = m(b); return !!(p && q && p[1] === q[1] && (p[2] !== q[2] ? p[3] === q[3] : p[2] === '==' && p[3] !== q[3])); };
+
+  F.diagram = function (flow, meta) {
+    const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const INK = '#1d1d1f', MUTED = '#6e6e73', SOFT = '#86868b', RULE = '#d2d2d7', BLUE = '#0066cc', TINT = '#e8f2fd', RED = '#d70015', AMBER = '#a05a00', GREEN = '#248a3d';
+    const W = 960, LX = 312, BX = 344, BW = 320, CX = BX + BW / 2, NX = 700, GAP = 28, FONT = "-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Arial,'Noto Sans Thai',sans-serif";
+    const wrap = (t, n, max) => { const out = ['']; String(t || '').split(/\s+/).forEach(w => { const c = out[out.length - 1]; if (c && (c + ' ' + w).length > n) out.push(w); else out[out.length - 1] = c ? c + ' ' + w : w; }); if (out.length > max) { out.length = max; out[max - 1] = out[max - 1].replace(/\s+\S*$/, '') + ' …'; } return out; };
+    const T = (x, y, t, o) => `<text x="${x}" y="${y}" font-size="${o.s || 13}" fill="${o.f || INK}"${o.a ? ` text-anchor="${o.a}"` : ''}${o.w ? ` font-weight="${o.w}"` : ''}${o.ls ? ` letter-spacing="${o.ls}"` : ''}>${esc(t)}</text>`;
+    const role = s => F.POS_EN[s.by] || F.ROLE_EN[s.by] || (s.who && !/[\u0e00-\u0e7f]/.test(s.who) ? s.who : s.by), code = s => F.POS_EN[s.by] && s.by !== 'CFI/HT' ? s.by : '';
+    /* rows: alternatives (either/or reviewers) become one row */
+    const rows = []; flow.steps.forEach((s, i) => { const last = rows[rows.length - 1]; if (last && s.onlyIf && last.steps[0].onlyIf && altPair(last.steps[last.steps.length - 1].onlyIf, s.onlyIf) && last.steps[0].act === s.act) last.steps.push(s); else rows.push({ steps: [s], first: i === 0 }); });
+    const approving = rows.map((r, i) => i).filter(i => i > 0 && !rows[i].steps[0].closure), focal = approving.length ? approving[approving.length - 1] : -1;
+    let day = 0, known = true, y = 0, body = '';
+    const sub = wrap(['Effective ' + (meta.eff || 'not stated'), flow.srcRef ? 'Source: ' + flow.srcRef : ''].filter(Boolean).join('  ·  '), 118, 2);
+    body += T(40, 44, meta.line.toUpperCase(), { s: 11, f: MUTED, w: 600, ls: '.06em' }) + T(40, 76, meta.title, { s: 24, w: 600 }) + sub.map((t, i) => T(40, 100 + i * 17, t, { s: 12, f: MUTED })).join('');
+    y = 116 + sub.length * 17;
+    const oval = (cy, t, c) => { const w = Math.max(96, Math.round(t.length * 7.4 + 40) & ~3); return `<rect x="${CX - w / 2}" y="${cy - 18}" width="${w}" height="36" rx="18" fill="${c ? '#e6f6ea' : '#fff'}" stroke="${c || INK}" stroke-width="1.2"/>` + T(CX, cy + 4.5, t, { a: 'middle', w: 600, f: c || INK }); };
+    const arrow = (y1, y2) => `<line x1="${CX}" y1="${y1}" x2="${CX}" y2="${y2 - 2}" stroke="${SOFT}" stroke-width="1.4" marker-end="url(#d0f-a)"/>`;
+    body += oval(y + 18, 'Start'); let from = y + 36; y += 36 + GAP;
+    rows.forEach((r, ri) => {
+      const s = r.steps[0], alt = r.steps.length > 1, cond = !alt && s.onlyIf && F.WHEN_EN[s.onlyIf] !== '' ? (F.WHEN_EN[s.onlyIf] || 'Conditional step') : '', isFocal = ri === focal;
+      const eyebrow = s.closure ? ['CLOSURE', BLUE] : alt ? ['ONE REVIEWER', MUTED] : cond || /only$/i.test(s.note || '') ? ['CONDITIONAL', AMBER] : null;
+      const act = wrap(s.sys && ri === focal ? 'Approve and sign' : s.act, 33, 4);
+      /* left: who and when */
+      const who = alt ? r.steps.map(x => (code(x) || role(x)) + ' — ' + (F.WHEN_EN[x.onlyIf] || 'conditional')) : wrap(role(s), 34, 2);
+      const d = Number(s.days) || 0, when = s.when ? s.when : r.first ? (d ? `Day X → X+${d}  ·  ${d} working day${d > 1 ? 's' : ''}` : 'Day X') : s.days == null ? '' : d === 0 ? 'Same day' : known ? `X${day ? '+' + day : ''} → X+${day + d}  ·  ${d} working day${d > 1 ? 's' : ''}` : `Within ${d} working day${d > 1 ? 's' : ''}`;
+      if (s.when || (!r.first && s.days == null)) known = false; day += d;
+      const meta2 = [alt ? '' : code(s), when].filter(Boolean).join('  ·  ');
+      /* right: the not-approved outcome, and any note */
+      const rj = r.first || s.closure ? '' : s.sys ? (meta.noReturn ? 'Not approved: record closed, reason recorded' : 'Returned for revision on the same record, or not approved and closed') : s.reject === 'back' ? 'Returned to the previous step for correction' : /^\d+$/.test(String(s.reject)) ? 'Back to step ' + s.reject + ' for correction' : 'Closed; the originator is informed';
+      const rjL = rj ? wrap(rj, 38, 2) : [], noteL = wrap(cond || s.note || '', 38, 3).filter(Boolean);
+      const rightH = (rjL.length ? 16 + rjL.length * 15 : 0) + (noteL.length ? (rjL.length ? 10 : 0) + noteL.length * 15 : 0);
+      const h = Math.max(56, (24 + act.length * 18 + (eyebrow ? 16 : 0) + 3) & ~3, (who.length * 17 + (meta2 ? 18 : 0) + 12 + 3) & ~3, (rightH + 12 + 3) & ~3), cy = y + h / 2;
+      body += arrow(from, y);
+      body += `<rect x="${BX}" y="${y}" width="${BW}" height="${h}" rx="10" fill="${isFocal ? '#f2f8ff' : '#fff'}" stroke="${isFocal ? BLUE : RULE}" stroke-width="${isFocal ? 1.6 : 1.2}"${eyebrow && eyebrow[0] === 'CONDITIONAL' ? ' stroke-dasharray="5 4"' : ''}/>`;
+      body += `<circle cx="${BX + 28}" cy="${cy}" r="12" fill="${isFocal ? BLUE : TINT}"/>` + T(BX + 28, cy + 4.5, ri + 1, { a: 'middle', s: 12.5, w: 600, f: isFocal ? '#fff' : BLUE });
+      let ty = cy - ((act.length * 18 + (eyebrow ? 16 : 0)) / 2) + 13;
+      if (eyebrow) { body += T(BX + 52, ty - 2, eyebrow[0], { s: 10, w: 600, f: eyebrow[1], ls: '.08em' }); ty += 16; }
+      body += act.map((t, i) => T(BX + 52, ty + i * 18, t, { s: 13.5, w: 600 })).join('');
+      let ly = cy - ((who.length * 17 + (meta2 ? 18 : 0)) / 2) + 12;
+      body += who.map((t, i) => T(LX, ly + i * 17, t, { a: 'end', s: 13, w: alt ? 400 : 600 })).join(''); if (meta2) body += T(LX, ly + who.length * 17 + 2, meta2, { a: 'end', s: 11.5, f: MUTED });
+      if (rightH) { let ry = cy - rightH / 2 + 10;
+        if (rjL.length) { const sy = ry - 4; body += `<line x1="${BX + BW + 8}" y1="${sy}" x2="${NX - 12}" y2="${sy}" stroke="${RED}" stroke-width="1" stroke-dasharray="3 3"/><circle cx="${NX - 12}" cy="${sy}" r="2.5" fill="${RED}"/>` + T(NX, ry, 'IF NOT APPROVED', { s: 10, w: 600, f: RED, ls: '.08em' }) + rjL.map((t, i) => T(NX, ry + 16 + i * 15, t, { s: 11.5, f: MUTED })).join(''); ry += 16 + rjL.length * 15 + 10; }
+        body += noteL.map((t, i) => T(NX, ry + i * 15, t, { s: 11.5, f: cond || !rjL.length ? AMBER : MUTED })).join(''); }
+      from = y + h; y += h + GAP;
+    });
+    body += arrow(from, y) + oval(y + 18, 'Complete · record filed', GREEN); y += 36;
+    const H = y + 56, foot = ['X = the day the record is opened; working days', flow.confirmed ? '' : 'DRAFT — not yet confirmed by the process owner'].filter(Boolean).join('   ·   ');
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="d0f-title d0f-desc" font-family="${FONT}"><title id="d0f-title">${esc(meta.title)} — workflow</title><desc id="d0f-desc">${esc(rows.length + ' steps from submission to filing: ' + rows.map(r => role(r.steps[0])).join(', ') + '.')}</desc><defs><marker id="d0f-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="${SOFT}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect width="${W}" height="${H}" fill="#fff"/>` + body +
+      T(40, H - 22, foot, { s: 10.5, f: flow.confirmed ? SOFT : AMBER }) + T(W - 40, H - 22, 'D-0507 Flight Training Co., Ltd.', { s: 10.5, f: SOFT, a: 'end' }) + '</svg>';
   };
 
   F.rejectText = (r, lang) => {

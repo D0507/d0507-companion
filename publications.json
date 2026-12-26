@@ -445,6 +445,19 @@
    "cl": "D-0507-PCK-001"
   },
   {
+   "id": "CL-ACI",
+   "cat": "maint",
+   "src": "inhouse",
+   "th": "รายการตรวจอากาศยานน้ำหนักน้อยกว่า 5,700 กก.",
+   "en": "Aircraft Inspection Checklist < 5,700 kg",
+   "ed": "",
+   "rev": "",
+   "eff": "",
+   "file": "",
+   "by": "MM",
+   "note": "ย้ายจากรายการฟอร์ม 26 DEC 2026 · ยังไม่มีต้นฉบับให้เปิดอ่าน"
+  },
+  {
    "id": "CL-VAC",
    "cat": "audit",
    "src": "inhouse",

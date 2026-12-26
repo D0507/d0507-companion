@@ -93,6 +93,8 @@ html body :is(main,.main) .home-shortcuts{background:var(--ap-bg);border:0;borde
 html body :is(main,.main) .home-shortcuts .big:not(.pri){background:#fff;color:var(--ap-blue)}
 :is(main,.main) :is(.home-side > section,.home-side > div):not(.home-shortcuts){border-radius:14px;border-color:var(--ap-hair)}
 
+html body main .d0-chart{border:0;padding:0;background:transparent}
+
 /* มือถือ */
 .ws-bottom,#workspace-bottom{background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--ap-hair)}
 #workspace-bottom a[aria-current=page]{color:var(--ap-blue);background:transparent;font-weight:500}
