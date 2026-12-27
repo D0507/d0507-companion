@@ -1,0 +1,22 @@
+/* หน้ากรอกสำหรับโทรศัพท์ — ใบที่ตั้ง ui.phone ในนิยามฟอร์ม (ASF) · จอ ≤ 760 px เว้นข้อที่บอกไว้ */
+.fk-phone .fk-item{cursor:pointer}.fk-phone .fk-item .fk-suna button:only-child{color:transparent;border:2px solid #8a96a3;border-radius:8px}.fk-phone .fk-item .fk-suna button:only-child[aria-pressed=true]{color:#fff;background:#1a7f3c;border-color:#1a7f3c;font-size:20px;font-weight:700}
+.fk-chips{margin-bottom:8px}
+@media(max-width:760px){
+html .main:has(.fk-phone){padding-bottom:104px}body:has(.fk-phone) :is(.botnav,.ws-botnav){display:none!important}body:has(.fk-phone) footer{display:none}
+.main:has(.fk-phone) :is(.ws-tab-help,.fk-mustsum,.fk-sec .party,.fk-route,.fk-route-h){display:none!important}
+html body .main .fk-phone .fk-tabbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;overflow:visible}
+html body .main .fk-phone .fk-tabbar>button{min-width:0;min-height:44px;padding:4px 6px;justify-content:center;gap:5px;font-size:13.5px;line-height:1.2}.fk-phone .fk-tab .i{display:none}.fk-phone .fk-tab .nm{white-space:nowrap}
+.fk-phone .fk-tab .must{font-size:0;min-width:18px;height:18px;padding:0 4px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;flex:none}.fk-phone .fk-tab .must::before{content:attr(data-n);font-size:11px}
+html .ws-fill .fk-phone .fk-sec,html .ws-approve .fk-phone .fk-sec{border:0;border-radius:0;padding:14px 0 4px;margin:0}html .ws-fill .fk-phone .fk-sec h3{font-size:17px}
+.fk-phone .fk-f.fk-mine{padding:12px;border-radius:12px}.fk-phone .fk-f>label{font-size:15px;margin-bottom:6px}
+.fk-phone .fk-f :is(input:not([type=checkbox],[type=radio]),select,textarea){min-height:48px!important;font-size:16px!important;width:100%}
+.fk-phone .fk-opts{display:grid;grid-template-columns:1fr;gap:8px}.fk-phone .fk-opts .fk-opt{min-height:50px;font-size:16px;width:100%;justify-content:center;text-align:center}.fk-phone .fk-opts.fk-chips{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.fk-phone .fk-chips .fk-opt{min-height:44px;padding:4px 2px;font-size:13.5px}
+.fk-phone .fk-item{min-height:58px;padding:8px 0}.fk-phone .fk-item .txt{min-width:0;font-size:15.5px}.fk-phone .fk-item .fk-suna button:only-child{width:44px;min-width:44px;height:44px;padding:0}
+.fk-phone canvas.fk-sign{height:190px}
+.fk-phone .fk-nav,.ws-fill:has(.fk-phone) #foot:has(#send) .acts{position:fixed;left:0;right:0;bottom:0;z-index:36;margin:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:auto 1fr;gap:10px;background:rgba(255,255,255,.96);border-top:1px solid #d9dee4}
+.fk-phone .fk-nav>*,.ws-fill:has(.fk-phone) #foot:has(#send) .acts>*{min-height:50px!important;margin:0;width:100%;justify-content:center;font-size:16px}
+.fk-phone .fk-nav>span:first-child{display:none}.fk-phone .fk-nav:has(>span:first-child){grid-template-columns:1fr}
+/* แท็บสุดท้ายใช้ปุ่มส่งแทนปุ่มถัดไป แท็บอื่นซ่อนปุ่มส่ง */
+.fk-phone .fk-nav:has(>span:last-child){display:none}.ws-fill:has(.fk-phone .fk-nav>.big.pri) #foot :is(.acts,.ws-missing){display:none!important}
+.ws-fill:has(.fk-phone) #foot:has(#send) .acts{grid-template-columns:1fr}.ws-fill:has(.fk-phone) #foot:has(#send) .acts>a{display:none}
+}

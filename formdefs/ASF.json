@@ -15,20 +15,21 @@
   "tabs": [
    {
     "k": "T1",
-    "th": "ข้อมูลเที่ยวบิน",
+    "th": "เที่ยวบิน",
     "en": "Flight"
    },
    {
     "k": "T2",
-    "th": "ตรวจก่อนบินเดี่ยว",
-    "en": "Pre-solo checklist"
+    "th": "ตรวจ",
+    "en": "Checklist"
    },
    {
     "k": "T3",
     "th": "อนุญาต",
-    "en": "Authorisation"
+    "en": "Authorise"
    }
-  ]
+  ],
+  "phone": true
  },
  "parties": [
   {
@@ -58,8 +59,8 @@
     "en": "Student and instructor"
    },
    "desc": {
-    "th": "ใบนี้นักเรียนกับครูการบินกรอกด้วยกันในคราวเดียว แล้วจึงส่งให้หัวหน้าครูฝึกอนุมัติ",
-    "en": "Student and instructor complete this together in one sitting, then send it to the Head of Training for authorisation."
+    "th": "นักเรียนกับครูการบินกรอกด้วยกันบนเครื่องเดียว · บินเดี่ยวครั้งแรกส่งต่อให้ CFI หรือ HT อนุมัติ แบบอื่นจบเมื่อครูการบินลงนาม",
+    "en": "Student and instructor complete this together on one device. An initial solo goes to the CFI or HT for approval; other solo flights are approved by the instructor's signature."
    },
    "fields": [
     {
@@ -71,7 +72,10 @@
       "th": "ชื่อนักเรียน",
       "en": "Student name"
      },
-     "self": true
+     "self": true,
+     "selfFor": "stu",
+     "people": "stu",
+     "uid": "stuUid"
     },
     {
      "k": "stuContact",
@@ -91,7 +95,11 @@
      "label": {
       "th": "ชื่อครูการบิน",
       "en": "Instructor name"
-     }
+     },
+     "self": true,
+     "selfFor": "ins",
+     "people": "ins",
+     "uid": "insUid"
     },
     {
      "k": "insContact",
@@ -122,19 +130,33 @@
      "label": {
       "th": "แบบอากาศยาน",
       "en": "Aircraft type"
-     }
+     },
+     "chips": [
+      "C172M",
+      "C172N",
+      "C172S",
+      "T206H"
+     ]
     },
     {
      "k": "acReg",
      "type": "text",
      "req": true,
      "half": true,
-     "def": "HS-",
      "label": {
       "th": "ทะเบียนอากาศยาน",
       "en": "Aircraft registration"
      },
-     "ph": "HS-___"
+     "ph": "HS-",
+     "chips": [
+      "HS-VVD",
+      "HS-VVB",
+      "HS-CCM",
+      "HS-VST",
+      "HS-POP",
+      "HS-BTM",
+      "HS-BSC"
+     ]
     },
     {
      "k": "fltDate",
@@ -473,5 +495,15 @@
   "docx": "D-0507-ASF-001.docx",
   "lockUntilComplete": true
  },
- "_why_route": "OMA A.4.2 / A.19.7 (p.A-81) / p.A-28: FI ผู้อนุญาตลงนามในใบเป็นการอนุญาต · FI อนุญาต initial solo ไม่ได้ ต้องเป็น CFI หรือ HT · TM 1.2.3 ให้ HT ตรวจภายหลัง (ไม่ใช่ขั้นก่อนออกบิน)"
+ "_why_route": "OMA A.4.2 / A.19.7 (p.A-81) / p.A-28: FI ผู้อนุญาตลงนามในใบเป็นการอนุญาต · FI อนุญาต initial solo ไม่ได้ ต้องเป็น CFI หรือ HT · TM 1.2.3 ให้ HT ตรวจภายหลัง (ไม่ใช่ขั้นก่อนออกบิน)",
+ "sentNote": {
+  "pending": {
+   "th": "แจ้ง CFI / HT ทาง LINE ให้มาอนุมัติ · อนุมัติแล้วระบบแจ้งทั้งนักเรียนและครูการบิน (เฉพาะคนที่ลงทะเบียน LINE ไว้) · ยังออกบินไม่ได้จนกว่าจะอนุมัติ",
+   "en": "The CFI / HT is notified by LINE. The student and the instructor are both notified when it is approved (people with a registered LINE ID). Do not fly before approval."
+  },
+  "complete": {
+   "th": "ครูการบินอนุญาตแล้ว · ระบบแจ้งทั้งนักเรียนและครูการบินทาง LINE (เฉพาะคนที่ลงทะเบียน LINE ไว้)",
+   "en": "Authorised by the instructor. The student and the instructor are both notified by LINE (people with a registered LINE ID)."
+  }
+ }
 }

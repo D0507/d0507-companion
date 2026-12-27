@@ -1223,6 +1223,16 @@
           + (f.step !== undefined ? ` step="${f.step}"` : '');
         const hint = f.ph ? ` placeholder="${esc(ph(f.ph))}"` : '';
         body = `<input id="${id}" type="${t}" data-k="${esc(f.k)}" value="${esc(v == null ? '' : v)}"${rng}${hint}${dis}>`;
+        /* people — เลือกชื่อจากรายชื่อที่หน้าเว็บส่งมา (FK.people[ชุด] = [{id,name}]) เก็บ uid ไว้ที่ f.uid ใช้แจ้งเตือน · พิมพ์เองได้เสมอ */
+        const ppl = !ro && f.people && (this.people || {})[f.people];
+        if (ppl && ppl.length) {
+          const uid = this.data[f.uid] || '', list = uid && !ppl.some(p => p.id === uid) ? [{ id: uid, name: v }].concat(ppl) : ppl, hand = !uid && (!!v || !!(this._hand || {})[f.k]);
+          body = `<select data-person="${esc(f.k)}" aria-label="${esc(L(f.label, this.lang))}"><option value="">${esc(T('choose', this.lang))}</option>${
+            list.map(p => `<option value="${esc(p.id)}"${p.id === uid ? ' selected' : ''}>${esc(p.name)}</option>`).join('')}<option value="*"${hand ? ' selected' : ''}>${
+            esc(this.lang === 'en' ? 'Not listed — type the name' : 'ไม่มีในรายชื่อ — พิมพ์เอง')}</option></select>` + (hand ? body : '');
+        }
+        /* chips — ค่าที่ใช้บ่อย กดแทนพิมพ์ ยังพิมพ์ค่าอื่นได้ เก็บเป็นข้อความเหมือนเดิม */
+        if (f.chips && !ro) body = `<div class="fk-opts fk-chips">${f.chips.map(c => `<button type="button" class="fk-opt" data-chip="${esc(f.k)}" data-v="${esc(c)}" aria-pressed="${v === c}">${esc(c)}</button>`).join('')}</div>` + body;
         if (f.type === 'date' && v) body += `<p class="fk-dmy">${esc(dmy(v))}</p>`;
         if (f.pattern && v && !new RegExp('^(?:' + f.pattern + ')$').test(v))
           body += `<p class="fk-soft">${esc(T('badFormat', this.lang))}${f.ph ? ' — ' + esc(ph(f.ph)) : ''}</p>`;
@@ -1288,7 +1298,7 @@
 
   FormKit.prototype.routeHtml = function (ctx) {
     if (!(this.def.route || []).length) return '';
-    return `<h3 style="font-family:var(--font-display);font-size:17px;margin:22px 0 10px">${esc(this.def.code==='ARF' ? L({th:'ลงชื่อและส่งบันทึก',en:'Sign and submit record'},this.lang) : T('route', this.lang))}</h3>
+    return `<h3 class="fk-route-h" style="font-family:var(--font-display);font-size:17px;margin:22px 0 10px">${esc(this.def.code==='ARF' ? L({th:'ลงชื่อและส่งบันทึก',en:'Sign and submit record'},this.lang) : T('route', this.lang))}</h3>
       <div class="fk-route">` + this.def.route.filter(r => evalCond(r.onlyIf, ctx)).map(r => {
         const p = (this.def.parties || []).find(x => x.k === r.party);
         return `<div class="fk-step"><span class="k">${esc(T('step', this.lang))} ${r.step}</span>
@@ -1299,6 +1309,8 @@
   };
 
   FormKit.prototype.render = function (el) {
+    // ช่องที่กรอกครบแล้วไม่ค้างเครื่องหมายแดงกับข้อความ "ยังมีช่องบังคับ" ไว้
+    if (this.flagged) { const still = this.validate().map(m => m.k); this.flagged = this.flagged.filter(k => still.indexOf(k) >= 0); if (!this.flagged.length) this.flagged = null; }
     if(!this.isCurrent())return;
     const ctx = this.ctx(), c = this.computed();
     this._mineMap = {};
@@ -1335,8 +1347,8 @@
           const on = t.k === this.tab;
           /* ป้ายจำนวนจุดที่ผู้ใช้ขั้นนี้ต้องกรอกในแท็บนี้ — เหลืองยังไม่ครบ เขียวครบแล้ว แดงเมื่อกดส่งแล้วยังขาด */
           const must = !t.mineTot ? '' : !t.mineLeft
-              ? `<span class="must ok">✓ ${esc(T('mustDone', this.lang, t.mineTot))}</span>`
-              : `<span class="must${this.flagged && this.flagged.length ? ' bad' : ''}">${esc(t.mineLeft === t.mineTot
+              ? `<span class="must ok" data-n="✓">✓ ${esc(T('mustDone', this.lang, t.mineTot))}</span>`
+              : `<span class="must${this.flagged && this.flagged.length ? ' bad' : ''}" data-n="${t.mineLeft}">${esc(t.mineLeft === t.mineTot
                   ? T('mustAll', this.lang, t.mineTot) : T('mustLeft', this.lang, t.mineLeft, t.mineTot))}</span>`;
           const tag = must ? must
                     : t.miss ? `<span class="b">${t.miss}</span>`
@@ -1391,6 +1403,7 @@
     /* dense — ใบที่กรอกบนเครื่องบิน (FTR) ต้องเห็นทั้งหน้าโดยไม่ต้องเลื่อนมาก
        จัดแถวให้แน่นและซ่อนคำอธิบายวิธีตรวจไว้ใต้ปุ่ม ⓘ แทนที่จะกินบรรทัดของทุกข้อ */
     el.classList.toggle('fk-dense', !!(this.def.ui && this.def.ui.dense));
+    el.classList.toggle('fk-phone', !!(this.def.ui && this.def.ui.phone));   // หน้าตาสำหรับโทรศัพท์ (phone-form.css)
     this.bind(el);
     this.afterRender(el, this);
   };
@@ -1942,6 +1955,16 @@
         const on = item.classList.toggle('how-on');
         b.setAttribute('aria-expanded', on);
       }));
+
+    el.querySelectorAll('[data-chip]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.chip; self.set(k, self.data[k] === b.dataset.v ? '' : b.dataset.v); rerender(); }));
+    el.querySelectorAll('[data-person]').forEach(s => s.addEventListener('change', () => {
+      const f = self.fields[s.dataset.person], p = (self.people[f.people] || []).find(x => x.id === s.value);
+      self._hand = Object.assign({}, self._hand, { [f.k]: s.value === '*' });
+      self.data[f.uid] = p ? p.id : ''; if (self.onPerson) self.onPerson(f, p || null, self);
+      self.set(f.k, p ? p.name : ''); rerender();
+    }));
+    /* ui.phone — แตะที่ข้อความก็ติ๊กได้ ไม่ต้องเล็งช่องเล็ก */
+    if (self.def.ui && self.def.ui.phone) el.querySelectorAll('.fk-item').forEach(it => { const b = it.querySelectorAll('[data-cl]'); if (b.length === 1 && !b[0].disabled) it.addEventListener('click', e => { if (!e.target.closest('button')) b[0].click(); }); });
 
     el.querySelectorAll('[data-cl]').forEach(b =>
       b.addEventListener('click', () => {
