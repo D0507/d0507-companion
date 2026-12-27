@@ -1,10 +1,10 @@
 {
  "code": "FRAE",
  "doc": "D-0507-FRAE-001",
- "control": "IM-DRM-304-B",
+ "control": "IM-DRM-304-C",
  "issue": "01",
- "rev": "01",
- "eff": "27 OCT 2026",
+ "rev": "02",
+ "eff": "28 DEC 2026",
  "title": {
   "th": "การประเมินความเสี่ยงก่อนทำการบิน",
   "en": "Flight Risk Assessment and Evaluation (FRAE)"
@@ -15,33 +15,28 @@
   "tabs": [
    {
     "k": "T1",
-    "th": "ทั่วไป",
-    "en": "General flight"
+    "th": "เที่ยวบิน",
+    "en": "Flight"
    },
    {
     "k": "T2",
-    "th": "ปัจจัยมนุษย์ / ความพร้อม",
-    "en": "Human factor / Readiness"
+    "th": "ความพร้อม",
+    "en": "Readiness"
    },
    {
     "k": "T3",
-    "th": "ต้นทาง",
-    "en": "Departure"
+    "th": "สนาม",
+    "en": "Field"
    },
    {
     "k": "T4",
-    "th": "ระหว่างทาง",
-    "en": "Enroute"
+    "th": "เส้นทาง",
+    "en": "Route"
    },
    {
     "k": "T5",
-    "th": "ปลายทาง",
-    "en": "Destination"
-   },
-   {
-    "k": "T6",
-    "th": "สรุปและลงนาม",
-    "en": "Summary & sign"
+    "th": "สรุป",
+    "en": "Summary"
    }
   ]
  },
@@ -58,9 +53,17 @@
    "k": "fi",
    "n": {
     "th": "ครูการบินผู้อนุญาต",
-    "en": "Authorising FI / HT"
+    "en": "Authorising FI"
    },
    "auth": "role:ins"
+  },
+  {
+   "k": "hd",
+   "n": {
+    "th": "HT / CFI (ความเสี่ยงสูง)",
+    "en": "HT / CFI (high risk)"
+   },
+   "auth": "role:mgt"
   }
  ],
  "sections": [
@@ -82,8 +85,8 @@
       "en": "Assessed by"
      },
      "hint": {
-      "th": "นักบินคนเดียวเลือก PIC — ใบจะจบในขั้นตอนเดียว ไม่ต้องให้ครูการบินลงนาม",
-      "en": "A single pilot chooses PIC — the form completes in one step with no instructor signature."
+      "th": "นักบินคนเดียวเลือก PIC — คะแนน 0–10 และไม่มีข้อ 5 คะแนน จบในขั้นตอนเดียว",
+      "en": "A single pilot chooses PIC. The form completes in one step at 0–10 points with no 5-point item."
      },
      "opt": [
       {
@@ -145,8 +148,8 @@
      "type": "date",
      "req": true,
      "label": {
-      "th": "วันที่ประเมิน",
-      "en": "Date (evaluation risk)"
+      "th": "วันที่บิน",
+      "en": "Date of flight"
      },
      "prefill": "today",
      "hint": {
@@ -158,16 +161,14 @@
      "k": "flightNo",
      "type": "text",
      "label": {
-      "th": "เลขที่เที่ยวบิน",
-      "en": "Flight No."
+      "th": "Flight Log ID",
+      "en": "Flight Log ID"
      },
      "hint": {
-      "th": "ไม่บังคับ — รูปแบบ ตัวอักษร-ปีเดือน-ลำดับ",
-      "en": "Optional — format letters-YYYYMM-sequence"
+      "th": "ไม่บังคับ — เช่น LOG-202612-1",
+      "en": "Optional — e.g. LOG-202612-1"
      },
-     "ph": "AS-{YYYYMM}-4",
-     "pattern": "[A-Za-z]{2,4}-\\d{6}-\\d{1,3}",
-     "mask": "AAAA-999999-999"
+     "ph": "LOG-{YYYYMM}-1"
     },
     {
      "k": "aircraftReg",
@@ -182,28 +183,27 @@
        "v": "HS-VVD"
       },
       {
-       "v": "HS-VVB"
+       "v": "HS-BSC"
       },
       {
-       "v": "HS-CCM"
-      },
-      {
-       "v": "HS-VST"
-      },
-      {
-       "v": "HS-POP"
-      },
-      {
-       "v": "HS-BTM"
-      },
-      {
-       "v": "HS-BSC",
+       "v": "Other",
        "n": {
-        "th": "HS-BSC",
-        "en": "HS-BSC"
+        "th": "อื่น ๆ",
+        "en": "Other"
        }
       }
      ]
+    },
+    {
+     "k": "aircraftOther",
+     "type": "text",
+     "req": true,
+     "label": {
+      "th": "ระบุทะเบียน",
+      "en": "Registration"
+     },
+     "showIf": "aircraftReg == 'Other'",
+     "ph": "HS-"
     },
     {
      "k": "flightType",
@@ -215,17 +215,188 @@
      },
      "opt": [
       {
-       "v": "VFR"
+       "v": "local",
+       "n": {
+        "th": "ฝึกในพื้นที่",
+        "en": "Local training"
+       }
       },
       {
-       "v": "IFR"
+       "v": "xc",
+       "n": {
+        "th": "บินเดินทาง",
+        "en": "Cross-country"
+       }
+      },
+      {
+       "v": "other",
+       "n": {
+        "th": "อื่น ๆ",
+        "en": "Other"
+       }
       }
      ]
+    },
+    {
+     "k": "flight",
+     "type": "select",
+     "req": true,
+     "label": {
+      "th": "ลักษณะเที่ยวบิน",
+      "en": "Flight"
+     },
+     "showIf": "role == 'Student' && formRev != 0 && formRev != 1",
+     "opt": [
+      {
+       "v": "dual",
+       "n": {
+        "th": "บินคู่กับครู",
+        "en": "Dual"
+       }
+      },
+      {
+       "v": "solo",
+       "n": {
+        "th": "บินเดี่ยว",
+        "en": "Solo"
+       }
+      },
+      {
+       "v": "first",
+       "n": {
+        "th": "บินเดี่ยวครั้งแรก",
+        "en": "First solo"
+       }
+      }
+     ],
+     "score": {
+      "solo": 2,
+      "first": 3
+     },
+     "hint": {
+      "th": "บินเดี่ยวได้ 2 คะแนน บินเดี่ยวครั้งแรกได้ 3 คะแนน (ส่วนที่ 4) ระบบคิดให้",
+      "en": "Solo scores 2 and first solo scores 3 (section 4); counted for you."
+     }
     }
    ]
   },
   {
    "k": "S1",
+   "tab": "T1",
+   "title": {
+    "th": "ส่วนที่ 1 — ทั่วไป / สภาพอากาศ",
+    "en": "Section 1 — General / weather"
+   },
+   "party": "pic",
+   "showIf": "formRev != 0 && formRev != 1",
+   "desc": {
+    "th": "ติ๊กเฉพาะข้อที่ตรงกับสภาพจริง ตัวเลขทางขวาคือคะแนนความเสี่ยงของข้อนั้น",
+    "en": "Tick only what applies. The number on the right is that item’s risk score."
+   },
+   "fields": [
+    {
+     "k": "s1Cb",
+     "type": "check",
+     "score": 5,
+     "label": {
+      "th": "มีพายุฝนฟ้าคะนองหรือ CB ภายใน 10 NM จากสนามหรือเส้นทาง ทั้งที่เห็นหรือพยากรณ์ระหว่างเที่ยวบิน",
+      "en": "Thunderstorm or CB within 10 NM of the field or the route, observed or forecast during the flight"
+     }
+    },
+    {
+     "k": "s1Vis",
+     "type": "check",
+     "score": 3,
+     "label": {
+      "th": "ทัศนวิสัยต่ำกว่า 5 กม. (ฟ้าหลัว ควัน ฝน) หรือฐานเมฆต่ำกว่า 1,500 ft AGL",
+      "en": "Visibility below 5 km (haze, smoke, rain) or cloud base below 1,500 ft AGL"
+     }
+    },
+    {
+     "k": "s1NoWx",
+     "type": "check",
+     "score": 2,
+     "label": {
+      "th": "ไม่มีรายงานอากาศที่สนาม และยังไม่ได้ยืนยันสภาพจริงด้วยการสังเกตก่อนออกบิน",
+      "en": "No on-field weather report, and local conditions not confirmed by observation before departure"
+     }
+    },
+    {
+     "k": "s1Shear",
+     "type": "check",
+     "score": 5,
+     "label": {
+      "th": "มีรายงานหรือพยากรณ์ลมเฉือนระดับต่ำ",
+      "en": "Low-level windshear reported or forecast"
+     }
+    },
+    {
+     "k": "s1Dew",
+     "type": "check",
+     "score": 1,
+     "label": {
+      "th": "ผลต่างอุณหภูมิกับจุดน้ำค้างต่ำกว่า 3 °C (เสี่ยงหมอกหรือฟ้าหลัว)",
+      "en": "Temperature / dewpoint spread below 3 °C (fog or haze risk)"
+     }
+    },
+    {
+     "k": "s1Mx",
+     "type": "check",
+     "score": 1,
+     "label": {
+      "th": "เที่ยวบินแรกหลังซ่อมบำรุง",
+      "en": "First flight after maintenance"
+     }
+    },
+    {
+     "k": "s1Defect",
+     "type": "check",
+     "score": 2,
+     "label": {
+      "th": "อากาศยานบินโดยมีข้อบกพร่องที่เลื่อนการแก้ไข (deferred defect)",
+      "en": "Aircraft flying with a deferred defect"
+     }
+    },
+    {
+     "k": "s1Prev",
+     "type": "select",
+     "req": true,
+     "label": {
+      "th": "เป็นเที่ยวบินที่เท่าไรของวันนี้",
+      "en": "Previous flights today"
+     },
+     "opt": [
+      {
+       "v": "1st",
+       "n": {
+        "th": "เที่ยวแรก",
+        "en": "1st"
+       }
+      },
+      {
+       "v": "2nd",
+       "n": {
+        "th": "เที่ยวที่ 2",
+        "en": "2nd"
+       }
+      },
+      {
+       "v": "3rd",
+       "n": {
+        "th": "เที่ยวที่ 3 ขึ้นไป",
+        "en": "3rd or more"
+       }
+      }
+     ],
+     "score": {
+      "2nd": 1,
+      "3rd": 2
+     }
+    }
+   ]
+  },
+  {
+   "k": "L1",
    "tab": "T1",
    "title": {
     "th": "ส่วนที่ 1 — การบินทั่วไป",
@@ -244,7 +415,8 @@
      "label": {
       "th": "บินผ่าน convective sigmet (แดง)",
       "en": "Convective sigmet (red) penetration"
-     }
+     },
+     "legacy": "Rev 01"
     },
     {
      "k": "s1Thunder",
@@ -253,7 +425,8 @@
      "label": {
       "th": "บินผ่านพายุฝนฟ้าคะนอง",
       "en": "Thunderstorm penetration"
-     }
+     },
+     "legacy": "Rev 01"
     },
     {
      "k": "s1Freezing",
@@ -262,7 +435,8 @@
      "label": {
       "th": "อาจมีฝนเยือกแข็ง / หมอก",
       "en": "Possible freezing rain / fog"
-     }
+     },
+     "legacy": "Rev 01"
     },
     {
      "k": "s1Autopilot",
@@ -271,7 +445,8 @@
      "label": {
       "th": "ระบบบินอัตโนมัติใช้การไม่ได้",
       "en": "Autopilot INOPS"
-     }
+     },
+     "legacy": "Rev 01"
     },
     {
      "k": "s1AfterMx",
@@ -280,7 +455,8 @@
      "label": {
       "th": "เที่ยวบินแรกหลังซ่อมบำรุง",
       "en": "First flight after maintenance"
-     }
+     },
+     "legacy": "Rev 01"
     },
     {
      "k": "s1Icing",
@@ -324,7 +500,8 @@
       "light": 5,
       "moderate": 50,
       "severe": 100
-     }
+     },
+     "legacy": "Rev 01"
     },
     {
      "k": "s1PrevFlight",
@@ -368,9 +545,11 @@
       "2nd": 1,
       "3rd": 2,
       "gt3": 2
-     }
+     },
+     "legacy": "Rev 01"
     }
-   ]
+   ],
+   "showIf": "formRev < 2"
   },
   {
    "k": "S2",
@@ -423,7 +602,8 @@
       "th": "ดื่มแอลกอฮอล์ภายในช่วงเวลาที่ห้าม หรือยังมีฤทธิ์ตกค้างอยู่หรือไม่",
       "en": "Have you consumed alcohol within the prohibited period, or are any residual effects present?"
      },
-     "showIf": "formRev != 00"
+     "showIf": "formRev == 1",
+     "legacy": "Rev 01"
     },
     {
      "k": "s2Stress",
@@ -542,12 +722,131 @@
     }
    ],
    "desc": {
-    "th": "พิจารณาตาม IMSAFE และความเครียดสะสมจากการเปลี่ยนแปลงในชีวิต เมื่อประเมินความพร้อมของตนเอง",
-    "en": "Consider IMSAFE and accumulated life-change stress when assessing personal readiness."
+    "th": "พิจารณาตาม IMSAFE และความเครียดสะสมจากการเปลี่ยนแปลงในชีวิต · แอลกอฮอล์ตรวจในเงื่อนไข NO-GO",
+    "en": "Consider IMSAFE and accumulated life-change stress when assessing personal readiness. Alcohol is checked in the NO-GO conditions."
    }
   },
   {
    "k": "S3",
+   "tab": "T3",
+   "title": {
+    "th": "ส่วนที่ 3 — ออกเดินทางและสนามกบินทร์บุรี",
+    "en": "Section 3 — Departure and Kabinburi"
+   },
+   "party": "pic",
+   "showIf": "formRev != 0 && formRev != 1",
+   "fields": [
+    {
+     "k": "s3Gust",
+     "type": "check",
+     "score": 3,
+     "label": {
+      "th": "ลมหรือลมกระโชกเกิน 20 kt",
+      "en": "Wind or gust above 20 kt"
+     }
+    },
+    {
+     "k": "s3Xwind",
+     "type": "check",
+     "score": 3,
+     "label": {
+      "th": "ลมขวางเกิน 12 kt",
+      "en": "Crosswind component above 12 kt"
+     }
+    },
+    {
+     "k": "s3Dusk",
+     "type": "check",
+     "score": 2,
+     "label": {
+      "th": "บินกลางคืน หรือกำหนดลงภายใน 30 นาทีของเวลาพระอาทิตย์ตก",
+      "en": "Night operation, or planned landing within 30 min of sunset"
+     }
+    },
+    {
+     "k": "s3Rain",
+     "type": "check",
+     "score": 1,
+     "label": {
+      "th": "มีฝนหรือฝนเป็นหย่อมที่สนาม",
+      "en": "Rain or showers at the field"
+     }
+    },
+    {
+     "k": "s3Heavy",
+     "type": "check",
+     "score": 1,
+     "label": {
+      "th": "น้ำหนักใกล้สูงสุดสำหรับวิ่งขึ้น หรืออุณหภูมิตั้งแต่ 35 °C",
+      "en": "Near maximum take-off weight, or temperature at or above 35 °C"
+     }
+    },
+    {
+     "k": "s3Strip",
+     "type": "select",
+     "req": true,
+     "label": {
+      "th": "สภาพทางวิ่ง",
+      "en": "Strip condition"
+     },
+     "opt": [
+      {
+       "v": "dry",
+       "n": {
+        "th": "แห้ง",
+        "en": "Dry"
+       }
+      },
+      {
+       "v": "wet",
+       "n": {
+        "th": "เปียก",
+        "en": "Wet"
+       }
+      },
+      {
+       "v": "standing",
+       "n": {
+        "th": "มีน้ำขัง",
+        "en": "Standing water"
+       }
+      },
+      {
+       "v": "soft",
+       "n": {
+        "th": "มีจุดดินอ่อน",
+        "en": "Soft areas"
+       }
+      }
+     ],
+     "score": {
+      "wet": 1,
+      "standing": 2,
+      "soft": 3
+     }
+    },
+    {
+     "k": "s3Birds",
+     "type": "check",
+     "score": 2,
+     "label": {
+      "th": "มีนกหรือสัตว์บนหรือใกล้ทางวิ่ง",
+      "en": "Bird or animal activity on or near the strip"
+     }
+    },
+    {
+     "k": "s3Traffic",
+     "type": "check",
+     "score": 2,
+     "label": {
+      "th": "คาดว่ามีอากาศยานอื่น (ผู้ให้บริการอื่น อัลตราไลต์ โดรน)",
+      "en": "Other traffic expected (other operator, ultralight, drone activity)"
+     }
+    }
+   ]
+  },
+  {
+   "k": "L3",
    "tab": "T3",
    "title": {
     "th": "ส่วนที่ 3 — สนามบินต้นทาง",
@@ -562,7 +861,8 @@
      "label": {
       "th": "ลม / ลมกระโชก > 20 kt",
       "en": "Wind / gust > 20 kt"
-     }
+     },
+     "legacy": "Rev 01"
     },
     {
      "k": "s3Crosswind",
@@ -571,7 +871,8 @@
      "label": {
       "th": "ลมขวาง > 12 kt หรือทางวิ่งกว้าง < 50 ft",
       "en": "Crosswind > 12 kt / runway width < 50 ft"
-     }
+     },
+     "legacy": "Rev 01"
     },
     {
      "k": "s3Night",
@@ -580,7 +881,8 @@
      "label": {
       "th": "ปฏิบัติการกลางคืน",
       "en": "Night operation"
-     }
+     },
+     "legacy": "Rev 01"
     },
     {
      "k": "s3Precip",
@@ -589,7 +891,8 @@
      "label": {
       "th": "มีหยาดน้ำฟ้า",
       "en": "Precipitation"
-     }
+     },
+     "legacy": "Rev 01"
     },
     {
      "k": "s3MaxWeight",
@@ -598,7 +901,8 @@
      "label": {
       "th": "น้ำหนักใกล้สูงสุดสำหรับวิ่งขึ้น",
       "en": "Near maximum take-off weight"
-     }
+     },
+     "legacy": "Rev 01"
     },
     {
      "k": "s3Terrain",
@@ -607,7 +911,8 @@
      "label": {
       "th": "มีภูมิประเทศสูงชันใกล้เคียง",
       "en": "Steep terrain nearby"
-     }
+     },
+     "legacy": "Rev 01"
     },
     {
      "k": "s3Runway",
@@ -659,7 +964,8 @@
       "standing": 2,
       "soft": 3,
       "short": 1
-     }
+     },
+     "legacy": "Rev 01"
     },
     {
      "k": "s3Wx",
@@ -668,12 +974,229 @@
      "label": {
       "th": "เพดานเมฆ < 500 ft และ/หรือทัศนวิสัย < 1 SM",
       "en": "DEP: ceilings < 500 ft and/or visibility < 1 SM"
+     },
+     "legacy": "Rev 01"
+    }
+   ],
+   "showIf": "formRev < 2"
+  },
+  {
+   "k": "S4",
+   "tab": "T4",
+   "title": {
+    "th": "ส่วนที่ 4 — เที่ยวบินและเส้นทาง",
+    "en": "Section 4 — Flight and route"
+   },
+   "party": "pic",
+   "showIf": "formRev != 0 && formRev != 1",
+   "fields": [
+    {
+     "k": "s4SoloNote",
+     "type": "static",
+     "showIf": "flight == 'solo' || flight == 'first'",
+     "text": {
+      "th": "คะแนนบินเดี่ยวนับให้แล้วจากช่อง \"ลักษณะเที่ยวบิน\" (บินเดี่ยว 2 · บินเดี่ยวครั้งแรก 3)",
+      "en": "Solo points are already counted from the \"Flight\" field (solo 2, first solo 3)."
+     }
+    },
+    {
+     "k": "s4Terrain",
+     "type": "check",
+     "score": 5,
+     "label": {
+      "th": "เส้นทางผ่านเทือกเขาใหญ่หรือภูมิประเทศสูงกว่า 3,000 ft",
+      "en": "Route over the Khao Yai range or terrain above 3,000 ft"
+     }
+    },
+    {
+     "k": "s4WaterX",
+     "type": "check",
+     "score": 5,
+     "label": {
+      "th": "บินข้ามน้ำเกินระยะร่อน",
+      "en": "Water crossing beyond glide distance"
+     }
+    },
+    {
+     "k": "s4Storm",
+     "type": "check",
+     "score": 5,
+     "label": {
+      "th": "มีพายุดีเปรสชันหรือพายุโซนร้อนกระทบพื้นที่",
+      "en": "Tropical depression or storm affecting the area"
+     }
+    },
+    {
+     "k": "s4Xc",
+     "type": "check",
+     "score": 1,
+     "label": {
+      "th": "บินเดินทาง หรือสนามบินที่ไม่คุ้นเคย",
+      "en": "Cross-country flight or unfamiliar aerodrome"
+     }
+    },
+    {
+     "k": "s4Altn",
+     "type": "check",
+     "score": 3,
+     "label": {
+      "th": "อากาศที่สนามสำรอง (ศรีราชา / อู่ตะเภา / นครราชสีมา) ก้ำกึ่งหรือใช้ไม่ได้",
+      "en": "Alternate (Sri Racha / U-Tapao / Nakhon Ratchasima) weather marginal or not available"
      }
     }
    ]
   },
   {
-   "k": "S4",
+   "k": "NG",
+   "tab": "T4",
+   "title": {
+    "th": "เงื่อนไข NO-GO — ไม่คิดคะแนน",
+    "en": "NO-GO conditions — not scored"
+   },
+   "party": "pic",
+   "showIf": "formRev != 0 && formRev != 1",
+   "desc": {
+    "th": "ตอบ \"ใช่\" ข้อใดข้อหนึ่ง = NO-GO ไม่ว่าคะแนนเท่าไร",
+    "en": "Any \"Yes\" means NO-GO, whatever the score."
+   },
+   "fields": [
+    {
+     "k": "ng1",
+     "type": "select",
+     "req": true,
+     "label": {
+      "th": "1. เส้นทางที่วางไว้ต้องบินผ่านพายุฝนฟ้าคะนอง",
+      "en": "1. Thunderstorm penetration required by the planned route"
+     },
+     "opt": [
+      {
+       "v": "yes",
+       "n": {
+        "th": "ใช่",
+        "en": "Yes"
+       }
+      },
+      {
+       "v": "no",
+       "n": {
+        "th": "ไม่ใช่",
+        "en": "No"
+       }
+      }
+     ]
+    },
+    {
+     "k": "ng2",
+     "type": "select",
+     "req": true,
+     "label": {
+      "th": "2. ทัศนวิสัยหรือเมฆต่ำกว่าเกณฑ์ VFR ที่สนาม ในเส้นทาง หรือที่สนามสำรอง",
+      "en": "2. Visibility or cloud below VFR minima at the field, on the route or at the alternate"
+     },
+     "opt": [
+      {
+       "v": "yes",
+       "n": {
+        "th": "ใช่",
+        "en": "Yes"
+       }
+      },
+      {
+       "v": "no",
+       "n": {
+        "th": "ไม่ใช่",
+        "en": "No"
+       }
+      }
+     ]
+    },
+    {
+     "k": "ng3",
+     "type": "select",
+     "req": true,
+     "label": {
+      "th": "3. น้ำมันบนเครื่องต่ำกว่าขั้นต่ำใน Fuel Planning Report",
+      "en": "3. Fuel on board below the minimum fuel in the Fuel Planning Report"
+     },
+     "opt": [
+      {
+       "v": "yes",
+       "n": {
+        "th": "ใช่",
+        "en": "Yes"
+       }
+      },
+      {
+       "v": "no",
+       "n": {
+        "th": "ไม่ใช่",
+        "en": "No"
+       }
+      }
+     ]
+    },
+    {
+     "k": "ng4",
+     "type": "select",
+     "req": true,
+     "label": {
+      "th": "4. ดื่มแอลกอฮอล์ภายในช่วงเวลาที่ห้าม หรือยังมีฤทธิ์ตกค้าง",
+      "en": "4. Alcohol consumed within the prohibited period, or residual effects present"
+     },
+     "opt": [
+      {
+       "v": "yes",
+       "n": {
+        "th": "ใช่",
+        "en": "Yes"
+       }
+      },
+      {
+       "v": "no",
+       "n": {
+        "th": "ไม่ใช่",
+        "en": "No"
+       }
+      }
+     ]
+    },
+    {
+     "k": "ng5",
+     "type": "select",
+     "req": true,
+     "label": {
+      "th": "5. อากาศยานไม่สมควรเดินอากาศ ยังไม่ปล่อยออกใช้งาน หรือเอกสารที่ต้องมีขาดไป",
+      "en": "5. Aircraft not airworthy or not released to service, or a required document missing"
+     },
+     "opt": [
+      {
+       "v": "yes",
+       "n": {
+        "th": "ใช่",
+        "en": "Yes"
+       }
+      },
+      {
+       "v": "no",
+       "n": {
+        "th": "ไม่ใช่",
+        "en": "No"
+       }
+      }
+     ]
+    },
+    {
+     "k": "ngFixed",
+     "type": "static",
+     "text": {
+      "th": "สภาพคงที่ที่กบินทร์บุรี (มีทุกเที่ยว ควบคุมด้วยขั้นตอน ไม่คิดคะแนน): ไม่มี ATC หอบังคับการ หรือเรดาร์ — รายงานตำแหน่งบนความถี่ร่วม · ไม่มีรายงานอากาศที่สนาม — ใช้ VTBS / VTBU / VTUQ และสังเกตจริงก่อนเที่ยวแรก · น้ำมันสำหรับสนามสำรองตรวจตามใบ dispatch · ตรวจทางวิ่งก่อนเที่ยวแรกของวัน",
+      "en": "Fixed conditions at Kabinburi (every flight, controlled by procedure, not scored): no ATC, tower or approach radar — position reports on the common frequency; no on-field weather report — VTBS / VTBU / VTUQ plus a local observation; alternate fuel checked on the dispatch form; strip inspected before the first flight of the day."
+     }
+    }
+   ]
+  },
+  {
+   "k": "L4",
    "tab": "T4",
    "title": {
     "th": "ส่วนที่ 4 — ระหว่างเส้นทาง",
@@ -688,7 +1211,8 @@
      "label": {
       "th": "บินข้ามน้ำเกินระยะร่อน",
       "en": "Water crossing beyond glide distance"
-     }
+     },
+     "legacy": "Rev 01"
     },
     {
      "k": "s4Mountain",
@@ -697,7 +1221,8 @@
      "label": {
       "th": "บินข้ามเทือกเขาเกินระยะร่อน",
       "en": "Mountain range crossing beyond glide distance"
-     }
+     },
+     "legacy": "Rev 01"
     },
     {
      "k": "s4NightIMC",
@@ -706,7 +1231,8 @@
      "label": {
       "th": "กลางคืนหรือ IMC ระดับต่ำ",
       "en": "Night or ground-level IMC"
-     }
+     },
+     "legacy": "Rev 01"
     },
     {
      "k": "s4LowPressure",
@@ -715,13 +1241,15 @@
      "label": {
       "th": "ผ่านใกล้หย่อมความกดอากาศต่ำภายใน 75 NM",
       "en": "Passing within 75 NM of a low-pressure system"
-     }
+     },
+     "legacy": "Rev 01"
     }
-   ]
+   ],
+   "showIf": "formRev < 2"
   },
   {
-   "k": "S5",
-   "tab": "T5",
+   "k": "L5",
+   "tab": "T4",
    "title": {
     "th": "ส่วนที่ 5 — สนามบินปลายทาง",
     "en": "Section 5 — Destination"
@@ -735,7 +1263,8 @@
      "label": {
       "th": "ลม / ลมกระโชก > 20 kt",
       "en": "Wind / gust > 20 kt"
-     }
+     },
+     "legacy": "Rev 01"
     },
     {
      "k": "s5Crosswind",
@@ -744,7 +1273,8 @@
      "label": {
       "th": "ลมขวาง > 12 kt หรือทางวิ่งกว้าง < 50 ft",
       "en": "Crosswind > 12 kt / runway width < 50 ft"
-     }
+     },
+     "legacy": "Rev 01"
     },
     {
      "k": "s5Night",
@@ -753,7 +1283,8 @@
      "label": {
       "th": "ปฏิบัติการกลางคืน",
       "en": "Night operation"
-     }
+     },
+     "legacy": "Rev 01"
     },
     {
      "k": "s5Precip",
@@ -762,7 +1293,8 @@
      "label": {
       "th": "มีหยาดน้ำฟ้า",
       "en": "Precipitation"
-     }
+     },
+     "legacy": "Rev 01"
     },
     {
      "k": "s5Terrain",
@@ -771,7 +1303,8 @@
      "label": {
       "th": "มีภูมิประเทศสูงชันใกล้เคียง",
       "en": "Steep terrain nearby"
-     }
+     },
+     "legacy": "Rev 01"
     },
     {
      "k": "s5Windshear",
@@ -780,7 +1313,8 @@
      "label": {
       "th": "ลมเฉือนระดับต่ำ",
       "en": "Low level windshear"
-     }
+     },
+     "legacy": "Rev 01"
     },
     {
      "k": "s5Temp",
@@ -789,7 +1323,8 @@
      "label": {
       "th": "อุณหภูมิ < 0 °C",
       "en": "Temperature < 0 °C"
-     }
+     },
+     "legacy": "Rev 01"
     },
     {
      "k": "s5Spread",
@@ -798,7 +1333,8 @@
      "label": {
       "th": "ผลต่างอุณหภูมิกับจุดน้ำค้าง < 3 °C",
       "en": "Temperature / dewpoint spread < 3 °C"
-     }
+     },
+     "legacy": "Rev 01"
     },
     {
      "k": "s5Unfamiliar",
@@ -807,7 +1343,8 @@
      "label": {
       "th": "สนามบินที่ไม่คุ้นเคย",
       "en": "Unfamiliar airport"
-     }
+     },
+     "legacy": "Rev 01"
     },
     {
      "k": "s5NoTower",
@@ -816,7 +1353,8 @@
      "label": {
       "th": "ไม่มีหอบังคับการบินให้บริการ",
       "en": "No operating tower"
-     }
+     },
+     "legacy": "Rev 01"
     },
     {
      "k": "s5NoRadar",
@@ -825,7 +1363,8 @@
      "label": {
       "th": "ไม่มีเรดาร์ครอบคลุมสำหรับการเข้าสนาม",
       "en": "No radar coverage for approach"
-     }
+     },
+     "legacy": "Rev 01"
     },
     {
      "k": "s5Fuel",
@@ -834,7 +1373,8 @@
      "label": {
       "th": "น้ำมันคงเหลือที่ปลายทางน้อยกว่า 1 ชม. 30 นาที",
       "en": "Less than 1 hr 30 min fuel at destination"
-     }
+     },
+     "legacy": "Rev 01"
     },
     {
      "k": "s5Runway",
@@ -886,7 +1426,8 @@
       "standing": 3,
       "soft": 3,
       "short": 1
-     }
+     },
+     "legacy": "Rev 01"
     },
     {
      "k": "s5Wx",
@@ -895,13 +1436,15 @@
      "label": {
       "th": "เพดานเมฆ < 500 ft และ/หรือทัศนวิสัย < 1 SM",
       "en": "ARR: ceilings < 500 ft and/or visibility < 1 SM"
-     }
+     },
+     "legacy": "Rev 01"
     }
-   ]
+   ],
+   "showIf": "formRev < 2"
   },
   {
    "k": "DEC",
-   "tab": "T6",
+   "tab": "T5",
    "title": {
     "th": "การตัดสินใจ",
     "en": "Go / No-go decision"
@@ -917,12 +1460,26 @@
       "en": "GO / NO-GO"
      },
      "hint": {
-      "th": "อ้างอิงคะแนนรวมบนหัวและเกณฑ์ในเอกสาร",
-      "en": "Refer to the running total above and the criteria in the document."
+      "th": "0–10 GO · 11–17 หรือมีข้อ 5 คะแนน = GO with mitigation · 18–24 HIGH RISK ต้องให้ HT หรือ CFI อนุมัติ · 25 ขึ้นไปหรือมีเงื่อนไข NO-GO = NO-GO",
+      "en": "0–10 GO · 11–17 or any 5-point item: GO with mitigation · 18–24 HIGH RISK, HT or CFI approval · 25 or more, or any NO-GO condition: NO-GO"
      },
      "opt": [
       {
        "v": "GO"
+      },
+      {
+       "v": "GO-MIT",
+       "n": {
+        "th": "GO with mitigation",
+        "en": "GO with mitigation"
+       }
+      },
+      {
+       "v": "HIGH",
+       "n": {
+        "th": "HIGH RISK — ขออนุมัติ HT / CFI",
+        "en": "HIGH RISK — HT / CFI approval"
+       }
       },
       {
        "v": "NO-GO"
@@ -932,15 +1489,25 @@
     {
      "k": "mitigation",
      "type": "textarea",
-     "reqIf": "score >= 5",
+     "reqIf": "needMit == true",
      "label": {
       "th": "มาตรการลดความเสี่ยง",
       "en": "Mitigation"
      },
      "hint": {
-      "th": "บังคับกรอกเมื่อคะแนนตั้งแต่ 5 ขึ้นไป — ระบุสิ่งที่ทำเพื่อลดความเสี่ยง เช่น พักผ่อนก่อนบิน เลื่อนเวลาออก เปลี่ยนเป็นภาคพื้น เปลี่ยนจากบินเดี่ยวเป็นบินคู่ ปรึกษา FI/HT ยกเลิกเที่ยวบิน — ไม่ต้องระบุรายละเอียดส่วนตัว",
-      "en": "Required once the score reaches 5 — record the operational action taken, e.g. rested before flight, delayed departure, changed to ground instruction, changed from solo to dual, consulted FI / HT, flight cancelled. Do not record private details."
+      "th": "บังคับเมื่อ 11 คะแนนขึ้นไป หรือติ๊กข้อ 5 คะแนนข้อใดข้อหนึ่ง เช่น เลื่อนเวลา บินสั้นลง เปลี่ยนจากบินเดี่ยวเป็นบินคู่ เปลี่ยนสนามสำรอง — ไม่ต้องระบุรายละเอียดส่วนตัว",
+      "en": "Required at 11 points or more, or with any 5-point item, e.g. delay, shorter flight, dual instead of solo, different alternate. Do not record private details."
      }
+    },
+    {
+     "k": "picDate",
+     "type": "date",
+     "req": true,
+     "label": {
+      "th": "วันที่ลงนาม",
+      "en": "Date signed"
+     },
+     "prefill": "today"
     },
     {
      "k": "picSign",
@@ -964,16 +1531,16 @@
   },
   {
    "k": "AUTH",
-   "tab": "T6",
-   "showIf": "role == 'Student'",
+   "tab": "T5",
+   "showIf": "role == 'Student' || decision == 'GO-MIT' || decision == 'HIGH'",
    "title": {
-    "th": "การอนุญาตโดยครูการบิน (เฉพาะเที่ยวฝึกของนักเรียน)",
-    "en": "Instructor authorisation (student training flights only)"
+    "th": "การอนุญาตโดยครูการบิน",
+    "en": "Instructor authorisation"
    },
    "party": "fi",
    "desc": {
-    "th": "นักเรียนการบินต้องมีครูการบินหรือหัวหน้าครูฝึกลงนามอนุญาตก่อน ใบจึงจะสมบูรณ์",
-    "en": "A student pilot needs an FI or Head of Training to authorise before the record is complete."
+    "th": "ครูการบินผู้อนุญาตลงนามเมื่อผู้ประเมินเป็นนักเรียน หรือเมื่อต้องมีมาตรการลดความเสี่ยง",
+    "en": "The authorising FI signs for every student flight, and whenever a mitigation is required."
    },
    "fields": [
     {
@@ -995,6 +1562,26 @@
      }
     },
     {
+     "k": "fiOnField",
+     "type": "select",
+     "req": true,
+     "noPaper": true,
+     "showIf": "soloWatch == true",
+     "label": {
+      "th": "เห็นชอบให้บินเดี่ยวที่ 7–10 คะแนน และจะอยู่ที่สนามตลอดเที่ยวบิน",
+      "en": "I agree to this solo flight at 7–10 points and will remain on the field"
+     },
+     "opt": [
+      {
+       "v": "Yes",
+       "n": {
+        "th": "ยืนยัน",
+        "en": "Yes"
+       }
+      }
+     ]
+    },
+    {
      "k": "fiComment",
      "type": "textarea",
      "label": {
@@ -1013,6 +1600,58 @@
     }
    ],
    "hideOthers": true
+  },
+  {
+   "k": "HEAD",
+   "tab": "T5",
+   "showIf": "decision == 'HIGH'",
+   "title": {
+    "th": "อนุมัติเที่ยวบินความเสี่ยงสูง (HT / CFI)",
+    "en": "High-risk approval (HT / CFI)"
+   },
+   "party": "hd",
+   "hideOthers": true,
+   "desc": {
+    "th": "เฉพาะ 18–24 คะแนน ห้ามบินเดี่ยว",
+    "en": "Only for 18–24 points. No solo."
+   },
+   "fields": [
+    {
+     "k": "hdName",
+     "type": "text",
+     "req": true,
+     "label": {
+      "th": "ชื่อ HT / CFI",
+      "en": "HT / CFI name"
+     }
+    },
+    {
+     "k": "hdDate",
+     "type": "date",
+     "req": true,
+     "label": {
+      "th": "วันที่อนุมัติ",
+      "en": "Date approved"
+     }
+    },
+    {
+     "k": "hdComment",
+     "type": "textarea",
+     "label": {
+      "th": "ความเห็น",
+      "en": "Comment"
+     }
+    },
+    {
+     "k": "hdSign",
+     "type": "sign",
+     "req": true,
+     "label": {
+      "th": "ลายเซ็น HT / CFI",
+      "en": "HT / CFI signature"
+     }
+    }
+   ]
   }
  ],
  "compute": [
@@ -1023,11 +1662,143 @@
     "th": "คะแนนความเสี่ยงรวม",
     "en": "TOTAL RISK SCORE"
    }
+  },
+  {
+   "k": "s1Sub",
+   "op": "sumScore",
+   "secs": [
+    "S1"
+   ]
+  },
+  {
+   "k": "s2Sub",
+   "op": "sumScore",
+   "secs": [
+    "S2"
+   ]
+  },
+  {
+   "k": "s3Sub",
+   "op": "sumScore",
+   "secs": [
+    "S3"
+   ]
+  },
+  {
+   "k": "s4Sub",
+   "op": "sumScore",
+   "secs": [
+    "S4"
+   ],
+   "keys": [
+    "flight"
+   ]
+  },
+  {
+   "k": "frae",
+   "op": "fn",
+   "fn": "fraeResult"
   }
  ],
  "gates": [
   {
-   "when": "score >= 30",
+   "when": "clash == 'nogo'",
+   "level": "stop",
+   "msg": {
+    "th": "ตัดสินใจได้เฉพาะ NO-GO — มีเงื่อนไข NO-GO หรือคะแนน 25 ขึ้นไป",
+    "en": "Only NO-GO can be chosen: a NO-GO condition applies, or the score is 25 or more."
+   }
+  },
+  {
+   "when": "clash == 'solo'",
+   "level": "stop",
+   "msg": {
+    "th": "ห้ามบินเดี่ยวเมื่อคะแนน 11 ขึ้นไป — เปลี่ยนเป็นบินคู่ หรือเลือก NO-GO",
+    "en": "No solo at 11 points or more. Change to a dual flight or choose NO-GO."
+   }
+  },
+  {
+   "when": "clash == 'high'",
+   "level": "stop",
+   "msg": {
+    "th": "คะแนน 18–24 ต้องเลือก HIGH RISK (ให้ HT หรือ CFI อนุมัติ) หรือ NO-GO",
+    "en": "At 18–24 points choose HIGH RISK (HT or CFI approval) or NO-GO."
+   }
+  },
+  {
+   "when": "clash == 'mit'",
+   "level": "stop",
+   "msg": {
+    "th": "คะแนน 11–17 หรือมีข้อ 5 คะแนน ต้องเลือก GO with mitigation และเขียนมาตรการ",
+    "en": "At 11–17 points, or with a 5-point item, choose GO with mitigation and write the mitigation."
+   }
+  },
+  {
+   "when": "clash == 'low'",
+   "level": "stop",
+   "msg": {
+    "th": "HIGH RISK ใช้กับคะแนน 18–24 เท่านั้น",
+    "en": "HIGH RISK is only for 18–24 points."
+   }
+  },
+  {
+   "when": "band == 'NO-GO'",
+   "level": "warn",
+   "short": {
+    "th": "NO-GO",
+    "en": "NO-GO"
+   },
+   "msg": {
+    "th": "NO-GO — รอให้สภาพเปลี่ยน หรือวางแผนเที่ยวบินใหม่",
+    "en": "NO-GO. Wait for conditions to change or re-plan the flight."
+   }
+  },
+  {
+   "when": "band == 'HIGH'",
+   "level": "warn",
+   "short": {
+    "th": "HIGH RISK",
+    "en": "HIGH RISK"
+   },
+   "msg": {
+    "th": "HIGH RISK — ต้องเขียนมาตรการ และให้ HT หรือ CFI อนุมัติ ห้ามบินเดี่ยว",
+    "en": "HIGH RISK. HT or CFI approval required, with the mitigation recorded. No solo."
+   }
+  },
+  {
+   "when": "band == 'MIT'",
+   "level": "warn",
+   "short": {
+    "th": "GO with mitigation",
+    "en": "GO with mitigation"
+   },
+   "msg": {
+    "th": "GO with mitigation — เขียนมาตรการลดความเสี่ยง และให้ครูผู้อนุญาตลงนาม",
+    "en": "GO with mitigation. Write the mitigation; the authorising FI signs."
+   }
+  },
+  {
+   "when": "soloWatch == true",
+   "level": "warn",
+   "msg": {
+    "th": "บินเดี่ยว 7–10 คะแนน — ครูผู้อนุญาตต้องเห็นชอบและอยู่ที่สนาม",
+    "en": "Solo at 7–10 points: only if the authorising FI agrees and remains on the field."
+   }
+  },
+  {
+   "when": "band == 'GO'",
+   "level": "info",
+   "short": {
+    "th": "GO",
+    "en": "GO"
+   },
+   "msg": {
+    "th": "GO — อนุญาตตามปกติโดยครูผู้อนุญาต",
+    "en": "GO. Normal authorisation by the authorising FI."
+   }
+  },
+  {
+   "when": "formRev < 2 && score >= 30",
    "level": "stop",
    "short": {
     "th": "EXTREME RISK!",
@@ -1039,7 +1810,7 @@
    }
   },
   {
-   "when": "score >= 10 && score <= 29",
+   "when": "formRev < 2 && score >= 10 && score <= 29",
    "level": "warn",
    "short": {
     "th": "HIGH RISK!",
@@ -1051,7 +1822,7 @@
    }
   },
   {
-   "when": "score >= 5 && score <= 9",
+   "when": "formRev < 2 && score >= 5 && score <= 9",
    "level": "warn",
    "short": {
     "th": "MODERATE",
@@ -1063,7 +1834,7 @@
    }
   },
   {
-   "when": "score <= 4",
+   "when": "formRev < 2 && score <= 4",
    "level": "info",
    "short": {
     "th": "GOOD TO GO",
@@ -1075,7 +1846,7 @@
    }
   },
   {
-   "when": "decision == 'GO' && score >= 30",
+   "when": "formRev < 2 && decision == 'GO' && score >= 30",
    "level": "stop",
    "msg": {
     "th": "เลือก GO ไม่ได้เมื่อคะแนนอยู่ระดับ EXTREME",
@@ -1103,7 +1874,17 @@
    "sign": true,
    "assignedBy": "submitter",
    "slaDays": 1,
-   "onlyIf": "role == 'Student'"
+   "onlyIf": "role == 'Student' || decision == 'GO-MIT' || decision == 'HIGH'"
+  },
+  {
+   "step": 3,
+   "party": "hd",
+   "sign": true,
+   "assignedBy": "later",
+   "pool": "CFI/HT",
+   "canDelegate": true,
+   "slaDays": 1,
+   "onlyIf": "decision == 'HIGH'"
   }
  ],
  "export": {
@@ -1111,5 +1892,11 @@
   "lockUntilComplete": true,
   "draftWatermark": "DRAFT",
   "map": {}
- }
+ },
+ "flags": [
+  "clash",
+  "band",
+  "needMit",
+  "soloWatch"
+ ]
 }

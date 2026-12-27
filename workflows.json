@@ -283,17 +283,18 @@
  },
  "forms": {
   "FRAE": {
-   "confirmed": true,
+   "confirmed": false,
    "days": [
+    1,
     1,
     1
    ],
    "reject": [
     "back",
+    "back",
     "back"
    ],
-   "desc": "ประเมินความเสี่ยงก่อนทำการบินทุกเที่ยว นักเรียนต้องให้ครูผู้อนุญาตรับรองก่อนออก ส่วนครูที่ทำการบินเองจบในขั้นเดียว",
-   "confirmedOn": "12 NOV 2026",
+   "desc": "ประเมินความเสี่ยงก่อนทำการบินทุกเที่ยว นักเรียนต้องให้ครูผู้อนุญาตรับรองก่อนออก ส่วนนักบินคนเดียว (PIC) จบในขั้นเดียวเมื่อคะแนน 0–10 และไม่มีข้อ 5 คะแนน คะแนน 18–24 ต้องให้ HT หรือ CFI อนุมัติ",
    "en": {
     "1": {
      "label": "Assess flight risk",
@@ -303,9 +304,15 @@
     },
     "2": {
      "label": "Authorise flight",
-     "text": "The authorising FI or the HT shall review the assessment and authorise the flight by signature before departure.",
-     "owner": "FI / HT",
-     "role": "Authorising FI or Head of Training (HT)"
+     "text": "The authorising FI shall review the assessment and any mitigation, and authorise the flight by signature before departure.",
+     "owner": "FI",
+     "role": "Authorising Flight Instructor (FI)"
+    },
+    "3": {
+     "label": "Approve high-risk flight",
+     "text": "The HT or the CFI shall review the mitigation and approve the flight by signature. Solo flight is not permitted.",
+     "owner": "HT / CFI",
+     "role": "Head of Training (HT) or Chief Flight Instructor (CFI)"
     }
    }
   },

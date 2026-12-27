@@ -14,16 +14,22 @@
   "compact": true,
   "tabs": [
    {
-    "k": "T1",
-    "th": "ผู้รายงาน",
-    "en": "Reporter"
-   },
-   {
     "k": "T2",
     "th": "เหตุการณ์",
     "en": "Event"
+   },
+   {
+    "k": "T1",
+    "th": "ผู้รายงาน",
+    "en": "Reporter"
    }
-  ]
+  ],
+  "phone": true,
+  "phoneFlat": true,
+  "sendAs": {
+   "th": "ส่งรายงาน",
+   "en": "Send the report"
+  }
  },
  "parties": [
   {
@@ -45,63 +51,6 @@
  ],
  "sections": [
   {
-   "k": "A",
-   "tab": "T1",
-   "party": "rep",
-   "title": {
-    "th": "ผู้รายงาน",
-    "en": "Reporter"
-   },
-   "desc": {
-    "th": "รายงานนี้ส่งโดยสมัครใจ · ข้อมูลใช้เพื่อความปลอดภัยเท่านั้น ไม่ใช้ลงโทษ · ชื่อและช่องทางติดต่อไม่บังคับกรอก",
-    "en": "Submitted voluntarily. Used for safety purposes only, never for punitive action. Name and contact are optional."
-   },
-   "fields": [
-    {
-     "k": "repName",
-     "type": "text",
-     "half": true,
-     "label": {
-      "th": "ชื่อ (ไม่บังคับ)",
-      "en": "Name (optional)"
-     }
-    },
-    {
-     "k": "repDate",
-     "type": "date",
-     "req": true,
-     "prefill": "today",
-     "half": true,
-     "label": {
-      "th": "วันที่รายงาน",
-      "en": "Date of report"
-     }
-    },
-    {
-     "k": "repRole",
-     "type": "text",
-     "half": true,
-     "label": {
-      "th": "ตำแหน่ง / หน้าที่ (ไม่บังคับ)",
-      "en": "Position / role (optional)"
-     }
-    },
-    {
-     "k": "repContact",
-     "type": "text",
-     "half": true,
-     "label": {
-      "th": "ช่องทางติดต่อ (ไม่บังคับ)",
-      "en": "Contact (optional)"
-     },
-     "hint": {
-      "th": "กรอกไว้เผื่อฝ่ายนิรภัยต้องสอบถามเพิ่ม — เว้นว่างได้ รายงานยังใช้ได้เต็มที่",
-      "en": "So Safety can follow up — leave blank and the report still counts."
-     }
-    }
-   ]
-  },
-  {
    "k": "B",
    "tab": "T2",
    "party": "rep",
@@ -110,44 +59,6 @@
     "en": "Event"
    },
    "fields": [
-    {
-     "k": "evDate",
-     "type": "date",
-     "req": true,
-     "half": true,
-     "label": {
-      "th": "วันที่เกิดเหตุ",
-      "en": "Date of event"
-     }
-    },
-    {
-     "k": "evTime",
-     "type": "time",
-     "half": true,
-     "label": {
-      "th": "เวลา",
-      "en": "Time"
-     }
-    },
-    {
-     "k": "evPlace",
-     "type": "text",
-     "req": true,
-     "half": true,
-     "label": {
-      "th": "สถานที่",
-      "en": "Location"
-     }
-    },
-    {
-     "k": "evAircraft",
-     "type": "text",
-     "half": true,
-     "label": {
-      "th": "อากาศยาน (ถ้ามี)",
-      "en": "Aircraft (if applicable)"
-     }
-    },
     {
      "k": "evType",
      "type": "multi",
@@ -213,28 +124,18 @@
      }
     },
     {
-     "k": "contributing",
-     "type": "textarea",
-     "label": {
-      "th": "ปัจจัยที่คิดว่าเกี่ยวข้อง",
-      "en": "Contributing factors (as you see them)"
-     },
-     "hint": {
-      "th": "สิ่งที่คิดว่าทำให้เกิดหรือทำให้แย่ลง เช่น สภาพอากาศ ความเร่งรีบ อุปกรณ์ ขั้นตอนที่ไม่ชัด · ไม่ต้องแน่ใจ เขียนเท่าที่เห็น",
-      "en": "What you think caused it or made it worse — weather, time pressure, equipment, unclear procedure. You do not have to be certain; write what you saw."
-     }
-    },
-    {
      "k": "photos",
      "type": "attachments",
      "label": {
-      "th": "รูปถ่าย / เอกสารประกอบ (ถ้ามี)",
-      "en": "Photos / supporting documents (optional)"
+      "th": "รูปถ่าย / เอกสารแนบ (ถ้ามี)",
+      "en": "Photos / attachments (optional)"
      },
      "hint": {
-      "th": "ภาพสภาพพื้นที่หรือความเสียหาย ช่วยให้เจ้าหน้าที่เห็นสิ่งที่ท่านเห็น · แนบลิงก์หรืออัปโหลดได้หลายไฟล์ ไฟล์ละไม่เกิน 12 MB · ไฟล์ไปเก็บใน Drive คู่กับใบรายงาน",
-      "en": "A photo of the condition or damage helps the safety office see what you saw. Add links or upload several files (max 12 MB each). Files are stored in Drive alongside the report."
-     }
+      "th": "ถ่ายรูปแล้วแนบให้ทันที · ส่งรายงานก่อนแล้วค่อยเพิ่มรูปทีหลังก็ได้",
+      "en": "Photos you take are attached at once. You can also send the report first and add photos later."
+     },
+     "camera": true,
+     "late": true
     },
     {
      "k": "photo1",
@@ -263,6 +164,57 @@
      "legacyFile": true
     },
     {
+     "k": "evDate",
+     "type": "date",
+     "req": true,
+     "half": true,
+     "label": {
+      "th": "วันที่เกิดเหตุ",
+      "en": "Date of event"
+     },
+     "quickDay": true
+    },
+    {
+     "k": "evTime",
+     "type": "time",
+     "half": true,
+     "label": {
+      "th": "เวลา",
+      "en": "Time"
+     }
+    },
+    {
+     "k": "evPlace",
+     "type": "text",
+     "req": true,
+     "half": true,
+     "label": {
+      "th": "สถานที่",
+      "en": "Location"
+     }
+    },
+    {
+     "k": "evAircraft",
+     "type": "text",
+     "half": true,
+     "label": {
+      "th": "อากาศยาน (ถ้ามี)",
+      "en": "Aircraft (if applicable)"
+     }
+    },
+    {
+     "k": "contributing",
+     "type": "textarea",
+     "label": {
+      "th": "ปัจจัยที่คิดว่าเกี่ยวข้อง",
+      "en": "Contributing factors (as you see them)"
+     },
+     "hint": {
+      "th": "สิ่งที่คิดว่าทำให้เกิดหรือทำให้แย่ลง เช่น สภาพอากาศ ความเร่งรีบ อุปกรณ์ ขั้นตอนที่ไม่ชัด · ไม่ต้องแน่ใจ เขียนเท่าที่เห็น",
+      "en": "What you think caused it or made it worse — weather, time pressure, equipment, unclear procedure. You do not have to be certain; write what you saw."
+     }
+    },
+    {
      "k": "suggest",
      "type": "textarea",
      "label": {
@@ -270,11 +222,76 @@
       "en": "Suggested action (optional)"
      }
     }
-   ]
+   ],
+   "desc": {
+    "th": "ไม่ต้องใส่ชื่อก็ส่งได้ · ใช้เพื่อความปลอดภัยเท่านั้น",
+    "en": "You can send this without your name. Used for safety purposes only."
+   }
+  },
+  {
+   "k": "A",
+   "tab": "T1",
+   "party": "rep",
+   "title": {
+    "th": "ผู้รายงาน",
+    "en": "Reporter"
+   },
+   "desc": {
+    "th": "รายงานนี้ส่งโดยสมัครใจ · ข้อมูลใช้เพื่อความปลอดภัยเท่านั้น ไม่ใช้ลงโทษ · ชื่อและช่องทางติดต่อไม่บังคับกรอก",
+    "en": "Submitted voluntarily. Used for safety purposes only, never for punitive action. Name and contact are optional."
+   },
+   "fields": [
+    {
+     "k": "repName",
+     "type": "text",
+     "half": true,
+     "label": {
+      "th": "ชื่อ (ไม่บังคับ)",
+      "en": "Name (optional)"
+     }
+    },
+    {
+     "k": "repDate",
+     "type": "date",
+     "req": true,
+     "prefill": "today",
+     "half": true,
+     "label": {
+      "th": "วันที่รายงาน",
+      "en": "Date of report"
+     }
+    },
+    {
+     "k": "repRole",
+     "type": "text",
+     "half": true,
+     "label": {
+      "th": "ตำแหน่ง / หน้าที่ (ไม่บังคับ)",
+      "en": "Position / role (optional)"
+     }
+    },
+    {
+     "k": "repContact",
+     "type": "text",
+     "half": true,
+     "label": {
+      "th": "ช่องทางติดต่อ (ไม่บังคับ)",
+      "en": "Contact (optional)"
+     },
+     "hint": {
+      "th": "กรอกไว้เผื่อฝ่ายนิรภัยต้องสอบถามเพิ่ม — เว้นว่างได้ รายงานยังใช้ได้เต็มที่",
+      "en": "So Safety can follow up — leave blank and the report still counts."
+     }
+    }
+   ],
+   "phoneFold": {
+    "th": "ใส่ชื่อและช่องทางติดต่อ (ไม่บังคับ)",
+    "en": "Add your name and contact (optional)"
+   }
   },
   {
    "k": "C",
-   "tab": "T2",
+   "tab": "T1",
    "party": "sm",
    "hideOthers": true,
    "title": {

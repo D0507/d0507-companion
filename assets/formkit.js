@@ -166,7 +166,9 @@
     this.attachSub = opts.attachSub || null;
     /* side:true — หน้านี้มีกล่องเอกสารแนบด้านขวา (renderSide) ช่องชนิด attachments ไม่วาดในแท็บ
        ไปอยู่ในกล่องแทน เห็นและแนบได้จากทุกแท็บ */
-    this.side = !!opts.side;
+    /* ui.phoneFlat — บนโทรศัพท์ไม่มีแท็บและไม่มีกล่องด้านข้าง ทุกช่องอยู่หน้าเดียว รูปแนบอยู่ในฟอร์ม (VSR) */
+    this.flat = !!(def.ui && def.ui.phoneFlat && !opts.readonly && !opts.showAll && global.matchMedia && global.matchMedia('(max-width:760px)').matches);
+    this.side = !!opts.side && !this.flat;
     this.pull = opts.pull || null;          // ดึงข้อมูลจากระบบอื่นมาเติม (ฟิลด์ชนิด pull) — หน้าที่เรียกเป็นคนต่อระบบ
     this._pullMsg = {};
     this.data = opts.data || {};
@@ -337,10 +339,19 @@
     const val = (k, out) => valOf(this.data, k, out);
     const out = {};
     let sum = 0;
-    for (const k of Object.keys(this.fields)) sum += fieldScore(this.fields[k], this.data[k]);
+    /* ช่องที่เงื่อนไขซ่อนอยู่ไม่นับคะแนน — ฉบับร่างของ Rev ก่อน หรือค่าที่ค้างหลังเปลี่ยนคำตอบ (FRAE: นักเรียนบินเดี่ยว → PIC)
+       เงื่อนไขของช่องที่มีคะแนนอ้างได้แค่คำตอบกับ formRev ไม่ใช่ค่าที่คำนวณ */
+    const base = Object.assign({}, this.meta, this.data), pts = {};
+    for (const k of Object.keys(this.fields)) {
+      const f = this.fields[k];
+      if (!f.score || !evalCond(f.showIf, base) || !evalCond(f.__sec.showIf, base)) continue;
+      sum += pts[k] = fieldScore(f, this.data[k]);
+    }
     out.score = sum;
     for (const c of this.def.compute || []) {
-      if (c.op === 'sumScore') out[c.k] = sum;
+      // secs / keys = คะแนนย่อยของบางส่วน (FRAE: Section subtotal) ไม่ระบุ = ทั้งใบ
+      if (c.op === 'sumScore') out[c.k] = !c.secs ? sum : Object.keys(pts)
+        .filter(k => c.secs.includes(this.fields[k].__sec.k) || (c.keys || []).includes(k)).reduce((a, k) => a + pts[k], 0);
       /* บวก/คูณต่อจากค่าที่คำนวณไว้ก่อนหน้าได้ และใส่ตัวเลขคงที่ตรง ๆ ได้
          ใบเบิกค่าใช้จ่ายคิดเป็นทอด ๆ — ชั่วโมงจากตาราง → ค่าตอบแทน → รวมรายได้ → หักภาษี 3%
          ถ้าอ่านได้แต่ this.data ทอดที่สองเป็นต้นไปจะได้ 0 ทั้งหมดโดยไม่มีอะไรฟ้อง */
@@ -398,7 +409,7 @@
          คืนค่าเป็นอ็อบเจกต์ ทุกคีย์ลงใน out ให้สูตรทอดถัดไปอ้างได้ (MRF: ค่าตอบแทนแยกภารกิจ) */
       else if (c.op === 'fn') {
         const fn = FormKit.fns[c.fn];
-        const r = fn ? fn(Object.assign({}, this.data, out), c) : null;
+        const r = fn ? fn(Object.assign({}, this.meta, this.data, out), c) : null;
         if (r) Object.keys(r).forEach(k => { out[k] = r[k]; });
         out[c.k] = !!fn;
       }
@@ -662,7 +673,7 @@
 
   FormKit.prototype.tabs = function (ctx) {
     const defs = (this.def.ui && this.def.ui.tabs) || [];
-    if (!defs.length) return null;
+    if (!defs.length || this.flat) return null;
     ctx = ctx || this.ctx();
     const live = (this.def.sections || []).filter(s => evalCond(s.showIf, ctx));
     return defs.map(t => {
@@ -895,6 +906,7 @@
       case 'attachments': {
         const items = Array.isArray(v) ? v : [];
         const en = this.lang === 'en';
+        if (f.camera && !ro) { body = `<div class="fk-photos" data-photos="${esc(f.k)}"></div>`; break; }
         const list = items.length ? `<ol class="fk-att-list">${items.map((it, ix) => `<li>
             <span class="ic">${it.kind === 'url' ? ICON_LINK : ICON_FILE}</span>
             <a href="${esc(it.url || '#')}" target="_blank" rel="noopener">${esc(it.name || it.url || '')}</a>
@@ -1231,6 +1243,8 @@
             esc(this.lang === 'en' ? 'Not listed — type the name' : 'ไม่มีในรายชื่อ — พิมพ์เอง')}</option></select>` + (hand ? body : '');
         }
         /* chips — ค่าที่ใช้บ่อย กดแทนพิมพ์ ยังพิมพ์ค่าอื่นได้ เก็บเป็นข้อความเหมือนเดิม */
+        if (f.quickDay && !ro) { const day = n => { const x = new Date(Date.now() - n * 864e5); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
+          body = `<div class="fk-opts fk-chips fk-days">${[[0, 'วันนี้', 'Today'], [1, 'เมื่อวาน', 'Yesterday']].map(([n, th, e]) => `<button type="button" class="fk-opt" data-chip="${esc(f.k)}" data-v="${day(n)}" aria-pressed="${v === day(n)}">${this.lang === 'en' ? e : th}</button>`).join('')}</div>` + body; }
         if (f.chips && !ro) body = `<div class="fk-opts fk-chips">${f.chips.map(c => `<button type="button" class="fk-opt" data-chip="${esc(f.k)}" data-v="${esc(c)}" aria-pressed="${v === c}">${esc(c)}</button>`).join('')}</div>` + body;
         if (f.type === 'date' && v) body += `<p class="fk-dmy">${esc(dmy(v))}</p>`;
         if (f.pattern && v && !new RegExp('^(?:' + f.pattern + ')$').test(v))
@@ -1272,6 +1286,10 @@
         ? `<p class="fk-static">${esc(T('blind', this.lang))}</p>`
         : this.fieldsHtml(s, ctx)}
     </section>`;
+    if (this.flat && s.phoneFold && mine) {
+      const open = (this._folds || {})[s.k] || (this.flagged || []).some(k => (s.fields || []).some(f => f.k === k));
+      return `<details class="fk-pfold" data-fold="${esc(s.k)}"${open ? ' open' : ''}><summary>${esc(L(s.phoneFold, this.lang))}</summary>${html}</details>`;
+    }
     return this.foldReadonly && !mine && !s.hideOthers ? `<details class="ws-reference"><summary>${esc(L(s.title, this.lang))} · ${esc(T('readonly', this.lang))}</summary>${html}</details>` : html;
   };
 
@@ -1399,6 +1417,7 @@
     /* dense — ใบที่กรอกบนเครื่องบิน (FTR) ต้องเห็นทั้งหน้าโดยไม่ต้องเลื่อนมาก
        จัดแถวให้แน่นและซ่อนคำอธิบายวิธีตรวจไว้ใต้ปุ่ม ⓘ แทนที่จะกินบรรทัดของทุกข้อ */
     el.classList.toggle('fk-dense', !!(this.def.ui && this.def.ui.dense));
+    el.classList.toggle('fk-flat', this.flat);
     el.classList.toggle('fk-phone', !!(this.def.ui && this.def.ui.phone));   // หน้าตาสำหรับโทรศัพท์ (phone-form.css)
     this.bind(el);
     this.afterRender(el, this);
@@ -1477,6 +1496,7 @@
       cur.push(Object.assign(it, { no: self.nextAttNo(), at: new Date().toISOString() }));
       self.set(k, cur);
     };
+    el.querySelectorAll('[data-photos]').forEach(host => { const k = host.dataset.photos; FormKit.photoBox(host, self.photoState(k)); });
     el.querySelectorAll('[data-attadd]').forEach(b =>
       b.addEventListener('click', () => {
         const k = b.dataset.attadd;
@@ -1959,6 +1979,7 @@
       self.data[f.uid] = p ? p.id : ''; if (self.onPerson) self.onPerson(f, p || null, self);
       self.set(f.k, p ? p.name : ''); rerender();
     }));
+    el.querySelectorAll('[data-fold]').forEach(d => d.addEventListener('toggle', () => { (self._folds = self._folds || {})[d.dataset.fold] = d.open; }));
     /* ui.phone — แตะที่ข้อความก็ติ๊กได้ ไม่ต้องเล็งช่องเล็ก */
     if (self.def.ui && self.def.ui.phone) el.querySelectorAll('.fk-item').forEach(it => { const b = it.querySelectorAll('[data-cl]'); if (b.length === 1 && !b[0].disabled) it.addEventListener('click', e => { if (!e.target.closest('button')) b[0].click(); }); });
 
@@ -2047,6 +2068,20 @@
        และคิดกับภารกิจที่อัตราสูงกว่า อีกภารกิจไม่จ่าย (ผู้ควบคุมเอกสารกำหนด 27 NOV 2026) · อัตราเท่ากัน คิดกับภารกิจหลัก
      ข้อมูลอัตราและภารกิจ (misCfg) มาจากปุ่มดึง Flight Log — ไม่มี = ไม่ใช้วิธีนี้ ใบคิดแบบเดิม */
   FormKit.fns = {};
+  /* FRAE Rev 02 (IM-DRM-304-C · DRF-20261216-JVBY) — ช่วงคะแนน เงื่อนไข NO-GO กติกาบินเดี่ยว และการตัดสินใจที่ขัดกับเกณฑ์ */
+  FormKit.fns.fraeResult = function (d) {
+    if (d.formRev !== undefined && Number(d.formRev) < 2) return {};   // ใบของ Rev ก่อนใช้เกณฑ์เดิมใน gates
+    const n = Number(d.score) || 0, dec = d.decision || '', go = !!dec && dec !== 'NO-GO';
+    const nogo = [1, 2, 3, 4, 5].some(i => d['ng' + i] === 'yes');
+    const any5 = ['s1Cb', 's1Shear', 's4Terrain', 's4WaterX', 's4Storm'].some(k => d[k] === true);
+    const solo = d.role === 'Student' && (d.flight === 'solo' || d.flight === 'first');
+    const band = nogo || n >= 25 ? 'NO-GO' : n >= 18 ? 'HIGH' : n >= 11 || any5 ? 'MIT' : 'GO';
+    const clash = !go ? '' : band === 'NO-GO' ? 'nogo' : solo && n >= 11 ? 'solo'
+      : band === 'HIGH' && dec !== 'HIGH' ? 'high' : dec === 'HIGH' && band !== 'HIGH' ? 'low'
+      : band === 'MIT' && dec === 'GO' ? 'mit' : '';
+    return { nogo, any5, band, clash, needMit: dec !== 'NO-GO' && (n >= 11 || any5) || dec === 'GO-MIT',
+      soloWatch: solo && n >= 7 && n <= 10 && dec !== 'NO-GO' };
+  };
   FormKit.fns.mrfMission = function (d) {
     /* คืนทุกช่องของตารางส่วนที่ 3 (กระดาษ Rev 01) — m1 = ภารกิจหลัก (D0507) · m2 = ภารกิจที่สอง (BSC)
        ต่อรายการ: N = จำนวน (ชม./ครั้ง/วัน) · R = อัตรา · ไม่มีต่อท้าย = ยอดเงิน · Sub = รวมของภารกิจ
@@ -2183,6 +2218,122 @@
     return true;
   };
 
+  /* ── รูปถ่ายแนบ (ฟิลด์ attachments ที่ตั้ง camera) ──────────────────────
+     ใช้ชุดเดียวกันสามที่: ในฟอร์มบนโทรศัพท์ · กล่องเอกสารแนบด้านขวา · แนบเพิ่มหลังส่ง (fill.html)
+     รูปถูกย่อในเครื่องเหลือด้านยาว 1,600 px ก่อนส่ง — เร็วบนเน็ตมือถือ และข้อมูลตำแหน่ง/รุ่นเครื่องในไฟล์ (EXIF) หายไป
+     S = {lang, upload(file) → item, add(item), items(), remove(ix) | null, inline, wait: [รูปที่กำลังส่งหรือส่งไม่ผ่าน], host} */
+  FormKit.prototype.photoState = function (k) {
+    const self = this, all = this._photos = this._photos || {};
+    if (!all[k]) {
+      const f = this.fields[k];
+      all[k] = {
+        lang: this.lang, wait: [], max: f.max || 12 * 1024 * 1024, inline: !this.side,
+        items: () => Array.isArray(self.data[k]) ? self.data[k] : [],
+        add(it) { self.set(k, all[k].items().concat(Object.assign(it, { no: self.nextAttNo(), at: new Date().toISOString() }))); if (self.side && self._sideEl) self.renderSide(self._sideEl); },
+        remove(ix) { const cur = all[k].items().slice(); cur.splice(ix, 1); self.set(k, cur); },
+        async upload(p) { if (!self.upload) throw new Error('no uploader'); const sub = typeof self.attachSub === 'function' ? self.attachSub() : self.attachSub; return self.upload(Object.assign({}, p, { subId: sub || '' })); },
+      };
+    }
+    all[k].lang = this.lang;
+    return all[k];
+  };
+  async function smallPhoto(file) {
+    if (!/^image\//.test(file.type || '') && !/\.(heic|heif|jpe?g|png|webp)$/i.test(file.name || '')) return { blob: file, name: file.name, mime: file.type };
+    let src;
+    try { src = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
+    catch (e) { src = await new Promise((ok, no) => { const i = new Image(), u = URL.createObjectURL(file); i.onload = () => { URL.revokeObjectURL(u); ok(i); }; i.onerror = () => { URL.revokeObjectURL(u); no(new Error(global.D0507 && global.D0507.lang === 'en' ? 'This picture cannot be read. Try a JPG or PNG.' : 'อ่านรูปนี้ไม่ได้ ลองใช้ไฟล์ JPG หรือ PNG')); }; i.src = u; }); }
+    const w = src.width || src.naturalWidth, h = src.height || src.naturalHeight, z = Math.min(1, 1600 / Math.max(w, h)), c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(w * z)); c.height = Math.max(1, Math.round(h * z));
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(src, 0, 0, c.width, c.height); if (src.close) src.close();
+    const blob = await new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error('toBlob')), 'image/jpeg', .82));
+    return { blob, mime: 'image/jpeg', name: '', thumb: true };
+  }
+  const readB64 = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = () => no(new Error('อ่านไฟล์ไม่ได้')); r.readAsDataURL(blob); });
+  const PHOTO_URL = {};   // id ของไฟล์ที่เพิ่งส่ง → รูปในเครื่อง แสดงได้ทันทีไม่ต้องรอ Drive
+  FormKit.photoAdd = function (S, files) {
+    Array.from(files || []).forEach(file => S.wait.push({ file, name: file.name || '', url: /^image\//.test(file.type || '') ? URL.createObjectURL(file) : '', state: 'up' }));
+    S.draw && S.draw(); run(S);
+  };
+  async function run(S) {
+    if (S.busy) return; S.busy = true;
+    for (let w; (w = S.wait.find(x => x.state === 'up'));) {
+      try {
+        const small = w.small || (w.small = await smallPhoto(w.file));
+        if (small.blob.size > S.max) throw new Error((S.lang === 'en' ? 'Larger than ' : 'ใหญ่เกิน ') + fileSize(S.max));
+        // ชื่อไฟล์รูปไม่ใช้ชื่อเดิมของเครื่อง (อาจมีวันเวลาหรือชื่อคน)
+        const name = small.thumb ? 'photo-' + new Date().toISOString().slice(0, 19).replace(/[-:T]/g, '') + '-' + Math.random().toString(36).slice(2, 5) + '.jpg' : small.name;
+        const out = await S.upload({ name, mime: small.mime, size: small.blob.size, b64: await readB64(small.blob) });
+        if (!out || !out.id) throw new Error((out && out.error) || (S.lang === 'en' ? 'Upload failed' : 'ส่งรูปไม่สำเร็จ'));
+        if (w.url) PHOTO_URL[out.id] = w.url;
+        await S.add({ kind: 'file', id: out.id, name: out.name || name, size: out.size || small.blob.size, mime: small.mime || '', url: out.url || '', dir: out.dir || '' });
+        S.wait.splice(S.wait.indexOf(w), 1);
+      } catch (e) { w.state = 'bad'; w.err = e.message || String(e); }
+      S.draw && S.draw();
+    }
+    S.busy = false; S.done && S.done();
+  }
+  FormKit.photoBox = function (host, S) {
+    const en = () => S.lang === 'en', touch = global.matchMedia && global.matchMedia('(pointer:coarse)').matches;
+    const cam = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.5h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6"/></svg>';
+    host.innerHTML = `<div class="ph-btns">${touch ? `<label class="ph-b pri">${cam}<span>${en() ? 'Take a photo' : 'ถ่ายรูป'}</span><input type="file" accept="image/*" capture="environment" data-ph="cam"></label>`
+        : `<button type="button" class="ph-b pri" data-cam>${cam}<span>${en() ? 'Take a photo' : 'ถ่ายรูป'}</span></button>`}
+      <label class="ph-b"><span>${touch ? (en() ? 'From the phone' : 'เลือกรูปในเครื่อง') : (en() ? 'Upload files' : 'อัปโหลดไฟล์')}</span><input type="file" multiple accept="image/*,application/pdf" data-ph="pick"></label></div>
+      <div class="ph-tiles" role="list" aria-live="polite"></div>
+      ${S.noLink ? '' : `<details class="ph-link"><summary>${en() ? 'Attach a link' : 'แนบลิงก์'}</summary><div><input type="url" placeholder="https://…" aria-label="URL"><button type="button" class="fb">${en() ? 'Add' : 'เพิ่ม'}</button></div></details>`}
+      <p class="fk-file-msg" data-msg></p>`;
+    const msg = (t, bad) => { const m = host.querySelector('[data-msg]'); m.textContent = t; m.className = 'fk-file-msg' + (bad ? ' bad' : ''); };
+    host.querySelectorAll('[data-ph]').forEach(i => i.addEventListener('change', () => { const l = Array.from(i.files || []); i.value = ''; if (l.length) FormKit.photoAdd(S, l); }));
+    const cb = host.querySelector('[data-cam]'); if (cb) cb.addEventListener('click', () => webcam(S, msg));
+    const lk = host.querySelector('.ph-link button'); if (lk) lk.addEventListener('click', async () => {
+      const i = host.querySelector('.ph-link input'), url = i.value.trim();
+      if (!/^https?:\/\/[^\s]+$/i.test(url)) { msg(en() ? 'Enter a link that starts with http:// or https://' : 'ใส่ลิงก์ที่ขึ้นต้นด้วย http:// หรือ https://', true); return; }
+      i.value = ''; msg(''); try { await S.add({ kind: 'url', url, name: url }); } catch (e) { msg(e.message || String(e), true); } S.draw(); });
+    const tiles = host.querySelector('.ph-tiles');
+    S.host = host;
+    S.draw = () => {
+      if (S.host !== host) return;
+      const X = '<span aria-hidden="true">✕</span>';
+      // กล่องด้านขวามีรายการของตัวเองอยู่แล้ว ในกล่องจึงแสดงเฉพาะรูปที่ยังส่งไม่เสร็จ
+      const done = S.inline === false ? '' : S.items().map((it, ix) => { const pic = PHOTO_URL[it.id] || (/^image\//.test(it.mime || '') ? (previewOf(it) || {}).img : '');
+        return `<div class="ph-t" role="listitem">${pic ? `<img src="${esc(pic)}" alt="${esc(it.name || '')}">` : `<a href="${esc(it.url || '#')}" target="_blank" rel="noopener">${it.kind === 'url' ? ICON_LINK : ICON_FILE}<span>${esc(it.name || it.url || '')}</span></a>`}${S.remove ? `<button type="button" class="x" data-rm="${ix}" aria-label="${en() ? 'Remove' : 'เอาออก'}">${X}</button>` : '<em>✓</em>'}</div>`; }).join('');
+      tiles.innerHTML = done + S.wait.map((w, ix) => `<div class="ph-t ${w.state}" role="listitem">${w.url ? `<img src="${esc(w.url)}" alt="">` : `<a>${ICON_FILE}<span>${esc(w.name)}</span></a>`}${w.state === 'bad'
+        ? `<button type="button" class="re" data-re="${ix}">${en() ? 'Not sent · Try again' : 'ยังไม่ส่ง · ลองใหม่'}</button><button type="button" class="x" data-drop="${ix}" aria-label="${en() ? 'Remove' : 'เอาออก'}">${X}</button>`
+        : `<em>${en() ? 'Sending…' : 'กำลังส่ง…'}</em>`}</div>`).join('');
+      const bad = S.wait.find(w => w.state === 'bad'); msg(bad ? bad.err : '', true);
+      tiles.querySelectorAll('[data-rm]').forEach(b => { b.onclick = () => { S.remove(+b.dataset.rm); S.draw(); }; });
+      tiles.querySelectorAll('[data-drop]').forEach(b => { b.onclick = () => { S.wait.splice(+b.dataset.drop, 1); S.draw(); }; });
+      tiles.querySelectorAll('[data-re]').forEach(b => { b.onclick = () => { S.wait.forEach(w => { if (w.state === 'bad') w.state = 'up'; }); S.draw(); run(S); }; });
+    };
+    S.draw();
+  };
+  /* คอมพิวเตอร์: เปิดกล้องในหน้าเว็บ · ไม่มีกล้องหรือไม่อนุญาต บอกให้ใช้อัปโหลดไฟล์แทน */
+  async function webcam(S, msg) {
+    const en = S.lang === 'en', no = en ? 'The camera cannot be opened here. Use Upload files instead.' : 'เปิดกล้องไม่ได้ ใช้ปุ่มอัปโหลดไฟล์แทน';
+    let st; try { st = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1920 } }, audio: false }); } catch (e) { msg(no, true); return; }
+    const d = document.createElement('dialog'); d.className = 'ph-cam'; d.setAttribute('aria-label', en ? 'Take a photo' : 'ถ่ายรูป');
+    d.innerHTML = `<video autoplay playsinline muted></video><div><button type="button" class="fb" data-end>${en ? 'Done' : 'เสร็จแล้ว'}</button><button type="button" class="big pri" data-shot>${en ? 'Take a photo' : 'ถ่ายรูป'}</button><span aria-live="polite"></span></div>`;
+    document.body.append(d); const v = d.querySelector('video'); v.srcObject = st; let n = 0;
+    d.querySelector('[data-shot]').onclick = () => { if (!v.videoWidth) return; const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight; c.getContext('2d').drawImage(v, 0, 0);
+      c.toBlob(b => { if (!b) return; FormKit.photoAdd(S, [new File([b], 'camera.jpg', { type: 'image/jpeg' })]); d.querySelector('span').textContent = (en ? 'Attached ' : 'แนบแล้ว ') + (++n) + (en ? '' : ' รูป'); }, 'image/jpeg', .9); };
+    d.querySelector('[data-end]').onclick = () => d.close(); d.addEventListener('close', () => { st.getTracks().forEach(x => x.stop()); d.remove(); }); d.showModal();
+  }
+  /* รูปที่แนบหลังส่ง อยู่ในประวัติของใบ (events) ไม่ได้แก้คำตอบที่ส่งไปแล้ว — รวมไว้แสดงและพิมพ์ด้วยกัน
+     รับเฉพาะรายการที่ผู้ส่งใบเป็นคนแนบ */
+  FormKit.lateFiles = async function (ref, sub, def) {
+    const f = [].concat(...(def.sections || []).map(s => s.fields || [])).find(x => x.late); if (!f) return null;
+    let list = [];
+    try { const q = await ref.collection('events').where('action', '==', 'attach:late').get(); q.docs.map(d => d.data()).filter(e => e.byUid && e.byUid === sub.submitterUid)
+      .sort((a, b) => ((a.at && a.at.seconds) || 0) - ((b.at && b.at.seconds) || 0)).forEach(e => (e.files || []).forEach(x => { if (x && /^https:\/\//.test(x.url || '') || /^\/|^http:\/\/(127|local)/.test((x || {}).url || '')) list.push(Object.assign({}, x, { late: true })); })); }
+    catch (e) { return null; }
+    if (!list.length) return null;
+    const had = Array.isArray((sub.data || {})[f.k]) ? sub.data[f.k] : []; let no = had.reduce((a, x) => Math.max(a, x.no || 0), had.length);
+    return Object.assign({}, sub.data, { [f.k]: had.concat(list.map(x => Object.assign(x, { no: ++no }))) });
+  };
+  FormKit.dropLate = function (data, def, was) {
+    const f = [].concat(...(def.sections || []).map(s => s.fields || [])).find(x => x.late); if (!f) return data;
+    const out = Object.assign({}, data); if (was && was[f.k] !== undefined) out[f.k] = was[f.k]; else delete out[f.k]; return out;
+  };
+
   FormKit.prototype.attachItems = function () {
     const ctx = this.ctx(), out = [];
     (this.def.sections || []).forEach(s => {
@@ -2262,7 +2413,7 @@
     if (el._fkAdd !== addSig) {
       el._fkAdd = addSig;
       add.hidden = !edit.length;
-      add.innerHTML = edit.map(f => `<div class="fk-side-addf" data-fk="${esc(f.k)}">
+      add.innerHTML = edit.map(f => f.camera ? `<div class="fk-side-addf" data-fk="${esc(f.k)}"><p class="lb">${esc(this.labelOf(f))}</p><div class="fk-photos" data-photos="${esc(f.k)}"></div>${f.hint ? `<p class="hint">${esc(L(f.hint, this.lang))}</p>` : ''}</div>` : `<div class="fk-side-addf" data-fk="${esc(f.k)}">
         ${edit.length > 1 || f.label ? `<p class="lb">${esc(this.labelOf(f))}</p>` : ''}
         <div class="fk-att-add">
           <input type="url" data-atturl="${esc(f.k)}" placeholder="https://…" aria-label="URL">
@@ -2277,6 +2428,7 @@
         <div class="fk-file-msg" data-fm="${esc(f.k)}"></div></div>`).join('');
       this.bindAttach(add, rerender);
     }
+    this._sideEl = el;
     FormKit.viewer(el.querySelector('.fk-side-v'), items, {
       lang: this.lang,
       /* ปุ่มเลข — แทรก [เอกสารแนบ n — ชื่อ] ลงช่องข้อความที่ใช้ล่าสุด (เฉพาะคนที่ยังแก้ช่องข้อความได้) */

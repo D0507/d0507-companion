@@ -118,6 +118,8 @@
   /* เงื่อนไขของ route: [ข้อความสั้นในผัง, ประโยคในคำอธิบาย] · ช่องว่าง = ไม่ใช่เงื่อนไขของใบปกติ */
   const WHEN = { "riskLevel != 'L' && residualOk == 'yes'": ['only if a risk above Low is accepted', 'a risk above Low is accepted'],
     "youAre != 'instructor'": ['declarer is not an instructor', 'the declarer is not an instructor'], "youAre == 'instructor'": ['declarer is an instructor', 'the declarer is an instructor'],
+    "role == 'Student' || decision == 'GO-MIT' || decision == 'HIGH'": ['student flight, or mitigation required', 'the assessor is a student, the score is 11 or more, or a 5-point item applies; otherwise a PIC’s own assessment is complete at activity 1'],
+    "decision == 'HIGH'": ['high risk only, 18–24 points', 'the total score is 18 to 24'],
     "role == 'Student'": ['student flights only', 'the assessor is a student; a PIC’s own assessment is complete at activity 1'], "soloType == 'initial'": ['initial solo only', 'the flight is an initial solo'],
     "courseType == 'ground'": ['ground course', 'the course is a ground course'], "courseType == 'flight'": ['flight course', 'the course is a flight course'],
     "subType == 'student'": ['subject is a student', 'the subject is a student'], "subType != 'student'": ['subject is an employee', 'the subject is an employee'], 'amend != 1': null };

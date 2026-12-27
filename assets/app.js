@@ -276,7 +276,9 @@
      mutate ออบเจ็กต์เดิมเพื่อให้หน้าที่อ้างถึงอยู่แล้วเห็นค่าใหม่ทันที */
   /* ต่างจากเว็บเดิมเฉพาะในเว็บนี้ — ทะเบียนในฐานข้อมูลใช้ร่วมกัน จึงไม่แก้ที่นั่น · ต้องตรงกับ forms_register.json */
   A.HIDE_FORMS = ['ATJ', 'AUR'];
-  A.AS_REF = { ACI: { kind: 'ref', awaiting: true }, BCK: { kind: 'ref', keepDef: true } };   // เป็นเช็กลิสต์ ไม่ใช่ใบให้กรอก
+  A.AS_REF = { ACI: { kind: 'ref', awaiting: true }, BCK: { kind: 'ref', keepDef: true },
+    MRF: { menu: 'receipts/' },   // ทำที่เมนูการเบิกจ่าย
+    'PCR-FI': { sys: 'training' }, 'PCR-TKI': { sys: 'training' }, STR: { sys: 'training' } };   // ทำที่ระบบบันทึกการฝึก · ใบเดิมยังเปิดดูและอนุมัติต่อได้   // เป็นเช็กลิสต์ ไม่ใช่ใบให้กรอก
   A.OWN_ROW = {"DVL": {"doc": "D-0507-DVL-001", "code": "QA-DVL-301-A", "abbr": "DVL", "t": "Document Verification Log", "th": "บันทึกการทวนสอบเอกสารภายนอก", "iss": "01", "rev": "00", "eff": "27 DEC 2026", "own": "QA", "lef": [], "docx": "D-0507-DVL-001.docx", "st": "ok", "chain": "doccontrol", "r": {"stu": "ส่งเอกสารภายนอกให้ทวนสอบก่อนนำมาใช้", "ins": "ส่งเอกสารภายนอกให้ทวนสอบก่อนนำมาใช้", "mnt": "ส่งเอกสารภายนอกให้ทวนสอบก่อนนำมาใช้", "ops": "ส่งเอกสารภายนอกให้ทวนสอบก่อนนำมาใช้", "sms": "ส่งเอกสารภายนอกให้ทวนสอบก่อนนำมาใช้", "mgt": "ทวนสอบเอกสารภายนอกก่อนนำมาใช้ (CMM)"}, "with": ["CMM"], "sys": "here", "public": false, "unlisted": true, "blank": "blank/DVL.pdf", "records": {"pos": ["CMM", "ACM", "HT", "CFI", "CTKI", "SM", "MM", "OPS", "FI", "TKI"], "roles": ["ins", "mnt", "ops", "mgt", "sms"], "cols": ["docTitle", "issuer", "edition", {"k": "updMode", "h": {"th": "การอัปเดต", "en": "Updates"}}, {"k": "updBy", "h": {"th": "ผู้รับผิดชอบ", "en": "Responsible"}}, {"k": "status", "h": {"th": "สถานะเอกสาร", "en": "Copy status"}}]}, "kw": ["เอกสารภายนอก", "ทวนสอบ", "ตรวจเอกสาร", "คู่มือผู้ผลิต", "ตำรา", "แผนที่", "airac", "aip", "external", "verification", "dvl"], "edit": "1ssiGxfAGYXAuq-Puolkr94pb629TEhEy066qK2gB3W4", "hasDef": true}};   // DVL ออกแบบใหม่ในเว็บนี้ แถวในฐานข้อมูลยังเป็นของเดิม (Jotform) — build.py ใส่แถวจาก forms_register.json ให้
   A.hydrate = async function () {
     try {
@@ -1224,6 +1226,7 @@
     const s = A.sysOf(reg, f);
     if (f.sys === 'audit') return { url: 'https://tistou35.github.io/d0507-audit/', label: A.t('goAudit'), ext: false };
     if (f.sys !== 'here' && s.url) return { url: s.url, label: A.t('openIn') + ' ' + A.n2(s), ext: true };
+    if (f.menu) return { url: base + f.menu, label: A.L({ th: 'ไปเมนูการเบิกจ่าย', en: 'Go to Claims and pay' }), ext: false };
     if (f.hasDef) return { url: base + 'fill/?c=' + encodeURIComponent(f.abbr), label: A.t('doFill'), ext: false };
     if (f.assignTo) return { url: base + 'submit/?f=' + encodeURIComponent(f.abbr), label: A.t('doSend'), ext: false };
     if (f.jot) return { url: 'https://form.jotform.com/' + encodeURIComponent(f.jot), label: A.t('doOpen'), ext: true };
@@ -1251,7 +1254,7 @@
     if (abbr === 'DRC' && o.distId) return true;        // ใบรับเอกสารจากประกาศที่มีอยู่จริง
     if (abbr === 'ARF') return true;                    // ลงชื่อเข้าเรียน — จาก QR ของคาบ (newAttendOk) หรือกรอกเองทั้งใบ (newAttendSelfOk)
     if (A.SOLO_FORMS.indexOf(abbr) >= 0) return true;
-    if (abbr === 'FRAE' && data.role === 'PIC') return true;
+    if (abbr === 'FRAE' && data.role === 'PIC' && ['GO', 'NO-GO'].indexOf(data.decision) >= 0) return true;
     if (abbr === 'ASF' && data.soloType && data.soloType !== 'initial') return true;
     return false;
   };

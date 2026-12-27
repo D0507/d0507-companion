@@ -596,17 +596,166 @@
   "_why_sig": "SECTION D มีสามช่อง แต่ละช่องมี Signature · Name (Print) · Date อยู่ในเซลล์เดียว — วางทั้งเซลล์ เดิมชื่อกับลายเซ็นตกไปบล็อกท้ายเอกสาร และวันที่สามช่องลงตามลำดับที่เจอในกระดาษ วันที่ของผู้ตรวจจึงไปอยู่ช่องของครู"
  },
  "FRAE": {
-  "_why": "ช่องติ๊กวางตามลำดับ ☐ บนกระดาษ ต้องมีจำนวนเท่ากันพอดี ไม่งั้นไม่วางเลยสักช่อง — PDF ของ FRAE จึงไม่มีช่องไหนถูกติ๊ก (พบตอนออก Rev 01 · 27 OCT 2026) · กระดาษไม่มีช่อง PIC/Student (ผู้ทำการประเมิน) และไม่มี HS-BSC ในรายการทะเบียนอากาศยาน จึงข้ามสามช่องนี้ ค่ายังเก็บในใบและตารางบันทึกตามปกติ · ป้าย PIC Name — First Name ผูกเองเพราะป้ายในนิยามฟอร์มเปลี่ยนตามผู้ประเมิน (labelIf) ตัวจับคู่จึงหาไม่เจอ",
-  "skip": [
+  "_why": "Rev 02 (DRF-20261216-JVBY) — เรียงช่องติ๊กเองตามกระดาษ เพราะแถว Student solo flight / First solo ใน SECTION 4 ใช้คำตอบเดียวกับช่อง Flight ด้านบน (k_flight_solo · k_flight_first อยู่สองที่) · ลายเซ็น ชื่อ วันที่ และคะแนนย่อยวาง token ไว้ใน .docx แล้ว เพราะป้ายซ้ำกัน (tools/build_frae02.py)",
+  "boxes": [
    "{{k_role_PIC}}",
    "{{k_role_Student}}",
-   "{{k_aircraftReg_HS-BSC}}"
+   "{{k_aircraftReg_HS-VVD}}",
+   "{{k_aircraftReg_HS-BSC}}",
+   "{{k_aircraftReg_Other}}",
+   "{{k_flightType_local}}",
+   "{{k_flightType_xc}}",
+   "{{k_flightType_other}}",
+   "{{k_flight_dual}}",
+   "{{k_flight_solo}}",
+   "{{k_flight_first}}",
+   {
+    "tok": "{{k_s1Cb}}",
+    "ord": "(5)"
+   },
+   {
+    "tok": "{{k_s1Vis}}",
+    "ord": "(3)"
+   },
+   {
+    "tok": "{{k_s1NoWx}}",
+    "ord": "(2)"
+   },
+   {
+    "tok": "{{k_s1Shear}}",
+    "ord": "(5)"
+   },
+   {
+    "tok": "{{k_s1Dew}}",
+    "ord": "(1)"
+   },
+   {
+    "tok": "{{k_s1Mx}}",
+    "ord": "(1)"
+   },
+   {
+    "tok": "{{k_s1Defect}}",
+    "ord": "(2)"
+   },
+   "{{k_s1Prev_1st}}",
+   "{{k_s1Prev_2nd}}",
+   "{{k_s1Prev_3rd}}",
+   {
+    "tok": "{{k_s2Currency}}",
+    "ord": "(3)"
+   },
+   {
+    "tok": "{{k_s2FatigueDuty}}",
+    "ord": "(3)"
+   },
+   {
+    "tok": "{{k_s2IllnessMedication}}",
+    "ord": "(3)"
+   },
+   {
+    "tok": "{{k_s2Stress}}",
+    "ord": "(3)"
+   },
+   {
+    "tok": "{{k_s2AccumulatedStress}}",
+    "ord": "(3)"
+   },
+   {
+    "tok": "{{k_s2FoodHydration}}",
+    "ord": "(1)"
+   },
+   {
+    "tok": "{{k_s3Gust}}",
+    "ord": "(3)"
+   },
+   {
+    "tok": "{{k_s3Xwind}}",
+    "ord": "(3)"
+   },
+   {
+    "tok": "{{k_s3Dusk}}",
+    "ord": "(2)"
+   },
+   {
+    "tok": "{{k_s3Rain}}",
+    "ord": "(1)"
+   },
+   {
+    "tok": "{{k_s3Heavy}}",
+    "ord": "(1)"
+   },
+   "{{k_s3Strip_dry}}",
+   "{{k_s3Strip_wet}}",
+   "{{k_s3Strip_standing}}",
+   "{{k_s3Strip_soft}}",
+   {
+    "tok": "{{k_s3Birds}}",
+    "ord": "(2)"
+   },
+   {
+    "tok": "{{k_s3Traffic}}",
+    "ord": "(2)"
+   },
+   {
+    "tok": "{{k_flight_solo}}",
+    "ord": "(2)"
+   },
+   {
+    "tok": "{{k_flight_first}}",
+    "ord": "(3)"
+   },
+   {
+    "tok": "{{k_s4Terrain}}",
+    "ord": "(5)"
+   },
+   {
+    "tok": "{{k_s4WaterX}}",
+    "ord": "(5)"
+   },
+   {
+    "tok": "{{k_s4Storm}}",
+    "ord": "(5)"
+   },
+   {
+    "tok": "{{k_s4Xc}}",
+    "ord": "(1)"
+   },
+   {
+    "tok": "{{k_s4Altn}}",
+    "ord": "(3)"
+   },
+   "{{k_ng1_yes}}",
+   "{{k_ng1_no}}",
+   "{{k_ng2_yes}}",
+   "{{k_ng2_no}}",
+   "{{k_ng3_yes}}",
+   "{{k_ng3_no}}",
+   "{{k_ng4_yes}}",
+   "{{k_ng4_no}}",
+   "{{k_ng5_yes}}",
+   "{{k_ng5_no}}",
+   "{{k_decision_GO}}",
+   "{{k_decision_GO-MIT}}",
+   "{{k_decision_HIGH}}",
+   "{{k_decision_NO-GO}}"
   ],
   "labels": {
-   "PIC Name — First Name": "{{picFirst}}",
-   "TOTAL RISK SCORE": "{{score}}"
+   "PIC name": "{{picFirst}}",
+   "Last name": "{{picLast}}",
+   "Date of flight": "{{evalDate}}",
+   "Flight Log ID": "{{flightNo}}",
+   "TOTAL RISK SCORE (sections 1–4)": "{{score}}",
+   "Mitigation (required for 11 or more, or any 5-point item)": "{{mitigation}}"
   },
-  "_why_score": "คะแนนรวมเป็นค่าคำนวณ ไม่ใช่ช่องในนิยามฟอร์ม ตัวจับคู่จึงไม่เคยวาง — PDF ของ FRAE ไม่เคยพิมพ์คะแนนรวมเลย (พบตอนออก Rev 01 · 27 OCT 2026)"
+  "dropAuto": [
+   "{{fiDate}}",
+   "{{sig_fiSign}}"
+  ],
+  "approval": [
+   "{{fiOnField}}",
+   "{{fiComment}}",
+   "{{hdComment}}"
+  ]
  },
  "MOC": {
   "_note": "กระดาษ MOC เป็นตารางเดียวทั้งใบ · SECTION 8 มีแถวลงนามครบสี่ฝ่าย (Role | Name & Position | Signature | Date) · ตารางความเสี่ยงใช้ Risk Tolerability Matrix ของ OMM — ค่าที่ลงช่องคือ 1–5 · A–E · รหัสช่อง เช่น 4C · Rev 01 (05 DEC 2026): แผนการดำเนินการมีคอลัมน์ที่หก Closure Evidence (ref.) / Date Closed และ SECTION 8 มีแถวปิดงานสองแถว (SM ยืนยัน · CMM ตรวจรับ)",
