@@ -1344,13 +1344,13 @@
    "en": {
     "1": {
      "label": "Authorise solo flight",
-     "text": "The student and the FI shall complete the form. The FI shall authorise the solo flight by signature. When the student has already completed the first solo, the record is approved at this activity.",
+     "text": "The student and the FI shall complete the form. The FI shall authorise the solo flight by signature. When the flight is not an initial solo, the record is approved at this activity.",
      "owner": "Student + FI",
      "role": "Student and authorising Flight Instructor (FI)"
     },
     "2": {
      "label": "Authorise initial solo",
-     "fork": "First solo done?",
+     "skip": "Not initial solo?",
      "text": "The CFI or the HT shall review the record and authorise the initial solo flight by signature.",
      "owner": "CFI / HT",
      "role": "Chief Flight Instructor (CFI) or Head of Training (HT)"

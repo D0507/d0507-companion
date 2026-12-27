@@ -154,10 +154,10 @@
       r.text = [x.text].concat(extra).filter(Boolean).join(' ');
     });
     rows.forEach(r => { const g = Number(r.s.reject); if (g > r.n) { r.check = r.s.en.check || 'Accepted?'; r.fail = { row: rows[g - 1] }; rows[g - 1].branch = true; } });
-    /* ทางแยกที่ไม่ใช่การไม่อนุมัติ (ASF): en.fork = คำถาม · ใช่ = จบที่ Approved · ไม่ใช่ = ทำขั้นนี้ต่อ · ใช้ได้กับขั้นสุดท้ายเท่านั้น */
-    const fk = rows[rows.length - 1]; if (rows.length > 1 && fk.s.en.fork && fk.check) { fk.branch = true; fk.cond = []; rows[rows.length - 2].fork = { q: fk.s.en.fork, row: fk }; }
-    const main = rows.filter(r => !r.branch), app = main.filter((r, i) => i > 0 && !r.s.closure), f = main.find(r => r.s.en.focal) || (fk.branch && fk.s.en.fork ? fk : null) || (flow.steps.some(s => s.en.branch) ? null : app[app.length - 1]);
+    const main = rows.filter(r => !r.branch), app = main.filter((r, i) => i > 0 && !r.s.closure), f = main.find(r => r.s.en.focal) || (flow.steps.some(s => s.en.branch) ? null : app[app.length - 1]);
     if (f) f.focal = true;
+    /* en.skip ของขั้นสุดท้าย (ASF) = คำถาม: Yes ข้ามขั้นนี้ไปที่ Approved? · No ทำขั้นนี้ */
+    const z = main[main.length - 1]; if (main.length > 1 && z.s.en.skip && z.check) main[main.length - 2].skip = z.s.en.skip;
     const notes = (anyDay ? ['X is the day the record is opened. Days are working days unless stated otherwise.'] : []).concat(flow.notes || [], flow.confirmed ? [] : ['DRAFT. This process has not been confirmed by the process owner.']);
     const slug = 'flow-' + String(meta.abbr || 'form').toLowerCase().replace(/[^a-z0-9]+/g, '-');
     return { slug: slug, title: flow.title || meta.title, meta: meta.line, caption: flow.caption || 'Figure 1: ' + (flow.title || meta.title) + ' process', draft: !flow.confirmed,
@@ -170,37 +170,25 @@
   const side = r => [].concat.apply([], r.cond.map(c => wrapN(c, 31)));
   const boxH = (r, b) => { const o = wrapN(r.owner, 12).length, k = side(r).length + (r.day ? 1 : 0); return Math.max(b, k > 1 ? 18 * k + 8 : 0, o > 1 ? 18 * o + 8 : 0); };
 
-  F.height = (sp, dens) => { const q = F.DENS[dens]; let h = 16 + (sp.draft ? 24 : 0); sp.main.forEach((r, i) => { const last = i === sp.main.length - 1; h += boxH(r, q[0]) + (r.fork ? q[1] + q[2] / 2 + q[0] * 1.5 + q[3] + q[2] + q[1] + 28 : r.check ? q[1] + q[2] + q[3] + (last ? q[0] : 0) : last ? 0 : q[1]); }); return h; };
+  F.height = (sp, dens) => { const q = F.DENS[dens]; let h = 16 + (sp.draft ? 24 : 0); sp.main.forEach((r, i) => { const last = i === sp.main.length - 1; h += boxH(r, q[0]) + (r.check ? q[1] + q[2] + q[3] + (last ? q[0] : 0) : last ? 0 : q[1]); }); return h; };
   F.figure = function (sp, dens, font) {
     const q = F.DENS[dens || 'normal'], b = q[0], g = q[1], d = q[2], yg = q[3], id = sp.slug, ln = [], bx = []; let y = 8;
     const t = (x, yy, s, o) => `<text x="${x}" y="${yy}" font-size="${(o && o.s) || 14}" fill="${(o && o.f) || INK}"${o && o.w ? ' font-weight="700"' : ''}${o && o.a ? ' text-anchor="middle"' : ''}>${X(s)}</text>`;
     const day = (r, x, yy) => r.day ? `<text x="${x}" y="${yy}" font-size="14" fill="${INK}"><tspan font-weight="700">${X(r.day)}</tspan>${r.when ? `<tspan dx="6" fill="${GREY}">${X(r.when)}</tspan>` : ''}</text>` : '';
     const own = (r, x, c) => { const o = wrapN(r.owner, 12), y0 = c + 5 - (o.length - 1) * 9; return `<text x="${x}" y="${y0}" font-size="14" fill="${INK}"><tspan font-weight="700" fill="${BLUE}">${r.n}</tspan>${o.map((w, i) => `<tspan x="${x + 24}" y="${y0 + i * 18}">${X(w)}</tspan>`).join('')}</text>`; };
+    let skip = null;
     const down = (y1, y2) => ln.push(`<line x1="${CX}" y1="${y1}" x2="${CX}" y2="${y2}" marker-end="url(#${id}-arrow)"/>`);
     sp.main.forEach((r, i) => {
       const last = i === sp.main.length - 1, h = boxH(r, b), c = y + h / 2, dash = r.cond.length && r.all.length === 1;
       bx.push(`<rect x="${BX}" y="${y}" width="${BW}" height="${h}" rx="6" fill="${r.focal ? BLUE : '#ffffff'}" stroke="${r.focal ? BLUE : INK}"${dash && !r.focal ? ' stroke-dasharray="4,3"' : ''}/>` + t(CX, c + 5, r.label, { s: 15, w: 1, a: 1, f: r.focal ? '#ffffff' : INK }));
       bx.push(own(r, 0, c)); const sd = side(r), k = sd.length + (r.day ? 1 : 0), y0 = c + 5 - (k - 1) * 9;
       bx.push(day(r, DX, y0)); sd.forEach((w, j) => bx.push(t(DX, y0 + (j + (r.day ? 1 : 0)) * 18, w, { f: AMBER })));
+      if (r.skip) { skip = c + 12; bx.push(t(CX + 12, y + h + g / 2 + 3, 'No') + `<text x="108" y="${y + h + g / 2 + 5}" font-size="14" text-anchor="end" fill="${AMBER}">${X(r.skip)}</text>`); }
       y += h;
-      if (r.fork) {
-        const s2 = r.fork.row, f = s2.fail, m = y + g + d / 2, X2 = FX + FW / 2, top2 = m + b / 2 + yg, m2 = top2 + d / 2, vs = (x, y1, y2, c) => ln.push(`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}"${c ? ` stroke="${c}"` : ''} marker-end="url(#${id}-${c ? 'red' : 'arrow'})"/>`);
-        const dia = (x, c, s) => bx.push(`<polygon points="${x},${c - d / 2} ${x + 88},${c} ${x},${c + d / 2} ${x - 88},${c}" fill="#ffffff" stroke="${INK}"/>` + t(x, c + 5, s, { w: 1, a: 1 }));
-        down(y, y + g); dia(CX, m, r.fork.q);
-        ln.push(`<line x1="${CX + 88}" y1="${m}" x2="${FX}" y2="${m}" marker-end="url(#${id}-arrow)"/>`); bx.push(t((CX + 88 + FX) / 2 - 4, m - 10, 'No', { a: 1 }));
-        bx.push(`<rect x="${FX}" y="${m - b / 2}" width="${FW}" height="${b}" rx="6" fill="${s2.focal ? BLUE : '#ffffff'}" stroke="${s2.focal ? BLUE : INK}"/>` + t(X2, m + 5, s2.label, { s: 15, w: 1, a: 1, f: s2.focal ? '#ffffff' : INK }));
-        bx.push(`<text x="${FX}" y="${m - b / 2 - 8}" font-size="14" fill="${INK}"><tspan font-weight="700" fill="${BLUE}">${s2.n}</tspan><tspan dx="8">${X(s2.owner)}</tspan></text>` + (s2.day ? `<text x="${FX + FW}" y="${m - b / 2 - 8}" font-size="14" text-anchor="end" fill="${INK}"><tspan font-weight="700">${X(s2.day)}</tspan></text>` : ''));
-        vs(X2, m + b / 2, top2); dia(X2, m2, s2.check);
-        vs(CX, m + d / 2, m2 - b / 2); bx.push(t(CX + 12, (m + d / 2 + m2 - b / 2) / 2 + 3, 'Yes'));
-        ln.push(`<line x1="${X2 - 88}" y1="${m2}" x2="${CX + 72}" y2="${m2}" marker-end="url(#${id}-arrow)"/>`); bx.push(t((X2 - 88 + CX + 72) / 2 + 4, m2 - 10, 'Yes', { a: 1 }));
-        bx.push(`<rect x="${CX - 72}" y="${m2 - b / 2}" width="144" height="${b}" rx="${b / 2}" fill="#ffffff" stroke="${INK}"/>` + t(CX, m2 + 5, 'Approved', { w: 1, a: 1 }));
-        const y3 = m2 + d / 2 + g; vs(X2, m2 + d / 2, y3, RED); bx.push(t(X2 + 12, y3 - g / 2 + 3, 'No', { f: RED }));
-        bx.push(`<rect x="${FX}" y="${y3}" width="${FW}" height="${b}" rx="6" fill="#ffffff" stroke="${RED}"${f.go ? ' stroke-dasharray="4,3"' : ''}/>` + t(X2, y3 + b / 2 + 5, f.go ? 'Return to step ' + f.go : f.label, { w: 1, a: 1, f: RED }));
-        if (f.sub) bx.push(t(X2, y3 + b + 20, f.sub, { f: GREY, a: 1 }));
-        y = y3 + b + 28;
-      } else if (r.check) {
+      if (r.check) {
         down(y, y + g); y += g; const m = y + d / 2, f = r.fail, ret = !!f.go, br = f.row;
         bx.push(`<polygon points="${CX},${y} ${CX + 88},${m} ${CX},${y + d} ${CX - 88},${m}" fill="#ffffff" stroke="${INK}"/>` + t(CX, m + 5, r.check, { w: 1, a: 1 }));
+        if (skip) { const k = 116; ln.push(`<path d="M${BX} ${skip}H${k + 6}Q${k} ${skip} ${k} ${skip + 6}V${m - 6}Q${k} ${m} ${k + 6} ${m}H${CX - 88}" fill="none" marker-end="url(#${id}-arrow)"/>`); bx.push(t(k + 22, m - 10, 'Yes', { a: 1 })); skip = null; }
         ln.push(`<line x1="${CX + 88}" y1="${m}" x2="${FX}" y2="${m}" stroke="${RED}" marker-end="url(#${id}-red)"/>`); bx.push(t((CX + 88 + FX) / 2 - 4, m - 10, 'No', { f: RED, a: 1 }));
         bx.push(`<rect x="${FX}" y="${m - b / 2}" width="${FW}" height="${b}" rx="6" fill="#ffffff" stroke="${RED}"${ret ? ' stroke-dasharray="4,3"' : ''}/>` + t(FX + FW / 2, m + 5, ret ? 'Return to step ' + f.go : br ? br.label : f.label, { w: 1, a: 1, f: RED }));
         const ty = m + b / 2 + 20; if (br) bx.push(own(br, FX, ty - 5) + day(br, FX + 32 + 8 * br.owner.length + 12, ty)); else if (f.sub) bx.push(t(FX + FW / 2, ty, f.sub, { f: GREY, a: 1 }));
