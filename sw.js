@@ -6,7 +6,7 @@
    หน้า HTML ใช้เครือข่ายก่อนแล้วค่อยตกมาที่แคช — จะได้ไม่ค้างรุ่นเก่าเมื่อออนไลน์
    asset ใช้แคชก่อนเพราะติด ?v= อยู่แล้ว เปลี่ยนเนื้อไฟล์เมื่อไร URL เปลี่ยนตาม */
 const MINE = 'd0507-companion-';
-const CACHE = MINE + '56c2f10927';
+const CACHE = MINE + '3124687a7c';
 const FILES = [
   "fill/",
   "cl/",
@@ -14,8 +14,8 @@ const FILES = [
   "all/",
   "",
   "assets/app.css?v=e61af4c9",
-  "assets/app.js?v=1457ae94",
-  "assets/formkit.js?v=3be8c092",
+  "assets/app.js?v=c079146b",
+  "assets/formkit.js?v=959a45d4",
   "assets/amend.js?v=1605f347",
   "assets/workspace.css?v=23ccd5ea",
   "assets/workspace-model.js?v=b2c8785f",

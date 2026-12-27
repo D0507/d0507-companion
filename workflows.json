@@ -1591,8 +1591,25 @@
    "desc": "เอกสารอ้างอิง / เช็กลิสต์ — ไม่มีการส่งต่อหรืออนุมัติ"
   },
   "DVL": {
-   "confirmed": true,
-   "confirmedOn": "12 NOV 2026"
+   "confirmed": false,
+   "desc": "ใครก็ส่งเอกสารภายนอกเข้ามาได้ CMM ทวนสอบก่อนนำมาใช้ หนึ่งเอกสารทำครั้งเดียว ทำใหม่เมื่อมีฉบับใหม่ เอกสารที่ออกตามรอบ เช่น AIRAC ทำครั้งเดียวครอบคลุมรอบถัดไป",
+   "en": {
+    "1": {
+     "label": "Submit document",
+     "text": "Any person shall submit the external document, state its source, edition and intended use, and define how updates are controlled.",
+     "owner": "Submitter",
+     "role": "Submitter"
+    },
+    "2": {
+     "label": "Verify document",
+     "text": "The CMM shall verify the document against the eight checks, decide on its use and status, and sign."
+    }
+   },
+   "notesEn": [
+    "A new form is required when a new edition is issued.",
+    "For a document updated on a regular cycle (e.g. AIRAC), one verification covers later updates until the source, use or update arrangement changes.",
+    "The document shall not be used until the CMM has accepted it."
+   ]
   },
   "GDC": {
    "confirmed": true,

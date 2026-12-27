@@ -678,5 +678,132 @@
   },
   "_why_cells": "ช่องบรรยายสามช่องเป็นเซลล์เดียวที่มีป้ายแล้วเว้นบรรทัดว่างไว้เขียน ไม่มีเซลล์ว่างแยก",
   "_why_sig": "SECTION D มีสามช่อง แต่ละช่องมี Signature · Name (Print) · Date อยู่ในเซลล์เดียว — วางทั้งเซลล์ เดิมชื่อกับลายเซ็นตกไปบล็อกท้ายเอกสาร และวันที่สามช่องลงตามลำดับที่เจอในกระดาษ วันที่ของผู้ตรวจจึงไปอยู่ช่องของครู"
+ },
+ "DVL": {
+  "boxes": [
+   "{{k_reason_new}}",
+   "{{k_reason_update}}",
+   "{{k_docType_reg}}",
+   "{{k_docType_std}}",
+   "{{k_docType_mfr}}",
+   "{{k_docType_aero}}",
+   "{{k_docType_svc}}",
+   "{{k_docType_book}}",
+   "{{k_docType_other}}",
+   "{{k_format_digital}}",
+   "{{k_format_hard}}",
+   "{{k_updMode_fixed}}",
+   "{{k_updMode_cycle}}",
+   {
+    "tok": "{{k_c1_yes}}",
+    "ord": "1.  Source: obtained from the issuer or an authorised distributor"
+   },
+   {
+    "tok": "{{k_c1_no}}",
+    "ord": "1.  Source: obtained from the issuer or an authorised distributor"
+   },
+   {
+    "tok": "{{k_c1_na}}",
+    "ord": "1.  Source: obtained from the issuer or an authorised distributor"
+   },
+   {
+    "tok": "{{k_c2_yes}}",
+    "ord": "2.  Identification: title, document number, edition and date are clear"
+   },
+   {
+    "tok": "{{k_c2_no}}",
+    "ord": "2.  Identification: title, document number, edition and date are clear"
+   },
+   {
+    "tok": "{{k_c2_na}}",
+    "ord": "2.  Identification: title, document number, edition and date are clear"
+   },
+   {
+    "tok": "{{k_c3_yes}}",
+    "ord": "3.  Currency: confirmed as the latest edition against the issuer's list"
+   },
+   {
+    "tok": "{{k_c3_no}}",
+    "ord": "3.  Currency: confirmed as the latest edition against the issuer's list"
+   },
+   {
+    "tok": "{{k_c3_na}}",
+    "ord": "3.  Currency: confirmed as the latest edition against the issuer's list"
+   },
+   {
+    "tok": "{{k_c4_yes}}",
+    "ord": "4.  Applicability: relevant to D-0507 operations, aircraft and approvals"
+   },
+   {
+    "tok": "{{k_c4_no}}",
+    "ord": "4.  Applicability: relevant to D-0507 operations, aircraft and approvals"
+   },
+   {
+    "tok": "{{k_c4_na}}",
+    "ord": "4.  Applicability: relevant to D-0507 operations, aircraft and approvals"
+   },
+   {
+    "tok": "{{k_c5_yes}}",
+    "ord": "5.  Consistency: no conflict with Thai regulations or D-0507 manuals"
+   },
+   {
+    "tok": "{{k_c5_no}}",
+    "ord": "5.  Consistency: no conflict with Thai regulations or D-0507 manuals"
+   },
+   {
+    "tok": "{{k_c5_na}}",
+    "ord": "5.  Consistency: no conflict with Thai regulations or D-0507 manuals"
+   },
+   {
+    "tok": "{{k_c6_yes}}",
+    "ord": "6.  Completeness: all pages are present and legible, and the file opens"
+   },
+   {
+    "tok": "{{k_c6_no}}",
+    "ord": "6.  Completeness: all pages are present and legible, and the file opens"
+   },
+   {
+    "tok": "{{k_c6_na}}",
+    "ord": "6.  Completeness: all pages are present and legible, and the file opens"
+   },
+   {
+    "tok": "{{k_c7_yes}}",
+    "ord": "7.  Right of use: licence or copyright permits the intended use"
+   },
+   {
+    "tok": "{{k_c7_no}}",
+    "ord": "7.  Right of use: licence or copyright permits the intended use"
+   },
+   {
+    "tok": "{{k_c7_na}}",
+    "ord": "7.  Right of use: licence or copyright permits the intended use"
+   },
+   {
+    "tok": "{{k_c8_yes}}",
+    "ord": "8.  Obsolete copies: the previous edition is withdrawn or marked obsolete"
+   },
+   {
+    "tok": "{{k_c8_no}}",
+    "ord": "8.  Obsolete copies: the previous edition is withdrawn or marked obsolete"
+   },
+   {
+    "tok": "{{k_c8_na}}",
+    "ord": "8.  Obsolete copies: the previous edition is withdrawn or marked obsolete"
+   },
+   "{{k_effect_none}}",
+   "{{k_effect_drf}}",
+   "{{k_effect_moc}}",
+   "{{k_decision_accept}}",
+   "{{k_decision_cond}}",
+   "{{k_status_controlled}}",
+   "{{k_status_reference}}"
+  ],
+  "_why_boxes": "ช่อง Not accepted บนกระดาษเป็น □ คนละตัวอักษร ไม่อยู่ในรายการนี้ — ในระบบใช้ปุ่มไม่อนุมัติ",
+  "labels": {
+   "Submitter Signature:": "{{sig_subSign}}",
+   "CMM Signature:": "{{sig_cmmSign}}",
+   "Verified by (CMM):": "{{cmmName}}",
+   "Date Verified:": "{{cmmDate}}"
+  }
  }
 }

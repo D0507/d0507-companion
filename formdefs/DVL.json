@@ -1,0 +1,914 @@
+{
+ "code": "DVL",
+ "doc": "D-0507-DVL-001",
+ "control": "QA-DVL-301-A",
+ "issue": "01",
+ "rev": "00",
+ "eff": "27 DEC 2026",
+ "title": {
+  "th": "บันทึกการทวนสอบเอกสารภายนอก",
+  "en": "Document Verification Log"
+ },
+ "retain": "OMA A.10",
+ "ui": {
+  "compact": true,
+  "tabs": [
+   {
+    "k": "T1",
+    "th": "เอกสาร",
+    "en": "Document"
+   },
+   {
+    "k": "T2",
+    "th": "การอัปเดตและลงนาม",
+    "en": "Updates & sign"
+   },
+   {
+    "k": "T3",
+    "th": "CMM ทวนสอบ",
+    "en": "CMM verification"
+   }
+  ],
+  "attachInline": true
+ },
+ "parties": [
+  {
+   "k": "sub",
+   "n": {
+    "th": "ผู้นำเอกสารเข้า",
+    "en": "Submitter"
+   },
+   "auth": "public"
+  },
+  {
+   "k": "cmm",
+   "n": {
+    "th": "ผู้จัดการติดตามการปฏิบัติตาม (CMM)",
+    "en": "Compliance Monitoring Manager"
+   },
+   "auth": "role:mgt"
+  }
+ ],
+ "sections": [
+  {
+   "k": "A",
+   "tab": "T1",
+   "party": "sub",
+   "title": {
+    "th": "ผู้นำเอกสารเข้า",
+    "en": "Submission"
+   },
+   "fields": [
+    {
+     "k": "reason",
+     "type": "select",
+     "req": true,
+     "label": {
+      "th": "เรื่องที่ส่ง",
+      "en": "Reason"
+     },
+     "opt": [
+      {
+       "v": "new",
+       "n": {
+        "th": "เอกสารใหม่",
+        "en": "New document"
+       }
+      },
+      {
+       "v": "update",
+       "n": {
+        "th": "ฉบับใหม่หรือมีการเปลี่ยนแปลงของเอกสารที่เคยทวนสอบ",
+        "en": "New edition or change of a verified document"
+       }
+      }
+     ]
+    },
+    {
+     "k": "prevNo",
+     "type": "text",
+     "half": true,
+     "label": {
+      "th": "เลขที่ใบทวนสอบเดิม",
+      "en": "Previous Log No."
+     },
+     "hint": {
+      "th": "ดูได้จากตารางบันทึกในหน้าเอกสาร DVL เว้นว่างได้ถ้าไม่ทราบ",
+      "en": "See the records table on the DVL page. Leave blank if unknown."
+     },
+     "showIf": "reason == 'update'"
+    },
+    {
+     "k": "subBy",
+     "type": "text",
+     "req": true,
+     "half": true,
+     "label": {
+      "th": "ผู้ส่ง",
+      "en": "Submitted by"
+     },
+     "self": true
+    },
+    {
+     "k": "subDept",
+     "type": "text",
+     "req": true,
+     "half": true,
+     "label": {
+      "th": "แผนก / ตำแหน่ง",
+      "en": "Department / Position"
+     }
+    },
+    {
+     "k": "subDate",
+     "type": "date",
+     "req": true,
+     "half": true,
+     "label": {
+      "th": "วันที่ส่ง",
+      "en": "Date Submitted"
+     },
+     "prefill": "today"
+    }
+   ],
+   "desc": {
+    "th": "หนึ่งเอกสารต่อหนึ่งใบ ทำครั้งเดียว ทำใหม่เมื่อมีฉบับใหม่ · เอกสารที่ออกตามรอบ เช่น AIRAC ทำครั้งเดียวครอบคลุมรอบถัดไป",
+    "en": "One form per document. Complete a new one when a new edition is issued. For regular-cycle documents such as AIRAC, one form covers later cycles."
+   }
+  },
+  {
+   "k": "B",
+   "tab": "T1",
+   "party": "sub",
+   "title": {
+    "th": "รายละเอียดเอกสาร",
+    "en": "Document details"
+   },
+   "fields": [
+    {
+     "k": "docTitle",
+     "type": "text",
+     "req": true,
+     "half": true,
+     "label": {
+      "th": "ชื่อเอกสาร",
+      "en": "Document Title"
+     }
+    },
+    {
+     "k": "issuer",
+     "type": "text",
+     "req": true,
+     "half": true,
+     "label": {
+      "th": "ผู้ออก / สำนักพิมพ์",
+      "en": "Issuer / Publisher"
+     },
+     "hint": {
+      "th": "เช่น CAAT · ICAO · Cessna · Jeppesen",
+      "en": "e.g. CAAT, ICAO, Cessna, Jeppesen"
+     }
+    },
+    {
+     "k": "docNo",
+     "type": "text",
+     "half": true,
+     "label": {
+      "th": "เลขที่เอกสาร",
+      "en": "Document No."
+     },
+     "hint": {
+      "th": "ถ้ามี",
+      "en": "If any"
+     }
+    },
+    {
+     "k": "edition",
+     "type": "text",
+     "req": true,
+     "half": true,
+     "label": {
+      "th": "ฉบับ / การแก้ไขครั้งที่",
+      "en": "Edition / Revision"
+     },
+     "hint": {
+      "th": "เอกสารตามรอบ ใส่รอบปัจจุบัน เช่น AIRAC 2613",
+      "en": "For a regular cycle, enter the current cycle, e.g. AIRAC 2613"
+     }
+    },
+    {
+     "k": "issDate",
+     "type": "date",
+     "half": true,
+     "label": {
+      "th": "วันที่ออกหรือวันมีผล",
+      "en": "Issue or Effective Date"
+     }
+    },
+    {
+     "k": "docType",
+     "type": "select",
+     "req": true,
+     "label": {
+      "th": "ประเภทเอกสาร",
+      "en": "Document Type"
+     },
+     "opt": [
+      {
+       "v": "reg",
+       "n": {
+        "th": "กฎหมาย / เอกสารของหน่วยงานกำกับ",
+        "en": "Regulation / authority publication"
+       }
+      },
+      {
+       "v": "std",
+       "n": {
+        "th": "มาตรฐานระหว่างประเทศ",
+        "en": "International standard"
+       }
+      },
+      {
+       "v": "mfr",
+       "n": {
+        "th": "คู่มือผู้ผลิต",
+        "en": "Manufacturer's manual"
+       }
+      },
+      {
+       "v": "aero",
+       "n": {
+        "th": "แผนที่ / AIP / ข้อมูลการบิน",
+        "en": "Chart / AIP / aeronautical data"
+       }
+      },
+      {
+       "v": "svc",
+       "n": {
+        "th": "คู่มือผู้ให้บริการ",
+        "en": "Service provider's manual"
+       }
+      },
+      {
+       "v": "book",
+       "n": {
+        "th": "ตำรา / สื่อการสอน",
+        "en": "Textbook / training material"
+       }
+      },
+      {
+       "v": "other",
+       "n": {
+        "th": "อื่น ๆ",
+        "en": "Other"
+       }
+      }
+     ]
+    },
+    {
+     "k": "source",
+     "type": "text",
+     "req": true,
+     "half": true,
+     "label": {
+      "th": "แหล่งที่ได้มา (ลิงก์หรือสถานที่)",
+      "en": "Source (link or where obtained)"
+     }
+    },
+    {
+     "k": "format",
+     "type": "select",
+     "req": true,
+     "half": true,
+     "label": {
+      "th": "รูปแบบ",
+      "en": "Format"
+     },
+     "opt": [
+      {
+       "v": "digital",
+       "n": {
+        "th": "ไฟล์",
+        "en": "Digital"
+       }
+      },
+      {
+       "v": "hard",
+       "n": {
+        "th": "เล่มพิมพ์",
+        "en": "Hard copy"
+       }
+      }
+     ]
+    },
+    {
+     "k": "useFor",
+     "type": "textarea",
+     "req": true,
+     "label": {
+      "th": "ใช้ทำอะไร ใครใช้",
+      "en": "Intended Use and Users"
+     }
+    },
+    {
+     "k": "attachments",
+     "type": "attachments",
+     "label": {
+      "th": "ไฟล์หรือลิงก์ของเอกสาร",
+      "en": "Document file or link"
+     },
+     "hint": {
+      "th": "แนบไฟล์ (ไม่เกิน 12 MB ต่อไฟล์) หรือลิงก์ เพื่อให้ CMM เปิดตรวจได้ · ไฟล์ที่มีลิขสิทธิ์ให้แนบลิงก์แทน ไฟล์ที่อัปโหลดเปิดได้ทุกคนที่มีลิงก์",
+      "en": "Attach a file (max 12 MB each) or a link for the CMM to check. For copyrighted files use a link: uploaded files can be opened by anyone with the link."
+     }
+    }
+   ]
+  },
+  {
+   "k": "C",
+   "tab": "T2",
+   "party": "sub",
+   "title": {
+    "th": "การควบคุมการอัปเดต",
+    "en": "Update control"
+   },
+   "fields": [
+    {
+     "k": "updMode",
+     "type": "select",
+     "req": true,
+     "label": {
+      "th": "เอกสารนี้อัปเดตอย่างไร",
+      "en": "Update Arrangement"
+     },
+     "opt": [
+      {
+       "v": "fixed",
+       "n": {
+        "th": "เป็นฉบับ ๆ — มีฉบับใหม่ให้ส่งทวนสอบใหม่",
+        "en": "Fixed edition — verify again when a new edition is issued"
+       }
+      },
+      {
+       "v": "cycle",
+       "n": {
+        "th": "ออกตามรอบประจำ — ทวนสอบครั้งเดียวครอบคลุมรอบถัดไป",
+        "en": "Regular cycle — this verification covers later updates"
+       }
+      }
+     ]
+    },
+    {
+     "k": "cycle",
+     "type": "text",
+     "half": true,
+     "label": {
+      "th": "รอบการอัปเดต",
+      "en": "Update Cycle"
+     },
+     "hint": {
+      "th": "เช่น AIRAC ทุก 28 วัน",
+      "en": "e.g. AIRAC, every 28 days"
+     },
+     "showIf": "updMode == 'cycle'",
+     "reqIf": "updMode == 'cycle'"
+    },
+    {
+     "k": "updBy",
+     "type": "text",
+     "req": true,
+     "half": true,
+     "label": {
+      "th": "ตำแหน่งที่รับผิดชอบการอัปเดต",
+      "en": "Position Responsible for Updates"
+     },
+     "hint": {
+      "th": "ใส่ตำแหน่ง ไม่ใช่ชื่อคน เช่น OPS",
+      "en": "Enter a position, not a name, e.g. OPS"
+     }
+    },
+    {
+     "k": "updHow",
+     "type": "textarea",
+     "req": true,
+     "label": {
+      "th": "ตรวจอย่างไรว่าเป็นฉบับปัจจุบัน",
+      "en": "How the current version is checked"
+     },
+     "hint": {
+      "th": "เช่น เทียบเลขรอบกับหน้า AIP ของ CAAT ก่อนเริ่มใช้ทุกรอบ",
+      "en": "e.g. compare the cycle number with the CAAT AIP page before each cycle"
+     }
+    },
+    {
+     "k": "subSign",
+     "type": "sign",
+     "req": true,
+     "label": {
+      "th": "ลายเซ็นผู้ส่ง",
+      "en": "Submitter Signature"
+     }
+    }
+   ]
+  },
+  {
+   "k": "D",
+   "tab": "T3",
+   "party": "cmm",
+   "hideOthers": true,
+   "title": {
+    "th": "รายการทวนสอบ",
+    "en": "Verification checks"
+   },
+   "fields": [
+    {
+     "k": "c1",
+     "type": "select",
+     "req": true,
+     "label": {
+      "th": "แหล่งที่มา: ได้มาจากผู้ออกเอกสารหรือผู้จัดจำหน่ายที่ได้รับอนุญาต",
+      "en": "Source: obtained from the issuer or an authorised distributor"
+     },
+     "opt": [
+      {
+       "v": "yes",
+       "n": {
+        "th": "ใช่",
+        "en": "Yes"
+       }
+      },
+      {
+       "v": "no",
+       "n": {
+        "th": "ไม่ใช่",
+        "en": "No"
+       }
+      },
+      {
+       "v": "na",
+       "n": {
+        "th": "ไม่เกี่ยวข้อง",
+        "en": "N/A"
+       }
+      }
+     ]
+    },
+    {
+     "k": "c2",
+     "type": "select",
+     "req": true,
+     "label": {
+      "th": "การระบุตัวเอกสาร: ชื่อ เลขที่ ฉบับ และวันที่ชัดเจน",
+      "en": "Identification: title, document number, edition and date are clear"
+     },
+     "opt": [
+      {
+       "v": "yes",
+       "n": {
+        "th": "ใช่",
+        "en": "Yes"
+       }
+      },
+      {
+       "v": "no",
+       "n": {
+        "th": "ไม่ใช่",
+        "en": "No"
+       }
+      },
+      {
+       "v": "na",
+       "n": {
+        "th": "ไม่เกี่ยวข้อง",
+        "en": "N/A"
+       }
+      }
+     ]
+    },
+    {
+     "k": "c3",
+     "type": "select",
+     "req": true,
+     "label": {
+      "th": "ความเป็นปัจจุบัน: เทียบกับรายการของผู้ออกแล้วเป็นฉบับล่าสุด",
+      "en": "Currency: confirmed as the latest edition against the issuer's list"
+     },
+     "opt": [
+      {
+       "v": "yes",
+       "n": {
+        "th": "ใช่",
+        "en": "Yes"
+       }
+      },
+      {
+       "v": "no",
+       "n": {
+        "th": "ไม่ใช่",
+        "en": "No"
+       }
+      },
+      {
+       "v": "na",
+       "n": {
+        "th": "ไม่เกี่ยวข้อง",
+        "en": "N/A"
+       }
+      }
+     ]
+    },
+    {
+     "k": "c4",
+     "type": "select",
+     "req": true,
+     "label": {
+      "th": "ความเกี่ยวข้อง: ใช้ได้กับการปฏิบัติงาน อากาศยาน และการอนุมัติของ D-0507",
+      "en": "Applicability: relevant to D-0507 operations, aircraft and approvals"
+     },
+     "opt": [
+      {
+       "v": "yes",
+       "n": {
+        "th": "ใช่",
+        "en": "Yes"
+       }
+      },
+      {
+       "v": "no",
+       "n": {
+        "th": "ไม่ใช่",
+        "en": "No"
+       }
+      },
+      {
+       "v": "na",
+       "n": {
+        "th": "ไม่เกี่ยวข้อง",
+        "en": "N/A"
+       }
+      }
+     ]
+    },
+    {
+     "k": "c5",
+     "type": "select",
+     "req": true,
+     "label": {
+      "th": "ความสอดคล้อง: ไม่ขัดกับกฎหมายไทยหรือคู่มือของ D-0507",
+      "en": "Consistency: no conflict with Thai regulations or D-0507 manuals"
+     },
+     "opt": [
+      {
+       "v": "yes",
+       "n": {
+        "th": "ใช่",
+        "en": "Yes"
+       }
+      },
+      {
+       "v": "no",
+       "n": {
+        "th": "ไม่ใช่",
+        "en": "No"
+       }
+      },
+      {
+       "v": "na",
+       "n": {
+        "th": "ไม่เกี่ยวข้อง",
+        "en": "N/A"
+       }
+      }
+     ]
+    },
+    {
+     "k": "c6",
+     "type": "select",
+     "req": true,
+     "label": {
+      "th": "ความครบถ้วน: ครบทุกหน้า อ่านออก ไฟล์เปิดได้",
+      "en": "Completeness: all pages are present and legible, and the file opens"
+     },
+     "opt": [
+      {
+       "v": "yes",
+       "n": {
+        "th": "ใช่",
+        "en": "Yes"
+       }
+      },
+      {
+       "v": "no",
+       "n": {
+        "th": "ไม่ใช่",
+        "en": "No"
+       }
+      },
+      {
+       "v": "na",
+       "n": {
+        "th": "ไม่เกี่ยวข้อง",
+        "en": "N/A"
+       }
+      }
+     ]
+    },
+    {
+     "k": "c7",
+     "type": "select",
+     "req": true,
+     "label": {
+      "th": "สิทธิ์การใช้: ใบอนุญาตหรือลิขสิทธิ์ยอมให้ใช้ตามที่ตั้งใจ",
+      "en": "Right of use: licence or copyright permits the intended use"
+     },
+     "opt": [
+      {
+       "v": "yes",
+       "n": {
+        "th": "ใช่",
+        "en": "Yes"
+       }
+      },
+      {
+       "v": "no",
+       "n": {
+        "th": "ไม่ใช่",
+        "en": "No"
+       }
+      },
+      {
+       "v": "na",
+       "n": {
+        "th": "ไม่เกี่ยวข้อง",
+        "en": "N/A"
+       }
+      }
+     ]
+    },
+    {
+     "k": "c8",
+     "type": "select",
+     "req": true,
+     "label": {
+      "th": "ฉบับเก่า: เรียกคืนหรือทำเครื่องหมายเลิกใช้แล้ว",
+      "en": "Obsolete copies: the previous edition is withdrawn or marked obsolete"
+     },
+     "opt": [
+      {
+       "v": "yes",
+       "n": {
+        "th": "ใช่",
+        "en": "Yes"
+       }
+      },
+      {
+       "v": "no",
+       "n": {
+        "th": "ไม่ใช่",
+        "en": "No"
+       }
+      },
+      {
+       "v": "na",
+       "n": {
+        "th": "ไม่เกี่ยวข้อง",
+        "en": "N/A"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "k": "E",
+   "tab": "T3",
+   "party": "cmm",
+   "hideOthers": true,
+   "title": {
+    "th": "ผลการทวนสอบ",
+    "en": "Decision"
+   },
+   "fields": [
+    {
+     "k": "effect",
+     "type": "select",
+     "req": true,
+     "label": {
+      "th": "ผลต่อคู่มือของ D-0507",
+      "en": "Effect on D-0507 Manuals"
+     },
+     "opt": [
+      {
+       "v": "none",
+       "n": {
+        "th": "ไม่มี",
+        "en": "None"
+       }
+      },
+      {
+       "v": "drf",
+       "n": {
+        "th": "ต้องแก้คู่มือ (DRF)",
+        "en": "Manual revision required (DRF)"
+       }
+      },
+      {
+       "v": "moc",
+       "n": {
+        "th": "ต้องทำบริหารการเปลี่ยนแปลง (MoC)",
+        "en": "Management of change required (MoC)"
+       }
+      }
+     ]
+    },
+    {
+     "k": "refNo",
+     "type": "text",
+     "half": true,
+     "label": {
+      "th": "เลขที่ DRF / MoC",
+      "en": "DRF / MoC No."
+     },
+     "hint": {
+      "th": "ใส่ภายหลังไม่ได้ ถ้ายังไม่มีให้เปิดใบก่อน หรือเขียนไว้ในหมายเหตุ",
+      "en": "Cannot be added later. Open the form first, or note it in the remarks."
+     },
+     "showIf": "effect != 'none'"
+    },
+    {
+     "k": "decision",
+     "type": "select",
+     "req": true,
+     "label": {
+      "th": "ผล",
+      "en": "Decision"
+     },
+     "opt": [
+      {
+       "v": "accept",
+       "n": {
+        "th": "ใช้ได้",
+        "en": "Accepted"
+       }
+      },
+      {
+       "v": "cond",
+       "n": {
+        "th": "ใช้ได้โดยมีเงื่อนไข",
+        "en": "Accepted with conditions"
+       }
+      }
+     ]
+    },
+    {
+     "k": "status",
+     "type": "select",
+     "req": true,
+     "label": {
+      "th": "สถานะเอกสาร",
+      "en": "Copy Status"
+     },
+     "hint": {
+      "th": "ควบคุม = ใช้อ้างอิงในการปฏิบัติงานได้ · อ่านประกอบ = ห้ามใช้เป็นคำสั่งปฏิบัติงาน",
+      "en": "Controlled: may be used to direct work. Reference only: must not be used to direct work."
+     },
+     "opt": [
+      {
+       "v": "controlled",
+       "n": {
+        "th": "เอกสารควบคุม",
+        "en": "Controlled"
+       }
+      },
+      {
+       "v": "reference",
+       "n": {
+        "th": "อ่านประกอบเท่านั้น",
+        "en": "Reference only"
+       }
+      }
+     ]
+    },
+    {
+     "k": "remark",
+     "type": "textarea",
+     "label": {
+      "th": "เงื่อนไข / หมายเหตุ",
+      "en": "Conditions / Remarks"
+     },
+     "reqIf": "decision == 'cond'"
+    },
+    {
+     "k": "storage",
+     "type": "text",
+     "req": true,
+     "half": true,
+     "label": {
+      "th": "ที่เก็บเอกสาร",
+      "en": "Storage Location"
+     }
+    },
+    {
+     "k": "distTo",
+     "type": "text",
+     "req": true,
+     "half": true,
+     "label": {
+      "th": "แจกจ่ายให้",
+      "en": "Distributed to"
+     }
+    },
+    {
+     "k": "useFrom",
+     "type": "date",
+     "req": true,
+     "half": true,
+     "label": {
+      "th": "ใช้ได้ตั้งแต่",
+      "en": "Approved for Use from"
+     }
+    },
+    {
+     "k": "cmmName",
+     "type": "text",
+     "req": true,
+     "half": true,
+     "label": {
+      "th": "ผู้ทวนสอบ (CMM)",
+      "en": "Verified by (CMM)"
+     }
+    },
+    {
+     "k": "cmmDate",
+     "type": "date",
+     "req": true,
+     "half": true,
+     "label": {
+      "th": "วันที่ทวนสอบ",
+      "en": "Date Verified"
+     }
+    },
+    {
+     "k": "cmmSign",
+     "type": "sign",
+     "req": true,
+     "label": {
+      "th": "ลายเซ็น CMM",
+      "en": "CMM Signature"
+     }
+    }
+   ],
+   "desc": {
+    "th": "ถ้าไม่รับเอกสารนี้ ให้กด \"ไม่อนุมัติ\" แล้วใส่เหตุผล",
+    "en": "If the document is not accepted, use \"Reject\" and state the reason."
+   }
+  }
+ ],
+ "gates": [
+  {
+   "when": "updMode == 'cycle'",
+   "level": "info",
+   "short": {
+    "th": "ตามรอบ",
+    "en": "CYCLE"
+   },
+   "msg": {
+    "th": "ทวนสอบครั้งเดียว ใช้ได้กับรอบถัดไป · ส่งใบใหม่เมื่อเปลี่ยนแหล่งที่มา การใช้งาน หรือวิธีอัปเดต",
+    "en": "One verification covers later cycles. Submit a new form if the source, use or update arrangement changes."
+   }
+  },
+  {
+   "when": "decision == 'accept' && c1 == 'no' || decision == 'accept' && c2 == 'no' || decision == 'accept' && c3 == 'no' || decision == 'accept' && c4 == 'no' || decision == 'accept' && c5 == 'no' || decision == 'accept' && c6 == 'no' || decision == 'accept' && c7 == 'no' || decision == 'accept' && c8 == 'no'",
+   "level": "stop",
+   "short": {
+    "th": "มีข้อไม่ผ่าน",
+    "en": "CHECK FAILED"
+   },
+   "msg": {
+    "th": "มีรายการที่ตอบ \"ไม่ใช่\" — เลือก \"ใช้ได้โดยมีเงื่อนไข\" แล้วระบุเงื่อนไข หรือกดไม่อนุมัติ",
+    "en": "A check is answered \"No\". Select \"Accepted with conditions\" and state them, or reject."
+   }
+  }
+ ],
+ "route": [
+  {
+   "step": 1,
+   "party": "sub",
+   "sign": true
+  },
+  {
+   "step": 2,
+   "party": "cmm",
+   "sign": true,
+   "assignedBy": "later",
+   "pool": "CMM",
+   "canDelegate": true,
+   "slaDays": 5
+  }
+ ],
+ "export": {
+  "docx": "D-0507-DVL-001.docx",
+  "lockUntilComplete": true
+ },
+ "_why": "OMM 5.2.5 และ 5.2.8: เอกสารภายนอกต้องอนุมัติก่อนใช้ ระบุฉบับ และควบคุมการแจกจ่าย · 5 วันทำการของ CMM เป็นค่าที่เสนอ คู่มือไม่ได้กำหนด (27 DEC 2026)"
+}

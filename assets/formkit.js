@@ -53,9 +53,9 @@
     mustAll:    { th: n => 'ต้องกรอก ' + n + ' จุด', en: n => n + ' to fill' },
     mustLeft:   { th: (n, t) => 'เหลือ ' + n + ' จาก ' + t + ' จุด', en: (n, t) => n + ' of ' + t + ' left' },
     mustDone:   { th: n => 'ครบ ' + n + ' จุด', en: n => 'all ' + n + ' done' },
-    mustSum:    { th: (t, n) => 'ช่องกรอบเหลืองคือช่องที่คุณต้องกรอก รวม ' + t + ' จุด · ยังเหลือ ' + n + ' จุด',
-                  en: (t, n) => 'Yellow-marked fields are yours to fill: ' + t + ' in total, ' + n + ' left' },
-    mustSumDone:{ th: t => 'กรอกช่องของคุณครบทั้ง ' + t + ' จุดแล้ว', en: t => 'All ' + t + ' of your fields are filled' },
+    mustSum:    { th: (t, n) => 'ยังต้องกรอก ' + n + ' จาก ' + t + ' ช่อง (กรอบเหลือง)',
+                  en: (t, n) => n + ' of ' + t + ' fields left (yellow)' },
+    mustSumDone:{ th: t => 'กรอกครบ ' + t + ' ช่องแล้ว', en: t => 'All ' + t + ' of your fields are filled' },
     stMiss:     { th: n => 'ยังไม่ครบ ' + n + ' ช่อง', en: n => n + ' field' + (n > 1 ? 's' : '') + ' still empty' },
     stScore:    { th: n => 'ได้ ' + n + ' คะแนน', en: n => n + ' risk point' + (n > 1 ? 's' : '') },
     stDone:     { th: 'ตอบครบแล้ว', en: 'Complete' },
@@ -655,9 +655,8 @@
     const tot = tabs.reduce((a, t) => a + (t.mineTot || 0), 0);
     if (!tot) return '';
     const left = tabs.reduce((a, t) => a + (t.mineLeft || 0), 0);
-    const where = tabs.length < 2 ? '' : tabs.map((t, i) => t.mineLeft ? `${i + 1}. ${t.n} (${t.mineLeft})` : '').filter(Boolean).join(' · ');
     return `<div class="fk-mustsum${left ? '' : ' ok'}"><span class="sw" aria-hidden="true"></span>${esc(left
-      ? T('mustSum', this.lang, tot, left) + (where ? ' — ' + where : '')
+      ? T('mustSum', this.lang, tot, left)
       : T('mustSumDone', this.lang, tot))}</div>`;
   };
 
@@ -1343,13 +1342,10 @@
           <span class="prog"><span class="pct">${esc(T('answered', this.lang))} ${ans}/${tot}</span>
             <span class="tr"><i style="width:${pct}%"></i></span></span>
         </div>` : ''}
-        <p class="ws-tab-help">${esc(L({th:'เลือกหัวข้อเพื่อกรอก · ตัวเลขคือช่องบังคับที่ยังว่าง',en:'Choose a section · numbers show required fields remaining'},this.lang))}</p><nav class="fk-tabbar" role="tablist" aria-label="${esc(T('sections', this.lang))}">` + tabs.map((t, n) => {
+        <nav class="fk-tabbar" role="tablist" aria-label="${esc(T('sections', this.lang))}">` + tabs.map((t, n) => {
           const on = t.k === this.tab;
-          /* ป้ายจำนวนจุดที่ผู้ใช้ขั้นนี้ต้องกรอกในแท็บนี้ — เหลืองยังไม่ครบ เขียวครบแล้ว แดงเมื่อกดส่งแล้วยังขาด */
-          const must = !t.mineTot ? '' : !t.mineLeft
-              ? `<span class="must ok" data-n="✓">✓ ${esc(T('mustDone', this.lang, t.mineTot))}</span>`
-              : `<span class="must${this.flagged && this.flagged.length ? ' bad' : ''}" data-n="${t.mineLeft}">${esc(t.mineLeft === t.mineTot
-                  ? T('mustAll', this.lang, t.mineTot) : T('mustLeft', this.lang, t.mineLeft, t.mineTot))}</span>`;
+          /* วงกลมบอกจำนวนช่องที่ผู้ใช้ขั้นนี้ยังต้องกรอกในแท็บนี้ — เหลืองยังไม่ครบ ✓ เขียวครบแล้ว แดงเมื่อกดส่งแล้วยังขาด */
+          const must = !t.mineTot ? '' : `<span class="must${t.mineLeft ? this.flagged && this.flagged.length ? ' bad' : '' : ' ok'}" aria-hidden="true">${t.mineLeft || '✓'}</span>`;
           const tag = must ? must
                     : t.miss ? `<span class="b">${t.miss}</span>`
                     : t.score ? `<span class="b">+${t.score}</span>`
@@ -1360,8 +1356,8 @@
                     : T(t.st === 'done' ? 'stDone' : 'stIdle', this.lang);
           return `<button type="button" role="tab" class="fk-tab ${t.st}" data-tab="${esc(t.k)}"
              aria-selected="${on}" tabindex="${on ? 0 : -1}"
-             aria-label="${n + 1}. ${esc(t.n)} — ${say}">
-             <span class="i">${n + 1}</span><span class="nm">${esc(t.n)}</span>${tag}</button>`;
+             aria-label="${n + 1}. ${esc(t.n)} — ${say}" title="${esc(say)}">
+             <span class="nm">${esc(t.n)}</span>${tag}</button>`;
         }).join('') + `</nav>${this.mustSummary(tabs)}${this.def.ui && this.def.ui.sumbar
           ? `<div class="fk-sumbar">${esc(fillText(L(this.def.ui.sumbar, this.lang), Object.assign({}, this.data, c)))}</div>` : ''}</div>`;
 

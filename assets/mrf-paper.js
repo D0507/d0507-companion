@@ -1,4 +1,4 @@
-/* ใบพรีวิว (Live preview) — กล่องกระดาษด้านขวาของหน้ากรอก MRF · APF · ASF · DAF (เฉพาะจอ ≥ 1200 px) · เพิ่มใบอื่นที่ PAPERS
+/* ใบพรีวิว (Live preview) — กล่องกระดาษด้านขวาของหน้ากรอก MRF · APF · ASF · DAF · DRF · DVL (เฉพาะหน้าต่าง ≥ 1000 px ไม่ขึ้นบนโทรศัพท์) · เพิ่มใบอื่นที่ PAPERS
    ASF ถอดจาก D-0507-ASF-001.docx (ISSUE 01 / REVISION 00) · APF ถอดจาก D-0507-APF-001.docx (ISSUE 01 / REVISION 00) · MRF ถอดจาก tools/build_mrf.py (กระดาษ D-0507-MRF-001 ISSUE 01 / REVISION 01) ค่าในช่องตรงกับแผนที่ของแม่แบบ PDF
    แก้กระดาษแล้วต้องแก้ที่นี่ด้วย · อ่านจาก FK.visibleData() (ชุดเดียวกับที่บันทึกตอนส่ง) และ FK.computed() อย่างเดียว ไม่เขียนข้อมูล */
 (() => {
@@ -99,7 +99,48 @@
       ${more('APPROVAL', [['Chairman (HT) name', 'htName', d.htName], ['Date', 'htDate', day(d.htDate)], ['Decision / comment', 'htComment', d.htComment], ['Chairman signature', 'htSign', d.htSign], ['Accountable Manager name', 'acmName', d.acmName], ['Date endorsed', 'acmDate', day(d.acmDate)], ['Comment', 'acmComment', d.acmComment], ['Accountable Manager signature', 'acmSign', d.acmSign]])}
       <p class="mp-foot">D-0507 Flight Training Co., Ltd. | DISCIPLINARY ACTION FORM | ${esc(meta.control)} EFF: ${esc(meta.eff)} | Controlled Copy — Uncontrolled when printed</p></article>`;
   }
+  /* shared parts of the one-page forms below */
+  const sheet = d => ({
+    cols: w => `<colgroup>${w.map(x => `<col style="width:${x}%">`).join('')}</colgroup>`,
+    band: (t, n, sec) => `<tr class="da-band"${sec ? ` data-sec="${sec}"` : ''}><td colspan="${n}">${t}</td></tr>`,
+    img: v => /^data:image\/(png|jpeg|webp);base64,[\w+/=]+$/.test(v || '') ? `<img alt="Signature" src="${v}">` : '',
+    tick: (k, list) => list.map(([v, label]) => `<span data-k="${k}-${v}">${box1(Array.isArray(d[k]) ? d[k].includes(v) : d[k] === v)} ${label}</span>`).join(''),
+    /* [label, key, column span, 'd' = date] */
+    pair: (...f) => `<tr>${f.map(x => `<th colspan="${x[2] || 1}">${x[0]}</th>`).join('')}</tr><tr>${f.map(x => `<td colspan="${x[2] || 1}" data-k="${x[1]}"${x[3] === 'long' ? ' class="ap-long"' : x[3] === 'text' ? ' class="ap-remark"' : ''}>${esc(x[3] === 'd' ? day(d[x[1]]) : d[x[1]])}</td>`).join('')}</tr>`
+  });
+  function revision(d, c, meta) {
+    const {cols, band, img, tick, pair} = sheet(d), more = [['Reviewer comment', 'qmComment'], ['Approver comment', 'acmComment']].filter(x => d[x[1]]);
+    const sign = (t, name, date, sig) => `<th>${t}<div data-k="${sig}">${img(d[sig])}</div><p data-k="${name}">${esc(d[name])}</p><p data-k="${date}">${d[date] ? 'Date: ' + esc(day(d[date])) : ''}</p></th>`;
+    return `<article class="mp-page mp-apf mp-daf mp-drf"><header><div><b>D-0507 Flight Training Co., Ltd.</b><br>Approved Training Organisation (ATO)</div><div>${esc(meta.control)} &nbsp; EFF: ${esc(meta.eff)}<br><i>Compliance Monitoring (QA) · D-0507 ATO</i></div></header>
+      <h3>DOCUMENT REVISION FORM</h3><p class="ap-sub">Request, document, and approve changes to controlled documents</p>
+      <table>${cols([20, 20, 36, 24])}${band('REQUEST DETAILS', 4, 'T1')}<tr><th>Request No.:</th><th>Date:</th><th>Requested by:</th><th>Department:</th></tr><tr class="dr-req"><td data-k="reqNo">${esc(d.reqNo)}</td><td data-k="reqDate">${esc(day(d.reqDate))}</td><td><div data-k="reqSign">${img(d.reqSign)}</div><span data-k="reqBy">${esc(d.reqBy)}</span></td><td data-k="reqDept">${esc(d.reqDept)}</td></tr></table>
+      <table>${cols([34, 33, 33])}${band('DOCUMENT INFORMATION', 3, 'T2')}${pair(['Document Title:', 'docTitle'], ['Document Code:', 'docCode'], ['Current Issue / Rev.:', 'curRev'])}<tr><th>Section / Page Affected:</th><th colspan="2">Type of Change:</th></tr><tr><td data-k="sectionAff">${esc(d.sectionAff)}</td><td colspan="2" class="ap-tick">${tick('changeType', [['minor', 'Minor Correction'], ['major', 'Major Revision'], ['new', 'New Section'], ['delete', 'Delete Section'], ['regulatory', 'Regulatory Update']])}</td></tr></table>
+      <table>${band('PROPOSED CHANGE', 2)}${pair(['CURRENT TEXT / CONTENT', 'curText', 1, 'long'], ['PROPOSED TEXT / CONTENT', 'newText', 1, 'long'])}</table>
+      <table>${band('REASON FOR CHANGE', 1, 'T3')}<tr><td class="ap-tick">${tick('reason', [['regulatory', 'Regulatory requirement'], ['operational', 'Operational need'], ['error', 'Error correction'], ['practice', 'Best practice update'], ['directive', 'CAAT directive']])}</td></tr>${pair(['Additional explanation:', 'explain', 1, 'text'])}</table>
+      <table class="ap-sign">${cols([33.3, 33.3, 33.4])}${band('REVIEW &amp; APPROVAL', 3)}<tr>${sign('Reviewed by (QM):', 'qmName', 'qmDate', 'qmSign')}${sign('Approved by:', 'approvedBy', 'acmDate', 'acmSign')}<th>Effective Date:<div data-k="newEff">${esc(day(d.newEff))}</div></th></tr></table>
+      ${more.length ? `<h5>APPROVAL</h5>${more.map(x => `<p class="mp-add"><b>${x[0]}</b> <span data-k="${x[1]}">${esc(d[x[1]])}</span></p>`).join('')}` : ''}
+      <p class="mp-foot">D-0507 Flight Training Co., Ltd. | DOCUMENT REVISION FORM | ${esc(meta.control)} EFF: ${esc(meta.eff)} | Controlled Copy — Uncontrolled when printed</p></article>`;
+  }
+  /* Document Verification Log: same order as tools/build_dvl.py (D-0507-DVL-001.docx, ISSUE 01 / REVISION 00) */
+  const DVL_CHECKS = ['Source: obtained from the issuer or an authorised distributor', 'Identification: title, document number, edition and date are clear', 'Currency: confirmed as the latest edition against the issuer\'s list', 'Applicability: relevant to D-0507 operations, aircraft and approvals', 'Consistency: no conflict with Thai regulations or D-0507 manuals', 'Completeness: all pages are present and legible, and the file opens', 'Right of use: licence or copyright permits the intended use', 'Obsolete copies: the previous edition is withdrawn or marked obsolete'];
+  function verification(d, c, meta) {
+    const {cols, band, img, tick, pair} = sheet(d), w = cols([32.6, 33.7, 33.7]), files = Array.isArray(d.attachments) ? d.attachments : [];
+    return `<article class="mp-page mp-apf mp-daf mp-dvl"><header><div><b>D-0507 Flight Training Co., Ltd.</b><br>Approved Training Organisation (ATO)</div><div>${esc(meta.control)} &nbsp; EFF: ${esc(meta.eff)}<br>ISSUE NO. ${esc(meta.issue)}/REVISION NO. ${esc(meta.rev)}<br>Compliance Monitoring (QA)<br>Ref: OMM 5.2.5, 5.2.8 · ISO 9001, 7.5.3</div></header>
+      <h3>DOCUMENT VERIFICATION LOG</h3><p class="ap-sub">Verification of external documents before use in D-0507</p>
+      <p class="dv-rule">One form per document. A new form is required when a new edition is issued. For a document the issuer updates on a regular cycle (e.g. AIRAC), one verification covers the source and its later updates; a new form is required only when the source, the intended use or the update arrangement changes.</p>
+      <table>${w}${band('1. SUBMISSION — completed by any person who brings in the document', 3, 'T1')}<tr><th colspan="2">Reason:</th><th>Previous Log No. (if any):</th></tr><tr><td colspan="2" class="ap-tick">${tick('reason', [['new', 'New document'], ['update', 'New edition or change of a verified document']])}</td><td data-k="prevNo">${esc(d.prevNo)}</td></tr>${pair(['Submitted by:', 'subBy'], ['Department / Position:', 'subDept'], ['Date Submitted:', 'subDate', 1, 'd'])}</table>
+      <table>${w}${band('2. DOCUMENT DETAILS', 3)}${pair(['Document Title:', 'docTitle', 2], ['Issuer / Publisher:', 'issuer'])}${pair(['Document No.:', 'docNo'], ['Edition / Revision:', 'edition'], ['Issue or Effective Date:', 'issDate', 1, 'd'])}<tr><th colspan="3">Document Type:</th></tr><tr><td colspan="3" class="ap-tick">${tick('docType', [['reg', 'Regulation / authority publication'], ['std', 'International standard'], ['mfr', 'Manufacturer\'s manual'], ['aero', 'Chart / AIP / aeronautical data'], ['svc', 'Service provider\'s manual'], ['book', 'Textbook / training material'], ['other', 'Other']])}</td></tr>
+        <tr><th colspan="2">Source (link or where obtained):</th><th>Format:</th></tr><tr><td colspan="2" data-k="source">${esc(d.source)}</td><td class="ap-tick">${tick('format', [['digital', 'Digital'], ['hard', 'Hard copy']])}</td></tr>${pair(['Intended Use and Users:', 'useFor', 3, 'text'])}</table>
+      <table>${w}${band('3. UPDATE CONTROL', 3, 'T2')}<tr><th colspan="3">Update Arrangement:</th></tr><tr><td colspan="3" class="ap-tick">${tick('updMode', [['fixed', 'Fixed edition — verify again when a new edition is issued'], ['cycle', 'Regular cycle — this verification covers later updates']])}</td></tr><tr><th>Update Cycle:</th><th>Position Responsible for Updates:</th><th>Submitter Signature:</th></tr><tr class="dv-sig"><td data-k="cycle">${esc(d.cycle)}</td><td data-k="updBy">${esc(d.updBy)}</td><td data-k="subSign">${img(d.subSign)}</td></tr>${pair(['How the current version is checked:', 'updHow', 3, 'text'])}</table>
+      <table class="dv-chk">${cols([73, 9, 9, 9])}${band('4. VERIFICATION — completed by the Compliance Monitoring Manager (CMM)', 4, 'T3')}<tr><th>Check</th><th class="c">Yes</th><th class="c">No</th><th class="c">N/A</th></tr>${DVL_CHECKS.map((x, i) => `<tr><td>${i + 1}. &nbsp;${esc(x)}</td>${['yes', 'no', 'na'].map(v => `<td class="c" data-k="c${i + 1}-${v}">${box1(d['c' + (i + 1)] === v)}</td>`).join('')}</tr>`).join('')}</table>
+      <table>${w}<tr><th colspan="2">Effect on D-0507 Manuals:</th><th>DRF / MoC No.:</th></tr><tr><td colspan="2" class="ap-tick">${tick('effect', [['none', 'None'], ['drf', 'Manual revision required (DRF)'], ['moc', 'Management of change required (MoC)']])}</td><td data-k="refNo">${esc(d.refNo)}</td></tr><tr><th colspan="2">Decision:</th><th>Copy Status:</th></tr><tr><td colspan="2" class="ap-tick">${tick('decision', [['accept', 'Accepted'], ['cond', 'Accepted with conditions'], ['reject', 'Not accepted']])}</td><td class="ap-tick">${tick('status', [['controlled', 'Controlled'], ['reference', 'Reference only']])}</td></tr>
+        ${pair(['Conditions / Remarks:', 'remark', 3, 'text'])}${pair(['Storage Location:', 'storage'], ['Distributed to:', 'distTo'], ['Approved for Use from:', 'useFrom', 1, 'd'])}<tr><th>Verified by (CMM):</th><th>CMM Signature:</th><th>Date Verified:</th></tr><tr class="dv-sig"><td data-k="cmmName">${esc(d.cmmName)}</td><td data-k="cmmSign">${img(d.cmmSign)}</td><td data-k="cmmDate">${esc(day(d.cmmDate))}</td></tr></table>
+      ${files.length ? `<h5>ADDITIONAL</h5><p class="mp-add" data-k="attachments"><b>Document file or link</b>\n${files.map((x, i) => `${esc(x.no || i + 1)}. ${esc(x.name || x.url)}`).join('\n')}</p>` : ''}
+      <p class="mp-foot">D-0507 Flight Training Co., Ltd. | DOCUMENT VERIFICATION LOG | ${esc(meta.control)} EFF: ${esc(meta.eff)} | Controlled Copy — Uncontrolled when printed</p></article>`;
+  }
   const PAPERS = {
+    DRF: {html: revision, key: 'd0507.drf-paper', name: ['ใบขอแก้ไขเอกสาร', 'Revision form'], mine: ['ใบขอแก้ไขของคุณ', 'Your revision form']},
+    DVL: {html: verification, key: 'd0507.dvl-paper', name: ['ใบทวนสอบเอกสาร', 'Verification log'], mine: ['ใบทวนสอบเอกสารของคุณ', 'Your verification log']},
     DAF: {html: discipline, key: 'd0507.daf-paper', name: ['แบบบันทึกทางวินัย', 'Disciplinary form'], mine: ['แบบบันทึกทางวินัย', 'Disciplinary form']},
     ASF: {html: solo, key: 'd0507.asf-paper', name: ['ใบอนุญาตบินเดี่ยว', 'Solo flight form'], mine: ['ใบอนุญาตบินเดี่ยวของคุณ', 'Your solo flight form']},
     MRF: {html: paper, key: 'd0507.mrf-paper', name: ['ใบเบิก', 'Claim form'], mine: ['ใบเบิกของคุณ', 'Your claim form']},
@@ -107,13 +148,13 @@
   }, P = () => PAPERS[last.def.code];
 
   let main, box, form, last, tab, frame, timer, before = new Map();
-  const wide = matchMedia('(min-width:1200px)'), t = (th, en) => window.D0507.lang === 'en' ? en : th;
+  const wide = matchMedia('(min-width:1000px)'), t = (th, en) => window.D0507.lang === 'en' ? en : th;
   const closed = () => { try { return localStorage.getItem(P().key) === 'closed'; } catch { return false; } };
   const live = () => !!last && last.isCurrent() && !!form?.querySelector('.fk-tabbar');
   function place() {   // the column only keeps the room; the box itself is fixed to the screen
     if (box.hidden) return;
     const a = box.getBoundingClientRect(), inner = box.firstElementChild;
-    if (inner) { inner.style.left = a.left + 'px'; inner.style.width = a.width + 'px'; }
+    if (inner) { inner.style.left = a.left + 'px'; inner.style.width = a.width + 'px'; const bar = document.querySelector('.topbar'); if (bar) inner.style.top = Math.max(76, bar.getBoundingClientRect().bottom + 12) + 'px'; }
   }
   function build() {
     main = document.getElementById('mainw'); form = document.getElementById('form'); box = document.createElement('aside');

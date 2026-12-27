@@ -277,12 +277,13 @@
   /* ต่างจากเว็บเดิมเฉพาะในเว็บนี้ — ทะเบียนในฐานข้อมูลใช้ร่วมกัน จึงไม่แก้ที่นั่น · ต้องตรงกับ forms_register.json */
   A.HIDE_FORMS = ['ATJ', 'AUR'];
   A.AS_REF = { ACI: { kind: 'ref', awaiting: true }, BCK: { kind: 'ref', keepDef: true } };   // เป็นเช็กลิสต์ ไม่ใช่ใบให้กรอก
+  A.OWN_ROW = {"DVL": {"doc": "D-0507-DVL-001", "code": "QA-DVL-301-A", "abbr": "DVL", "t": "Document Verification Log", "th": "บันทึกการทวนสอบเอกสารภายนอก", "iss": "01", "rev": "00", "eff": "27 DEC 2026", "own": "QA", "lef": [], "docx": "D-0507-DVL-001.docx", "st": "ok", "chain": "doccontrol", "r": {"stu": "ส่งเอกสารภายนอกให้ทวนสอบก่อนนำมาใช้", "ins": "ส่งเอกสารภายนอกให้ทวนสอบก่อนนำมาใช้", "mnt": "ส่งเอกสารภายนอกให้ทวนสอบก่อนนำมาใช้", "ops": "ส่งเอกสารภายนอกให้ทวนสอบก่อนนำมาใช้", "sms": "ส่งเอกสารภายนอกให้ทวนสอบก่อนนำมาใช้", "mgt": "ทวนสอบเอกสารภายนอกก่อนนำมาใช้ (CMM)"}, "with": ["CMM"], "sys": "here", "public": false, "unlisted": true, "blank": "blank/DVL.pdf", "records": {"pos": ["CMM", "ACM", "HT", "CFI", "CTKI", "SM", "MM", "OPS", "FI", "TKI"], "roles": ["ins", "mnt", "ops", "mgt", "sms"], "cols": ["docTitle", "issuer", "edition", {"k": "updMode", "h": {"th": "การอัปเดต", "en": "Updates"}}, {"k": "updBy", "h": {"th": "ผู้รับผิดชอบ", "en": "Responsible"}}, {"k": "status", "h": {"th": "สถานะเอกสาร", "en": "Copy status"}}]}, "kw": ["เอกสารภายนอก", "ทวนสอบ", "ตรวจเอกสาร", "คู่มือผู้ผลิต", "ตำรา", "แผนที่", "airac", "aip", "external", "verification", "dvl"], "edit": "1ssiGxfAGYXAuq-Puolkr94pb629TEhEy066qK2gB3W4", "hasDef": true}};   // DVL ออกแบบใหม่ในเว็บนี้ แถวในฐานข้อมูลยังเป็นของเดิม (Jotform) — build.py ใส่แถวจาก forms_register.json ให้
   A.hydrate = async function () {
     try {
       const d = await A.db.collection('registry').doc('current').get();
       if (!d.exists) return;
       const full = d.data();
-      if (full.forms) { A.reg.forms.length = 0; full.forms.forEach(f => { if (A.HIDE_FORMS.indexOf(f.abbr) < 0) A.reg.forms.push(A.AS_REF[f.abbr] ? Object.assign({}, f, A.AS_REF[f.abbr]) : f); }); }
+      if (full.forms) { A.reg.forms.length = 0; full.forms.forEach(x => { const f = A.OWN_ROW[x.abbr] || x; if (A.HIDE_FORMS.indexOf(f.abbr) < 0) A.reg.forms.push(A.AS_REF[f.abbr] ? Object.assign({}, f, A.AS_REF[f.abbr]) : f); }); }
       if (full.status) Object.assign(A.reg.status, full.status);
       if (full.lefcount) Object.assign(A.reg.lefcount, full.lefcount);
       A.full = true;

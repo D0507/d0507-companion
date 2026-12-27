@@ -5,8 +5,8 @@
 html .main:has(.fk-phone){padding-bottom:104px}body:has(.fk-phone) :is(.botnav,.ws-botnav){display:none!important}body:has(.fk-phone) footer{display:none}
 .main:has(.fk-phone) :is(.ws-tab-help,.fk-mustsum,.fk-sec .party,.fk-route,.fk-route-h){display:none!important}
 html body .main .fk-phone .fk-tabbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;overflow:visible}
-html body .main .fk-phone .fk-tabbar>button{min-width:0;min-height:44px;padding:4px 6px;justify-content:center;gap:5px;font-size:13.5px;line-height:1.2}.fk-phone .fk-tab .i{display:none}.fk-phone .fk-tab .nm{white-space:nowrap}
-.fk-phone .fk-tab .must{font-size:0;min-width:18px;height:18px;padding:0 4px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;flex:none}.fk-phone .fk-tab .must::before{content:attr(data-n);font-size:11px}
+html body .main .fk-phone .fk-tabbar>button{min-width:0;min-height:44px;padding:4px 6px;justify-content:center;gap:5px;font-size:13.5px;line-height:1.2}.fk-phone .fk-tab .nm{white-space:nowrap}
+
 html .ws-fill .fk-phone .fk-sec,html .ws-approve .fk-phone .fk-sec{border:0;border-radius:0;padding:14px 0 4px;margin:0}html .ws-fill .fk-phone .fk-sec h3{font-size:17px}
 .fk-phone .fk-f.fk-mine{padding:12px;border-radius:12px}.fk-phone .fk-f>label{font-size:15px;margin-bottom:6px}
 .fk-phone .fk-f :is(input:not([type=checkbox],[type=radio]),select,textarea){min-height:48px!important;font-size:16px!important;width:100%}
