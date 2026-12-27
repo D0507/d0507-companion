@@ -274,12 +274,15 @@
   /* ทะเบียนเต็ม (มี control code · สถานะ LEF · หมายเหตุ) อ่านได้เฉพาะเจ้าหน้าที่
      เก็บที่ registry/current ใน Firestore ไม่ฝังในไฟล์ที่ host แบบสาธารณะ
      mutate ออบเจ็กต์เดิมเพื่อให้หน้าที่อ้างถึงอยู่แล้วเห็นค่าใหม่ทันที */
+  /* ต่างจากเว็บเดิมเฉพาะในเว็บนี้ — ทะเบียนในฐานข้อมูลใช้ร่วมกัน จึงไม่แก้ที่นั่น · ต้องตรงกับ forms_register.json */
+  A.HIDE_FORMS = ['ATJ', 'AUR'];
+  A.AS_REF = { ACI: { kind: 'ref', awaiting: true }, BCK: { kind: 'ref', keepDef: true } };   // เป็นเช็กลิสต์ ไม่ใช่ใบให้กรอก
   A.hydrate = async function () {
     try {
       const d = await A.db.collection('registry').doc('current').get();
       if (!d.exists) return;
       const full = d.data();
-      if (full.forms) { A.reg.forms.length = 0; full.forms.forEach(f => A.reg.forms.push(f.abbr === 'ACI' ? Object.assign({}, f, { kind: 'ref', awaiting: true }) : f)); /* ACI เป็นเช็กลิสต์ในเว็บนี้ — ทะเบียนในฐานข้อมูลใช้ร่วมกับเว็บเดิม จึงไม่แก้ที่นั่น */ }
+      if (full.forms) { A.reg.forms.length = 0; full.forms.forEach(f => { if (A.HIDE_FORMS.indexOf(f.abbr) < 0) A.reg.forms.push(A.AS_REF[f.abbr] ? Object.assign({}, f, A.AS_REF[f.abbr]) : f); }); }
       if (full.status) Object.assign(A.reg.status, full.status);
       if (full.lefcount) Object.assign(A.reg.lefcount, full.lefcount);
       A.full = true;

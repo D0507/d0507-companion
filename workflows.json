@@ -1093,39 +1093,6 @@
     }
    }
   },
-  "AUR": {
-   "confirmed": true,
-   "src": "ทะเบียนเอกสาร (คู่มือไม่ได้กำหนด)",
-   "desc": "รายงานการใช้อากาศยาน — ออกเมื่อต้องแจ้งหน่วยงานภายนอก",
-   "steps": [
-    {
-     "by": "ME",
-     "act": "จัดทำรายงานจากสมุดปูม",
-     "days": 2,
-     "sign": true,
-     "reject": "end"
-    },
-    {
-     "by": "MM",
-     "act": "ตรวจและลงนามก่อนส่งออก",
-     "days": 2,
-     "sign": true,
-     "reject": "back"
-    }
-   ],
-   "confirmedOn": "12 NOV 2026",
-   "srcEn": "Document register (not set by a manual)",
-   "en": {
-    "1": {
-     "label": "Prepare report",
-     "text": "The Maintenance Engineer shall prepare the report from the technical log."
-    },
-    "2": {
-     "label": "Check and sign report",
-     "text": "The Maintenance Manager shall check and sign the report before it is sent out."
-    }
-   }
-  },
   "APP": {
    "confirmed": true,
    "src": "TM (p.1-8) · OMA D.2.2 (p.D-11/12)",
@@ -1622,10 +1589,6 @@
   "ACI": {
    "ref": true,
    "desc": "เอกสารอ้างอิง / เช็กลิสต์ — ไม่มีการส่งต่อหรืออนุมัติ"
-  },
-  "ATJ": {
-   "confirmed": true,
-   "confirmedOn": "12 NOV 2026"
   },
   "DVL": {
    "confirmed": true,

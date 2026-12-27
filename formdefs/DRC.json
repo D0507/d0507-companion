@@ -222,8 +222,8 @@
       "en": "Copy received / Controlled copy no."
      },
      "hint": {
-      "th": "เลขสำเนาตามบัญชีแจกจ่ายของคู่มือ — ลิงก์จากประกาศจะเลือกมาให้เอง",
-      "en": "Controlled copy number from the manual distribution list — the bulletin link selects it"
+      "th": "เลขสำเนาตามบัญชีแจกจ่ายของคู่มือ — บังคับเฉพาะฉบับพิมพ์ ฉบับดิจิทัลเว้นว่างได้",
+      "en": "Controlled copy number from the manual distribution list. Required for a hard copy, optional for a digital copy"
      },
      "opt": [
       {
@@ -921,7 +921,7 @@
       }
      ],
      "menu": true,
-     "req": true
+     "reqIf": "copyType == 'hard'"
     }
    ]
   },

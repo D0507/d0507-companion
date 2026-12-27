@@ -28,3 +28,4 @@
 .mp-tk.on::after{content:'';position:absolute;left:.4em;top:-.18em;width:.42em;height:1em;border:solid #1f3864;border-width:0 .25em .25em 0;transform:rotate(42deg)}
 body:has(.withpaper:not(.paper-off)) footer:not(.mp-page *){padding-right:46%}
 @media print{#mpaper{display:none!important}}
+.mp-daf .da-band td{height:0;padding:.45em .7em;background:#1f3864;color:#fff;font-weight:700}.da-conf{margin:0 0 .7em;padding:.6em .9em;background:#f5f5f5;border:1px solid #c9ced6;color:#666}.da-conf b{color:#b3261e}.mp-daf .da-ack{background:#f5f5f5;color:#666;font-style:italic}.mp-daf .mp-add img{max-height:3.6em}

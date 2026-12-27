@@ -1,4 +1,4 @@
-/* ใบพรีวิว (Live preview) — กล่องกระดาษด้านขวาของหน้ากรอก MRF · APF · ASF (เฉพาะจอ ≥ 1200 px) · เพิ่มใบอื่นที่ PAPERS
+/* ใบพรีวิว (Live preview) — กล่องกระดาษด้านขวาของหน้ากรอก MRF · APF · ASF · DAF (เฉพาะจอ ≥ 1200 px) · เพิ่มใบอื่นที่ PAPERS
    ASF ถอดจาก D-0507-ASF-001.docx (ISSUE 01 / REVISION 00) · APF ถอดจาก D-0507-APF-001.docx (ISSUE 01 / REVISION 00) · MRF ถอดจาก tools/build_mrf.py (กระดาษ D-0507-MRF-001 ISSUE 01 / REVISION 01) ค่าในช่องตรงกับแผนที่ของแม่แบบ PDF
    แก้กระดาษแล้วต้องแก้ที่นี่ด้วย · อ่านจาก FK.visibleData() (ชุดเดียวกับที่บันทึกตอนส่ง) และ FK.computed() อย่างเดียว ไม่เขียนข้อมูล */
 (() => {
@@ -79,7 +79,28 @@
       ${acm.length || d.htSign ? `<h5>APPROVAL</h5>${acm.map(x => `<p class="mp-add"><b>${x[0]}</b> <span data-k="${x[1]}">${esc(x[2])}</span></p>`).join('')}<div class="as-ht" data-k="htSign">${img(d.htSign)}</div>` : ''}
       <p class="mp-foot">${esc(meta.control)} EFF: ${esc(meta.eff)}</p></article>`;
   }
+  /* Disciplinary Action Form: one page. What has no place on the sheet is printed at the end, as in the PDF */
+  function discipline(d, c, meta) {
+    const cols = w => `<colgroup>${w.map(x => `<col style="width:${x}%">`).join('')}</colgroup>`, cell = (k, text, attr = '') => `<td data-k="${k}"${attr}>${esc(text)}</td>`, img = v => /^data:image\/(png|jpeg|webp);base64,[\w+/=]+$/.test(v || '') ? `<img alt="Signature" src="${v}">` : '';
+    const pair = (...f) => `<tr>${f.map(x => `<th>${x[0]}</th>`).join('')}</tr><tr>${f.map(x => cell(x[1], x[2] ? day(d[x[1]]) : d[x[1]])).join('')}</tr>`, band = (t, n, sec) => `<tr class="da-band"${sec ? ` data-sec="${sec}"` : ''}><td colspan="${n}">${t}</td></tr>`, line = v => `<u>${esc(v)}</u>`;
+    const has = v => (Array.isArray(d.infCat) ? d.infCat : []).includes(v), tick = (k, on, list) => list.map(([v, label]) => `<span data-k="${k}-${v}">${box1(on(v))} ${label}</span>`).join('');
+    const more = (t, rows) => { const x = rows.filter(r => r[2]); return x.length ? `<h5>${t}</h5>${x.map(r => `<p class="mp-add"><b>${r[0]}</b> <span data-k="${r[1]}">${/Sign$/.test(r[1]) ? img(r[2]) : esc(r[2])}</span></p>`).join('')}` : ''; };
+    return `<article class="mp-page mp-apf mp-daf"><header><div><b>D-0507 Flight Training Co., Ltd.</b><br>Approved Training Organisation (ATO)</div><div>${esc(meta.control)} &nbsp; EFF: ${esc(meta.eff)}<br><i>Administration (AD) · D-0507 ATO</i></div></header>
+      <h3>DISCIPLINARY ACTION FORM</h3><p class="ap-sub">Confidential record of disciplinary proceedings</p>
+      <div class="da-conf"><b>CONFIDENTIAL — DISCIPLINARY RECORD</b><br>This document contains confidential information related to disciplinary proceedings. Access is restricted to authorised personnel only. The subject of this record has the right to view its contents and to lodge a formal appeal in accordance with the D-0507 Appeals Procedure.</div>
+      <table>${cols([50, 25, 25])}${band('SUBJECT DETAILS', 3, 'T1')}${pair(['Full Name:', 'subName'], ['ID / Licence No.:', 'subId'], ['Date of Record:', 'recDate', 1])}${pair(['Role / Position:', 'subRole'], ['Department:', 'subDept'], ['Incident Date:', 'incDate', 1])}</table>
+      <table>${band('NATURE OF INFRINGEMENT', 1, 'T2')}<tr><th>Category of Infringement:</th></tr><tr><td class="ap-tick">${tick('infCat', has, [['sop', 'Breach of SOP / Procedure'], ['caat', 'Violation of CAAT Regulation'], ['unsafe', 'Unsafe Act'], ['misconduct', 'Misconduct'], ['negligence', 'Negligence'], ['insub', 'Insubordination'], ['dishonesty', 'Dishonesty / Falsification'], ['other', 'Other:']])}${line('')}</td></tr>${pair(['Reference (Regulation / SOP / Policy):', 'infRef'])}
+        ${band('DESCRIPTION OF INCIDENT / INFRINGEMENT', 1)}<tr><th class="ap-ask">Provide a factual and chronological account of the incident or behaviour:</th></tr><tr>${cell('account', d.account, ' class="ap-long"')}</tr>${band('EVIDENCE / WITNESSES', 1)}<tr><td></td></tr></table>
+      <table>${cols([25, 25, 25, 25])}${band('DISCIPLINARY ACTION IMPOSED', 4, 'T3')}<tr><th colspan="4">Action Level:</th></tr><tr><td colspan="4" class="ap-tick">${tick('actLevel', v => d.actLevel === v, [['verbal', 'Verbal Warning'], ['written', 'Written Warning'], ['suspend', `Suspension (specify days): <u data-k="suspendDays">${esc(d.suspendDays)}</u>`], ['terminate', 'Termination / Expulsion'], ['training', 'Additional Training Required'], ['licence', 'Licence Suspension Request to CAAT'], ['other', 'Other:']])}${line('')}</td></tr>
+        ${pair(['Effective Date:', 'effDate', 1], ['Duration (if applicable):', 'duration'], ['Right of Appeal Deadline:', 'appealBy', 1], ['Reviewed by:', 'reviewBy'])}<tr><th colspan="4">Remarks / Special Conditions:</th></tr><tr>${cell('remark', d.remark, ' colspan="4" class="ap-remark"')}</tr></table>
+      <table>${band('ACKNOWLEDGEMENT BY SUBJECT', 1)}<tr><td class="da-ack">I acknowledge that I have been informed of the infringement and the disciplinary action imposed. I understand that I have the right to appeal this decision within fourteen (14) calendar days by submitting a completed Appeal Form (AD/APF/301-A) to the Administration Office.</td></tr></table>
+      <table class="ap-sign">${cols([33.3, 33.3, 33.4])}<tr><th>Subject Signature:<div data-k="subSign">${img(d.subSign)}</div></th><th>Issued by (Manager):<div data-k="mgrName">${esc(d.mgrName)}</div></th><th>Date:<div data-k="mgrDate">${esc(day(d.mgrDate))}</div></th></tr></table>
+      ${more('ADDITIONAL', [['Subject is', 'subType', {student: 'Student', staff: 'Staff / instructor'}[d.subType]], ['Infringement: other', 'infOther', has('other') && d.infOther], ['Action: other', 'actOther', d.actLevel === 'other' && d.actOther], ['Issuing manager signature', 'mgrSign', d.mgrSign]])}
+      ${more('APPROVAL', [['Chairman (HT) name', 'htName', d.htName], ['Date', 'htDate', day(d.htDate)], ['Decision / comment', 'htComment', d.htComment], ['Chairman signature', 'htSign', d.htSign], ['Accountable Manager name', 'acmName', d.acmName], ['Date endorsed', 'acmDate', day(d.acmDate)], ['Comment', 'acmComment', d.acmComment], ['Accountable Manager signature', 'acmSign', d.acmSign]])}
+      <p class="mp-foot">D-0507 Flight Training Co., Ltd. | DISCIPLINARY ACTION FORM | ${esc(meta.control)} EFF: ${esc(meta.eff)} | Controlled Copy — Uncontrolled when printed</p></article>`;
+  }
   const PAPERS = {
+    DAF: {html: discipline, key: 'd0507.daf-paper', name: ['แบบบันทึกทางวินัย', 'Disciplinary form'], mine: ['แบบบันทึกทางวินัย', 'Disciplinary form']},
     ASF: {html: solo, key: 'd0507.asf-paper', name: ['ใบอนุญาตบินเดี่ยว', 'Solo flight form'], mine: ['ใบอนุญาตบินเดี่ยวของคุณ', 'Your solo flight form']},
     MRF: {html: paper, key: 'd0507.mrf-paper', name: ['ใบเบิก', 'Claim form'], mine: ['ใบเบิกของคุณ', 'Your claim form']},
     APF: {html: appeal, key: 'd0507.apf-paper', name: ['ใบอุทธรณ์', 'Appeal form'], mine: ['ใบอุทธรณ์ของคุณ', 'Your appeal form']}
