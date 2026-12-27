@@ -1,6 +1,6 @@
-/* กล่องตัวอย่างกระดาษด้านขวาของหน้ากรอก MRF และ APF (เฉพาะจอ ≥ 1200 px) · เพิ่มใบอื่นที่ PAPERS
-   APF ถอดจาก D-0507-APF-001.docx (ISSUE 01 / REVISION 00) · MRF ถอดจาก tools/build_mrf.py (กระดาษ D-0507-MRF-001 ISSUE 01 / REVISION 01) ค่าในช่องตรงกับแผนที่ของแม่แบบ PDF
-   แก้กระดาษแล้วต้องแก้ที่นี่ด้วย · อ่านจาก FK.data และ FK.computed() อย่างเดียว ไม่เขียนข้อมูล */
+/* ใบพรีวิว (Live preview) — กล่องกระดาษด้านขวาของหน้ากรอก MRF · APF · ASF (เฉพาะจอ ≥ 1200 px) · เพิ่มใบอื่นที่ PAPERS
+   ASF ถอดจาก D-0507-ASF-001.docx (ISSUE 01 / REVISION 00) · APF ถอดจาก D-0507-APF-001.docx (ISSUE 01 / REVISION 00) · MRF ถอดจาก tools/build_mrf.py (กระดาษ D-0507-MRF-001 ISSUE 01 / REVISION 01) ค่าในช่องตรงกับแผนที่ของแม่แบบ PDF
+   แก้กระดาษแล้วต้องแก้ที่นี่ด้วย · อ่านจาก FK.visibleData() (ชุดเดียวกับที่บันทึกตอนส่ง) และ FK.computed() อย่างเดียว ไม่เขียนข้อมูล */
 (() => {
   const MON = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'], ROWS = 22;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -9,6 +9,7 @@
   const some = v => num(v) ? money(v) : '', qty = v => num(v) ? num(v).toLocaleString('en-US', {maximumFractionDigits: 2}) : '';
   const day = v => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); return m ? m[3] + ' ' + MON[+m[2] - 1] + ' ' + m[1] : v || ''; };
 
+  const box1 = on => `<i class="mp-tk${on ? ' on' : ''}">${on ? '☑' : '☐'}</i>`;   // drawn in CSS; the character stays for screen readers and for change detection
   function paper(d, c, meta) {
     const v = {...d, ...c}, code = esc(meta.control), rev = `ISSUE NO. ${esc(meta.issue)}/REVISION NO. ${esc(meta.rev)}`;
     const cell = (k, text, cls = '') => `<td class="${cls}" data-k="${k}">${esc(text)}</td>`, r = (k, text, cls = '') => cell(k, text, 'r ' + cls);
@@ -48,7 +49,7 @@
   function appeal(d, c, meta) {
     const cols = w => `<colgroup>${w.map(x => `<col style="width:${x}%">`).join('')}</colgroup>`, three = cols([50, 25, 25]);
     const cell = (k, text, attr = '') => `<td data-k="${k}"${attr}>${esc(text)}</td>`, pair = (...f) => `<tr>${f.map(x => `<th>${x[0]}</th>`).join('')}</tr><tr>${f.map(x => cell(x[1], x[2] ? day(d[x[1]]) : d[x[1]])).join('')}</tr>`;
-    const tick = (k, list) => list.map(([v, label]) => `<span data-k="${k}-${v}">${d[k] === v ? '☑' : '☐'} ${label}</span>`).join(''), img = /^data:image\/(png|jpeg|webp);base64,[\w+/=]+$/.test(d.appSign || '') ? `<img alt="Signature" src="${d.appSign}">` : '';
+    const tick = (k, list) => list.map(([v, label]) => `<span data-k="${k}-${v}">${box1(d[k] === v)} ${label}</span>`).join(''), img = /^data:image\/(png|jpeg|webp);base64,[\w+/=]+$/.test(d.appSign || '') ? `<img alt="Signature" src="${d.appSign}">` : '';
     return `<article class="mp-page mp-apf"><header><div><b>D-0507 Flight Training Co., Ltd.</b><br>Approved Training Organisation (ATO)</div><div>${esc(meta.control)} &nbsp; EFF: ${esc(meta.eff)}<br><i>Administration (AD) · D-0507 ATO</i></div></header>
       <h3>APPEAL FORM</h3><p class="ap-sub">Submit a formal appeal against a decision of the ATO</p>
       <div class="ap-right"><b>RIGHT OF APPEAL</b><br>Any student, trainee, or personnel member who is adversely affected by a decision of D-0507 Flight Training Co., Ltd. has the right to lodge a formal appeal. Appeals shall be submitted within fourteen (14) calendar days of the date of the decision. The appeal shall be considered by a panel independent of the original decision-maker. The outcome of the appeal shall be communicated in writing within twenty-one (21) calendar days of receipt.</div>
@@ -60,7 +61,26 @@
       <table data-sec="T3">${three}<tr><th>Outcome:</th><th>Date Notified:</th><th>Decided by:</th></tr><tr><td class="ap-tick">${tick('outcome', [['upheld', 'Appeal Upheld'], ['partly', 'Appeal Partly Upheld'], ['dismissed', 'Appeal Dismissed']])}</td>${cell('notifyDate', day(d.notifyDate))}${cell('decidedBy', d.decidedBy)}</tr><tr><th colspan="3">Remarks / Action Taken:</th></tr><tr>${cell('acmRemark', d.acmRemark, ' colspan="3" class="ap-remark"')}</tr></table>${d.minRef ? `<h5>ADDITIONAL</h5><p class="mp-add"><b>Appeal meeting report (memo no.)</b>\n<span data-k="minRef">${esc(d.minRef)}</span></p>` : ''}
       <p class="mp-foot">D-0507 Flight Training Co., Ltd. | APPEAL FORM | ${esc(meta.control)} EFF: ${esc(meta.eff)} | Controlled Copy — Uncontrolled when printed</p></article>`;
   }
+  /* Authorize Solo Flight Form: one page. The CFI / HT authorisation is not on the sheet; the PDF prints it at the end */
+  function solo(d, c, meta) {
+    const cols = w => `<colgroup>${w.map(x => `<col style="width:${x}%">`).join('')}</colgroup>`, cell = (k, text) => `<td data-k="${k}">${esc(text)}</td>`, img = v => /^data:image\/(png|jpeg|webp);base64,[\w+/=]+$/.test(v || '') ? `<img alt="Signature" src="${v}">` : '';
+    const fill = (label, k, text) => `<td><b>${label}</b> <u data-k="${k}">${esc(text)}</u></td>`, row = (label, k, id, cls = '') => `<tr class="${cls}"><td>${label}</td><td class="c" data-k="${k}-${id}">${box1((d[k] || {})[id] === 'Y')}</td></tr>`, band = (label, sec) => `<tr class="as-band"${sec || ''}><td colspan="2">${label}</td></tr>`;
+    const acm = [['Authorising CFI / HT', 'htName', d.htName], ['Date authorised', 'htDate', day(d.htDate)], ['Comment', 'htComment', d.htComment]].filter(x => x[2]);
+    return `<article class="mp-page mp-asf"><p class="as-top">D-0507 Flight Training Co., Ltd.<span>${esc(meta.control)} &nbsp;EFF: ${esc(meta.eff)}</span></p><h2>AUTHORIZE SOLO FLIGHT FORM</h2><p class="as-top">D-0507 ATO — Operations</p>
+      <table data-sec="T1">${cols([24, 26, 24, 26])}<tr class="as-head"><th>Student Name</th><th>Email / Line ID</th><th>Instructor Name</th><th>Instructor Email / Line ID</th></tr><tr>${cell('stuName', d.stuName)}${cell('stuContact', d.stuContact)}${cell('insName', d.insName)}${cell('insContact', d.insContact)}</tr>
+        <tr>${fill('Aircraft Type:', 'acType', d.acType)}${fill('Aircraft Reg.:', 'acReg', d.acReg)}${fill('Date:', 'fltDate', day(d.fltDate))}${fill('Lesson of Flight:', 'lesson', d.lesson)}</tr></table>
+      <table><tr class="as-band"><td>TYPE OF SOLO FLIGHT</td></tr><tr><td class="ap-tick">${[['initial', 'Initial Solo'], ['localxc', 'Solo Local / Cross-Country'], ['night', 'Night Solo Local / Cross-Country']].map(([v, n]) => `<span data-k="soloType-${v}">${box1(d.soloType === v)} ${n}</span>`).join('')}</td></tr></table>
+      <table class="as-list" data-sec="T2">${cols([87, 13])}<tr class="as-head"><th>PRE-SOLO CHECKLIST — Instructor shall verify each item</th><th>✓</th></tr>
+        ${row('Flight Hours &amp; Landings (≥ 15 hr training | ≥ 50 take-off and landing)', 'preHours', 'hours', 'as-main')}${row('Night Hours &amp; Landings (≥ 3 hr night training | ≥ 5 night T/O and landing)', 'nightKnow', 'nightHours', 'as-main')}
+        ${band('ESSENTIAL KNOWLEDGE')}${[['systems', 'Aircraft Systems &amp; Flight Controls'], ['aero', 'Aerodynamics'], ['emerg', 'Emergency Procedures'], ['law', 'Airspace, Air Laws &amp; Regulations'], ['wx', 'Weather — Interpretation &amp; Decision-Making'], ['preflight', 'Pre-Flight Procedures &amp; Documentation'], ['radio', 'Radio Communication Procedures']].map(x => row(x[1], 'knowledge', x[0])).join('')}
+        ${band('NIGHT SOLO (additional — if applicable)')}${[['vision', 'Night Vision &amp; Physiology'], ['lighting', 'Aircraft Lighting Systems'], ['disorient', 'Spatial Disorientation — Recognition &amp; Recovery'], ['nav', 'Night Navigation']].map(x => row(x[1], 'nightKnow', x[0])).join('')}</table>
+      <h5>DECLARATION</h5><p class="as-say">The holder of this authorisation may act as pilot in command under the supervision of a flight instructor. This document shall be carried during any solo flight. The holder has demonstrated a satisfactory level of theoretical knowledge and flying skills to perform solo flights under supervision. He/she is holding a valid pilot medical certificate.</p>
+      <table class="as-sign" data-sec="T3">${cols([50, 50])}<tr>${fill('Instructor Licence No.:', 'insLicence', d.insLicence)}<td><b>Instructor Signature:</b><div data-k="insSign">${img(d.insSign)}</div></td></tr></table>
+      ${acm.length || d.htSign ? `<h5>APPROVAL</h5>${acm.map(x => `<p class="mp-add"><b>${x[0]}</b> <span data-k="${x[1]}">${esc(x[2])}</span></p>`).join('')}<div class="as-ht" data-k="htSign">${img(d.htSign)}</div>` : ''}
+      <p class="mp-foot">${esc(meta.control)} EFF: ${esc(meta.eff)}</p></article>`;
+  }
   const PAPERS = {
+    ASF: {html: solo, key: 'd0507.asf-paper', name: ['ใบอนุญาตบินเดี่ยว', 'Solo flight form'], mine: ['ใบอนุญาตบินเดี่ยวของคุณ', 'Your solo flight form']},
     MRF: {html: paper, key: 'd0507.mrf-paper', name: ['ใบเบิก', 'Claim form'], mine: ['ใบเบิกของคุณ', 'Your claim form']},
     APF: {html: appeal, key: 'd0507.apf-paper', name: ['ใบอุทธรณ์', 'Appeal form'], mine: ['ใบอุทธรณ์ของคุณ', 'Your appeal form']}
   }, P = () => PAPERS[last.def.code];
@@ -88,7 +108,7 @@
       if (!box.firstElementChild) frameBox(off);
       place(); if (off) return;
       const host = box.querySelector('.mp-scroll'), first = !host.firstElementChild, D = last.def;
-      host.innerHTML = P().html(last.data, last.computed(), {control: D.control, issue: D.issue, rev: D.rev, eff: D.eff, doc: D.doc});
+      host.innerHTML = P().html(last.visibleData ? last.visibleData() : last.data, last.computed(), {control: D.control, issue: D.issue, rev: D.rev, eff: D.eff, doc: D.doc});
       const now = new Map([...host.querySelectorAll('[data-k]')].map(x => [x.dataset.k, x.querySelector('img')?.src || x.textContent])), changed = first ? [] : [...now].filter(([k, x]) => before.get(k) !== undefined && before.get(k) !== x).map(x => x[0]);
       before = now;
       if (last.tab !== tab || first) { tab = last.tab; go(host, host.querySelector(`[data-sec="${tab}"]`), 'start'); }
