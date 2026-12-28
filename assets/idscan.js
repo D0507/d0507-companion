@@ -228,7 +228,7 @@
 
   async function ocr(cv, mrzMode) {
     const w = await getWorker();
-    await w.setParameters(mrzMode
+    await w.setParameters(mrzMode === 'num' ? { tessedit_char_whitelist: '0123456789 ', tessedit_pageseg_mode: '6' } : mrzMode
       ? { tessedit_char_whitelist: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<', tessedit_pageseg_mode: '6' }
       : { tessedit_char_whitelist: '', tessedit_pageseg_mode: '3' });
     const r = await w.recognize(cv);
@@ -236,7 +236,21 @@
   }
 
   /** อ่านหนึ่งภาพ — ลอง MRZ ก่อน (แถบล่างของหน้าข้อมูล) แล้วค่อยลองบัตรไทย */
-  async function readImage(src, say) {
+  async function readImage(src, say, kind, frame) {
+    /* บัตรประชาชน: อ่านเฉพาะในกรอบ แล้วอ่านแถบเลข 13 หลักด้านบนของบัตรอีกรอบแบบตัวเลขล้วน
+       อ่านไม่ได้เลยจึงค่อยลองแบบเดิม (เผื่อเลือกชนิดผิด) */
+    if (kind === 'thid') {
+      say('thai');
+      const c = frame || { x: 0, y: 0, w: 1, h: 1 };
+      const card = prep(src, c), all = await ocr(card, false); wipe(card);
+      let got = parseThaiId(all);
+      if (!got || !got.docNo) {
+        const strip = prep(src, { x: c.x + c.w * .25, y: c.y + c.h * .04, w: c.w * .75, h: c.h * .22 });
+        const id = parseThaiId(await ocr(strip, 'num')); wipe(strip);
+        if (id && id.docNo) got = Object.assign(got || { kind: 'thid', given: '', surname: '', dob: '' }, { docNo: id.docNo, checks: { docNo: true } });
+      }
+      if (got) return got;
+    }
     say('mrzBand');
     let band = prep(src, { x: 0, y: 0.62, w: 1, h: 0.38 });
     let got = parseMRZ(await ocr(band, true));
@@ -257,6 +271,11 @@
     sub:     { th: 'พาสปอร์ต (แถบสองบรรทัดล่างสุด) หรือบัตรประชาชนไทย', en: 'Passport (the two lines at the bottom) or Thai ID card' },
     privacy: { th: 'รูปอยู่ในเครื่องของท่านเท่านั้น ระบบอ่านข้อความแล้วทิ้งรูปทันที — ไม่ส่งรูปขึ้นระบบ ไม่เก็บภาพบัตรประชาชนหรือพาสปอร์ตไว้ที่ใด และไม่แนบไปกับใบที่ส่ง',
                en: 'The photo stays on your device. The text is read and the image is discarded at once — no image is uploaded, stored, or attached to the submitted record.' },
+    pass:    { th: 'พาสปอร์ต', en: 'Passport' },
+    thid:    { th: 'บัตรประชาชนไทย', en: 'Thai ID card' },
+    hintPass:{ th: 'วางหน้าที่มีรูปให้เต็มกรอบ ตัวอักษรสองบรรทัดล่างอยู่ในแถบ', en: 'Fill the frame with the photo page. Keep the two bottom lines in the band.' },
+    hintThid:{ th: 'วางบัตรด้านหน้าให้ขอบตรงกับกรอบ เลข 13 หลักอยู่ในกรอบบน รูปหน้าอยู่ขวาล่าง', en: 'Match the front of the card to the frame, with the 13-digit number in the top box and the face photo at the lower right.' },
+    boxFace: { th: 'รูปหน้า', en: 'Photo' },
     shoot:   { th: 'ถ่ายรูป', en: 'Capture' },
     pick:    { th: 'เลือกรูปจากเครื่อง', en: 'Choose a photo' },
     again:   { th: 'ถ่ายใหม่', en: 'Retake' },
@@ -298,6 +317,15 @@
   pointer-events:none}
 #idscan .guide i{position:absolute;left:0;right:0;bottom:0;height:30%;border-top:2px dashed rgba(255,255,255,.85);
   background:rgba(255,255,255,.10);font-style:normal;color:#fff;font-size:11px;display:grid;place-items:center}
+#idscan .kinds{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:3px;margin:0 0 8px;border-radius:10px;background:#e9edf2}
+#idscan .kinds button{min-height:40px;border:0;border-radius:8px;background:none;color:#19212b;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+#idscan .kinds button[aria-pressed=true]{background:#fff;color:#0066cc;box-shadow:0 1px 3px rgba(13,27,42,.2)}
+#idscan .hint{margin:0 0 8px;font-size:13px;line-height:1.45}
+#idscan .stage[data-kind=pass] .guide{inset:auto;left:50%;top:50%;height:88%;aspect-ratio:125/88;transform:translate(-50%,-50%)}
+#idscan .stage[data-kind=thid] .guide{inset:auto;left:50%;top:50%;width:92%;aspect-ratio:85.6/54;transform:translate(-50%,-50%);border-style:solid;border-radius:14px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
+#idscan .guide u{position:absolute;border:1.5px dashed rgba(255,255,255,.85);border-radius:5px;color:#fff;font-size:11px;line-height:1.2;text-decoration:none;display:grid;place-items:center;text-align:center;text-shadow:0 1px 2px #000}
+#idscan .guide .no{left:42%;right:14%;top:8%;height:12%}#idscan .guide .face{right:4%;bottom:7%;width:21%;height:43%}#idscan .guide .chip{left:7%;top:37%;width:13%;height:17%}
+#idscan .stage[data-kind=pass] u,#idscan .stage[data-kind=thid] .guide i{display:none}
 #idscan .pdpa{margin:10px 0 0;font-size:12px;line-height:1.55;color:var(--fg-2,#44506180);
   background:var(--g-50,#f5f7fa);border-radius:8px;padding:9px 11px}
 #idscan .msg{margin:10px 0 0;font-size:13px;color:var(--fg-2,#445061);min-height:18px}
@@ -331,7 +359,9 @@
     d.innerHTML = `
       <div class="dh"><h3>${esc(t('title'))}</h3><p>${esc(t('sub'))}</p></div>
       <div class="db">
-        <div class="stage"><video playsinline muted autoplay></video><div class="guide"><i>MRZ</i></div></div>
+        <div class="kinds" role="group" aria-label="${esc(t('sub'))}"><button type="button" data-kind="thid">${esc(t('thid'))}</button><button type="button" data-kind="pass">${esc(t('pass'))}</button></div>
+        <p class="hint"></p>
+        <div class="stage"><video playsinline muted autoplay></video><div class="guide"><i>MRZ</i><u class="no"></u><u class="chip"></u><u class="face">${esc(t('boxFace'))}</u></div></div>
         <p class="pdpa">${esc(t('privacy'))}</p>
         <p class="msg"></p>
         <div class="out"></div>
@@ -350,6 +380,17 @@
     const shoot = d.querySelector('[data-shoot]');
     const pick = d.querySelector('input[type=file]');
     let stream = null, busy = false, found = null, shotCv = null;
+    /* ตั้งต้นตามภาษา: หน้าไทยเป็นบัตรประชาชน หน้าอังกฤษเป็นพาสปอร์ต · เปลี่ยนแล้วจำไว้จนปิดหน้า */
+    let kind = S.kind || (lang === 'en' ? 'pass' : 'thid');
+    const stage = d.querySelector('.stage');
+    const setKind = k => { S.kind = kind = k; stage.dataset.kind = k; d.querySelector('.hint').textContent = t(k === 'thid' ? 'hintThid' : 'hintPass');
+      d.querySelectorAll('[data-kind]').forEach(b => { if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', b.dataset.kind === k); }); };
+    d.querySelectorAll('.kinds button').forEach(b => { b.onclick = () => { if (!busy) setKind(b.dataset.kind); }; });
+    setKind(kind);
+    /* กรอบบนจอ → ส่วนของภาพจริง (วิดีโอแสดงแบบเต็มกรอบ จึงมีขอบที่ถูกตัด) เผื่อรอบกรอบ 3% */
+    const frameOf = () => { const a = vid.getBoundingClientRect(), b = d.querySelector('.guide').getBoundingClientRect(), z = Math.max(a.width / vid.videoWidth, a.height / vid.videoHeight);
+      const W = vid.videoWidth * z, H = vid.videoHeight * z, m = b.width * .03, x0 = Math.max(0, (b.left - m - a.left + (W - a.width) / 2) / W), y0 = Math.max(0, (b.top - m - a.top + (H - a.height) / 2) / H);
+      return { x: x0, y: y0, w: Math.min(1 - x0, (b.width + 2 * m) / W), h: Math.min(1 - y0, (b.height + 2 * m) / H) }; };
 
     const say = (k, bad) => { msg.textContent = TXT[k] ? t(k) : String(k); msg.className = 'msg' + (bad ? ' bad' : ''); };
 
@@ -379,13 +420,14 @@
         }
       })();
 
-      async function run(src) {
+      async function run(src, frame) {
         if (busy) return;
         busy = true; shoot.disabled = true; out.innerHTML = '';
         try {
           say('loading');
           await getWorker();
-          found = await readImage(src, say);
+          found = await readImage(src, say, kind, frame);
+          d.querySelectorAll('[data-use]').forEach(b => b.remove());
           if (!found) { say('none', true); return; }
           const name = [found.given, found.surname].filter(Boolean).join(' ');
           const okAll = Object.values(found.checks || {}).every(Boolean);
@@ -399,7 +441,7 @@
           say('');
           if (stream) shoot.textContent = t('again');
           const use = document.createElement('button');
-          use.type = 'button'; use.className = 'btn'; use.textContent = t('use');
+          use.type = 'button'; use.dataset.use = ''; use.className = 'btn'; use.textContent = t('use');
           use.onclick = () => done({ name, dob: found.dob || '', docNo: found.docNo || '',
                                      sex: found.sex || '', nationality: found.nationality || '',
                                      expiry: found.expiry || '', kind: found.kind });
@@ -417,7 +459,7 @@
         cv.width = vid.videoWidth; cv.height = vid.videoHeight;
         cv.getContext('2d').drawImage(vid, 0, 0);
         wipe(shotCv); shotCv = cv;
-        run(cv);
+        run(cv, kind === 'thid' ? frameOf() : null);
       };
 
       pick.onchange = () => {

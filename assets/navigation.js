@@ -48,6 +48,7 @@
         ['Normal Checklist', 'pubs/?tab=normal'],
         ['Emergency Checklist', 'pubs/?tab=emerg'],
         ['Aerodrome Chart', 'pubs/?tab=chart'],
+        ['ฟอร์มที่ใช้อยู่ (LEF)', 'lef/', 'staff'],
         ['คลังเอกสาร', 'queue/#find', 'user'],
         ['รายการบันทึกข้อความ', 'memo/', 'staff'],
         ['แจกจ่ายเอกสาร', 'admin/drc/', 'staff'],
@@ -107,6 +108,7 @@
     'สร้างบันทึกข้อความ': 'New memo',
     'Publication ฉบับปัจจุบัน': 'Current publications',
     'คลังเอกสาร': 'My document archive',
+    'ฟอร์มที่ใช้อยู่ (LEF)': 'Forms in use (LEF)',
     'รายการบันทึกข้อความ': 'Memos',
     'งานและนัดหมาย': 'Tasks and meetings',
     'ทะเบียนวันหมดอายุ': 'Expiry register',
@@ -161,7 +163,7 @@
     }
     if (page === 'queue' && (hash === '#find' || query.get('view') === 'find')) return 'docs';
     if (page === 'qms') return 'qms';
-    if (['pubs', 'cl', 'flow', 'view'].includes(page)) return 'docs';
+    if (['pubs', 'cl', 'flow', 'view', 'lef'].includes(page)) return 'docs';
     if (['all', 'fill', 'submit', 'att'].includes(page) || page.startsWith('f/')) return 'start';
     return 'home';
   }

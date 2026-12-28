@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="th"><head>
+<meta name="d0507-build" content="38e4badba1c7"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ฟอร์มที่ใช้อยู่ (LEF) — D-0507 Flight Training</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/app.css?v=a5c4e056">
+<style>
+.lef-bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin:0 0 12px}
+.lef-bar label{display:grid;gap:4px;font-size:12.5px;color:#46515e}
+.lef-bar select,.lef-bar input[type=search]{min-height:38px;padding:0 10px;border:1px solid #c9d1db;border-radius:8px;background:#fff;font:inherit;font-size:14px;color:#19212b}
+.lef-bar .chk{display:flex;align-items:center;gap:8px;min-height:38px;font-size:13.5px;color:#19212b}
+.lef-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}.lef-acts .cnt{margin-left:auto;font-size:13px;color:#46515e}
+.lef-warn{margin:0 0 12px;padding:10px 14px;border-radius:10px;background:#fff7e0;font-size:13.5px}.lef-warn summary{cursor:pointer;font-weight:600}.lef-warn ul{margin:8px 0 0;padding-left:18px;line-height:1.6}
+.lef-wrap{overflow-x:auto;border:1px solid #d9dee4;border-radius:10px;background:#fff}
+.lef-wrap table{width:100%;border-collapse:collapse;font-size:13px}.lef-wrap th,.lef-wrap td{padding:7px 10px;border-bottom:1px solid #e6e9ee;text-align:left;vertical-align:top}
+.lef-wrap th{background:#f3f5f8;font-weight:600;white-space:nowrap}.lef-wrap td.n{white-space:nowrap}.lef-wrap tr.q td{background:#fffbef}
+@media print{.topbar,.ws-breadcrumb,.lef-bar,.lef-acts,.lef-warn,footer,aside,nav{display:none!important}.lef-wrap{border:0;overflow:visible}.lef-wrap table{font-size:9px}.lef-wrap tr{break-inside:avoid}}
+</style>
+<link rel="stylesheet" href="../assets/contrast.css?v=418e7246"><script defer src="../assets/sidebar-compact.js?v=1e186422"></script><link rel="stylesheet" href="../assets/tailwind.css?v=1c0afc92"><meta name="d0507-counts" data-fill="36" data-pub="9"><link rel="stylesheet" href="../assets/workspace.css?v=23ccd5ea"><link rel="stylesheet" href="../assets/tabs-consistent.css?v=d60d7ec3"><link rel="stylesheet" href="../assets/look.css?v=f2aaeed2"><link rel="stylesheet" href="../assets/apple-look.css?v=feb49ab0"><link rel="stylesheet" href="../assets/phone-form.css?v=4a3efba1"><link rel="stylesheet" href="../assets/quick-sign.css?v=30287559"></head><body>
+<div class="topbar ws-top">
+<button class="ws-menu-btn" type="button" data-ws-menu aria-label="เปิดเมนู" aria-expanded="false" aria-controls="workspace-side">☰</button>
+<a class="ws-brand" href="../">D0507<small>FORMS & DOCUMENTS</small></a>
+<nav class="ws-topnav" id="workspace-topnav" aria-label="เมนูหลัก"></nav>
+<div class="tright"><a class="ws-search" href="../all/" aria-label="ค้นหาฟอร์ม" title="ค้นหาฟอร์ม"><svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg></a><div class="langsw" role="group" aria-label="ภาษา"><button type="button" data-lang="th" aria-pressed="true">ไทย</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><div id="authbox" style="display:flex;align-items:center;gap:8px"></div></div>
+</div>
+<div class="body">
+<nav class="rail ws-side" id="workspace-side" aria-label="เมนูตามสิทธิ์ของฉัน"></nav>
+<div class="ws-overlay" id="workspace-overlay" aria-hidden="true"></div>
+  <main class="main ws-lef">
+    <div class="greet"><div><h1 id="h1"></h1><p class="sub" id="sub"></p></div></div>
+    <div id="gate"></div>
+    <div id="body" class="hide">
+      <div class="lef-bar" id="bar"></div>
+      <div id="warn"></div>
+      <div class="lef-acts" id="acts"></div>
+      <div class="lef-wrap" id="out"></div>
+    </div>
+  </main>
+</div>
+<nav class="ws-botnav" id="workspace-bottom" aria-label="เมนูหลักบนมือถือ"></nav>
+<footer>D-0507 Flight Training Co., Ltd. · Controlled Document System</footer>
+<script>window.BASE='../';</script>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
+<script src="../assets/app.js?v=e5177391"></script><script src="../assets/workspace-model.js?v=b2c8785f"></script><script src="../assets/publication-model.js?v=8df0929f"></script><script src="../assets/record-model.js?v=4ecbca78"></script><script src="../assets/navigation.js?v=d2e3d525"></script><script src="../assets/workspace.js?v=55d5ca84"></script>
+<script>D0507.GAS_URL='https://script.google.com/macros/s/AKfycby7rFFVxd92wPImX4m8pv8nHqTrK3Iq0O32A34844DAg1rP8N3RfgKEyGvAUkQu-NXd/exec';</script>
+<script>
+"use strict";
+/* ฟอร์มที่ใช้อยู่ — ส่งออกเป็นตาราง LEF ไปวางในคู่มือ
+   ตารางบนจอคือตารางที่ส่งออก ทุกช่องมาจากทะเบียน ไม่เดาค่าที่ทะเบียนไม่มี (ขึ้น —)
+   หัวตารางแบบ LEF และชื่อหน่วยงานตรงกับ OMA · OMM · TM ฉบับ 2026 */
+const REG={"systems":{"here":{"n":"ระบบฟอร์มออนไลน์","en":"This portal","url":"","lg":"52","cl":"d"},"dispatch":{"n":"ระบบ Dispatch","en":"Flight dispatch","url":"https://d0507.361vision.org/d0507-app/dispatch/?v=final","lg":"DSP","cl":"a"},"training":{"n":"ระบบบันทึกการฝึก","en":"Training records","url":"https://d0507.361vision.org/","lg":"TRN","cl":"b"},"fbo":{"n":"AeroFBO","en":"Operations & maintenance","url":"https://indyzz.com/aerofbo/index.php","lg":"FBO","cl":"c"},"audit":{"n":"Audit Portal","en":"Internal audit","url":"https://tistou35.github.io/d0507-audit/","lg":"AUD","cl":"a"}},"forms":[{"doc":"D-0507-APF-001","abbr":"APF","t":"Appeal Form","th":"แบบอุทธรณ์","sys":"here","jot":"243218287458465","assignTo":"ACM","r":{"stu":"ยื่นอุทธรณ์คำวินิจฉัยของ ATO ภายใน 14 วัน"},"chain":"admin","kw":["อุทธรณ์","ไม่เป็นธรรม","ร้องเรียน","appeal","apf"],"public":true,"iss":"01","rev":"00","eff":"14 SEP 2022","hasDef":true},{"doc":"D-0507-APP-001","abbr":"APP","t":"Application Form","th":"ใบสมัคร","sys":"fbo","r":{"stu":"สมัครเข้าเรียน เปลี่ยนหลักสูตร หรือขอ licence / rating"},"chain":"admin","kw":["สมัคร","สมัครเรียน","เข้าเรียน","ใบสมัคร","โปรไฟล์","application","app"],"public":true,"iss":"01","rev":"01","eff":"24 AUG 2026","hasDef":false},{"doc":"D-0507-ARF-001","abbr":"ARF","t":"Attendance Record","th":"บันทึกการเข้าเรียน","sys":"here","jot":"93281549887475","r":{"stu":"สแกน QR ของครูผู้สอนแล้วลงชื่อเข้าเรียนเมื่อจบคาบ"},"chain":"training","kw":["ลงเวลา","เข้าเรียน","เช็กชื่อ","attendance","qr","arf"],"public":false,"unlisted":true,"iss":"01","rev":"01","eff":"10 NOV 2026","hasDef":true,"admin":{"url":"att/","n":{"th":"เปิดคาบเรียน · QR","en":"Open session · QR"}}},{"doc":"D-0507-ASF-001","abbr":"ASF","t":"Authorize Solo Flight Form","th":"ใบอนุญาตบินเดี่ยว","sys":"here","jot":"241828892999078","assignTo":"FI","r":{"stu":"รับทราบเงื่อนไขก่อนออกบินเดี่ยว"},"chain":"preflight","kw":["บินเดี่ยว","solo","เดี่ยวครั้งแรก","นักเรียนบินเดี่ยว","asf"],"public":false,"unlisted":true,"iss":"01","rev":"00","eff":"07 JUL 2022","hasDef":true},{"doc":"D-0507-DRC-001","abbr":"DRC","t":"Document Receipt","th":"ใบรับเอกสารควบคุม","sys":"here","jot":"221830582177053","r":{},"chain":"doccontrol","kw":["รับเอกสาร","ลงนามรับ","receipt","drc"],"anon":true,"public":false,"unlisted":true,"iss":"01","rev":"00","eff":"20 AUG 2020","hasDef":true,"admin":{"url":"admin/drc/","n":{"th":"เตรียมลิงก์แจกจ่าย","en":"Prepare distribution link"}}},{"doc":"D-0507-DRF-001","abbr":"DRF","t":"Document Revision Form","th":"แบบขอแก้ไขเอกสารควบคุม","sys":"here","jot":"193573500355053","r":{},"chain":"doccontrol","kw":["แก้คู่มือ","แก้ไขเอกสาร","ขอแก้","revision","คู่มือ","เอกสาร","drf"],"public":false,"unlisted":true,"iss":"01","rev":"00","eff":"20 AUG 2020","hasDef":true},{"doc":"D-0507-DVL-001","abbr":"DVL","t":"Document Verification Log","th":"บันทึกการทวนสอบเอกสารภายนอก","sys":"here","r":{"stu":"ส่งเอกสารภายนอกให้ทวนสอบก่อนนำมาใช้"},"chain":"doccontrol","kw":["เอกสารภายนอก","ทวนสอบ","ตรวจเอกสาร","คู่มือผู้ผลิต","ตำรา","แผนที่","airac","aip","external","verification","dvl"],"public":false,"unlisted":true,"iss":"01","rev":"00","eff":"27 DEC 2026","hasDef":true},{"doc":"D-0507-EFM-001","abbr":"EFM","t":"Progress and Evaluation Form","th":"แบบประเมินความคืบหน้า","sys":"training","r":{"ins":"ถูกประเมินก่อนรับเข้าเป็นครู — ทำในระบบบันทึกการฝึก"},"chain":"training","kw":["ผลการฝึก","ดูผล","เกรด","gradeslip","ความคืบหน้า","ประเมินความคืบหน้า","efm"],"public":true,"iss":"01","rev":"00","eff":"20 NOV 2024","hasDef":false,"next":["STR"],"flow":{"th":"ประเมินผู้สมัครก่อนตัดสินใจจ้าง — ผ่านแล้วจึงเข้าสายมาตรฐานครู","en":"Applicant assessment before the hiring decision"}},{"doc":"D-0507-FRAE-001","abbr":"FRAE","t":"Flight Risk Assessment and Evaluation","th":"การประเมินความเสี่ยงก่อนทำการบิน","sys":"here","jot":"210071253532038","assignTo":"FI","r":{"stu":"กรอกฝั่งนักเรียนก่อนบินทุกเที่ยว"},"chain":"preflight","kw":["บิน","จะบิน","ก่อนบิน","พรุ่งนี้","ความเสี่ยง","เสี่ยง","ประเมิน","ครู","fit to fly","frae","risk","preflight"],"public":true,"iss":"01","rev":"02","eff":"28 DEC 2026","hasDef":true},{"doc":"D-0507-GSP-001","abbr":"GSP","t":"Flight Training Evaluation","th":"บันทึกการฝึกภาคอากาศ","sys":"training","r":{"stu":"ดูบันทึกการฝึกและความคืบหน้าของตัวเอง (อ่านเท่านั้น)"},"chain":"training","kw":["ผลการฝึก","ความคืบหน้า","บันทึกการฝึก","gradeslip","training record","ppl","gsp"],"public":true,"iss":"01","rev":"00","eff":"07 JUL 2022","hasDef":false},{"doc":"D-0507-HIF-001","abbr":"HIF","t":"Hazard Identification Form","th":"แบบชี้บ่งอันตราย","sys":"here","jot":"210431245943449","assignTo":"SM","r":{"ins":"แจ้งอันตรายที่พบและเสนอมาตรการลดความเสี่ยง"},"chain":"safety","kw":["อันตราย","ชี้บ่งอันตราย","hazard","hif","ความเสี่ยง"],"public":false,"unlisted":true,"iss":"01","rev":"00","eff":"24 AUG 2021","hasDef":true},{"doc":"D-0507-MOC-001","abbr":"MOC","t":"Management of Change (MoC) Form","th":"แบบบริหารการเปลี่ยนแปลง","sys":"here","jot":"","r":{},"chain":"safety","kw":["เปลี่ยนแปลง","moc","change","บริหารการเปลี่ยนแปลง"],"public":false,"unlisted":true,"iss":"01","rev":"01","eff":"","hasDef":true},{"doc":"D-0507-PWR-001","abbr":"PWR","t":"Passenger Waiver and Release Form","th":"หนังสือสละสิทธิ์เรียกร้องของผู้โดยสาร","sys":"here","jot":"","r":{"stu":"ผู้โดยสาร trial flight อ่านเงื่อนไขและลงนามก่อนขึ้นบิน — กรอกเสร็จคือรับทราบแล้ว"},"chain":"admin","kw":["consent","guardian","minor","pwr","trial flight","waiver","ผู้ปกครอง","ผู้เยาว์","ผู้โดยสาร","พาคนขึ้น","ยินยอม","สละสิทธิ์"],"anon":true,"public":true,"iss":"01","rev":"03","eff":"21 AUG 2026","hasDef":true},{"doc":"D-0507-SDF-001","abbr":"SDF","t":"Self Declaration Form","th":"แบบแจ้งข้อมูลด้วยตนเอง","sys":"here","jot":"210394186308456","assignTo":"HT","r":{"stu":"แจ้งเมื่อหยุดบินเกิน 2 สัปดาห์ หรือมีการบินอื่นนอกหลักสูตร"},"chain":"preflight","kw":["แจ้ง","หยุด","หยุดบิน","ไม่ได้บิน","บินที่อื่น","ประกาศตน","declaration","sdf"],"public":true,"iss":"01","rev":"01","eff":"22 JUN 2026","hasDef":true},{"doc":"D-0507-SEF-001","abbr":"SEF","t":"Student Evaluation Form","th":"แบบประเมินครูผู้สอนโดยนักเรียน","sys":"training","jot":"210063447392452","r":{"stu":"ประเมินครูผู้สอนเมื่อจบแต่ละ Stage (ไม่เปิดเผยชื่อ) — ทำในระบบบันทึกการฝึก"},"chain":"training","kw":["ประเมินครู","ครูผู้สอน","ให้คะแนนครู","ความเห็น","feedback","sef"],"public":true,"iss":"01","rev":"00","eff":"20 AUG 2020","hasDef":false},{"doc":"D-0507-VSR-001","abbr":"VSR","t":"Voluntary Safety Report","th":"รายงานนิรภัยโดยสมัครใจ","sys":"here","jot":"221482584465058","assignTo":"SM","r":{"stu":"แจ้งเหตุหรือความเสี่ยงด้านนิรภัย (ไม่ระบุชื่อได้)"},"chain":"safety","kw":["ไม่ปลอดภัย","อันตราย","เหตุ","แจ้งเหตุ","นิรภัย","รายงาน","safety","vsr","เกือบเกิดเหตุ"],"anon":true,"public":true,"iss":"01","rev":"01","eff":"23 AUG 2026","hasDef":true}],"roles":[{"k":"stu","n":"นักเรียน","d":"นักศึกษาการบิน · ผู้เข้ารับการฝึก","en":"Students","den":"Student pilots · trainees"},{"k":"ins","n":"ครูการบิน / ครูภาคทฤษฎี","d":"FI · TKI · FIE","en":"Instructors","den":"FI · TKI · FIE"},{"k":"mnt","n":"ช่างอากาศยาน","d":"ฝ่ายซ่อมบำรุง (ME)","en":"Maintenance","den":"Maintenance (ME)"},{"k":"ops","n":"ฝ่ายปฏิบัติการ","d":"Operations · Dispatch · ธุรการเอกสาร","en":"Operations","den":"Operations · Dispatch · document control"},{"k":"mgt","n":"ฝ่ายบริหาร","d":"ACM · HT · CMM","en":"Management","den":"ACM · HT · CMM"},{"k":"sms","n":"นิรภัยการบิน (SMS)","d":"Safety Manager · SMS","en":"Safety (SMS)","den":"Safety Manager · SMS"}],"status":{"ok":{"n":"พร้อมใช้","lv":"ok","en":"Ready"},"linkwrong":{"n":"ลิงก์ใน LEF ผิดใบ","lv":"bad","en":"LEF links to the wrong form"},"nolink":{"n":"LEF ยังไม่ใส่ลิงก์","lv":"warn","en":"No link in LEF"},"noform":{"n":"ยังไม่มีฟอร์มออนไลน์","lv":"warn","en":"No online form yet"},"pdfonly":{"n":"เป็น PDF บน Drive","lv":"warn","en":"PDF on Drive"},"notinlef":{"n":"ยังไม่อยู่ใน LEF","lv":"warn","en":"Not in LEF yet"},"shadow":{"n":"ใช้บน Jotform · ไม่มีในคู่มือ","lv":"bad","en":"In use but not registered"},"dupsys":{"n":"มีสองฉบับ — ระบบภายนอกและ Jotform","lv":"bad","en":"Duplicate across systems"}},"lefcount":{"total":51}}, A=D0507, $=id=>document.getElementById(id), L=(th,en)=>A.L({th,en});
+const AUTHORITY={IM:'Instruction (CFI/CTKI)',OP:'Operations (OP)',AD:'Administration (AD)',QA:'Compliance Monitoring (CM)',ME:'Maintenance (MM)',SM:'Safety Management (SM)'};
+const S={man:'',type:'',q:'',fmt:'full',same:false,touched:false}; let PUBS=null;
+A.reg=REG; A.paintFormCount&&A.paintFormCount(); A.initAuth({
+  apiKey: "AIzaSyCVR8EiBJDT4Qr3KZ2DRPhmFzUksHTwAjg",
+  authDomain: "d0507-forms.firebaseapp.com",
+  projectId: "d0507-forms",
+  storageBucket: "d0507-forms.firebasestorage.app",
+  messagingSenderId: "38336897307",
+  appId: "1:38336897307:web:0e423f959e635a07faf3be"
+}, paint); paint(); A.onLang.push(()=>{ $('bar').innerHTML=''; paint(); });
+fetch('../publications.json').then(r=>r.json()).then(j=>{ PUBS=j.pubs||[]; paint(); }).catch(()=>{ PUBS=[]; paint(); });
+
+const day=iso=>{ const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(iso||''); return m?`${m[3]} ${['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][m[2]-1]} ${m[1]}`:(iso||''); };
+const kind=f=>/checklist/i.test(f.t||'')||(f.kind==='ref'&&f.abbr!=='ECA')?'Checklist':f.kind==='ref'?'Document':'Form';
+/* หน้าเช็กลิสต์มีฉบับของตัวเอง ถ้าใหม่กว่าทะเบียนใช้ฉบับที่คนเปิดอ่านจริง แล้วแจ้งให้แก้ทะเบียน */
+function row(f){
+  const x={f,t:f.t||f.th||'',doc:f.doc||'',code:f.code||'',iss:f.iss||'',rev:f.rev||'',eff:f.eff||'',lef:f.lef||[],type:kind(f),flags:[]};
+  const p=(PUBS||[]).find(p=>p.doc&&p.doc===f.doc);
+  if(p&&p.code&&p.ed&&Number(p.ed+p.rev)>Number((f.iss||'0')+(f.rev||'0'))){
+    x.flags.push(L(`ทะเบียนยังเป็น Rev ${f.rev} (${f.code}) แต่หน้าเช็กลิสต์ใช้ Rev ${p.rev} (${p.code}) — ตารางนี้ใช้ฉบับในหน้าเช็กลิสต์`,`The register still says Rev ${f.rev} (${f.code}); the checklist page uses Rev ${p.rev} (${p.code}). This table shows the checklist page version.`));
+    Object.assign(x,{iss:p.ed,rev:p.rev,code:p.code,eff:day(p.eff)});
+  }
+  if(!x.doc) x.flags.push(L('ไม่มีเลขเอกสาร','No document number'));
+  if(!x.code) x.flags.push(L('ไม่มีเลขกำกับ (control code)','No control code'));
+  else if(!/[A-Z]$/.test(x.code)) x.flags.push(L(`เลขกำกับ ${x.code} ไม่ลงท้ายด้วยตัวอักษรฉบับ`,`Control code ${x.code} does not end in a version letter`));
+  if(!x.eff) x.flags.push(L('ไม่มีวันมีผล','No effective date'));
+  const m=/^(.*-)([^-]+)$/.exec(x.code); x.base=m?m[1]:x.code; x.ver=m?m[2]:'';
+  return x;
+}
+function list(){
+  const own=['IM','OP','ME','SM','QA','AD'];
+  return REG.forms.map(row).filter(x=>(S.man==='-'?!x.lef.length:!S.man||x.lef.includes(S.man))&&(!S.type||x.type===S.type)&&(!S.q||[x.t,x.f.th,x.doc,x.code,x.f.abbr].join(' ').toLowerCase().includes(S.q)))
+    .sort((a,b)=>own.indexOf(a.f.own)-own.indexOf(b.f.own)||a.t.localeCompare(b.t));
+}
+function table(R){
+  const v=s=>s||'—';
+  if(S.fmt==='lef') return {w:[24,16,8,12,12,17,11,8],head:['Document Title','Control Code','Version','Effective Date','Approval Date','Approving Authority','Type of Document',S.man==='TM'?'click to access':'Note'],
+    rows:R.map(x=>[x.t,v(x.base),v(x.ver),v(x.eff),S.same?v(x.eff):'—',AUTHORITY[x.f.own]||'—',x.type,S.man==='TM'?(x.f.kind==='ref'&&!x.f.blank?'—':'Online'):''])};
+  return {w:[27,18,15,7,8,12,13],head:['Document Title','Document No.','Control Code','Issue','Revision','Effective Date','Manual'],rows:R.map(x=>[x.t,v(x.doc),v(x.code),v(x.iss),v(x.rev),v(x.eff),x.lef.join(', ')||'—'])};
+}
+function title(){ return (S.man&&S.man!=='-'?S.man+' — ':'')+(S.fmt==='lef'?'List of Effective Forms (LEF)':'Forms in current use'); }
+function fileName(ext){ return 'D-0507 '+(S.man&&S.man!=='-'?S.man+' ':'')+(S.fmt==='lef'?'LEF ':'Forms list ')+new Date().toLocaleDateString('en-CA')+'.'+ext; }
+
+function paint(){
+  $('h1').textContent=L('ฟอร์มที่ใช้อยู่ (LEF)','Forms in use (LEF)');
+  $('sub').textContent=L('ฉบับปัจจุบันของทุกฟอร์มและคู่มือที่ฟอร์มผูกอยู่ คัดลอกหรือดาวน์โหลดตารางไปใส่ LEF ในคู่มือได้','The current edition of every form and the manual it belongs to. Copy or download the table for the LEF in a manual.');
+  const ok=A.isStaff(); $('body').classList.toggle('hide',!ok||!A.full||!PUBS);
+  $('gate').innerHTML=ok?(A.full?'':`<p>${A.esc(L('กำลังโหลดทะเบียน…','Loading the register…'))}</p>`):`<div class="note">${A.esc(L('หน้านี้สำหรับเจ้าหน้าที่','This page is for staff.'))}<br><a class="big pri" style="margin-top:12px" href="../staff-login/">${A.esc(L('เข้าสู่ระบบ','Sign in'))}</a></div>`;
+  if(!ok||!A.full||!PUBS) return;
+  if(!$('bar').children.length) bar();
+  const R=list(), T=table(R), bad=R.filter(x=>x.flags.length);
+  $('same').parentElement.style.display=S.fmt==='lef'?'':'none';
+  $('warn').innerHTML=bad.length?`<details class="lef-warn"><summary>${A.esc(L(`ตรวจก่อนนำไปใช้ ${bad.length} รายการ`,`${bad.length} rows to check before use`))}</summary><ul>${bad.map(x=>`<li><a href="${A.formUrl(x.f)}">${A.esc(x.f.abbr)}</a> ${A.esc(x.t)}: ${A.esc(x.flags.join(' · '))}</li>`).join('')}</ul></details>`:'';
+  $('cnt').textContent=L(`${R.length} รายการ`,`${R.length} rows`);
+  $('out').innerHTML=`<table><thead><tr>${T.head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${R.map((x,i)=>`<tr${x.flags.length?' class="q"':''}>${T.rows[i].map((c,k)=>`<td${k?' class="n"':''}>${k?A.esc(c):`<a href="${A.formUrl(x.f)}" title="${A.esc(x.f.th||'')}">${A.esc(c)}</a>`}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${T.head.length}">${A.esc(L('ไม่พบฟอร์มที่ตรงกับตัวเลือก','No form matches these choices'))}</td></tr>`}</tbody></table>`;
+  document.querySelectorAll('#acts button').forEach(b=>{ b.disabled=!R.length; });
+}
+function bar(){
+  const mans=Object.keys(A.MANUAL), n=k=>REG.forms.filter(f=>k==='-'?!(f.lef||[]).length:(f.lef||[]).includes(k)).length, o=(v,t,c)=>`<option value="${v}"${c===v?' selected':''}>${A.esc(t)}</option>`;
+  $('bar').innerHTML=`<label>${L('คู่มือ','Manual')}<select id="man">${o('',L('ทุกฟอร์ม','All forms')+` (${REG.forms.length})`,S.man)}${mans.map(k=>o(k,`${k} (${n(k)})`,S.man)).join('')}${o('-',L('ยังไม่ผูกกับคู่มือ','Not in a manual')+` (${n('-')})`,S.man)}</select></label>
+    <label>${L('รูปแบบตาราง','Table layout')}<select id="fmt">${o('full',L('แบบเต็ม: Issue, Revision, คู่มือ','Full: Issue, Revision, Manual'),S.fmt)}${o('lef',L('แบบ LEF ในคู่มือ','LEF as in the manuals'),S.fmt)}</select></label>
+    <label>${L('ชนิด','Type')}<select id="type">${o('',L('ทั้งหมด','All'),S.type)}${['Form','Checklist','Document'].map(k=>o(k,k,S.type)).join('')}</select></label>
+    <label>${L('ค้นหา','Search')}<input type="search" id="q" value="${A.esc(S.q)}"></label>
+    <label class="chk"><input type="checkbox" id="same"${S.same?' checked':''}>${L('ใส่ Approval Date เท่ากับ Effective Date','Approval Date same as Effective Date')}</label>`;
+  $('acts').innerHTML=`<button class="big pri" type="button" id="copy">${L('คัดลอกตาราง','Copy the table')}</button><button class="big sec" type="button" id="docx">${L('ดาวน์โหลด Word','Download Word')}</button><button class="big sec" type="button" id="csv">${L('ดาวน์โหลด Excel (CSV)','Download Excel (CSV)')}</button><span id="said" role="status"></span><span class="cnt" id="cnt"></span>`;
+  $('man').onchange=e=>{ S.man=e.target.value; if(!S.touched){ S.fmt=S.man&&S.man!=='-'?'lef':'full'; $('fmt').value=S.fmt; } paint(); };
+  $('fmt').onchange=e=>{ S.fmt=e.target.value; S.touched=true; paint(); };
+  $('type').onchange=e=>{ S.type=e.target.value; paint(); }; $('q').oninput=e=>{ S.q=e.target.value.trim().toLowerCase(); paint(); }; $('same').onchange=e=>{ S.same=e.target.checked; paint(); };
+  $('copy').onclick=copy; $('docx').onclick=()=>save(docx(),fileName('docx')); $('csv').onclick=()=>{ const T=table(list()), q=c=>'"'+String(c).replace(/"/g,'""')+'"'; save(new Blob(['\ufeff'+[T.head,...T.rows].map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),fileName('csv')); };
+}
+function save(blob,name){ const u=URL.createObjectURL(blob),a=document.createElement('a'); a.href=u; a.download=name; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),60000); said(L('ดาวน์โหลดแล้ว','Downloaded')); }
+let tm; function said(t){ $('said').textContent=t; clearTimeout(tm); tm=setTimeout(()=>{ $('said').textContent=''; },4000); }
+async function copy(){
+  const T=table(list()), cell=(c,h)=>`<${h?'th':'td'} style="border:1px solid #000;padding:3px 5px;font:${h?'bold ':''}8pt Arial;text-align:left;vertical-align:top${h?';background:#d9e2f3':''}">${A.esc(c)}</${h?'th':'td'}>`;
+  const html=`<table style="border-collapse:collapse;width:100%"><thead><tr>${T.head.map(c=>cell(c,1)).join('')}</tr></thead><tbody>${T.rows.map(r=>`<tr>${r.map(c=>cell(c)).join('')}</tr>`).join('')}</tbody></table>`, text=[T.head,...T.rows].map(r=>r.join('\t')).join('\n');
+  try{ await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([text],{type:'text/plain'})})]); said(L('คัดลอกแล้ว วางใน Word ได้เลย','Copied. Paste it into Word.')); }
+  catch(e){ said(L('คัดลอกไม่ได้ในเบราว์เซอร์นี้ ใช้ปุ่มดาวน์โหลด Word แทน','This browser cannot copy. Use Download Word instead.')); }
+}
+/* ไฟล์ .docx จริง (zip แบบไม่บีบอัด) — ไม่ต้องโหลดไลบรารีเพิ่ม */
+function docx(){
+  const T=table(list()), x=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'), W=9638, sum=T.w.reduce((a,b)=>a+b,0), w=T.w.map(n=>Math.round(n*W/sum));
+  const run=(t,b,z)=>`<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>${b?'<w:b/>':''}<w:sz w:val="${z||16}"/></w:rPr><w:t xml:space="preserve">${x(t)}</w:t></w:r>`;
+  const tr=(r,h)=>`<w:tr><w:trPr><w:cantSplit/>${h?'<w:tblHeader/>':''}</w:trPr>${r.map((c,i)=>`<w:tc><w:tcPr><w:tcW w:w="${w[i]}" w:type="dxa"/>${h?'<w:shd w:val="clear" w:color="auto" w:fill="D9E2F3"/>':''}</w:tcPr><w:p><w:pPr><w:spacing w:before="20" w:after="20"/></w:pPr>${run(c,h)}</w:p></w:tc>`).join('')}</w:tr>`;
+  const b=['top','left','bottom','right','insideH','insideV'].map(k=>`<w:${k} w:val="single" w:sz="4" w:space="0" w:color="000000"/>`).join('');
+  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p>${run(title(),1,24)}</w:p><w:tbl><w:tblPr><w:tblW w:w="${W}" w:type="dxa"/><w:tblBorders>${b}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="70" w:type="dxa"/><w:right w:w="70" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${w.map(n=>`<w:gridCol w:w="${n}"/>`).join('')}</w:tblGrid>${tr(T.head,1)}${T.rows.map(r=>tr(r)).join('')}</w:tbl><w:p/><w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  return new Blob([zip([['[Content_Types].xml',H+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
+    ['_rels/.rels',H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],['word/document.xml',doc]])],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+}
+function zip(files){
+  const te=new TextEncoder(), tab=Array.from({length:256},(_,n)=>{ for(let k=0;k<8;k++) n=n&1?0xEDB88320^(n>>>1):n>>>1; return n>>>0; }), crc=b=>{ let c=~0; for(const v of b) c=tab[(c^v)&255]^(c>>>8); return ~c>>>0; };
+  const le=(...p)=>{ const o=[]; p.forEach(([v,n])=>{ for(let i=0;i<n;i++) o.push((v>>>(8*i))&255); }); return o; }, body=[], dir=[]; let at=0;
+  for(const [name,text] of files){ const n=te.encode(name), d=te.encode(text), c=[[20,2],[0x800,2],[0,2],[0,2],[0x21,2],[crc(d),4],[d.length,4],[d.length,4],[n.length,2],[0,2]];
+    const h=new Uint8Array([...le([0x04034b50,4],...c),...n]); dir.push(new Uint8Array([...le([0x02014b50,4],[20,2],...c,[0,2],[0,2],[0,2],[0,4],[at,4]),...n])); body.push(h,d); at+=h.length+d.length; }
+  const size=dir.reduce((a,b)=>a+b.length,0), end=new Uint8Array(le([0x06054b50,4],[0,2],[0,2],[files.length,2],[files.length,2],[size,4],[at,4],[0,2]));
+  const all=[...body,...dir,end], out=new Uint8Array(all.reduce((a,b)=>a+b.length,0)); let p=0; all.forEach(b=>{ out.set(b,p); p+=b.length; }); return out;
+}
+</script>
+</body></html>
