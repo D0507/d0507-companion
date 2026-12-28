@@ -1438,10 +1438,10 @@
   };
   const ICON_FILE = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>';
   const ICON_LINK = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>';
-  function listBar(lang) {
+  function listBar(lang, num) {
     const en = lang === 'en';
     return `<div class="fk-lbar" role="toolbar" aria-label="${en ? 'List formatting' : 'รูปแบบรายการ'}">
-      <button type="button" data-lb="n" title="${en ? 'Numbered list' : 'ใส่ลำดับเลข'}">1.</button>
+      ${num === false ? '' : `<button type="button" data-lb="n" title="${en ? 'Numbered list' : 'ใส่ลำดับเลข'}">1.</button>`}
       <button type="button" data-lb="b" title="${en ? 'Bullet list' : 'ใส่หัวข้อย่อย'}">•</button>
       <span>${en ? 'Enter continues the list · Enter on an empty item ends it' : 'กด Enter ต่อรายการให้ · Enter ที่ข้อว่างเพื่อจบรายการ'}</span></div>`;
   }
@@ -1484,6 +1484,23 @@
     ta.selectionStart = ta.selectionEnd = p + ins.length;
     return true;
   }
+
+  /* แถบรายการ + Enter — ใช้ได้กับช่องข้อความนอกฟอร์มด้วย (หน้าบันทึกข้อความ) */
+  function bindLists(el) {
+    el.querySelectorAll('[data-lb]').forEach(b => {
+      b.addEventListener('mousedown', e => e.preventDefault());   // ไม่ให้ช่องเสีย selection ก่อนกด
+      b.addEventListener('click', () => {
+        const ta = b.closest('.fk-ta') && b.closest('.fk-ta').querySelector('textarea');
+        if (!ta || ta.disabled) return;
+        listApply(ta, b.dataset.lb);
+        ta.dispatchEvent(new Event('change'));
+      });
+    });
+    el.querySelectorAll('textarea[data-list]').forEach(ta =>
+      ta.addEventListener('keydown', e => { if (listEnter(ta, e)) ta.dispatchEvent(new Event('input')); }));
+  }
+  FormKit.listBar = listBar;
+  FormKit.bindLists = bindLists;
 
   /* ปุ่มของเอกสารแนบ (เพิ่มลิงก์ · อัปโหลด · เอาออก) — ใช้ทั้งในฟอร์มและในกล่องด้านข้าง */
   FormKit.prototype.bindAttach = function (el, rerender) {
@@ -1750,17 +1767,7 @@
 
     /* ลำดับเลข / หัวข้อย่อย — ปุ่มบนแถบ และ Enter ต่อรายการ
        เขียนค่าผ่าน event 'change' ของช่องนั้นเอง ตัวบันทึกเดิม (ช่องเดี่ยว · ตาราง) จึงทำงานเหมือนผู้ใช้พิมพ์ */
-    el.querySelectorAll('[data-lb]').forEach(b => {
-      b.addEventListener('mousedown', e => e.preventDefault());   // ไม่ให้ช่องเสีย selection ก่อนกด
-      b.addEventListener('click', () => {
-        const ta = b.closest('.fk-ta') && b.closest('.fk-ta').querySelector('textarea');
-        if (!ta || ta.disabled) return;
-        listApply(ta, b.dataset.lb);
-        ta.dispatchEvent(new Event('change'));
-      });
-    });
-    el.querySelectorAll('textarea[data-list]').forEach(ta =>
-      ta.addEventListener('keydown', e => { if (listEnter(ta, e)) ta.dispatchEvent(new Event('input')); }));
+    bindLists(el);
 
     self.bindAttach(el, rerender);
 

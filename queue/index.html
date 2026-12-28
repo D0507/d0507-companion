@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="th"><head>
-<meta name="d0507-build" content="dd4e6a5a9759"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
+<meta name="d0507-build" content="94d06c7fa6b2"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>งานของฉัน — D-0507 Flight Training</title>
 <meta name="robots" content="noindex">
@@ -197,7 +197,7 @@ async function loadFind(){
     const C=db.collection('memos'), Mm={};
     try{
       const qs = admin ? [C.get()] : [C.where('createdBy','==',me).get(), C.where('signers.proposer.uid','==',me).get(), C.where('signers.endorser.uid','==',me).get(),
-        C.where('usignerUids','array-contains',me).get(), C.where('directorUids','array-contains',me).get()];
+        C.where('usignerUids','array-contains',me).get(), C.where('directorUids','array-contains',me).get(), C.where('actUids','array-contains',me).get()];
       (await Promise.all(qs)).forEach(s=>s.docs.forEach(d=>{ Mm[d.id]=Object.assign({id:d.id},d.data()); }));
     }catch(e){memoLoadError=true;}
     const MST={routing:['wait','รอลงนามตามลำดับ'],draft:['wait','ร่าง'],submitted:['wait','รอผู้เสนอลงนาม'],returned:['no','ตีกลับ'],proposed:['wait','รอผู้สั่งการ/กรรมการ'],
@@ -205,10 +205,13 @@ async function loadFind(){
     Object.values(Mm).filter(m=>!m.test||showTest).forEach(m=>{ const S=m.signers||{}, st=MST[m.status]||['wait',m.status];
       const r=[]; if(m.createdBy===me) r.push('ผู้จัดทำ'); if(S.proposer&&S.proposer.uid===me) r.push('ผู้เสนอ'); if(S.endorser&&S.endorser.uid===me) r.push('ผู้สั่งการ');
       if((m.directorUids||[]).includes(me)) r.push('กรรมการ'); (m.usigners||[]).forEach((u,i)=>{ if(u.uid===me) r.push('ผู้ลงนามลำดับที่ '+(i+1)); });
+      if((m.actUids||[]).includes(me)) r.push('ผู้รับมอบ');
+      const left = m.status==='issued' ? (m.actUids||[]).filter(u=>!(m.acts||{})[u]) : [], inc=(m.fields&&m.fields.incoming)?m.fields:null;
+      const st2 = left.length ? ['wait','สั่งการแล้ว · รอดำเนินการ'] : (m.actUids||[]).length ? ['ok','ดำเนินการแล้ว'] : st;
       const waitOn = m.status==='submitted' ? (S.proposer&&S.proposer.name) : m.status==='proposed' ? (m.board?'กรรมการ':(S.endorser&&S.endorser.name))
-        : m.status==='signed' ? (m.createdByName||'ผู้จัดทำ')+' (ออกเลข)' : m.status==='routing' ? ((m.usigners||[])[m.cur||0]||{}).name : '';
-      rows.push({ kind:'memo', sub:m, id:m.id, code:'MEMO-'+(m.type||''), title:L({th:'บันทึกข้อความ ',en:'Memo '})+(m.type||''), subj:m.subject||'', no:m.number||m.docNumber||'(ยังไม่ออกเลข)', k:st[0], cls:st[0], label:st[1],
-        where: st[0]==='wait'&&waitOn ? 'ค้างที่ '+waitOn : '', who:m.createdByName||'', role:r.join(' · '), t:ms(m.issuedAt||m.completedAt||m.createdAt), pdf:m.pdf&&m.pdf.url }); });
+        : m.status==='signed' ? (m.createdByName||'ผู้จัดทำ')+' (ออกเลข)' : m.status==='routing' ? ((m.usigners||[])[m.cur||0]||{}).name : left.length ? left.map(u=>(Object.values(m.usigs||{}).flatMap(g=>(g.dir&&g.dir.to)||[]).find(p=>p.uid===u)||{}).name||'').join(', ') : '';
+      rows.push({ kind:'memo', sub:m, id:m.id, code:'MEMO-'+(m.type||''), title:inc?L({th:'เอกสารภายนอกรับเข้า',en:'Incoming document'}):L({th:'บันทึกข้อความ ',en:'Memo '})+(m.type||''), subj:m.subject||'', no:m.number||m.docNumber||'(ยังไม่ออกเลข)', k:st2[0], cls:st2[0], label:st2[1],
+        where: st2[0]==='wait'&&waitOn ? 'ค้างที่ '+waitOn : '', who:m.createdByName||'', role:r.join(' · '), t:ms(m.issuedAt||m.completedAt||m.createdAt), pdf:m.pdf&&m.pdf.url }); });
   }
   if(generation!==LOAD_RUN||A.user?.uid!==me)return;
   let extraErrors=[]; if(WORK_VIEW==='find'){rows.push(...libraryDrafts(me)); const extra=await libraryAdditionalRows(A.user,A.profile);if(generation!==LOAD_RUN||A.user?.uid!==me)return;rows.push(...extra.rows);extraErrors=extra.errors;try{orgArchived=new Set();void (rows,A.user);}catch(e){orgArchived=new Set();extraErrors.push('อ่านสถานะคลังกลางไม่สำเร็จ');}if(generation!==LOAD_RUN||A.user?.uid!==me)return;}
@@ -383,8 +386,9 @@ async function loadTasks(){
             ${t.delegated?`<span class="st dl">${esc(L({th:'มอบหมายต่อมาจาก ',en:'Delegated by '}))+esc(t.fromName||'—')}</span>`:''}</div>
           <div class="m"><span class="mono">${esc(t.tracking||'')}</span> ·
             ${esc(L({th:'จาก ',en:'From '}))}${esc(t.fromName||'—')}${t.createdAt?' · '+esc(when(t.createdAt)):''}
+            ${t.due&&A.dateDoc?'<br>'+esc(L({th:'กำหนด ',en:'Due '}))+esc(A.dateDoc(t.due)):''}
             ${t.note?'<br>'+esc(L({th:'หมายเหตุ: ',en:'Note: '}))+esc(t.note):''}</div></div>
-        <div class="b"><a class="fb go" href="${go}">${esc(audit?L({th:'เปิดงานตรวจสอบ',en:'Open audit task'}):t.kind==='acmack'?L({th:'ลงนามรับทราบเพื่อปฏิบัติ',en:'Sign & acknowledge'}):t.kind==='ack'?L({th:'อ่านและรับทราบ',en:'Read & acknowledge'}):t.kind==='mdate'?L({th:'ออกเลขและลงวันที่',en:'Assign number & date'}):L({th:'อนุมัติ / ลงนาม',en:'Approve / sign'}))} →</a>
+        <div class="b"><a class="fb go" href="${go}">${esc(audit?L({th:'เปิดงานตรวจสอบ',en:'Open audit task'}):t.kind==='acmack'?L({th:'ลงนามรับทราบเพื่อปฏิบัติ',en:'Sign & acknowledge'}):t.kind==='ack'?L({th:'อ่านและรับทราบ',en:'Read & acknowledge'}):t.kind==='mdate'?L({th:'ออกเลขและลงวันที่',en:'Assign number & date'}):t.kind==='mact'?L({th:'ดำเนินการและรายงานผล',en:'Act & report'}):L({th:'อนุมัติ / ลงนาม',en:'Approve / sign'}))} →</a>
           ${audit||memo?'':`<details class="ws-row-more"><summary aria-label="${esc(L({th:'ตัวเลือกเพิ่มเติม',en:'More options'}))}">⋯</summary>${btnView(t.subId)}</details>`}</div></div>`;
     }).join('') : `<div class="empty">${esc(L({th:'ไม่มีงานค้าง — ใบที่ส่งถึงคุณหรือมอบหมายต่อมาให้คุณจะขึ้นที่นี่',
                                               en:'Nothing waiting — forms sent or delegated to you appear here'}))}</div>`);

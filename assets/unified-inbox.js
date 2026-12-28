@@ -132,12 +132,13 @@
       const memo = task.app === 'memo';
       const requiredFormSignature = !memo && window.D0507SignatureSteps?.[task.formCode]?.includes(task.step || 2);
       const signature = Boolean(requiredFormSignature || task.kind === 'acmack' ||
-        (memo && task.kind !== 'mdate' && !ack && task.kind !== 'approve'));
+        (memo && !['mdate', 'mact'].includes(task.kind) && !ack && task.kind !== 'approve'));
       const kind = ack ? 'ack' : memo && signature ? 'sign' : task.kind === 'mdate' ? 'issue' : 'review';
       const due = dueOf(task.dueAt || task.deadline || task.due);
       const action = task.kind === 'acmack' ? label('ลงนามรับทราบ', 'Sign acknowledgment')
         : kind === 'ack' ? label('รับทราบ', 'Acknowledge')
         : kind === 'sign' ? label('ลงนาม', 'Sign')
+        : task.kind === 'mact' ? label('ดำเนินการและรายงานผล', 'Act and report')
         : kind === 'issue' ? label('ออกเลขและลงวันที่', 'Issue and date')
         : label('ตรวจ / อนุมัติ', 'Review / approve');
       return {
