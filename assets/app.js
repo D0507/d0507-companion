@@ -633,7 +633,22 @@
      เจ้าหน้าที่เท่านั้นที่อ่านบันทึกข้อความได้ ผู้อุทธรณ์เห็นแค่เลขที่ */
   A.MEMO_DONE = ['issued', 'recorded'];
   A.MEMO_ST = { draft: ['ร่าง', 'Draft'], submitted: ['รอผู้เสนอลงนาม', 'Awaiting proposer'], returned: ['ส่งกลับแก้ไข', 'Returned'], proposed: ['รอผู้สั่งการลงนาม', 'Awaiting endorser'], routing: ['รอลงนาม', 'Awaiting signatures'], signed: ['ลงนามครบ · รอออกเลข', 'Signed, not numbered'], issued: ['ออกแล้ว', 'Issued'], recorded: ['ฉบับกระดาษ', 'Paper copy'], declined: ['ไม่อนุมัติ', 'Not approved'], cancelled: ['ยกเลิก', 'Cancelled'], superseded: ['ถูกแทน', 'Superseded'] };
-  A.memosFor = async subId => (await A.db.collection('memos').where('forSub.id', '==', subId).get()).docs.map(d => Object.assign({ id: d.id }, d.data())).filter(m => m.status !== 'cancelled');
+  /* หนังสือแจ้งรายบุคคล (NOT) อ่านได้เฉพาะผู้ที่มีชื่อในหนังสือ หัวหน้าฝ่าย และผู้ดูแล — กฎฐานข้อมูลปฏิเสธคำถามที่อาจได้ฉบับเหล่านั้น
+     คนอื่นจึงต้องถามเป็นสองส่วน: ประเภทที่เปิดได้ทุกคน กับฉบับที่มีชื่อตัวเอง */
+  A.MEMO_PRIVATE = ['NOT'];
+  A.MEMO_PUBLIC = ['AUTH', 'DOC', 'POL', 'FOC', 'SAF', 'TR', 'DLG', 'APPT', 'AUD', 'APR', 'GEN', 'MIN', 'EXT'];
+  A.MEMO_HEADS = ['ACM', 'HT', 'CFI', 'CTKI', 'CMM'];
+  A.memoSeesAll = () => A.isAdmin() || A.MEMO_HEADS.some(p => ((A.profile && A.profile.positions) || []).includes(p));
+  A.memoDocs = async () => {
+    const C = A.db.collection('memos'), me = A.user.uid, by = {}, keep = s => s.docs.forEach(d => { by[d.id] = Object.assign({ id: d.id }, d.data()); });
+    if (A.memoSeesAll()) { keep(await C.get()); return Object.values(by); }
+    const mine = [C.where('createdBy', '==', me), C.where('signers.proposer.uid', '==', me), C.where('signers.endorser.uid', '==', me), C.where('beneficiaryUid', '==', me),
+      ...['recipientUids', 'usignerUids', 'directorUids', 'actUids'].map(k => C.where(k, 'array-contains', me))];
+    keep(await C.where('type', 'in', A.MEMO_PUBLIC).get());
+    (await Promise.all(mine.map(q => q.get().catch(e => (console.warn('[memo] own', e.code || e.message), { docs: [] }))))).forEach(keep);
+    return Object.values(by);
+  };
+  A.memosFor = async subId => (await (A.memoSeesAll() ? A.db.collection('memos') : A.db.collection('memos').where('type', '==', 'GEN')).where('forSub.id', '==', subId).get()).docs.map(d => Object.assign({ id: d.id }, d.data())).filter(m => m.status !== 'cancelled');
   A.memoRow = m => { const st = A.MEMO_ST[m.status] || [m.status, m.status];
     return `<a href="${A.esc(window.BASE || '')}memo/?id=${encodeURIComponent(m.id)}" target="_blank" rel="noopener">${A.esc(m.number || A.L({ th: 'ยังไม่ออกเลข', en: 'No number yet' }))} ↗</a> · ${A.esc(m.subject || '')} · <b>${A.esc(A.L({ th: st[0], en: st[1] }))}</b>`; };
   A.memoNewLink = subId => `<a class="fb" id="minNew" target="_blank" rel="noopener" href="${A.esc(window.BASE || '')}memo/?new=GEN&for=${encodeURIComponent(subId)}">${A.esc(A.L({ th: 'สร้างบันทึกผลการประชุม', en: 'Write the meeting report' }))} ↗</a>`;

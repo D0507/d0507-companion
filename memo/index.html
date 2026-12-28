@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="th"><head>
-<meta name="d0507-build" content="373613d4da23"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
+<meta name="d0507-build" content="45a1bc009a09"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>บันทึกข้อความ — D-0507 Flight Training</title>
 <meta name="robots" content="noindex">
@@ -126,7 +126,7 @@ table.ml tr:last-child td{border-bottom:0}
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
-<script src="../assets/app.js?v=9ef07ac7"></script><script src="../assets/workspace-model.js?v=b2c8785f"></script><script src="../assets/publication-model.js?v=8df0929f"></script><script src="../assets/record-model.js?v=4ecbca78"></script><script src="../assets/navigation.js?v=d2e3d525"></script><script src="../assets/workspace.js?v=55d5ca84"></script>
+<script src="../assets/app.js?v=6006cbcf"></script><script src="../assets/workspace-model.js?v=b2c8785f"></script><script src="../assets/publication-model.js?v=8df0929f"></script><script src="../assets/record-model.js?v=4ecbca78"></script><script src="../assets/navigation.js?v=d2e3d525"></script><script src="../assets/workspace.js?v=55d5ca84"></script>
 <script src="../assets/formkit.js?v=24ee5513"></script>
 <script>D0507.GAS_URL='https://script.google.com/macros/s/AKfycby7rFFVxd92wPImX4m8pv8nHqTrK3Iq0O32A34844DAg1rP8N3RfgKEyGvAUkQu-NXd/exec';</script>
 <script>
@@ -339,9 +339,9 @@ function ackFromOf(type, signers){
   return [].concat(F[k]||[]).filter(p=>p.uid && !sg.includes(p.uid)).map(p=>({uid:p.uid,name:p.name}));
 }
 /* หนังสือรายบุคคล — แสดงเฉพาะผู้เกี่ยวข้อง หัวหน้าฝ่าย และผู้ดูแล */
-const PRIV_POS=['ACM','HT','CFI','CTKI','CMM'];
-const maySee=m=>!(MT[m.type]||{}).private || A.isAdmin() || PRIV_POS.some(p=>((A.profile&&A.profile.positions)||[]).includes(p))
-  || memoAllSigners(m).concat(m.beneficiaryUid, m.recipientUids||[]).includes(A.user.uid);
+const maySee=m=>!A.MEMO_PRIVATE.includes(m.type) || A.memoSeesAll() || memoAllSigners(m).concat(m.beneficiaryUid, m.recipientUids||[], m.actUids||[]).includes(A.user.uid);
+/* งานในคิวอ่านได้ทุกเจ้าหน้าที่ — ชื่องานของหนังสือรายบุคคลจึงไม่ใส่เรื่องและชื่อผู้รับ */
+const tsub=m=>A.MEMO_PRIVATE.includes(m.type)?A.L((MT[m.type]||{}).title||{})||'หนังสือแจ้งรายบุคคล':(m.subject||'');
 const GROUP_EN={all:'all staff',ins:'instructors',ops:'operations',mgt:'management',mnt:'maintenance',sms:'safety'};
 function circLine(list){
   const g=RCP.groups.map(k=>GROUP_EN[k]).filter(Boolean);
@@ -361,7 +361,7 @@ async function listMemos(){
       <a class="big sec" href="?sig">ลายเซ็นของฉัน${MYSIG?' ✓':''}</a></div>
     <div id="myack"></div>
     <div id="list"><div class="empty">กำลังโหลด…</div></div>`;
-  let memos;try{ memos=(await A.db.collection('memos').get()).docs.map(d=>Object.assign({id:d.id},d.data())); }
+  let memos;try{ memos=await A.memoDocs(); }
   catch(e){ if(generation!==MEMO_LOAD||uid!==A.user?.uid)return;$('list').innerHTML=`<div class="empty">อ่านไม่ได้: ${esc(e.code||e.message)}</div>`; return; }
   if(generation!==MEMO_LOAD||uid!==A.user?.uid)return;
   MEMOS=memos;
@@ -783,7 +783,7 @@ async function saveMemo(type, submit){
 async function taskFor(id, m, role){
   const s=m.signers[role];
   await A.db.collection('tasks').add({ app:'memo', memoId:id, subId:'', formCode:'MEMO-'+m.type,
-    title:(role==='proposer'?'ลงนามเสนอ: ':'รับทราบ/สั่งการ: ')+m.subject, tracking:m.number||'(ออกเลขเมื่อผู้เสนอลงนาม)',
+    title:(role==='proposer'?'ลงนามเสนอ: ':'รับทราบ/สั่งการ: ')+tsub(m), tracking:m.number||'(ออกเลขเมื่อผู้เสนอลงนาม)',
     assigneeUid:s.uid, assigneeName:s.name, state:'open', step:role==='proposer'?1:2,
     fromUid:A.user.uid, fromName:A.myName()||A.user.email, createdAt:now() });
 }
@@ -842,7 +842,7 @@ let M=null, MREF=null;
 async function viewMemo(id){
   const uid=A.user.uid,generation=MEMO_LOAD;
   MREF=A.db.collection('memos').doc(id);
-  let s; try{ s=await MREF.get(); }catch(e){ if(generation!==MEMO_LOAD||uid!==A.user?.uid)return; $('app').innerHTML=`<div class="empty">เปิดไม่ได้: ${esc(e.code||e.message)}</div>`; return; }
+  let s; try{ s=await MREF.get(); }catch(e){ if(generation!==MEMO_LOAD||uid!==A.user?.uid)return; $('sub').textContent=''; $('app').innerHTML=`<div class="empty">${e.code==='permission-denied'?'หนังสือรายบุคคล เปิดได้เฉพาะผู้เกี่ยวข้อง หัวหน้าฝ่าย และผู้ดูแลระบบ':'เปิดไม่ได้: '+esc(e.code||e.message)}</div>`; return; }
   if(generation!==MEMO_LOAD||uid!==A.user?.uid)return;
   if(!s.exists){ $('app').innerHTML='<div class="empty">ไม่พบบันทึกข้อความนี้</div>'; return; }
   M=Object.assign({id:s.id},s.data());
@@ -1123,7 +1123,7 @@ async function circulate(){
   for(const r of (aero?[]:M.recipients)){
     if(own && !eligibleSigner(userById(r.uid))) continue;   // นักเรียนไม่มีคิวงาน — รับทราบจากกระดิ่ง
     try{ await A.db.collection('tasks').add({ app:'memo', kind:'ack', memoId:M.id, subId:'', formCode:'MEMO-'+M.type,
-      title:'รับทราบ: '+M.subject, tracking:M.number, assigneeUid:r.uid, assigneeName:r.name, state:'open', step:3,
+      title:'รับทราบ: '+tsub(M), tracking:M.number, assigneeUid:r.uid, assigneeName:r.name, state:'open', step:3,
       fromUid:A.user.uid, fromName:me, createdAt:now() }); }catch(e){}
   }
 }
@@ -1225,7 +1225,7 @@ async function propose(SP){
   if(!M.board){ try{ await taskFor(M.id, Object.assign({}, M, {number}), 'endorser'); }catch(e){} }
   for(const d of (M.directors||[]).filter(x=>x.mode==='system'&&x.uid)){
     try{ await A.db.collection('tasks').add({ app:'memo', kind:'dsign', memoId:M.id, subId:'', formCode:'MEMO-'+M.type,
-      title:'ลงนามในฐานะกรรมการ: '+M.subject, tracking:number, assigneeUid:d.uid, assigneeName:d.name, state:'open', step:2,
+      title:'ลงนามในฐานะกรรมการ: '+tsub(M), tracking:number, assigneeUid:d.uid, assigneeName:d.name, state:'open', step:2,
       fromUid:A.user.uid, fromName:me, createdAt:now() }); }catch(e){}
   }
   await viewMemo(M.id);
@@ -1253,7 +1253,7 @@ async function proposeLater(SP, sig){
   if(!M.board){ try{ await taskFor(M.id, Object.assign({}, M, {number:'(ออกเลขเมื่อลงนามครบ)'}), 'endorser'); }catch(e){} }
   for(const d of (M.board?(M.directors||[]):[]).filter(x=>x.mode==='system'&&x.uid)){
     try{ await A.db.collection('tasks').add({ app:'memo', kind:'dsign', memoId:M.id, subId:'', formCode:'MEMO-'+M.type,
-      title:'ลงนามในฐานะกรรมการ: '+M.subject, tracking:'(ออกเลขเมื่อลงนามครบ)', assigneeUid:d.uid, assigneeName:d.name, state:'open', step:2,
+      title:'ลงนามในฐานะกรรมการ: '+tsub(M), tracking:'(ออกเลขเมื่อลงนามครบ)', assigneeUid:d.uid, assigneeName:d.name, state:'open', step:2,
       fromUid:A.user.uid, fromName:me, createdAt:now() }); }catch(e){}
   }
   await viewMemo(M.id);
@@ -1320,7 +1320,7 @@ async function issueLater(){
   await checkSuggested(M, number);
   if(up){ await upFinalize(false); return viewMemo(M.id); }
   if(M.board && M.acm && M.acm.uid){ try{ await A.db.collection('tasks').add({ app:'memo', kind:'acmack', memoId:M.id, subId:'', formCode:'MEMO-'+M.type,
-      title:'รับทราบคำสั่งกรรมการ: '+M.subject, tracking:M.number, assigneeUid:M.acm.uid, assigneeName:M.acm.name, state:'open', step:4,
+      title:'รับทราบคำสั่งกรรมการ: '+tsub(M), tracking:M.number, assigneeUid:M.acm.uid, assigneeName:M.acm.name, state:'open', step:4,
       fromUid:A.user.uid, fromName:me, createdAt:now() }); }catch(e){} }
   await circulate();
   if(M.supersedes&&M.supersedes.id){
@@ -1366,7 +1366,7 @@ async function completeBoard(){
     try{ await MREF.collection('events').add({action:'board', byUid:A.user.uid, byName:me, note:'รอออกเลข', at:now()}); }catch(e){}
     await closeTasks(M.id);
     try{ await A.db.collection('tasks').add({ app:'memo', kind:'mdate', memoId:M.id, subId:'', formCode:'MEMO-'+M.type,
-      title:'ออกเลขและลงวันที่: '+M.subject, tracking:'(ลงนามครบ · รอออกเลข)', assigneeUid:M.createdBy, assigneeName:M.createdByName||'',
+      title:'ออกเลขและลงวันที่: '+tsub(M), tracking:'(ลงนามครบ · รอออกเลข)', assigneeUid:M.createdBy, assigneeName:M.createdByName||'',
       state:'open', step:3, fromUid:A.user.uid, fromName:me, createdAt:now() }); }catch(e){}
     await mNotify('กรรมการลงนามครบแล้ว — รอออกเลขและลงวันที่');
     return viewMemo(M.id);
@@ -1377,7 +1377,7 @@ async function completeBoard(){
   try{ await MREF.collection('events').add({action:'board', byUid:A.user.uid, byName:me, at:now()}); }catch(e){}
   await closeTasks(M.id);
   if(M.acm && M.acm.uid){ try{ await A.db.collection('tasks').add({ app:'memo', kind:'acmack', memoId:M.id, subId:'', formCode:'MEMO-'+M.type,
-      title:'รับทราบคำสั่งกรรมการ: '+M.subject, tracking:M.number, assigneeUid:M.acm.uid, assigneeName:M.acm.name, state:'open', step:3,
+      title:'รับทราบคำสั่งกรรมการ: '+tsub(M), tracking:M.number, assigneeUid:M.acm.uid, assigneeName:M.acm.name, state:'open', step:3,
       fromUid:A.user.uid, fromName:me, createdAt:now() }); }catch(e){} }
   const s2=await MREF.get(); M=Object.assign({id:s2.id},s2.data());
   await mNotify('กรรมการลงนามครบแล้ว · หนังสือออก '+(M.number||''));
@@ -1634,7 +1634,7 @@ async function endorse(){
   if(!declined && M.dateLater){
     // ลงนามครบ — ยังไม่ออก · ผู้จัดทำออกเลขและลงวันที่ แล้วค่อยเวียน/แทนฉบับเดิม/ทำ PDF
     try{ await A.db.collection('tasks').add({ app:'memo', kind:'mdate', memoId:M.id, subId:'', formCode:'MEMO-'+M.type,
-      title:'ออกเลขและลงวันที่: '+M.subject, tracking:'(ลงนามครบ · รอออกเลข)', assigneeUid:M.createdBy, assigneeName:M.createdByName||'',
+      title:'ออกเลขและลงวันที่: '+tsub(M), tracking:'(ลงนามครบ · รอออกเลข)', assigneeUid:M.createdBy, assigneeName:M.createdByName||'',
       state:'open', step:3, fromUid:A.user.uid, fromName:me, createdAt:now() }); }catch(e){}
     return finishEndorsement();
   }
@@ -1994,7 +1994,7 @@ async function upSave(ex, send){
 async function upTask(id, m, i){
   const s=m.usigners[i];
   await A.db.collection('tasks').add({ app:'memo', kind:'usign', memoId:id, subId:'', formCode:'MEMO-'+m.type,
-    title:(isDir(s)?'สั่งการ: ':'ลงนาม ('+(i+1)+'/'+m.usigners.length+' · '+s.role+'): ')+m.subject, tracking:m.number||m.docNumber||'(เอกสารอัปโหลด)',
+    title:(isDir(s)?'สั่งการ: ':'ลงนาม ('+(i+1)+'/'+m.usigners.length+' · '+s.role+'): ')+tsub(m), tracking:m.number||m.docNumber||'(เอกสารอัปโหลด)',
     assigneeUid:s.uid, assigneeName:s.name, state:'open', step:i+1,
     fromUid:A.user.uid, fromName:A.myName()||A.user.email, createdAt:now() });
 }
@@ -2101,7 +2101,7 @@ async function upActs(){
   try{ const b=A.db.batch();
     W.forEach(w=>{ const due=w.dirs.map(d=>d.due).filter(Boolean).sort()[0]||'', txt=w.dirs.map(d=>d.action+(d.text?': '+d.text:'')).join(' / ');
       b.set(A.db.collection('tasks').doc('mact-'+M.id+'-'+w.uid),{ app:'memo', kind:'mact', memoId:M.id, subId:'', formCode:'MEMO-'+M.type,
-        title:'ดำเนินการตามสั่งการ: '+M.subject, tracking:M.number||M.docNumber||'(เอกสารรับเข้า)', assigneeUid:w.uid, assigneeName:w.name, state:'open',
+        title:'ดำเนินการตามสั่งการ: '+tsub(M), tracking:M.number||M.docNumber||'(เอกสารรับเข้า)', assigneeUid:w.uid, assigneeName:w.name, state:'open',
         step:M.usigners.length+1, note:txt.slice(0,300), due, fromUid:A.user.uid, fromName:w.dirs[0].by, createdAt:now() }); });
     b.update(MREF,{actUids:W.map(w=>w.uid)}); await b.commit(); M.actUids=W.map(w=>w.uid); return true; }
   catch(e){ say('ส่งงานให้ผู้รับมอบไม่สำเร็จ: '+(e.code||e.message),true); return false; }
@@ -2197,7 +2197,7 @@ async function upSign(){
   if(number) await checkSuggested(M, number);
   if(!last){ try{ await upTask(M.id, M, k+1); }catch(e){} }
   else if(M.status==='signed'){ try{ await A.db.collection('tasks').add({ app:'memo', kind:'mdate', memoId:M.id, subId:'', formCode:'MEMO-'+M.type,
-      title:'ออกเลขและลงวันที่: '+M.subject, tracking:'(ลงนามครบ · รอออกเลข)', assigneeUid:M.createdBy, assigneeName:M.createdByName||'',
+      title:'ออกเลขและลงวันที่: '+tsub(M), tracking:'(ลงนามครบ · รอออกเลข)', assigneeUid:M.createdBy, assigneeName:M.createdByName||'',
       state:'open', step:M.usigners.length+1, fromUid:A.user.uid, fromName:me, createdAt:now() }); }catch(e){} }
   else await upFinalize(false);
   await viewMemo(M.id);
