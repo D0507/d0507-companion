@@ -52,7 +52,6 @@
         ['คลังเอกสาร', 'queue/#find', 'user'],
         ['รายการบันทึกข้อความ', 'memo/', 'staff'],
         ['แจกจ่ายเอกสาร', 'admin/drc/', 'staff'],
-        ['จัดการเช็กลิสต์', 'admin/checklists/', 'staff'],
       ],
     },
     {
@@ -89,6 +88,7 @@
       ['ควบคุมเอกสาร', 'admin/setup/#control', 'ทะเบียนฟอร์มและเช็กลิสต์ · ฉบับ · วันที่มีผล'],
       ['ออกแบบฟอร์มและเช็กลิสต์', 'admin/setup/#design', 'สร้างหรือแก้ไขเอง · เปิดคำขอ DRF'],
       ['คลังรายการที่ส่งแล้ว', 'admin/subs/', 'ค้นหาเอกสารที่กรอกแล้วทุกแผนก'],
+      ['จัดการเช็กลิสต์', 'admin/checklists/', 'สร้างและแก้ไข · ซ่อนหรือแสดงในหน้าเอกสาร'],
       ['ระบบและทะเบียน', 'admin/setup/#system', 'ตรวจการเชื่อมต่อ · นำเข้าทะเบียน'],
     ]],
   ];
@@ -154,7 +154,7 @@
     const page = path.replace(/^\/+|\/+$/g, '');
     const query = new URLSearchParams(search);
     if (page === 'account' || (page === 'admin/setup' && hash === '#me')) return 'account';
-    if (page === 'admin/drc' || page === 'admin/checklists') return 'docs';
+    if (page === 'admin/drc') return 'docs';
     if ((page === 'admin/setup' && hash === '#pay') || page === 'receipts' || (page === 'fill' && query.get('c') === 'MRF')) return 'money';
     if (page.startsWith('admin/')) return 'admin';
     if (page === 'memo') {
