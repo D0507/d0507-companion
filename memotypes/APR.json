@@ -21,7 +21,9 @@
     "passenger": "HT",
     "booking": "HT",
     "records": "CMM",
-    "other": "ACM"
+    "other": "ACM",
+    "extfly": "HT",
+    "stucarry": "HT"
    },
    "conflictPosition": "ACM",
    "actions": [
@@ -62,6 +64,21 @@
      "n": {
       "en": "Destruction of retained records (CMM, OMA)",
       "th": "ทำลายเอกสารที่เก็บรักษา (CMM)"
+     }
+    },
+    {
+     "v": "extfly",
+     "n": {
+      "en": "External flying by an instructor (HT, OMA A.13)",
+      "th": "ครูบินให้หน่วยงานอื่น (HT)"
+     },
+     "evalForm": "OMA A.13"
+    },
+    {
+     "v": "stucarry",
+     "n": {
+      "en": "Carrying a student on a test or positioning flight (HT, OMA)",
+      "th": "นำนักเรียนไปกับเที่ยวทดสอบ/ย้ายเครื่อง (HT)"
      }
     },
     {

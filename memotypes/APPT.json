@@ -2,12 +2,12 @@
  "code": "APPT",
  "order": 80,
  "title": {
-  "en": "Appointment of Key Personnel",
-  "th": "แต่งตั้งบุคลากรหลัก"
+  "en": "Appointment — Post or Specific Duty",
+  "th": "แต่งตั้งตำแหน่ง / หน้าที่เฉพาะ"
  },
  "desc": {
-  "en": "Appointment to a nominated or management post — recorded in D-0507-KPA-001",
-  "th": "แต่งตั้งตำแหน่งบริหาร/nominated · ลงทะเบียน KPA"
+  "en": "Management posts, safety data custodian, SMS trainer, auditor",
+  "th": "ตำแหน่งบริหาร · ผู้ดูแลข้อมูลนิรภัย · ผู้สอน SMS · ผู้ตรวจสอบ"
  },
  "purpose": "inform",
  "requiresSignature": true,
@@ -18,7 +18,12 @@
  "signers": {
   "proposer": {
    "position": "CMM",
-   "conflictPosition": "HT"
+   "conflictPosition": "HT",
+   "byField": "post",
+   "map": {
+    "CUST": "SM",
+    "SMST": "HT"
+   }
   },
   "endorser": {
    "position": "ACM",
@@ -48,8 +53,8 @@
    "type": "select",
    "req": true,
    "label": {
-    "en": "Post",
-    "th": "ตำแหน่ง"
+    "en": "Post or duty",
+    "th": "ตำแหน่ง / หน้าที่"
    },
    "opt": [
     {
@@ -58,7 +63,9 @@
       "en": "Head of Training",
       "th": "Head of Training"
      },
-     "postTitle": "Head of Training"
+     "postTitle": "Head of Training",
+     "g": "ตำแหน่งหลัก",
+     "recordSentence": "The appointment shall be recorded in the Key Personnel Appointment Record (D-0507-KPA-001)."
     },
     {
      "v": "CFI",
@@ -66,7 +73,9 @@
       "en": "Chief Flight Instructor",
       "th": "Chief Flight Instructor"
      },
-     "postTitle": "Chief Flight Instructor"
+     "postTitle": "Chief Flight Instructor",
+     "g": "ตำแหน่งหลัก",
+     "recordSentence": "The appointment shall be recorded in the Key Personnel Appointment Record (D-0507-KPA-001)."
     },
     {
      "v": "CTKI",
@@ -74,7 +83,9 @@
       "en": "Chief Theoretical Knowledge Instructor",
       "th": "Chief Theoretical Knowledge Instructor"
      },
-     "postTitle": "Chief Theoretical Knowledge Instructor"
+     "postTitle": "Chief Theoretical Knowledge Instructor",
+     "g": "ตำแหน่งหลัก",
+     "recordSentence": "The appointment shall be recorded in the Key Personnel Appointment Record (D-0507-KPA-001)."
     },
     {
      "v": "CMM",
@@ -82,7 +93,9 @@
       "en": "Compliance Monitoring Manager",
       "th": "Compliance Monitoring Manager"
      },
-     "postTitle": "Compliance Monitoring Manager"
+     "postTitle": "Compliance Monitoring Manager",
+     "g": "ตำแหน่งหลัก",
+     "recordSentence": "The appointment shall be recorded in the Key Personnel Appointment Record (D-0507-KPA-001)."
     },
     {
      "v": "SM",
@@ -90,7 +103,9 @@
       "en": "Safety Manager",
       "th": "Safety Manager"
      },
-     "postTitle": "Safety Manager"
+     "postTitle": "Safety Manager",
+     "g": "ตำแหน่งหลัก",
+     "recordSentence": "The appointment shall be recorded in the Key Personnel Appointment Record (D-0507-KPA-001)."
     },
     {
      "v": "MM",
@@ -98,7 +113,9 @@
       "en": "Maintenance Manager",
       "th": "Maintenance Manager"
      },
-     "postTitle": "Maintenance Manager"
+     "postTitle": "Maintenance Manager",
+     "g": "ตำแหน่งหลัก",
+     "recordSentence": "The appointment shall be recorded in the Key Personnel Appointment Record (D-0507-KPA-001)."
     },
     {
      "v": "OPS",
@@ -106,9 +123,70 @@
       "en": "Flight Operations",
       "th": "Flight Operations"
      },
-     "postTitle": "Flight Operations"
+     "postTitle": "Flight Operations",
+     "g": "ตำแหน่งหลัก",
+     "recordSentence": "The appointment shall be recorded in the Key Personnel Appointment Record (D-0507-KPA-001)."
+    },
+    {
+     "v": "CUST",
+     "n": {
+      "en": "Custodian of safety data",
+      "th": "ผู้ดูแลข้อมูลด้านความปลอดภัย (Custodian)"
+     },
+     "g": "หน้าที่เฉพาะ",
+     "postTitle": "Custodian of Safety Data and Safety Information",
+     "evalForm": "OMM 6.3.5",
+     "dutySentence": "The custodian manages and protects safety data and safety information in accordance with OMM 6.3, and maintains the access list and the Safety Data Disclosure Record."
+    },
+    {
+     "v": "SMST",
+     "n": {
+      "en": "Designated SMS Trainer",
+      "th": "ผู้สอน SMS (Designated SMS Trainer)"
+     },
+     "g": "หน้าที่เฉพาะ",
+     "postTitle": "Designated SMS Trainer",
+     "evalForm": "OMM 8.5.2",
+     "dutySentence": "The trainer may deliver SMS training, including the SMS Initial and SMS Recurrent Courses of the Safety Manager, and shall not be the trainee. Where the trainer reports to the trainee, the assessment result is not valid until signed by the Accountable Manager.",
+     "recordSentence": "The designation shall be entered in the register kept by the Head of Training (OMM 8.5.1)."
+    },
+    {
+     "v": "AUD",
+     "n": {
+      "en": "Compliance monitoring auditor",
+      "th": "ผู้ตรวจสอบภายใน (Auditor)"
+     },
+     "g": "หน้าที่เฉพาะ",
+     "postTitle": "Compliance Monitoring Auditor",
+     "dutySentence": "The auditor shall not audit his or her own work or the department to which he or she belongs.",
+     "recordSentence": "The appointment shall be recorded in the Auditor Qualification Register (D-0507-AQR-001)."
+    },
+    {
+     "v": "DUTY",
+     "n": {
+      "en": "Other specific duty",
+      "th": "หน้าที่เฉพาะอื่น"
+     },
+     "g": "หน้าที่เฉพาะ",
+     "postTitle": "{dutyTitle}"
     }
    ]
+  },
+  {
+   "k": "dutyTitle",
+   "type": "text",
+   "label": {
+    "en": "Title of the duty",
+    "th": "ชื่อหน้าที่"
+   },
+   "req": true,
+   "ph": "e.g. SMS Coordinator — Maintenance",
+   "showIf": {
+    "k": "post",
+    "in": [
+     "DUTY"
+    ]
+   }
   },
   {
    "k": "roleText",
@@ -116,6 +194,18 @@
    "label": {
     "en": "Title in OMM, if different (optional)",
     "th": "ชื่อตำแหน่งตาม OMM ถ้าต่างกัน (ไม่บังคับ)"
+   },
+   "showIf": {
+    "k": "post",
+    "in": [
+     "HT",
+     "CFI",
+     "CTKI",
+     "CMM",
+     "SM",
+     "MM",
+     "OPS"
+    ]
    }
   },
   {
@@ -125,6 +215,23 @@
    "label": {
     "en": "Effective from",
     "th": "วันมีผล"
+   }
+  },
+  {
+   "k": "expiresOn",
+   "type": "date",
+   "label": {
+    "en": "Valid until (optional)",
+    "th": "มีผลถึง (เว้นว่าง = จนกว่าจะเปลี่ยนแปลง)"
+   },
+   "showIf": {
+    "k": "post",
+    "in": [
+     "CUST",
+     "SMST",
+     "AUD",
+     "DUTY"
+    ]
    }
   },
   {
@@ -168,7 +275,19 @@
      },
      "caatSentence": "This is a nominated post. The nomination has been accepted by CAAT{caatRefPhrase}."
     }
-   ]
+   ],
+   "showIf": {
+    "k": "post",
+    "in": [
+     "HT",
+     "CFI",
+     "CTKI",
+     "CMM",
+     "SM",
+     "MM",
+     "OPS"
+    ]
+   }
   },
   {
    "k": "caatRef",
@@ -176,6 +295,30 @@
    "label": {
     "en": "CAAT reference (optional)",
     "th": "เลขหนังสือ CAAT (ไม่บังคับ)"
+   },
+   "showIf": {
+    "k": "caat",
+    "in": [
+     "submitted",
+     "accepted"
+    ]
+   }
+  },
+  {
+   "k": "scopeText",
+   "type": "textarea",
+   "label": {
+    "en": "Scope and responsibilities (optional)",
+    "th": "ขอบเขตและความรับผิดชอบ (ไม่บังคับ)"
+   },
+   "showIf": {
+    "k": "post",
+    "in": [
+     "CUST",
+     "SMST",
+     "AUD",
+     "DUTY"
+    ]
    }
   },
   {
@@ -183,7 +326,7 @@
    "type": "textarea",
    "label": {
     "en": "Qualifications (optional)",
-    "th": "คุณวุฒิ (ไม่บังคับ)"
+    "th": "คุณวุฒิ / หลักฐานคุณสมบัติ (ไม่บังคับ)"
    }
   }
  ],
@@ -199,13 +342,21 @@
    "op": "tpl",
    "of": "caatRef",
    "tpl": " (reference {caatRef})"
+  },
+  {
+   "k": "scopePara",
+   "op": "tpl",
+   "of": "scopeText",
+   "tpl": "Scope and responsibilities:\n{scopeText}"
   }
  ],
  "subject": "Appointment of {beneficiaryName} as {postTitle}",
  "body": [
   "{beneficiaryName} is appointed as {postTitle}{roleSentence} with effect from {effectiveFromLong}.",
   "{caatSentence}",
+  "{dutySentence}",
+  "{scopePara}",
   "{qualText}",
-  "The appointment shall be recorded in the Key Personnel Appointment Record (D-0507-KPA-001)."
+  "{recordSentence}"
  ]
 }

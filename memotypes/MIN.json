@@ -1,0 +1,238 @@
+{
+ "code": "MIN",
+ "order": 95,
+ "title": {
+  "en": "Minutes of Meeting",
+  "th": "รายงานการประชุม"
+ },
+ "desc": {
+  "en": "SRB, SAG and other meetings — sent to those who attended",
+  "th": "SRB · SAG · ประชุมผู้บริหาร · ส่งให้ผู้เข้าประชุมรับทราบ"
+ },
+ "purpose": "inform",
+ "requiresSignature": true,
+ "numbered": false,
+ "ackFrom": "attendees",
+ "signers": {
+  "proposer": {
+   "byField": "meetingKind",
+   "map": {
+    "srb": "SM",
+    "sag": "SM"
+   }
+  },
+  "endorser": {
+   "position": "ACM",
+   "conflictPosition": "HT",
+   "actions": [
+    "ACKNOWLEDGED",
+    "APPROVED",
+    "FOR ACTION",
+    "NOT APPROVED"
+   ]
+  }
+ },
+ "backdate": {
+  "allowed": false
+ },
+ "fields": [
+  {
+   "k": "meetingKind",
+   "type": "select",
+   "label": {
+    "en": "Meeting",
+    "th": "การประชุม"
+   },
+   "req": true,
+   "opt": [
+    {
+     "v": "srb",
+     "n": {
+      "en": "Safety Review Board (SRB)",
+      "th": "Safety Review Board (SRB)"
+     },
+     "meetingTitle": "Safety Review Board",
+     "evalForm": "OMM Section 4"
+    },
+    {
+     "v": "sag",
+     "n": {
+      "en": "Safety Action Group (SAG)",
+      "th": "Safety Action Group (SAG)"
+     },
+     "meetingTitle": "Safety Action Group",
+     "evalForm": "OMM Section 4"
+    },
+    {
+     "v": "exec",
+     "n": {
+      "en": "Executive meeting",
+      "th": "ประชุมผู้บริหาร"
+     },
+     "meetingTitle": "Executive Meeting"
+    },
+    {
+     "v": "other",
+     "n": {
+      "en": "Other meeting",
+      "th": "ประชุมอื่น"
+     },
+     "meetingTitle": "{meetingName}"
+    }
+   ]
+  },
+  {
+   "k": "meetingName",
+   "type": "text",
+   "label": {
+    "en": "Name of the meeting",
+    "th": "ชื่อการประชุม"
+   },
+   "req": true,
+   "ph": "e.g. Flight Operations Meeting",
+   "showIf": {
+    "k": "meetingKind",
+    "in": [
+     "other"
+    ]
+   }
+  },
+  {
+   "k": "meetingDate",
+   "type": "date",
+   "label": {
+    "en": "Date of the meeting",
+    "th": "วันที่ประชุม"
+   },
+   "req": true,
+   "max": "today"
+  },
+  {
+   "k": "meetingTime",
+   "type": "text",
+   "label": {
+    "en": "Time (optional)",
+    "th": "เวลา (ไม่บังคับ)"
+   },
+   "ph": "e.g. 09:00–10:30 (UTC+7)"
+  },
+  {
+   "k": "venue",
+   "type": "text",
+   "label": {
+    "en": "Venue",
+    "th": "สถานที่ / ช่องทาง"
+   },
+   "req": true,
+   "ph": "e.g. Briefing room · Google Meet"
+  },
+  {
+   "k": "chair",
+   "type": "text",
+   "label": {
+    "en": "Chair",
+    "th": "ประธานที่ประชุม"
+   },
+   "req": true
+  },
+  {
+   "k": "attendees",
+   "type": "people",
+   "label": {
+    "en": "Present",
+    "th": "ผู้เข้าประชุม"
+   },
+   "req": true,
+   "hint": {
+    "en": "",
+    "th": "ผู้ที่มีบัญชีเจ้าหน้าที่จะได้งานรับทราบเมื่อรายงานออก · ผู้ลงนามทั้งสองไม่ต้องรับทราบซ้ำ"
+   }
+  },
+  {
+   "k": "absentText",
+   "type": "text",
+   "label": {
+    "en": "Apologies (optional)",
+    "th": "ผู้ไม่มาประชุม (ไม่บังคับ)"
+   }
+  },
+  {
+   "k": "discussText",
+   "type": "textarea",
+   "label": {
+    "en": "Matters discussed",
+    "th": "เรื่องที่ประชุม"
+   },
+   "req": true
+  },
+  {
+   "k": "decisionText",
+   "type": "textarea",
+   "label": {
+    "en": "Decisions",
+    "th": "มติที่ประชุม"
+   },
+   "req": true
+  },
+  {
+   "k": "actionText",
+   "type": "textarea",
+   "label": {
+    "en": "Actions — who, what, by when (optional)",
+    "th": "งานที่มอบ — ใคร ทำอะไร ภายในเมื่อไร (ไม่บังคับ)"
+   }
+  },
+  {
+   "k": "nextDate",
+   "type": "date",
+   "label": {
+    "en": "Next meeting (optional)",
+    "th": "ประชุมครั้งต่อไป (ไม่บังคับ)"
+   }
+  },
+  {
+   "k": "refText",
+   "type": "text",
+   "label": {
+    "en": "Reference (optional)",
+    "th": "อ้างอิง (ไม่บังคับ)"
+   }
+  }
+ ],
+ "compute": [
+  {
+   "k": "timePhrase",
+   "op": "tpl",
+   "of": "meetingTime",
+   "tpl": ", {meetingTime}"
+  },
+  {
+   "k": "absentSentence",
+   "op": "tpl",
+   "of": "absentText",
+   "tpl": "Apologies: {absentText}"
+  },
+  {
+   "k": "actionSentence",
+   "op": "tpl",
+   "of": "actionText",
+   "tpl": "ACTIONS\n{actionText}"
+  },
+  {
+   "k": "nextSentence",
+   "op": "tpl",
+   "of": "nextDate",
+   "tpl": "Next meeting: {nextDateLong}"
+  }
+ ],
+ "subject": "Minutes — {meetingTitle}, {meetingDateLong}",
+ "body": [
+  "Date and time: {meetingDateLong}{timePhrase}\nVenue: {venue}\nChair: {chair}",
+  "PRESENT\n{attendeesList}",
+  "{absentSentence}",
+  "MATTERS DISCUSSED\n{discussText}",
+  "DECISIONS\n{decisionText}",
+  "{actionSentence}",
+  "{nextSentence}"
+ ]
+}

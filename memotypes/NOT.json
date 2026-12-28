@@ -1,0 +1,368 @@
+{
+ "code": "NOT",
+ "order": 85,
+ "title": {
+  "en": "Individual Notice",
+  "th": "หนังสือแจ้งรายบุคคล"
+ },
+ "desc": {
+  "en": "Warning, suspension, termination, below standard, training due — addressed to one person",
+  "th": "เตือน · พัก/พ้นสภาพ · ต่ำกว่าเกณฑ์ · อบรมใกล้ครบกำหนด · ส่งถึงคนเดียว"
+ },
+ "purpose": "compliance",
+ "requiresSignature": true,
+ "private": true,
+ "ackFrom": "beneficiary",
+ "addressee": true,
+ "numbered": true,
+ "signers": {
+  "proposer": {
+   "byField": "noticeKind",
+   "map": {
+    "s_warn": "CFI",
+    "s_noshow": "CFI",
+    "s_susp": "CFI",
+    "s_term": "HT",
+    "s_back": "CFI",
+    "i_std": "CFI",
+    "i_cur": "CFI",
+    "i_noshow": "CFI",
+    "i_back": "CFI",
+    "t_due": "HT",
+    "other": "CFI"
+   },
+   "conflictPosition": "HT"
+  },
+  "endorser": {
+   "byField": "noticeKind",
+   "map": {
+    "s_warn": "HT",
+    "s_noshow": "HT",
+    "s_susp": "HT",
+    "s_term": "ACM",
+    "s_back": "HT",
+    "i_std": "HT",
+    "i_cur": "HT",
+    "i_noshow": "HT",
+    "i_back": "HT",
+    "t_due": "CMM",
+    "other": "HT"
+   },
+   "conflictPosition": "ACM",
+   "actions": [
+    "APPROVED",
+    "ACKNOWLEDGED",
+    "NOT APPROVED"
+   ]
+  }
+ },
+ "backdate": {
+  "allowed": true,
+  "statement": "ISSUED RETROSPECTIVELY. This memorandum confirms a measure that took effect on {effectiveFromLong}.{retroReasonSentence} The date of issue is the date of signature and has not been back-dated."
+ },
+ "fields": [
+  {
+   "k": "beneficiary",
+   "type": "person",
+   "label": {
+    "en": "Recipient",
+    "th": "ผู้รับหนังสือ"
+   },
+   "req": true
+  },
+  {
+   "k": "noticeKind",
+   "type": "select",
+   "label": {
+    "en": "Kind of notice",
+    "th": "เรื่องที่แจ้ง"
+   },
+   "req": true,
+   "opt": [
+    {
+     "v": "s_warn",
+     "n": {
+      "en": "Written warning",
+      "th": "เตือนเป็นลายลักษณ์อักษร"
+     },
+     "g": "นักเรียน",
+     "noticeTitle": "Written Warning",
+     "evalForm": "OMA A.3 · TM 1.5.9",
+     "lead": "A written warning is given for the matter below.",
+     "closing": "This warning remains active for one year from the date of the violation."
+    },
+    {
+     "v": "s_noshow",
+     "n": {
+      "en": "No-show — second occurrence",
+      "th": "ไม่มาตามนัด (ครั้งที่สอง)"
+     },
+     "g": "นักเรียน",
+     "noticeTitle": "No-Show Notice",
+     "evalForm": "OMA A.5.3",
+     "lead": "A formal written notice is given for failure to attend a scheduled session without prior notice.",
+     "closing": "A further occurrence requires a meeting with Flight Operations or the Head of Training and may lead to suspension of training privileges."
+    },
+    {
+     "v": "s_susp",
+     "n": {
+      "en": "Suspension from training",
+      "th": "พักการฝึก"
+     },
+     "g": "นักเรียน",
+     "noticeTitle": "Suspension from Training",
+     "evalForm": "OMA A.3 · TM 1.5.9",
+     "lead": "Training is suspended with effect from {effectiveFromLong}.",
+     "closing": "The recipient shall not take part in training until reinstated in writing. If the recipient objects, an appeal may be submitted on form D-0507-APF-001. The ATO Administration, under the direction of the Head of Training, shall notify CAAT."
+    },
+    {
+     "v": "s_term",
+     "n": {
+      "en": "Termination of training",
+      "th": "ให้พ้นสภาพการฝึก"
+     },
+     "g": "นักเรียน",
+     "noticeTitle": "Termination of Training",
+     "evalForm": "OMA A.3 · TM 1.5.9",
+     "lead": "Training is terminated with effect from {effectiveFromLong}.",
+     "closing": "If the recipient objects, an appeal may be submitted on form D-0507-APF-001. The ATO Administration, under the direction of the Head of Training, shall notify CAAT."
+    },
+    {
+     "v": "s_back",
+     "n": {
+      "en": "Reinstatement to training",
+      "th": "ให้กลับเข้าฝึก"
+     },
+     "g": "นักเรียน",
+     "noticeTitle": "Reinstatement to Training",
+     "evalForm": "TM 1.5.9",
+     "lead": "The recipient is reinstated to training with effect from {effectiveFromLong}.",
+     "closing": ""
+    },
+    {
+     "v": "i_std",
+     "n": {
+      "en": "Below standard — corrective standardisation",
+      "th": "ต่ำกว่ามาตรฐาน ต้องฝึกแก้ไข"
+     },
+     "g": "ครูผู้สอน",
+     "noticeTitle": "Corrective Standardisation",
+     "evalForm": "OMA D.2.8 · D-0507-ECA-001",
+     "lead": "The recipient has been assessed as below the ATO standard and is suspended from the affected instructional area with effect from {effectiveFromLong}, pending corrective training.",
+     "closing": "A personalised corrective programme shall be completed and the recipient re-assessed using the D-0507-ECA-001 criteria before returning to the affected area."
+    },
+    {
+     "v": "i_cur",
+     "n": {
+      "en": "Below hours or currency minimum",
+      "th": "ชั่วโมงสอนหรือ currency ต่ำกว่าเกณฑ์"
+     },
+     "g": "ครูผู้สอน",
+     "noticeTitle": "Instructor Currency Below Minimum",
+     "evalForm": "OMA Part D",
+     "lead": "The monthly review shows that the recipient is below the required instructional hours or type currency.",
+     "closing": "The restrictions stated in this memorandum apply until currency is restored and recorded in the FI Currency Register."
+    },
+    {
+     "v": "i_noshow",
+     "n": {
+      "en": "Instructor no-show",
+      "th": "ครูไม่มาตามนัด"
+     },
+     "g": "ครูผู้สอน",
+     "noticeTitle": "Instructor No-Show Notice",
+     "evalForm": "OMA A.5.3",
+     "lead": "A formal notice is given for failure to attend a scheduled session without prior notice.",
+     "closing": "This notice is placed in the personnel file of the recipient."
+    },
+    {
+     "v": "i_back",
+     "n": {
+      "en": "Return to instructional duties",
+      "th": "ให้กลับมาสอน"
+     },
+     "g": "ครูผู้สอน",
+     "noticeTitle": "Return to Instructional Duties",
+     "evalForm": "OMA D.2.8",
+     "lead": "The recipient is cleared to return to the affected instructional duties with effect from {effectiveFromLong}.",
+     "closing": "The clearance shall be recorded in the Standardisation Training Record (D-0507-STR-001)."
+    },
+    {
+     "v": "t_due",
+     "n": {
+      "en": "Recurrent training due",
+      "th": "การอบรมใกล้ครบกำหนด"
+     },
+     "g": "บุคลากรทุกตำแหน่ง",
+     "noticeTitle": "Recurrent Training Due",
+     "evalForm": "OMM Section 8",
+     "lead": "Recurrent training of the recipient is due.",
+     "closing": "The training shall be completed on or before the due date."
+    },
+    {
+     "v": "other",
+     "n": {
+      "en": "Other notice",
+      "th": "เรื่องอื่น"
+     },
+     "g": "บุคลากรทุกตำแหน่ง",
+     "noticeTitle": "Notice",
+     "lead": "Notice is given of the matter below.",
+     "closing": ""
+    }
+   ]
+  },
+  {
+   "k": "dutyLabel",
+   "type": "text",
+   "label": {
+    "en": "Position / course of the recipient (optional)",
+    "th": "ตำแหน่งหรือหลักสูตรของผู้รับ (ไม่บังคับ)"
+   },
+   "ph": "e.g. PPL(A) student · Flight Instructor"
+  },
+  {
+   "k": "eventDate",
+   "type": "date",
+   "label": {
+    "en": "Date of the event or finding",
+    "th": "วันที่เกิดเหตุหรือวันที่พบ"
+   },
+   "showIf": {
+    "k": "noticeKind",
+    "in": [
+     "s_warn",
+     "s_noshow",
+     "s_susp",
+     "s_term",
+     "i_std",
+     "i_cur",
+     "i_noshow",
+     "other"
+    ]
+   }
+  },
+  {
+   "k": "effectiveFrom",
+   "type": "date",
+   "label": {
+    "en": "Effective from",
+    "th": "วันมีผล"
+   },
+   "req": true,
+   "showIf": {
+    "k": "noticeKind",
+    "in": [
+     "s_susp",
+     "s_term",
+     "s_back",
+     "i_std",
+     "i_back"
+    ]
+   }
+  },
+  {
+   "k": "untilDate",
+   "type": "date",
+   "label": {
+    "en": "Until / due date (optional)",
+    "th": "ถึงวันที่ / ครบกำหนด (ไม่บังคับ)"
+   },
+   "showIf": {
+    "k": "noticeKind",
+    "in": [
+     "s_susp",
+     "i_std",
+     "i_cur",
+     "other"
+    ]
+   }
+  },
+  {
+   "k": "dueDate",
+   "type": "date",
+   "label": {
+    "en": "Training due date",
+    "th": "วันครบกำหนดอบรม"
+   },
+   "req": true,
+   "showIf": {
+    "k": "noticeKind",
+    "in": [
+     "t_due"
+    ]
+   }
+  },
+  {
+   "k": "reasonText",
+   "type": "textarea",
+   "label": {
+    "en": "Facts and reason",
+    "th": "ข้อเท็จจริงและเหตุผล"
+   },
+   "req": true,
+   "hint": {
+    "en": "",
+    "th": "ภาษาอังกฤษ · เขียนเฉพาะข้อเท็จจริงที่มีหลักฐาน"
+   }
+  },
+  {
+   "k": "requireText",
+   "type": "textarea",
+   "label": {
+    "en": "What the recipient shall do (optional)",
+    "th": "สิ่งที่ผู้รับต้องทำ (ไม่บังคับ)"
+   }
+  },
+  {
+   "k": "refText",
+   "type": "text",
+   "label": {
+    "en": "Further reference (optional)",
+    "th": "อ้างอิงเพิ่ม (ไม่บังคับ)"
+   },
+   "ph": "e.g. grade slip, D-0507-PCR-FI-001"
+  }
+ ],
+ "compute": [
+  {
+   "k": "dutyPhrase",
+   "op": "tpl",
+   "of": "dutyLabel",
+   "tpl": " ({dutyLabel})"
+  },
+  {
+   "k": "eventPhrase",
+   "op": "tpl",
+   "of": "eventDate",
+   "tpl": "Date: {eventDateLong}.\n"
+  },
+  {
+   "k": "untilSentence",
+   "op": "tpl",
+   "of": "untilDate",
+   "tpl": "Until / due date: {untilDateLong}."
+  },
+  {
+   "k": "dueSentence",
+   "op": "tpl",
+   "of": "dueDate",
+   "tpl": "Due date: {dueDateLong}."
+  },
+  {
+   "k": "requireSentence",
+   "op": "tpl",
+   "of": "requireText",
+   "tpl": "The recipient shall:\n{requireText}"
+  }
+ ],
+ "subject": "{noticeTitle} — {beneficiaryName}",
+ "body": [
+  "To {beneficiaryName}{dutyPhrase}: {lead}",
+  "Facts and reason:\n{eventPhrase}{reasonText}",
+  "{requireSentence}",
+  "{untilSentence}",
+  "{dueSentence}",
+  "{closing}"
+ ]
+}
