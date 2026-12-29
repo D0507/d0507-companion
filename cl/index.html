@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="th"><head>
-<meta name="d0507-build" content="9197fe25615a"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
+<meta name="d0507-build" content="f81b8cfd2c12"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>เช็กลิสต์ — D-0507 Flight Training</title>
 <link rel="stylesheet" href="../assets/app.css?v=a5c4e056">
@@ -97,10 +97,24 @@
 .ck .clnote{margin:8px 0 0;font-size:12.5px}
 .ck .clbar{margin:8px 0 0;gap:6px}
 .ck .clbar .cnt{display:none}
+.ck .clprog .clbar{margin:0;flex:0 0 auto;flex-wrap:nowrap}
+.ck .clprog .clbar .obtn{min-height:32px}
 .ck .clbar .obtn{flex:0 0 auto;min-height:34px;padding:0 12px;font-size:12.5px}
 .ck .clprog{margin-top:8px;padding:4px 12px;border-radius:10px}
 .ck .clprog button{min-height:32px}
 .ck .clkeep{display:none}
+/* ข้อมูลของรายงานแสดงไว้เลย — แถวเดียว ไม่ต้องกด "พิมพ์รายงาน" ก่อนจึงเห็น */
+.ck .clrep{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:flex-end;margin:8px 0 0;padding:8px 12px;border-radius:10px}
+.ck .clrep h4,.ck .clrep .hint,.ck .clrep #rCancel,.ck #prReport{display:none}
+.ck .clrep .g{display:contents}
+.ck .clrep label{flex:1 1 130px;font-size:11.5px;font-weight:600;color:var(--g-500);margin:0}
+.ck .clrep label.wide{flex:2 1 180px;margin:0}
+.ck .clrep input{min-height:32px;margin-top:2px;padding:0 8px;font-size:13.5px}
+.ck .clrep .a{margin:0;flex:0 0 auto;gap:6px}
+.ck .clrep .a .obtn{min-height:32px;padding:0 12px;font-size:12.5px}
+.ck .clrep .msg{flex:1 0 100%}
+.ck .clrep .msg:empty{display:none}
+@media(min-width:900px){ .ck .ckhow,.ck .clnote{display:none} }
 .ckbody{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start;margin-top:10px}
 .ck .cllist{margin:0;columns:220px auto;column-gap:12px}
 .cks{break-inside:avoid;margin:0 0 8px}
@@ -168,7 +182,7 @@
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
-<script src="../assets/app.js?v=6006cbcf"></script><script src="../assets/workspace-model.js?v=add1f751"></script><script src="../assets/publication-model.js?v=8df0929f"></script><script src="../assets/record-model.js?v=4ecbca78"></script><script src="../assets/navigation.js?v=a1a434b0"></script><script src="../assets/workspace.js?v=55d5ca84"></script>
+<script src="../assets/app.js?v=6006cbcf"></script><script src="../assets/workspace-model.js?v=add1f751"></script><script src="../assets/publication-model.js?v=8df0929f"></script><script src="../assets/record-model.js?v=4ecbca78"></script><script src="../assets/navigation.js?v=a1a434b0"></script><script src="../assets/workspace.js?v=d7489ad8"></script>
 <script>D0507.GAS_URL='https://script.google.com/macros/s/AKfycby7rFFVxd92wPImX4m8pv8nHqTrK3Iq0O32A34844DAg1rP8N3RfgKEyGvAUkQu-NXd/exec';</script>
 <script>
 "use strict";
@@ -176,6 +190,7 @@ const A = D0507;
 const ID = new URLSearchParams(location.search).get('id') || '';
 let C = null;
 
+let FILLREP = null;
 A.initAuth({
   apiKey: "AIzaSyCVR8EiBJDT4Qr3KZ2DRPhmFzUksHTwAjg",
   authDomain: "d0507-forms.firebaseapp.com",
@@ -183,7 +198,7 @@ A.initAuth({
   storageBucket: "d0507-forms.firebasestorage.app",
   messagingSenderId: "38336897307",
   appId: "1:38336897307:web:0e423f959e635a07faf3be"
-}, () => {});
+}, () => { if (FILLREP) FILLREP(); });
 load();
 
 async function load(){
@@ -269,8 +284,8 @@ function buildPrint(rows, mode, meta){
     if (!(r.a || '').trim())
       return `<p class="full">${A.esc(r.t || '')}</p>`;
     return `<div class="ln${r.sub ? ' sub' : ''}"><span class="t">${A.esc(r.t || '')}</span>
-      <span class="d"></span><span class="a">${A.esc(r.a)}</span>${box(r)}</div>${(r.d||[]).length
-        ? `<p style="margin:0 0 3pt 0;font-size:7.5pt;line-height:1.3;color:#444">${A.esc(r.d.join('  ·  '))}</p>` : ''}`;
+      <span class="d"></span><span class="a">${A.esc(r.a)}</span>${box(r)}</div>${(r.pd||[]).length
+        ? `<p style="margin:0 0 3pt 0;font-size:7.5pt;line-height:1.3;color:#444">${A.esc(r.pd.join('  ·  '))}</p>` : ''}`;
   };
 
   /* ข้อหลักกับข้อย่อยของมันต้องอยู่คอลัมน์เดียวกัน ไม่งั้นคนอ่านเจอ
@@ -336,7 +351,10 @@ function buildPrint(rows, mode, meta){
 function paint(){
   const rows = [];
   (C.items||[]).forEach((it,i) => {
-    rows.push({ t:it.t, a:it.a, sub:false, sec:!!it.sec, warn:!!it.warn, k:'i'+i, cat:it.cat||'', d:it.d||[] });
+    /* view: 'compact' = เช็กลิสต์แบบแถวซ้าย-ขวาที่ให้แสดงแบบชื่อข้ออย่างเดียว (เช่น PCK) — คำอธิบายคือช่อง a เดิม
+       แบ่งตาม " · " · กระดาษที่พิมพ์ยังเป็นแบบเดิม (pd = รายการย่อยที่พิมพ์ใต้บรรทัด มีเฉพาะใบที่มี d จริง) */
+    rows.push({ t:it.t, a:it.a, sub:false, sec:!!it.sec, warn:!!it.warn, k:'i'+i, cat:it.cat||'', pd:it.d||[],
+      d: it.d || (C.view === 'compact' && !it.sec && (it.a||'').trim() ? it.a.split(' · ').map(x => x.trim()).filter(Boolean) : []) });
     (it.sub||[]).forEach((s,si) => rows.push({ t:s.t, a:s.a, sub:true, k:'i'+i+'s'+si }));
   });
   // หัวข้อไม่ใช่รายการที่ต้องทำ ไม่นับรวมในตัวเลข "ทำแล้ว x จาก y"
@@ -415,6 +433,12 @@ function paint(){
 
 `;
   document.getElementById('wrap').classList.toggle('ck', RICH);
+  /* หน้านี้อยู่ใต้ เอกสาร › เช็กลิสต์ ไม่ใช่คลังฟอร์ม */
+  const wp = document.getElementById('workspace-path');
+  if (wp) wp.dataset.own = '1';     // workspace.js วาดแถบนี้ซ้ำเมื่อสถานะบัญชีเปลี่ยน — บอกว่าหน้านี้วาดเอง
+  if (wp) wp.innerHTML = A.esc(A.L({ th: 'เอกสาร', en: 'Documents' })) + ' › <a href="../pubs/?tab=ops">'
+    + A.esc(A.L({ th: 'เช็กลิสต์', en: 'Checklists' })) + '</a> › <span aria-current="page">'
+    + A.esc((C.title && A.L(C.title)) || C.doc || '') + '</span>';
 
   /* ติ๊กบนจอแล้วสั่งพิมพ์ ต้องได้กระดาษที่ติ๊กตามนั้น — ประกอบใหม่ก่อนพิมพ์เสมอ
      ยังไม่ได้ติ๊กก็ได้ ☐ ว่างไว้ให้กาด้วยปากกา ซึ่งเป็นวิธีที่ใช้จริงในห้องนักบิน */
@@ -438,6 +462,18 @@ function paint(){
   document.getElementById('prBlank').addEventListener('click', () => goPrint('blank'));
   document.getElementById('prForm').addEventListener('click',  () => goPrint('form'));
 
+  /* ใบแบบชื่อข้ออย่างเดียว: ข้อมูลของรายงานเปิดไว้ตั้งแต่แรก ชื่อมาจากบัญชี วันที่และเวลาเป็นของตอนนี้
+     เวลาที่ระบบเติมให้จะขยับเป็นเวลาตอนกดบันทึก ถ้าผู้ใช้ไม่ได้แก้เอง */
+  const stamp = () => { const t = document.getElementById('rTime');
+    if (!val('rDate')) document.getElementById('rDate').value = new Date().toLocaleDateString('en-CA');
+    if (!t.value || t.dataset.auto) { t.value = new Date().toTimeString().slice(0, 5); t.dataset.auto = '1'; } };
+  document.getElementById('rTime').addEventListener('input', e => { delete e.target.dataset.auto; });
+  FILLREP = () => { if (!RICH) return; rep.hidden = false;
+    if (!val('rBy')) document.getElementById('rBy').value = (A.user && (A.myName ? A.myName() : (A.user.name || A.user.displayName))) || '';
+    stamp(); };
+  FILLREP();
+  /* จอกว้าง: ปุ่มพิมพ์และล้างเครื่องหมายย้ายไปอยู่ในแถบความคืบหน้า (ซึ่งติดขอบบน) ประหยัดหนึ่งแถว */
+  if (RICH && innerWidth >= 900 && total) document.getElementById('prog').insertBefore(document.querySelector('.clbar'), document.getElementById('pnext'));
   document.getElementById('prReport').addEventListener('click', () => {
     rep.hidden = false;
     if (!val('rBy')) document.getElementById('rBy').value =
@@ -452,6 +488,7 @@ function paint(){
   document.getElementById('rCancel').addEventListener('click', () => { rep.hidden = true; msg.textContent=''; });
 
   const report = async printIt => {
+    if (RICH) stamp();
     if (!val('rBy') || !val('rDate')) {
       msg.className = 'msg bad'; msg.textContent = 'ต้องมีชื่อผู้ทำและวันที่'; return;
     }
