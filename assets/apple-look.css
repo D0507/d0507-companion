@@ -85,7 +85,7 @@ html dialog{border:0;border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.28);c
 
 /* ส่วนที่เหลือของหน้าแรกและแถบข้าง */
 html .rail.ws-side .ws-group-toggle[aria-expanded=true]{background:transparent;box-shadow:none}
-html body :is(main,.main) :is(.big:not(.pri),.home-chips button,.fin-boxes button){background:var(--ap-fill);border-color:transparent;color:var(--ap-ink);border-radius:980px;font-weight:400}
+html body :is(main,.main) :is(.big:not(.pri),.home-chips button){background:var(--ap-fill);border-color:transparent;color:var(--ap-ink);border-radius:980px;font-weight:400}
 html body :is(main,.main) :is(.big:not(.pri),.home-chips button):hover{background:#dcdce1}
 html body :is(main,.main) .home-chips button[aria-pressed=true]{background:var(--ap-ink);color:#fff}
 .home-chips select{border-radius:10px}
@@ -105,3 +105,10 @@ html body :is(main,.main) .fk-tabbar>.fk-tab{padding:5px 10px;gap:6px;display:in
 .fk-tab :is(.must,.b){flex:none;display:inline-flex!important;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px!important;border-radius:10px!important;font:600 12px/1 -apple-system,'Noto Sans Thai',Arial,sans-serif!important}
 .fk-tab .must{background:#ffd60a!important;color:#3d2f00!important}.fk-tab :is(.must.ok,.b.tick){background:#1f8a45!important;color:#fff!important}.fk-tab .must.bad{background:#c4271f!important;color:#fff!important}
 .fk-mustsum{margin:4px 0 0;padding:0 2px!important;border:0!important;background:none!important;font-size:12.5px;color:#6b5200;gap:6px}.fk-mustsum.ok{color:#1d6b38}.fk-mustsum .sw{width:9px;height:9px}
+/* ภาพรวมการเงิน: แถวสรุปยอดสูงเท่ากันทุกกล่อง · กล่องสถานะใบเสร็จเป็นมุมมน 12 ตัวอักษรไม่ชิดขอบ */
+html body :is(main,.main) .home-stats.fin-stats{gap:8px;overflow:visible;align-items:stretch}
+html body :is(main,.main) .home-stats.fin-stats button{box-shadow:none;min-height:104px;height:100%}
+html body :is(main,.main) .home-stats.fin-stats button:first-child{grid-row:auto}
+html body :is(main,.main) .home-stats.fin-stats button[aria-pressed=true]{box-shadow:inset 0 -2px var(--ws-accent)}
+html body :is(main,.main) .fin-boxes button{background:var(--ap-fill);border-color:transparent;color:var(--ap-ink);font-weight:400;border-radius:12px;padding:10px 14px;min-height:76px;align-content:start}
+html body :is(main,.main) .fin-boxes button[aria-pressed=true]{background:#e6f1fa;box-shadow:inset 0 0 0 1.5px var(--ws-accent)}

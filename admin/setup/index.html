@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="th"><head>
-<meta name="d0507-build" content="5f15ff02a973"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../../";</script><meta charset="UTF-8">
+<meta name="d0507-build" content="94836235c35b"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../../";</script><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ตั้งค่าระบบ — D-0507 Flight Training</title>
 <meta name="robots" content="noindex">
@@ -128,7 +128,7 @@ section[data-pane].off{display:none}
   background:var(--surface);font-size:13.5px;font-family:inherit;color:var(--fg-1)}
 .filters .cnt{font-size:12.5px;color:var(--g-500);margin-left:auto}
 </style>
-<link rel="stylesheet" href="../../assets/contrast.css?v=418e7246"><script defer src="../../assets/sidebar-compact.js?v=1e186422"></script><script src="../../assets/table-tools.js?v=73281cce"></script><link rel="stylesheet" href="../../assets/tailwind.css?v=1c0afc92"><meta name="d0507-counts" data-fill="36" data-pub="9"><link rel="stylesheet" href="../../assets/workspace.css?v=23ccd5ea"><link rel="stylesheet" href="../../assets/tabs-consistent.css?v=d60d7ec3"><link rel="stylesheet" href="../../assets/look.css?v=f2aaeed2"><link rel="stylesheet" href="../../assets/apple-look.css?v=feb49ab0"><link rel="stylesheet" href="../../assets/phone-form.css?v=4a3efba1"><link rel="stylesheet" href="../../assets/quick-sign.css?v=30287559"></head><body>
+<link rel="stylesheet" href="../../assets/contrast.css?v=418e7246"><script defer src="../../assets/sidebar-compact.js?v=1e186422"></script><script src="../../assets/table-tools.js?v=73281cce"></script><link rel="stylesheet" href="../../assets/tailwind.css?v=1c0afc92"><meta name="d0507-counts" data-fill="36" data-pub="9"><link rel="stylesheet" href="../../assets/workspace.css?v=23ccd5ea"><link rel="stylesheet" href="../../assets/tabs-consistent.css?v=d60d7ec3"><link rel="stylesheet" href="../../assets/look.css?v=f2aaeed2"><link rel="stylesheet" href="../../assets/apple-look.css?v=5d5db581"><link rel="stylesheet" href="../../assets/phone-form.css?v=4a3efba1"><link rel="stylesheet" href="../../assets/quick-sign.css?v=30287559"></head><body>
 <div class="topbar ws-top">
 <button class="ws-menu-btn" type="button" data-ws-menu aria-label="เปิดเมนู" aria-expanded="false" aria-controls="workspace-side">☰</button>
 <a class="ws-brand" href="../../">D0507<small>FORMS & DOCUMENTS</small></a>
@@ -643,6 +643,8 @@ const LN_EV = [
     { '[เลขที่]':'D0507-MEMO-2569/0003 (AUTH)', '[เหลือ]':'30', '[วันหมดอายุ]':'10 DEC 2026', '[ชื่อ]':'Jirawat Kaewbua', '[เรื่อง]':'Authorisation to act as Flight Instructor', '[ลิงก์]':LN_U+'memo/?id=…' }],
   ['ackDue',  'หนังสือเวียนยังไม่รับทราบเมื่อครบกำหนด', 'คนที่ยังไม่รับทราบ — วันครบกำหนดและอีก 3 วัน (เฉพาะที่ให้รับทราบในระบบฟอร์ม)', 'ทุกเช้า 08:00',
     { '[เรื่อง]':'Safety Notice — Bird activity', '[เลขที่]':'D0507-MEMO-2569/0021 (SAF)', '[วันที่]':'18 NOV 2026', '[ลิงก์]':LN_U+'queue/' }],
+  ['rcptTodo','ใบเสร็จยังกรอกไม่ครบ', 'เจ้าของใบเสร็จ (และผู้ที่บันทึกแทน) — 3 วันก่อนสิ้นเดือนและวันสุดท้ายของเดือน รวมเป็นข้อความเดียวต่อคน', 'ทุกเช้า 08:00',
+    { '[จำนวน]':'2', '[เดือน]':'2026-12', '[รายการ]':'• ปตท. สาขาลำปาง 1,000.00 บาท — ขาด รายการ · หมวด\n• ยังไม่ระบุร้าน — ขาด วันที่ · ร้าน · รายการ · หมวด · ยอดเงิน', '[กำหนด]':'เหลือ 3 วันก่อนสิ้นเดือน', '[ลิงก์]':LN_U+'receipts/?m=2026-12' }],
 ];
 const LN_DEF = {
   task:    'D-0507 · งานใหม่รอคุณ\n[เรื่อง]\nเลขที่ [เลขที่] · จาก [จาก]\n[ลิงก์]',
@@ -659,6 +661,7 @@ const LN_DEF = {
   weekly:  'D-0507 · สรุปงานค้างประจำสัปดาห์\n[รายการ]\n[ลิงก์]',
   expiry:  'D-0507 · หนังสือ [เลขที่] จะหมดอายุใน [เหลือ] วัน ([วันหมดอายุ])\n[ชื่อ] — [เรื่อง]\n[ลิงก์]',
   ackDue:  'D-0507 · หนังสือเวียนยังไม่ได้รับทราบ (ครบกำหนด [วันที่])\n[เรื่อง]\nเลขที่ [เลขที่]\n[ลิงก์]',
+  rcptTodo:'D-0507 · ใบเสร็จยังกรอกไม่ครบ [จำนวน] ใบ (เดือน [เดือน])\n[รายการ]\n[กำหนด] — กรอกให้ครบแล้วส่งให้ FA ตรวจ ใบที่ไม่ครบเบิกไม่ได้\n[ลิงก์]',
 };
 const LN_SAMPLE = Object.fromEntries(LN_EV.map(e => [e[0], e[4]]));
 const LN_ID = /^U[0-9a-f]{32}$/;

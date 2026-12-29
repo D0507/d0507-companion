@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="th"><head>
-<meta name="d0507-build" content="21b7219894de"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
+<meta name="d0507-build" content="c70ef2221511"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ใบเสร็จของฉัน — D-0507 Flight Training</title>
 <meta name="robots" content="noindex">
@@ -74,8 +74,61 @@ pre.pl{font-size:11.5px;background:var(--g-50);border:1px solid var(--border-lig
 #dlg .hd{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--border-light)}
 #dlg .bd{padding:8px;max-height:80vh;overflow:auto;text-align:center}
 #dlg .bd img{max-width:100%} #dlg .bd iframe{width:100%;height:75vh;border:0}
+.cap{display:flex;gap:8px;flex-wrap:wrap}
+.cap button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--border-med);background:var(--surface);color:var(--navy-900);font:600 14px var(--font-sans);cursor:pointer}
+.cap button.pri{background:var(--navy-900);border-color:var(--navy-900);color:#fff} .cap button .ic{width:20px;height:20px}
+.pgs{display:flex;gap:8px;overflow-x:auto;padding:8px 0 2px} .pgs:empty{display:none}
+.pg{flex:none;width:104px;border:1px solid var(--border-light);border-radius:8px;background:var(--surface);overflow:hidden;font-size:11.5px}
+.pg .th{height:132px;background:var(--g-100);display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;border:0;padding:0;width:100%}
+.pg .th img{max-width:100%;max-height:100%;display:block}
+.pg .pn{display:flex;justify-content:space-between;align-items:center;padding:2px 4px 2px 8px;color:var(--g-600)}
+.pg .pb{display:flex;border-top:1px solid var(--border-light)} .pg .pb button{flex:1;min-height:32px;border:0;background:none;color:var(--navy-900);font:inherit;font-size:13px;cursor:pointer}
+.pg .pb button+button{border-left:1px solid var(--border-light)} .pg .pb button:disabled{opacity:.3;cursor:default}
+.ocr{margin-top:8px;padding:8px 12px;border-radius:8px;background:var(--sky-100,#e6f1fa);font-size:13px;line-height:1.5} .ocr b{font-weight:600}
+.ocr .need{color:#92400e} .ocr.bad{background:var(--amber-100,#fef3c7);color:#92400e}
+.g label[data-tag]::after{content:attr(data-tag);display:block;margin-top:2px;font-size:11.5px;font-weight:500}
+.g label.f-auto::after{color:var(--ws-accent,#0066cc)} .g label.f-auto :is(input,select){border-color:var(--ws-accent,#0066cc)}
+.g label.f-chk::after,.g label.f-need::after{color:#92400e} .g label:is(.f-chk,.f-need) :is(input,select){border-color:#d97706;background:#fffbeb}
+.st.todo{background:var(--amber-100,#fef3c7);color:#92400e} .why.todo{background:var(--amber-100,#fef3c7);color:#92400e}
+#crop{width:min(760px,100vw);max-width:none;height:min(900px,100dvh);max-height:none;border:0;border-radius:12px;padding:0;overflow:hidden}
+#crop[open]{display:flex;flex-direction:column}
+#crop .hd{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--border-light)} #crop .hint{margin:6px 12px}
+.cropst{position:relative;flex:1;min-height:0;margin:0 12px;background:#1f2937;border-radius:8px;overflow:hidden;touch-action:none}
+.cropst canvas{position:absolute;display:block} .cropst svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cropst polygon{fill:rgba(0,102,204,.14);stroke:#3b9cff;stroke-width:2}
+.cropst .h{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;cursor:grab;touch-action:none}
+.cropst .h::after{content:'';position:absolute;inset:11px;border-radius:50%;background:#fff;border:3px solid #0a84ff;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.cropft{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+.cropft select{min-height:40px;border-radius:8px;border:1px solid var(--border-med);padding:0 8px;font:inherit;font-size:14px;background:var(--surface)} .cropft .pri{flex:1}
+#crop .big{min-height:40px;padding:4px 16px;border-radius:8px;border:1px solid var(--border-med);background:var(--surface);color:var(--navy-900);font:600 14px var(--font-sans);cursor:pointer}
+#crop .big.pri{background:var(--navy-900);border-color:var(--navy-900);color:#fff} #crop .big:disabled{opacity:.45}
+.fpages canvas{display:block;max-width:100%;height:auto;margin:0 auto 8px;background:#fff}
+@media(max-width:760px){
+  #pform{padding:12px} #pform .g{grid-template-columns:minmax(0,1fr)}
+  #pform .g :is(input:not([type=checkbox]),select){min-height:46px;font-size:16px}
+  .cap button{flex:1;min-height:52px;font-size:15px}
+  /* แถบปุ่มค้างเหนือแถบเมนูล่างของมือถือ (สูง 64 px + เส้นขอบ) — แถวเดียว: ส่งให้ FA · บันทึก · ยกเลิก */
+  #pform .acts{position:sticky;bottom:calc(65px + env(safe-area-inset-bottom));z-index:3;display:grid;grid-template-columns:1.5fr 1fr auto;gap:8px;margin:14px -12px -12px;padding:8px 12px;background:var(--surface);border-top:1px solid var(--border-light)}
+  #pform .acts .big{min-height:48px;margin:0;width:100%;padding:0 10px;font-size:14px} #pform .acts .msg{grid-column:1/-1} #pform .acts .msg:empty{display:none} #pform .acts .lg{display:none}
+  #crop{width:100vw;height:100dvh;border-radius:0}
+}
+.split{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
+#rpv{display:none}
+@media(min-width:1100px){
+  .split.on{grid-template-columns:minmax(0,1fr) minmax(360px,40%)}
+  .split.on #rpv{display:flex;flex-direction:column;position:sticky;top:72px;height:calc(100dvh - 96px);min-height:320px;border:1px solid var(--border-light);border-radius:8px;background:var(--surface);overflow:hidden}
+  #list tbody tr{cursor:pointer} #list tbody tr:hover td{background:var(--g-50)}
+}
+#list tbody tr.sel td{background:var(--sky-100,#e6f1fa)} #list tbody tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--navy-900)}
+#rpv .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 8px 8px 12px;border-bottom:1px solid var(--border-light);font-size:13.5px}
+#rpv .hd b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rpv .rvn button{width:32px;height:32px;border-radius:8px;border:1px solid var(--border-med);background:var(--surface);color:var(--navy-900);font:600 15px var(--font-sans);cursor:pointer}
+#rpv .rvn button:disabled{opacity:.4;cursor:default}
+.rpvf{flex:1;min-height:0;overflow:auto;background:var(--g-100);text-align:center} .rpvf img{max-width:100%;display:block;margin:0 auto} .rpvf iframe{width:100%;height:100%;border:0;display:block}
+.rpvd{flex:none;max-height:34%;overflow:auto;padding:8px 12px;border-top:1px solid var(--border-light);font-size:13px}
+.rpvd dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:4px 0 0} .rpvd dt{color:var(--g-500)} .rpvd dd{margin:0;overflow-wrap:anywhere}
 </style>
-<link rel="stylesheet" href="../assets/contrast.css?v=418e7246"><script defer src="../assets/sidebar-compact.js?v=1e186422"></script><link rel="stylesheet" href="../assets/unified-inbox.css?v=5f4c3679"><script defer src="../assets/finance-dashboard.js?v=28fa7f23"></script><link rel="stylesheet" href="../assets/tailwind.css?v=1c0afc92"><meta name="d0507-counts" data-fill="36" data-pub="9"><link rel="stylesheet" href="../assets/workspace.css?v=23ccd5ea"><link rel="stylesheet" href="../assets/tabs-consistent.css?v=d60d7ec3"><link rel="stylesheet" href="../assets/look.css?v=f2aaeed2"><link rel="stylesheet" href="../assets/apple-look.css?v=feb49ab0"><link rel="stylesheet" href="../assets/phone-form.css?v=4a3efba1"><link rel="stylesheet" href="../assets/quick-sign.css?v=30287559"></head><body>
+<link rel="stylesheet" href="../assets/contrast.css?v=418e7246"><script defer src="../assets/sidebar-compact.js?v=1e186422"></script><link rel="stylesheet" href="../assets/unified-inbox.css?v=5f4c3679"><script defer src="../assets/finance-dashboard.js?v=28fa7f23"></script><link rel="stylesheet" href="../assets/tailwind.css?v=1c0afc92"><meta name="d0507-counts" data-fill="36" data-pub="9"><link rel="stylesheet" href="../assets/workspace.css?v=23ccd5ea"><link rel="stylesheet" href="../assets/tabs-consistent.css?v=d60d7ec3"><link rel="stylesheet" href="../assets/look.css?v=f2aaeed2"><link rel="stylesheet" href="../assets/apple-look.css?v=5d5db581"><link rel="stylesheet" href="../assets/phone-form.css?v=4a3efba1"><link rel="stylesheet" href="../assets/quick-sign.css?v=30287559"></head><body>
 <div class="topbar ws-top">
 <button class="ws-menu-btn" type="button" data-ws-menu aria-label="เปิดเมนู" aria-expanded="false" aria-controls="workspace-side">☰</button>
 <a class="ws-brand" href="../">D0507<small>FORMS & DOCUMENTS</small></a>
@@ -118,15 +171,18 @@ pre.pl{font-size:11.5px;background:var(--g-50);border:1px solid var(--border-lig
         <div id="fWhy"></div>
         <div class="g">
           <div class="full">
-            <label>รูปใบเสร็จ หรือ PDF <span class="rq">*</span></label>
-            <div class="acts2" style="margin-top:6px">
-              <button type="button" id="camBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg>ถ่ายรูป</button>
-              <button type="button" id="fileBtn">เลือกไฟล์</button>
-              <span class="msg" id="fileMsg"></span>
+            <label>รูปใบเสร็จ <span class="rq">*</span></label>
+            <p class="hint" style="margin:2px 0 6px">สลิปยาวหรือเอกสารหลายหน้า ถ่ายทีละช่วงจากบนลงล่างได้หลายรูป ระบบรวมเป็นไฟล์เดียวและอ่านข้อความมากรอกให้</p>
+            <div class="cap">
+              <button type="button" id="camBtn" class="pri"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg><span id="camLbl">ถ่ายรูป</span></button>
+              <button type="button" id="fileBtn">เลือกรูป / PDF</button>
             </div>
             <input type="file" id="cam" accept="image/*" capture="environment" class="hide">
-            <input type="file" id="file" accept="image/*,application/pdf" class="hide">
+            <input type="file" id="file" accept="image/*,application/pdf" multiple class="hide">
+            <div class="pgs" id="pgs"></div>
             <div class="pv" id="pv"></div>
+            <p class="msg" id="fileMsg" role="status" style="margin:4px 0 0"></p>
+            <div class="ocr hide" id="ocrBox" role="status"></div>
           </div>
           <label>วันที่ในใบเสร็จ <span class="rq">*</span><input id="date" type="date"></label>
           <label>ร้าน / ผู้ขาย <span class="rq">*</span><input id="vendor" maxlength="200" autocomplete="off"></label>
@@ -142,20 +198,28 @@ pre.pl{font-size:11.5px;background:var(--g-50);border:1px solid var(--border-lig
           <label class="full">หมายเหตุ<input id="note" maxlength="300" autocomplete="off"></label>
         </div>
         <div class="acts" style="margin-top:14px">
-          <button type="button" class="big pri" id="saveSend">บันทึกและส่งให้ FA ตรวจ</button>
-          <button type="button" class="big sec" id="save">บันทึกเป็นร่าง</button>
+          <button type="button" class="big pri" id="saveSend"><span class="lg">บันทึกและ</span>ส่งให้ FA ตรวจ</button>
+          <button type="button" class="big sec" id="save">บันทึก</button>
           <button type="button" class="big sec" id="cancel">ยกเลิก</button>
           <span class="msg" id="saveMsg"></span>
         </div>
       </section>
 
+      <div id="todoNote" class="why todo hide" style="margin:0 0 8px"></div>
       <div class="sum" id="sum"></div>
       <div class="bulk hide" id="mineBulk">
         <span id="mineSel">เลือก 0 ใบ</span>
         <button type="button" class="pri" id="sendSel" disabled>ส่งให้ FA ตรวจ</button>
         <span class="msg" id="mineMsg"></span>
       </div>
-      <div id="list"></div>
+      <div class="split" id="mineSplit">
+        <div id="list"></div>
+        <aside id="rpv" class="hide" aria-label="พรีวิวใบเสร็จ">
+          <div class="hd"><b id="rpvT"></b><span class="rvn"><button type="button" id="rpvPrev" aria-label="ใบก่อนหน้า" title="ใบก่อนหน้า">‹</button><button type="button" id="rpvNext" aria-label="ใบถัดไป" title="ใบถัดไป">›</button><button type="button" id="rpvBig" aria-label="ขยายเต็มจอ" title="ขยายเต็มจอ">⤢</button><button type="button" id="rpvX" aria-label="ปิดพรีวิว" title="ปิดพรีวิว">✕</button></span></div>
+          <div class="rpvf" id="rpvF"></div>
+          <div class="rpvd" id="rpvD"></div>
+        </aside>
+      </div>
       </div>
 
       <div id="vDash" class="ws-unified hide"></div>
@@ -211,6 +275,13 @@ pre.pl{font-size:11.5px;background:var(--g-50);border:1px solid var(--border-lig
 <dialog id="rv" aria-labelledby="rvT"><div class="hd"><b id="rvT"></b><span class="rvn"><button type="button" class="big sec" id="rvPrev" aria-label="ใบก่อนหน้า">‹</button><button type="button" class="big sec" id="rvNext" aria-label="ใบถัดไป">›</button><button type="button" class="big sec" id="rvX">ปิด</button></span></div>
   <div class="rvb"><div class="rvf" id="rvF"></div><div class="rvd"><div id="rvD"></div>
   <div class="rva"><button type="button" class="big pri" id="rvOk">✓ ผ่าน</button><button type="button" class="big sec" id="rvRet">↩ ส่งกลับให้แก้</button></div><p class="msg" id="rvM" role="status"></p></div></div></dialog>
+<dialog id="crop" aria-labelledby="cropT"><div class="hd"><b id="cropT">ปรับขอบใบเสร็จ</b><button type="button" class="big sec" id="cropX">ยกเลิก</button></div>
+  <p class="hint" id="cropH">ลากจุดสี่มุมให้ตรงขอบกระดาษ แล้วกด "ใช้รูปนี้"</p>
+  <div class="cropst" id="cropSt"><canvas id="cropC"></canvas><svg id="cropS" aria-hidden="true"><polygon id="cropP"/></svg>
+    <i class="h" data-h="0"></i><i class="h" data-h="1"></i><i class="h" data-h="2"></i><i class="h" data-h="3"></i></div>
+  <div class="cropft"><button type="button" class="big sec" id="cropRot" title="หมุนรูป 90°">หมุน</button><button type="button" class="big sec" id="cropAll">ทั้งรูป</button>
+    <select id="cropMode" aria-label="ลักษณะภาพ"><option value="bw">ขาวดำคมชัด</option><option value="color">สีเดิม</option></select>
+    <button type="button" class="big pri" id="cropOk">ใช้รูปนี้</button></div></dialog>
 <dialog id="dlg"><div class="hd"><b id="dlgT"></b><button type="button" class="big sec" id="dlgX">ปิด</button></div><div class="bd" id="dlgB"></div></dialog>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
@@ -219,6 +290,7 @@ pre.pl{font-size:11.5px;background:var(--g-50);border:1px solid var(--border-lig
 <script>D0507.GAS_URL='https://script.google.com/macros/s/AKfycby7rFFVxd92wPImX4m8pv8nHqTrK3Iq0O32A34844DAg1rP8N3RfgKEyGvAUkQu-NXd/exec';</script>
 <script>
 "use strict";
+const SCAN_SRC = '../assets/rcpt-scan.js', PDFLIB_SRC = '../assets/vendor/pdf-lib.min.js', PDFJS_SRC = '../assets/vendor/pdf.min.js', PDFJS_WORKER = '../assets/vendor/pdf.worker.min.js';
 const A = D0507, REG = {"systems":{"here":{"n":"ระบบฟอร์มออนไลน์","en":"This portal","url":"","lg":"52","cl":"d"},"dispatch":{"n":"ระบบ Dispatch","en":"Flight dispatch","url":"https://d0507.361vision.org/d0507-app/dispatch/?v=final","lg":"DSP","cl":"a"},"training":{"n":"ระบบบันทึกการฝึก","en":"Training records","url":"https://d0507.361vision.org/","lg":"TRN","cl":"b"},"fbo":{"n":"AeroFBO","en":"Operations & maintenance","url":"https://indyzz.com/aerofbo/index.php","lg":"FBO","cl":"c"},"audit":{"n":"Audit Portal","en":"Internal audit","url":"https://tistou35.github.io/d0507-audit/","lg":"AUD","cl":"a"}},"forms":[{"doc":"D-0507-APF-001","abbr":"APF","t":"Appeal Form","th":"แบบอุทธรณ์","sys":"here","jot":"243218287458465","assignTo":"ACM","r":{"stu":"ยื่นอุทธรณ์คำวินิจฉัยของ ATO ภายใน 14 วัน"},"chain":"admin","kw":["อุทธรณ์","ไม่เป็นธรรม","ร้องเรียน","appeal","apf"],"public":true,"iss":"01","rev":"00","eff":"14 SEP 2022","hasDef":true},{"doc":"D-0507-APP-001","abbr":"APP","t":"Application Form","th":"ใบสมัคร","sys":"fbo","r":{"stu":"สมัครเข้าเรียน เปลี่ยนหลักสูตร หรือขอ licence / rating"},"chain":"admin","kw":["สมัคร","สมัครเรียน","เข้าเรียน","ใบสมัคร","โปรไฟล์","application","app"],"public":true,"iss":"01","rev":"01","eff":"24 AUG 2026","hasDef":false},{"doc":"D-0507-ARF-001","abbr":"ARF","t":"Attendance Record","th":"บันทึกการเข้าเรียน","sys":"here","jot":"93281549887475","r":{"stu":"สแกน QR ของครูผู้สอนแล้วลงชื่อเข้าเรียนเมื่อจบคาบ"},"chain":"training","kw":["ลงเวลา","เข้าเรียน","เช็กชื่อ","attendance","qr","arf"],"public":false,"unlisted":true,"iss":"01","rev":"01","eff":"10 NOV 2026","hasDef":true,"admin":{"url":"att/","n":{"th":"เปิดคาบเรียน · QR","en":"Open session · QR"}}},{"doc":"D-0507-ASF-001","abbr":"ASF","t":"Authorize Solo Flight Form","th":"ใบอนุญาตบินเดี่ยว","sys":"here","jot":"241828892999078","assignTo":"FI","r":{"stu":"รับทราบเงื่อนไขก่อนออกบินเดี่ยว"},"chain":"preflight","kw":["บินเดี่ยว","solo","เดี่ยวครั้งแรก","นักเรียนบินเดี่ยว","asf"],"public":false,"unlisted":true,"iss":"01","rev":"00","eff":"07 JUL 2022","hasDef":true},{"doc":"D-0507-DRC-001","abbr":"DRC","t":"Document Receipt","th":"ใบรับเอกสารควบคุม","sys":"here","jot":"221830582177053","r":{},"chain":"doccontrol","kw":["รับเอกสาร","ลงนามรับ","receipt","drc"],"anon":true,"public":false,"unlisted":true,"iss":"01","rev":"00","eff":"20 AUG 2020","hasDef":true,"admin":{"url":"admin/drc/","n":{"th":"เตรียมลิงก์แจกจ่าย","en":"Prepare distribution link"}}},{"doc":"D-0507-DRF-001","abbr":"DRF","t":"Document Revision Form","th":"แบบขอแก้ไขเอกสารควบคุม","sys":"here","jot":"193573500355053","r":{},"chain":"doccontrol","kw":["แก้คู่มือ","แก้ไขเอกสาร","ขอแก้","revision","คู่มือ","เอกสาร","drf"],"public":false,"unlisted":true,"iss":"01","rev":"00","eff":"20 AUG 2020","hasDef":true},{"doc":"D-0507-DVL-001","abbr":"DVL","t":"Document Verification Log","th":"บันทึกการทวนสอบเอกสารภายนอก","sys":"here","r":{"stu":"ส่งเอกสารภายนอกให้ทวนสอบก่อนนำมาใช้"},"chain":"doccontrol","kw":["เอกสารภายนอก","ทวนสอบ","ตรวจเอกสาร","คู่มือผู้ผลิต","ตำรา","แผนที่","airac","aip","external","verification","dvl"],"public":false,"unlisted":true,"iss":"01","rev":"00","eff":"27 DEC 2026","hasDef":true},{"doc":"D-0507-EFM-001","abbr":"EFM","t":"Progress and Evaluation Form","th":"แบบประเมินความคืบหน้า","sys":"training","r":{"ins":"ถูกประเมินก่อนรับเข้าเป็นครู — ทำในระบบบันทึกการฝึก"},"chain":"training","kw":["ผลการฝึก","ดูผล","เกรด","gradeslip","ความคืบหน้า","ประเมินความคืบหน้า","efm"],"public":true,"iss":"01","rev":"00","eff":"20 NOV 2024","hasDef":false,"next":["STR"],"flow":{"th":"ประเมินผู้สมัครก่อนตัดสินใจจ้าง — ผ่านแล้วจึงเข้าสายมาตรฐานครู","en":"Applicant assessment before the hiring decision"}},{"doc":"D-0507-FRAE-001","abbr":"FRAE","t":"Flight Risk Assessment and Evaluation","th":"การประเมินความเสี่ยงก่อนทำการบิน","sys":"here","jot":"210071253532038","assignTo":"FI","r":{"stu":"กรอกฝั่งนักเรียนก่อนบินทุกเที่ยว"},"chain":"preflight","kw":["บิน","จะบิน","ก่อนบิน","พรุ่งนี้","ความเสี่ยง","เสี่ยง","ประเมิน","ครู","fit to fly","frae","risk","preflight"],"public":true,"iss":"01","rev":"02","eff":"28 DEC 2026","hasDef":true},{"doc":"D-0507-GSP-001","abbr":"GSP","t":"Flight Training Evaluation","th":"บันทึกการฝึกภาคอากาศ","sys":"training","r":{"stu":"ดูบันทึกการฝึกและความคืบหน้าของตัวเอง (อ่านเท่านั้น)"},"chain":"training","kw":["ผลการฝึก","ความคืบหน้า","บันทึกการฝึก","gradeslip","training record","ppl","gsp"],"public":true,"iss":"01","rev":"00","eff":"07 JUL 2022","hasDef":false},{"doc":"D-0507-HIF-001","abbr":"HIF","t":"Hazard Identification Form","th":"แบบชี้บ่งอันตราย","sys":"here","jot":"210431245943449","assignTo":"SM","r":{"ins":"แจ้งอันตรายที่พบและเสนอมาตรการลดความเสี่ยง"},"chain":"safety","kw":["อันตราย","ชี้บ่งอันตราย","hazard","hif","ความเสี่ยง"],"public":false,"unlisted":true,"iss":"01","rev":"00","eff":"24 AUG 2021","hasDef":true},{"doc":"D-0507-MOC-001","abbr":"MOC","t":"Management of Change (MoC) Form","th":"แบบบริหารการเปลี่ยนแปลง","sys":"here","jot":"","r":{},"chain":"safety","kw":["เปลี่ยนแปลง","moc","change","บริหารการเปลี่ยนแปลง"],"public":false,"unlisted":true,"iss":"01","rev":"01","eff":"15 DEC 2026","hasDef":true},{"doc":"D-0507-PWR-001","abbr":"PWR","t":"Passenger Waiver and Release Form","th":"หนังสือสละสิทธิ์เรียกร้องของผู้โดยสาร","sys":"here","jot":"","r":{"stu":"ผู้โดยสาร trial flight อ่านเงื่อนไขและลงนามก่อนขึ้นบิน — กรอกเสร็จคือรับทราบแล้ว"},"chain":"admin","kw":["consent","guardian","minor","pwr","trial flight","waiver","ผู้ปกครอง","ผู้เยาว์","ผู้โดยสาร","พาคนขึ้น","ยินยอม","สละสิทธิ์"],"anon":true,"public":true,"iss":"01","rev":"03","eff":"21 AUG 2026","hasDef":true},{"doc":"D-0507-SDF-001","abbr":"SDF","t":"Self Declaration Form","th":"แบบแจ้งข้อมูลด้วยตนเอง","sys":"here","jot":"210394186308456","assignTo":"HT","r":{"stu":"แจ้งเมื่อหยุดบินเกิน 2 สัปดาห์ หรือมีการบินอื่นนอกหลักสูตร"},"chain":"preflight","kw":["แจ้ง","หยุด","หยุดบิน","ไม่ได้บิน","บินที่อื่น","ประกาศตน","declaration","sdf"],"public":true,"iss":"01","rev":"01","eff":"22 JUN 2026","hasDef":true},{"doc":"D-0507-SEF-001","abbr":"SEF","t":"Student Evaluation Form","th":"แบบประเมินครูผู้สอนโดยนักเรียน","sys":"training","jot":"210063447392452","r":{"stu":"ประเมินครูผู้สอนเมื่อจบแต่ละ Stage (ไม่เปิดเผยชื่อ) — ทำในระบบบันทึกการฝึก"},"chain":"training","kw":["ประเมินครู","ครูผู้สอน","ให้คะแนนครู","ความเห็น","feedback","sef"],"public":true,"iss":"01","rev":"00","eff":"20 AUG 2020","hasDef":false},{"doc":"D-0507-VSR-001","abbr":"VSR","t":"Voluntary Safety Report","th":"รายงานนิรภัยโดยสมัครใจ","sys":"here","jot":"221482584465058","assignTo":"SM","r":{"stu":"แจ้งเหตุหรือความเสี่ยงด้านนิรภัย (ไม่ระบุชื่อได้)"},"chain":"safety","kw":["ไม่ปลอดภัย","อันตราย","เหตุ","แจ้งเหตุ","นิรภัย","รายงาน","safety","vsr","เกือบเกิดเหตุ"],"anon":true,"public":true,"iss":"01","rev":"01","eff":"23 AUG 2026","hasDef":true}],"roles":[{"k":"stu","n":"นักเรียน","d":"นักศึกษาการบิน · ผู้เข้ารับการฝึก","en":"Students","den":"Student pilots · trainees"},{"k":"ins","n":"ครูการบิน / ครูภาคทฤษฎี","d":"FI · TKI · FIE","en":"Instructors","den":"FI · TKI · FIE"},{"k":"mnt","n":"ช่างอากาศยาน","d":"ฝ่ายซ่อมบำรุง (ME)","en":"Maintenance","den":"Maintenance (ME)"},{"k":"ops","n":"ฝ่ายปฏิบัติการ","d":"Operations · Dispatch · ธุรการเอกสาร","en":"Operations","den":"Operations · Dispatch · document control"},{"k":"mgt","n":"ฝ่ายบริหาร","d":"ACM · HT · CMM","en":"Management","den":"ACM · HT · CMM"},{"k":"sms","n":"นิรภัยการบิน (SMS)","d":"Safety Manager · SMS","en":"Safety (SMS)","den":"Safety Manager · SMS"}],"status":{"ok":{"n":"พร้อมใช้","lv":"ok","en":"Ready"},"linkwrong":{"n":"ลิงก์ใน LEF ผิดใบ","lv":"bad","en":"LEF links to the wrong form"},"nolink":{"n":"LEF ยังไม่ใส่ลิงก์","lv":"warn","en":"No link in LEF"},"noform":{"n":"ยังไม่มีฟอร์มออนไลน์","lv":"warn","en":"No online form yet"},"pdfonly":{"n":"เป็น PDF บน Drive","lv":"warn","en":"PDF on Drive"},"notinlef":{"n":"ยังไม่อยู่ใน LEF","lv":"warn","en":"Not in LEF yet"},"shadow":{"n":"ใช้บน Jotform · ไม่มีในคู่มือ","lv":"bad","en":"In use but not registered"},"dupsys":{"n":"มีสองฉบับ — ระบบภายนอกและ Jotform","lv":"bad","en":"Duplicate across systems"}},"lefcount":{"total":51}}, $ = id => document.getElementById(id), esc = s => A.esc(s);
 A.reg = REG;
 /* หมวดค่าใช้จ่ายของ FlowAccount (บริษัท ดี-0507 · ดึงจาก FlowAccount 25 NOV 2026)
@@ -239,9 +311,14 @@ let EDIT_LINK = Q.get('edit') || '', OPEN_RC = Q.get('r') || '';
 /* สถานะ — ต้องตรงกับ firestore.rules (receipts) */
 const ST = { draft:['draft','ร่าง — ยังไม่ส่งตรวจ'], review:['review','รอ FA ตรวจ'], ok:['ok','ผ่าน — เบิกได้'],
              returned:['returned','ส่งกลับให้แก้'], claimed:['claimed','อยู่ในใบเบิก'], posted:['posted','ลง FlowAccount แล้ว'] };
-const stOf = r => r.status === 'ok' && r.pay === 'income' ? ['income','รับเป็นรายได้ · หัก 3%'] : (ST[r.status] || [r.status, r.status]);
+const isTodo = r => r.status === 'draft' && Array.isArray(r.todo) && r.todo.length > 0;
+const stOf = r => r.status === 'ok' && r.pay === 'income' ? ['income','รับเป็นรายได้ · หัก 3%'] : isTodo(r) ? ['todo','ร่าง — ยังกรอกไม่ครบ'] : (ST[r.status] || [r.status, r.status]);
 let RECEIPT_OWNER=null, RECEIPT_LOAD=0, RECEIPT_REVIEW=0, RECEIPT_FA=0, RECEIPT_BOOT=0;
 let ROWS = [], EDIT = null, FILE = null, TARGET = '', USERS = [], TAB = 'mine', RROWS = [], AROWS = [], CLAIMS = [], CLAIMS_ERR = '', CTASKS = {}, RECV = [], DASH = null, FROWS = [], SUBS = {};
+let PV = '';
+const PVF = new Map();
+let PAGES = [], CROPPING = false, AUTO = {}, OCRERR = '';
+const TOUCHED = new Set(), AUTOSET = new Set();
 const TS = () => firebase.firestore.FieldValue.serverTimestamp(), DEL = () => firebase.firestore.FieldValue.delete();
 
 A.initAuth({
@@ -271,7 +348,7 @@ const faUids = () => { const fa = USERS.filter(u => (u.positions || []).indexOf(
 
 async function boot(){
   const generation=++RECEIPT_BOOT,uid=A.user?.uid,current=()=>generation===RECEIPT_BOOT&&uid===A.user?.uid;
-  if(RECEIPT_OWNER!==uid){RECEIPT_OWNER=uid;RECEIPT_LOAD++;RECEIPT_REVIEW++;RECEIPT_FA++;TARGET='';ROWS=[];RROWS=[];FROWS=[];SUBS={};CLAIMS=[];CTASKS={};RECV=[];DASH?.stop();DASH=null;$('vDash').replaceChildren();USERS=[];EDIT=FILE=null;TAB='mine';for(const id of ['list','rList','faList','sum','pv'])$(id).replaceChildren();$('pform').classList.add('hide');$('whoWrap').classList.add('hide');if($('ask').open)$('ask').close();if($('dlg').open)$('dlg').close();document.querySelectorAll('#tabs [data-tab]:not([data-tab=mine])').forEach(b=>b.classList.add('hide'));showTab('mine');}
+  if(RECEIPT_OWNER!==uid){RECEIPT_OWNER=uid;RECEIPT_LOAD++;RECEIPT_REVIEW++;RECEIPT_FA++;TARGET='';ROWS=[];RROWS=[];FROWS=[];SUBS={};CLAIMS=[];CTASKS={};RECV=[];DASH?.stop();DASH=null;$('vDash').replaceChildren();USERS=[];EDIT=FILE=null;PV='';pvDrop();$('mineSplit').classList.remove('on');$('rpv').classList.add('hide');$('rpvF').replaceChildren();TAB='mine';for(const id of ['list','rList','faList','sum','pv'])$(id).replaceChildren();$('pform').classList.add('hide');$('whoWrap').classList.add('hide');if($('ask').open)$('ask').close();if($('dlg').open)$('dlg').close();document.querySelectorAll('#tabs [data-tab]:not([data-tab=mine])').forEach(b=>b.classList.add('hide'));showTab('mine');}
   const gate = $('gate');
   if (!A.signedIn()){
     $('app').classList.add('hide');
@@ -303,16 +380,19 @@ async function boot(){
       USERS.filter(u => u.id !== me).map(u => `<option value="${esc(u.id)}"${u.id === TARGET ? ' selected' : ''}>${esc(u.name)}</option>`).join('');
     $('who').value = TARGET;
   }
-  $('month').onchange = load;
-  $('who').onchange = () => { TARGET = $('who').value; closeForm(); load(); };
+  $('month').onchange = () => { pvClose(); pvDrop(); load(); };
+  $('who').onchange = () => { TARGET = $('who').value; closeForm(); pvClose(); pvDrop(); load(); };
+  $('rpvX').onclick = pvClose; $('rpvPrev').onclick = () => pvGo(-1); $('rpvNext').onclick = () => pvGo(1);
+  $('rpvBig').onclick = () => { const r = ROWS.find(x => x.id === PV); if (r) view(r.id, r); };
   $('addBtn').onclick = () => openForm(null);
   $('cancel').onclick = closeForm;
   $('save').onclick = () => save(false);
   $('saveSend').onclick = () => save(true);
   $('camBtn').onclick = () => $('cam').click();
   $('fileBtn').onclick = () => $('file').click();
-  $('cam').onchange = e => pick(e.target.files[0]);
-  $('file').onchange = e => pick(e.target.files[0]);
+  $('cam').onchange = e => { const f = [...e.target.files]; e.target.value = ''; pick(f); };
+  $('file').onchange = e => { const f = [...e.target.files]; e.target.value = ''; pick(f); };
+  ['date','vendor','taxId','docNo','amount','desc','cat','amountFx','vat','cur'].forEach(id => ['input','change'].forEach(ev => $(id).addEventListener(ev, () => { TOUCHED.add(id); delete AUTO[id]; marks(); })));
   $('dlgX').onclick = () => $('dlg').close();
   $('cur').onchange = curUi;
   $('sendSel').onclick = sendSelected;
@@ -368,15 +448,15 @@ async function load(){
   try {
     const q = await A.db.collection('receipts').where('uid', '==', TARGET).where('month', '==', m).get();
     if(!current())return;
-    ROWS = q.docs.map(d => Object.assign({ id:d.id }, d.data())).sort((a, b) => (a.date + a.vendor).localeCompare(b.date + b.vendor));
+    ROWS = q.docs.map(d => Object.assign({ id:d.id }, d.data())).sort((a, b) => ((a.date || '9') + (a.vendor || '')).localeCompare((b.date || '9') + (b.vendor || '')));
   } catch (e) {
     if(!current())return;
     $('list').innerHTML = `<div class="empty">อ่านใบเสร็จไม่ได้ — ${esc(e.message || e)}</div>`; return;
   }
-  render();
+  render(); loadTodo();
   // ลิงก์จาก LINE เปิดใบที่ถูกส่งกลับให้เลย — ครั้งเดียวต่อการเปิดหน้า
   const want = EDIT_LINK && ROWS.find(r => r.id === EDIT_LINK); EDIT_LINK = '';
-  if (want && want.status === 'returned' && canEdit()) openForm(want);
+  if (want && (want.status === 'returned' || isTodo(want)) && canEdit()) openForm(want);
 }
 
 function statusCell(r){
@@ -389,12 +469,12 @@ function statusCell(r){
 }
 function infoCells(r){
   return `<td>${esc(dmy(r.date))}</td>
-    <td>${esc(r.vendor)}${r.vendorTaxId ? `<br><span class="hint" style="margin:0">${esc(r.vendorTaxId)}</span>` : ''}${r.docNo ? `<br><span class="hint" style="margin:0">เลขที่ ${esc(r.docNo)}</span>` : ''}</td>
-    <td>${esc(r.desc)}${r.byName ? `<br><span class="hint" style="margin:0">บันทึกแทนโดย ${esc(r.byName)}</span>` : ''}${r.note ? `<br><span class="hint" style="margin:0">${esc(r.note)}</span>` : ''}${
+    <td>${esc(r.vendor || '—')}${r.vendorTaxId ? `<br><span class="hint" style="margin:0">${esc(r.vendorTaxId)}</span>` : ''}${r.docNo ? `<br><span class="hint" style="margin:0">เลขที่ ${esc(r.docNo)}</span>` : ''}</td>
+    <td>${esc(r.desc || '—')}${isTodo(r) ? `<div class="why todo">ยังกรอกไม่ครบ: ${esc(r.todo.map(k => NEED[k] || k).join(' · '))}</div>` : ''}${r.byName ? `<br><span class="hint" style="margin:0">บันทึกแทนโดย ${esc(r.byName)}</span>` : ''}${r.note ? `<br><span class="hint" style="margin:0">${esc(r.note)}</span>` : ''}${
       r.status === 'returned' && r.reviewNote ? `<div class="why">↩ ${esc(r.reviewedByName || 'FA')}: ${esc(r.reviewNote)}</div>` : ''}${
       r.status === 'draft' && r.reviewNote ? `<div class="why">เหตุผลที่ส่งกลับครั้งก่อน: ${esc(r.reviewNote)}</div>` : ''}${
       r.pay === 'income' ? '<div class="why inc">รับเป็นรายได้ — รวมในฐานหัก ณ ที่จ่าย 3% ของใบเบิก</div>' : ''}<br><span class="hint" style="margin:0">หมวด: ${esc(r.catName || CATN[r.catId] || '')}</span></td>
-    <td class="n">${money(r.amount)}${r.cur && r.cur !== 'THB' ? `<br><span class="hint" style="margin:0">${esc(r.cur)} ${Number(r.amountFx || 0).toLocaleString('en-US', { minimumFractionDigits:2 })}</span>` : ''}${r.vat === 'in7' ? '<br><span class="hint" style="margin:0">รวม VAT 7%</span>' : ''}</td>`;
+    <td class="n">${r.amount ? money(r.amount) : '—'}${r.cur && r.cur !== 'THB' ? `<br><span class="hint" style="margin:0">${esc(r.cur)} ${Number(r.amountFx || 0).toLocaleString('en-US', { minimumFractionDigits:2 })}</span>` : ''}${r.vat === 'in7' ? '<br><span class="hint" style="margin:0">รวม VAT 7%</span>' : ''}</td>`;
 }
 
 function render(){
@@ -405,21 +485,22 @@ function render(){
     <div><span>ผ่านแล้ว รอเข้าใบเบิก</span><b>${n(isOk)} · ${money(sum(isOk))}</b></div>
     <div><span>ร่าง / รอตรวจ / ส่งกลับ</span><b>${n(r => r.status === 'draft')} / ${n(r => r.status === 'review')} / ${n(r => r.status === 'returned')}</b></div>
     <div><span>อยู่ในใบเบิก / ลงบัญชีแล้ว</span><b>${n(r => r.status === 'claimed') + n(r => r.status === 'posted')}</b></div>`;
-  const drafts = ROWS.filter(r => r.status === 'draft');
+  const drafts = ROWS.filter(r => r.status === 'draft' && !isTodo(r));
   $('mineBulk').classList.toggle('hide', !canEdit() || !drafts.length);
-  if (!ROWS.length){ $('list').innerHTML = '<div class="empty">ยังไม่มีใบเสร็จในเดือนนี้</div>'; return; }
+  if (!ROWS.length){ $('list').innerHTML = '<div class="empty">ยังไม่มีใบเสร็จในเดือนนี้</div>'; pvClose(); return; }
   $('list').innerHTML = `<div class="twrap"><table class="ml"><thead><tr><th class="ck"></th>
       <th>วันที่</th><th>ร้าน / ผู้ขาย</th><th>รายการ / หมวด</th><th style="text-align:right">บาท</th><th>สถานะ</th><th></th></tr></thead><tbody>${
-    ROWS.map(r => `<tr><td class="ck">${canEdit() && r.status === 'draft' ? `<input type="checkbox" data-mk="${esc(r.id)}" checked>` : ''}</td>${infoCells(r)}
+    ROWS.map(r => `<tr data-row="${esc(r.id)}"><td class="ck">${canEdit() && r.status === 'draft' && !isTodo(r) ? `<input type="checkbox" data-mk="${esc(r.id)}" checked>` : ''}</td>${infoCells(r)}
         <td>${statusCell(r)}</td>
         <td><div class="acts2"><button type="button" data-view="${esc(r.id)}">ดูใบเสร็จ</button>${
-          canEdit() && r.status === 'draft' ? `<button type="button" data-send="${esc(r.id)}">ส่งตรวจ</button><button type="button" data-edit="${esc(r.id)}">แก้</button><button type="button" data-del="${esc(r.id)}">ลบ</button>` : ''}${
+          canEdit() && r.status === 'draft' ? `${isTodo(r) ? `<button type="button" data-edit="${esc(r.id)}">กรอกต่อ</button>` : `<button type="button" data-send="${esc(r.id)}">ส่งตรวจ</button><button type="button" data-edit="${esc(r.id)}">แก้</button>`}<button type="button" data-del="${esc(r.id)}">ลบ</button>` : ''}${
           canEdit() && r.status === 'review' ? `<button type="button" data-back="${esc(r.id)}" title="ถอนกลับมาแก้ก่อน FA ตรวจ">ถอนกลับ</button>` : ''}${
           canEdit() && r.status === 'returned' ? `<button type="button" data-edit="${esc(r.id)}">แก้แล้วส่งใหม่</button><button type="button" data-inc="${esc(r.id)}">รับเป็นรายได้ (หัก 3%)</button><button type="button" data-del="${esc(r.id)}">ลบ</button>` : ''}${
           canEdit() && r.status === 'claimed' ? `<button type="button" data-free="${esc(r.id)}" title="ใช้เมื่อใบเบิกไม่อนุมัติหรือส่งไม่สำเร็จ">ปลดจากใบเบิก</button>` : ''}</div></td></tr>`).join('')}
     </tbody></table></div>`;
   const byId = id => ROWS.find(r => r.id === id);
-  document.querySelectorAll('#list [data-view]').forEach(b => b.onclick = () => view(b.dataset.view, byId(b.dataset.view)));
+  document.querySelectorAll('#list [data-view]').forEach(b => b.onclick = () => preview(b.dataset.view));
+  document.querySelectorAll('#list tr[data-row]').forEach(tr => tr.onclick = e => { if (wide() && !e.target.closest('button,input,a,summary,label,select')) preview(tr.dataset.row); });
   document.querySelectorAll('#list [data-edit]').forEach(b => b.onclick = () => openForm(byId(b.dataset.edit)));
   document.querySelectorAll('#list [data-del]').forEach(b => b.onclick = () => del(byId(b.dataset.del)));
   document.querySelectorAll('#list [data-free]').forEach(b => b.onclick = () => free(byId(b.dataset.free)));
@@ -428,6 +509,7 @@ function render(){
   document.querySelectorAll('#list [data-inc]').forEach(b => b.onclick = () => asIncome(byId(b.dataset.inc)));
   document.querySelectorAll('#list [data-mk]').forEach(c => c.onchange = selMine);
   selMine();
+  if (PV && ROWS.some(r => r.id === PV)) pvPaint(); else pvClose();
 }
 function selMine(){
   const n = document.querySelectorAll('#list [data-mk]:checked').length;
@@ -441,7 +523,7 @@ async function sendSelected(){
 }
 /* ส่งให้ FA ตรวจ — draft → review (rules: แตะได้แค่ status กับ submittedAt) */
 async function submitRows(rows){
-  rows = rows.filter(Boolean);
+  rows = rows.filter(r => r && !isTodo(r));
   if (!rows.length) return;
   const msg = $('mineMsg'); msg.className = 'msg'; msg.textContent = 'กำลังส่ง…';
   const res = await Promise.allSettled(rows.map(r => A.db.collection('receipts').doc(r.id).update({ status:'review', submittedAt:TS() })));
@@ -480,18 +562,17 @@ async function asIncome(r){
 }
 
 function openForm(r){
-  EDIT = r; FILE = null;
-  $('fTitle').textContent = r ? (r.status === 'returned' ? 'แก้ใบเสร็จที่ถูกส่งกลับ' : 'แก้ใบเสร็จ') : 'เพิ่มใบเสร็จ' + (mine() ? '' : ' ของ ' + targetName());
+  EDIT = r; FILE = null; dropPages(); TOUCHED.clear(); AUTOSET.clear(); AUTO = {}; OCRERR = '';
+  $('fTitle').textContent = r ? (r.status === 'returned' ? 'แก้ใบเสร็จที่ถูกส่งกลับ' : isTodo(r) ? 'กรอกใบเสร็จให้ครบ' : 'แก้ใบเสร็จ') : 'เพิ่มใบเสร็จ' + (mine() ? '' : ' ของ ' + targetName());
   $('fWhy').innerHTML = r && r.reviewNote ? `<div class="why" style="margin-bottom:10px">เหตุผลที่ส่งกลับ (${esc(r.reviewedByName || 'FA')}): ${esc(r.reviewNote)}</div>` : '';
-  $('date').value = r ? r.date : (thisMonth() === $('month').value
-    ? new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10) : $('month').value + '-01');
-  $('vendor').value = r ? r.vendor : ''; $('taxId').value = r ? (r.vendorTaxId || '') : '';
-  $('docNo').value = r ? (r.docNo || '') : ''; $('desc').value = r ? r.desc : '';
-  $('cat').value = r ? String(r.catId) : ''; $('amount').value = r ? r.amount : '';
+  $('date').value = r ? (r.date || '') : '';          // ใบใหม่เว้นว่าง รอค่าที่อ่านจากรูป — ไม่เดาวันที่ให้
+  $('vendor').value = r ? (r.vendor || '') : ''; $('taxId').value = r ? (r.vendorTaxId || '') : '';
+  $('docNo').value = r ? (r.docNo || '') : ''; $('desc').value = r ? (r.desc || '') : '';
+  $('cat').value = r && r.catId ? String(r.catId) : ''; $('amount').value = r && r.amount ? r.amount : '';
   $('vat').checked = !!(r && r.vat === 'in7'); $('note').value = r ? (r.note || '') : '';
   $('cur').value = r && r.cur ? r.cur : 'THB'; $('amountFx').value = r && r.amountFx ? r.amountFx : ''; curUi();
-  $('pv').innerHTML = r ? '<span class="msg">ไฟล์เดิม: ' + esc(r.file && r.file.name || '') + ' — เลือกไฟล์ใหม่ถ้าต้องการเปลี่ยน</span>' : '';
-  $('fileMsg').textContent = ''; $('saveMsg').textContent = '';
+  $('pv').innerHTML = r ? '<span class="msg">ไฟล์เดิม: ' + esc(r.file && r.file.name || '') + ' — ถ่ายหรือเลือกใหม่ถ้าต้องการเปลี่ยน</span>' : '';
+  $('fileMsg').textContent = ''; $('saveMsg').textContent = ''; pagesUi(); marks();
   $('pform').classList.remove('hide');
   $('pform').scrollIntoView({ behavior:'smooth', block:'start' });
 }
@@ -501,42 +582,190 @@ function curUi(){
   $('fxWrap').classList.toggle('hide', !fx); $('fxCur').textContent = $('cur').value;
   $('amtLbl').textContent = fx ? 'เงินบาทที่จ่ายจริง (ตามใบแจ้งยอดบัตร/สลิป)' : 'ยอดรวมตามใบเสร็จ (บาท)';
 }
-function closeForm(){ EDIT = null; FILE = null; $('pform').classList.add('hide'); $('cam').value = ''; $('file').value = ''; }
+function closeForm(){ EDIT = null; FILE = null; dropPages(); $('pform').classList.add('hide'); $('cam').value = ''; $('file').value = ''; }
 
-/* รูปจากกล้องมือถือมักใหญ่ 3–8 MB — ย่อด้านยาวเหลือ 1,800 px JPEG ก่อนส่ง ตัวหนังสือในใบเสร็จยังอ่านได้
-   ถ้าเบราว์เซอร์ถอดรูปไม่ได้ (HEIC บนเครื่องที่ไม่ใช่ Safari) ส่งไฟล์เดิม · PDF ส่งตามเดิม */
-async function pick(f){
-  if (!f) return;
-  $('fileMsg').textContent = 'กำลังเตรียมไฟล์…';
-  try {
-    if (f.type === 'application/pdf'){
-      FILE = { name:f.name, mime:f.type, b64: await b64(f) };
-      $('pv').innerHTML = '<span class="msg ok">PDF: ' + esc(f.name) + '</span>';
-    } else {
-      FILE = await shrink(f);
-      $('pv').innerHTML = `<img src="data:${FILE.mime};base64,${FILE.b64}" alt="">`;
-    }
-    $('fileMsg').textContent = Math.round(FILE.b64.length * 0.75 / 1024) + ' KB';
-  } catch (e) { FILE = null; $('fileMsg').textContent = 'อ่านไฟล์ไม่ได้ — ' + (e.message || e); }
+/* ═════════ ถ่ายรูป → ปรับขอบ (เหมือนสแกน) → อ่านข้อความแล้วกรอกให้ ═════════
+   หนึ่งใบเสร็จมีได้หลายรูป (สลิปยาวถ่ายเป็นช่วง ๆ · เอกสารหลายหน้า) บันทึกแล้วรวมเป็นไฟล์เดียว: รูปเดียว = JPEG หลายรูป = PDF
+   ทุกรูปผ่านหน้าปรับขอบก่อน — ระบบเสนอมุมกระดาษ ผู้ใช้ดูและกด "ใช้รูปนี้" ไม่ตัดเองโดยไม่ให้เห็น
+   ข้อความอ่านที่ตัวส่งออก (rcptOcr → Google Drive) ทีละรูป แล้วแยกเป็นช่องด้วย RcptScan.parse ในเครื่อง
+   ช่องที่ผู้ใช้พิมพ์เองแล้ว (TOUCHED) และช่องที่มีค่าเดิมของใบที่กำลังแก้ ระบบไม่เขียนทับ */
+const MAXPAGES = 10, RCPT_LIMIT = 7.5 * 1024 * 1024;
+const NEED = { date:'วันที่', vendor:'ร้าน/ผู้ขาย', desc:'รายการ', catId:'หมวด', amount:'ยอดเงิน', amountFx:'ยอดตามใบเสร็จ' };
+const NEED_EL = { date:'date', vendor:'vendor', desc:'desc', catId:'cat', amount:'amount', amountFx:'amountFx' };
+const OCR_EL = { date:'date', vendor:'vendor', vendorTaxId:'taxId', docNo:'docNo', amount:'amount' };
+const OCR_TH = { date:'วันที่', vendor:'ร้าน/ผู้ขาย', vendorTaxId:'เลขผู้เสียภาษี', docNo:'เลขที่ใบเสร็จ', amount:'ยอดเงิน', vat:'VAT' };
+const LIBS = {};
+function lib(src, test){
+  if (test()) return Promise.resolve();
+  if (!LIBS[src]) LIBS[src] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = src;
+    s.onload = () => ok(); s.onerror = () => { delete LIBS[src]; no(new Error('โหลดส่วนประกอบของหน้าไม่ได้ — ตรวจอินเทอร์เน็ตแล้วลองใหม่')); }; document.head.appendChild(s); });
+  return LIBS[src];
 }
-function b64(f){ return new Promise((ok, no) => { const r = new FileReader();
-  r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(f); }); }
-function shrink(f){
-  return new Promise(async (ok) => {
-    const raw = { name:f.name, mime:f.type || 'image/jpeg', b64: await b64(f) };
-    const img = new Image();
-    img.onload = () => {
-      const s = Math.min(1, 1800 / Math.max(img.width, img.height));
-      const c = document.createElement('canvas');
-      c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
-      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-      const out = c.toDataURL('image/jpeg', 0.82).split(',')[1];
-      ok(out.length < raw.b64.length || raw.mime !== 'image/jpeg'
-        ? { name:f.name.replace(/\.\w+$/, '') + '.jpg', mime:'image/jpeg', b64:out } : raw);
-    };
-    img.onerror = () => ok(raw);
-    img.src = 'data:' + raw.mime + ';base64,' + raw.b64;
+const b64 = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = () => no(new Error('อ่านไฟล์ไม่ได้')); r.readAsDataURL(blob); });
+const jpeg = (c, q) => new Promise(ok => c.toBlob(ok, 'image/jpeg', q));
+function missing(d){
+  const m = [];
+  if (!d.date) m.push('date'); if (!d.vendor) m.push('vendor'); if (!d.desc) m.push('desc'); if (!d.catId) m.push('catId');
+  if (!(d.amount > 0)) m.push('amount'); if (d.cur !== 'THB' && !(d.amountFx > 0)) m.push('amountFx');
+  return m;
+}
+function dropPages(){ PAGES.forEach(p => URL.revokeObjectURL(p.url)); PAGES = []; $('ocrBox').classList.add('hide'); }
+
+async function pick(files){
+  files = (files instanceof Blob ? [files] : [...(files || [])]).filter(Boolean); if (!files.length) return;
+  const fm = $('fileMsg'); fm.className = 'msg';
+  const pdf = files.find(f => f.type === 'application/pdf');
+  try {
+    if (pdf){                                           // PDF ที่มีอยู่แล้ว ส่งตามเดิม ไม่ปรับขอบและไม่อ่านข้อความ
+      if (pdf.size > RCPT_LIMIT) throw new Error('ไฟล์ใหญ่เกิน 8 MB');
+      dropPages(); FILE = { name:pdf.name, mime:pdf.type, b64: await b64(pdf) };
+      $('pv').innerHTML = '<span class="msg ok">PDF: ' + esc(pdf.name) + ' · ' + Math.round(pdf.size / 1024) + ' KB</span>';
+      fm.textContent = 'ไฟล์ PDF ระบบไม่อ่านข้อความให้ — กรอกช่องด้านล่างเอง'; pagesUi(); marks(); return;
+    }
+    await lib(SCAN_SRC, () => window.RcptScan);
+    for (const f of files){
+      if (PAGES.length >= MAXPAGES){ fm.className = 'msg bad'; fm.textContent = 'ใบเสร็จหนึ่งใบใส่ได้ไม่เกิน ' + MAXPAGES + ' รูป'; break; }
+      fm.textContent = 'กำลังเปิดรูป…';
+      const src = await RcptScan.open(f);
+      fm.textContent = '';
+      const got = await cropUi(src, RcptScan.suggest(src), 'bw');
+      if (!got) continue;
+      FILE = null; $('pv').replaceChildren();
+      await addPage(got);
+    }
+  } catch (e) { fm.className = 'msg bad'; fm.textContent = e.message || String(e); }
+  pagesUi(); marks();
+}
+async function addPage(got, at){
+  const out = RcptScan.warp(got.src, got.quad, got.mode);
+  let blob = await jpeg(out, 0.82); if (blob.size > 1.9 * 1024 * 1024) blob = await jpeg(out, 0.6);      // ตัวอ่านข้อความรับรูปไม่เกิน 2 MB
+  const srcBlob = await jpeg(got.src, 0.9);             // เก็บรูปก่อนตัดเป็นไฟล์ ไม่ถือ canvas ใหญ่ค้างไว้ในหน่วยความจำ
+  const p = { src:srcBlob, quad:got.quad, mode:got.mode, blob, url:URL.createObjectURL(blob), w:out.width, h:out.height, text:'', ocr:'wait' };
+  if (at == null) PAGES.push(p); else { URL.revokeObjectURL(PAGES[at].url); PAGES[at] = p; }
+  pagesUi(); ocrUi(); readPage(p);
+}
+async function readPage(p){
+  try {
+    const r = await A.gas('rcptOcr', { b64: await b64(p.blob), mime:'image/jpeg' }, { timeout:90000 });
+    if (!r.ok) throw new Error(r.error);
+    p.text = String(r.result.text || ''); p.ocr = 'ok';
+  } catch (e) { p.ocr = 'fail'; OCRERR = e.message || String(e); }
+  if (PAGES.indexOf(p) >= 0) applyOcr();
+}
+function applyOcr(){
+  const got = [];
+  if (window.RcptScan && PAGES.some(p => p.text)){
+    const r = RcptScan.parse(PAGES.map(p => p.text).join('\n'), new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10));
+    for (const k in OCR_EL){ const id = OCR_EL[k], el = $(id);
+      if (r[k] == null || TOUCHED.has(id) || (el.value && !AUTOSET.has(id))) continue;       // ไม่ทับค่าที่ผู้ใช้พิมพ์ หรือค่าเดิมของใบที่กำลังแก้
+      el.value = r[k]; AUTOSET.add(id); AUTO[id] = r.sure[k] ? 'auto' : 'chk'; }
+    if (r.vat && !TOUCHED.has('vat') && $('taxId').value){ $('vat').checked = true; AUTOSET.add('vat'); }
+    OCRNOTE = r.notes;
+  }
+  ocrUi(); marks();
+}
+let OCRNOTE = [];
+function ocrUi(){
+  const box = $('ocrBox'), wait = PAGES.filter(p => p.ocr === 'wait').length, fail = PAGES.filter(p => p.ocr === 'fail').length;
+  box.classList.toggle('hide', !PAGES.length); box.classList.remove('bad');
+  if (!PAGES.length) return;
+  if (wait){ box.innerHTML = 'กำลังอ่านข้อความจากรูป… (เหลือ ' + wait + ' รูป) — กรอกช่องอื่นไปก่อนได้'; return; }
+  const read = Object.keys(OCR_EL).filter(k => AUTO[OCR_EL[k]]).map(k => OCR_TH[k]).concat(AUTOSET.has('vat') && $('vat').checked ? ['VAT'] : []);
+  const need = missing(cur()).map(k => NEED[k]);
+  if (!read.length){ box.classList.add('bad');
+    box.innerHTML = (fail === PAGES.length ? 'อ่านข้อความจากรูปไม่ได้ (' + esc(OCRERR) + ')' : 'อ่านข้อความจากรูปไม่ออก') + ' — กรอกเองได้ตามปกติ' + (need.length ? '<br><span class="need">ยังต้องกรอก: ' + esc(need.join(' · ')) + '</span>' : ''); return; }
+  box.innerHTML = '<b>อ่านจากรูปแล้ว:</b> ' + esc(read.join(' · ')) + ' — ตรวจให้ตรงกับใบเสร็จก่อนบันทึก'
+    + (need.length ? '<br><span class="need"><b>ยังต้องกรอกเอง:</b> ' + esc(need.join(' · ')) + '</span>' : '')
+    + OCRNOTE.map(n => '<br><span class="need">' + esc(n) + '</span>').join('')
+    + (fail ? '<br><span class="need">อ่านไม่ได้ ' + fail + ' รูป</span>' : '');
+}
+const cur = () => ({ date:$('date').value, vendor:$('vendor').value.trim(), desc:$('desc').value.trim(), catId:Number($('cat').value) || 0,
+  amount:Number($('amount').value), cur:$('cur').value, amountFx:Number($('amountFx').value) });
+/* ป้ายใต้ช่อง: อ่านจากรูป (ฟ้า) · อ่านได้ไม่ชัด (เหลือง) · ยังไม่ได้กรอก (เหลือง — ขึ้นเมื่อมีรูปแล้ว กำลังกรอกใบที่ไม่ครบ หรือกดส่งแล้วยังขาด) */
+function marks(force){
+  document.querySelectorAll('#pform .g label').forEach(l => { l.classList.remove('f-auto', 'f-chk', 'f-need'); l.removeAttribute('data-tag'); });
+  const lab = id => $(id).closest('label');
+  if (force || PAGES.length || (EDIT && isTodo(EDIT))) missing(cur()).forEach(k => { const l = lab(NEED_EL[k]); if (l){ l.classList.add('f-need'); l.dataset.tag = 'ยังไม่ได้กรอก'; } });
+  for (const id in AUTO){ const l = lab(id); if (!l || !$(id).value) continue; l.classList.remove('f-need');
+    l.classList.add(AUTO[id] === 'auto' ? 'f-auto' : 'f-chk'); l.dataset.tag = AUTO[id] === 'auto' ? 'อ่านจากรูป — ตรวจก่อนบันทึก' : 'อ่านได้ไม่ชัด — โปรดตรวจกับใบเสร็จ'; }
+  if (PAGES.length && !PAGES.some(p => p.ocr === 'wait')) ocrUi();
+}
+function pagesUi(){
+  $('camLbl').textContent = PAGES.length ? 'ถ่ายเพิ่ม' : 'ถ่ายรูป';
+  $('pgs').innerHTML = PAGES.map((p, i) => `<div class="pg"><button type="button" class="th" data-pe="${i}" title="ปรับขอบรูปนี้" aria-label="ปรับขอบรูปที่ ${i + 1}"><img src="${p.url}" alt="รูปที่ ${i + 1}"></button>
+    <div class="pn"><span>รูปที่ ${i + 1}/${PAGES.length}</span></div>
+    <div class="pb"><button type="button" data-pl="${i}" ${i ? '' : 'disabled'} aria-label="เลื่อนขึ้นก่อน" title="เลื่อนขึ้นก่อน">←</button><button type="button" data-pr="${i}" ${i < PAGES.length - 1 ? '' : 'disabled'} aria-label="เลื่อนไปหลัง" title="เลื่อนไปหลัง">→</button><button type="button" data-px="${i}" aria-label="ลบรูปที่ ${i + 1}" title="ลบรูปนี้">✕</button></div></div>`).join('');
+  const sw = (a, b) => { [PAGES[a], PAGES[b]] = [PAGES[b], PAGES[a]]; pagesUi(); applyOcr(); };
+  $('pgs').querySelectorAll('[data-pl]').forEach(b => b.onclick = () => sw(+b.dataset.pl, +b.dataset.pl - 1));
+  $('pgs').querySelectorAll('[data-pr]').forEach(b => b.onclick = () => sw(+b.dataset.pr, +b.dataset.pr + 1));
+  $('pgs').querySelectorAll('[data-px]').forEach(b => b.onclick = () => { URL.revokeObjectURL(PAGES.splice(+b.dataset.px, 1)[0].url); pagesUi(); applyOcr(); });
+  $('pgs').querySelectorAll('[data-pe]').forEach(b => b.onclick = async () => { const i = +b.dataset.pe, p = PAGES[i];
+    try { const got = await cropUi(await RcptScan.open(p.src), p.quad, p.mode); if (got && PAGES[i] === p) await addPage(got, i); }
+    catch (e) { $('fileMsg').className = 'msg bad'; $('fileMsg').textContent = e.message || String(e); } });
+  if (PAGES.length){ const kb = Math.round(PAGES.reduce((a, p) => a + p.blob.size, 0) / 1024); $('fileMsg').className = 'msg'; $('fileMsg').textContent = PAGES.length + ' รูป · ' + kb + ' KB' + (PAGES.length > 1 ? ' — บันทึกแล้วรวมเป็น PDF ไฟล์เดียว' : ''); }
+}
+/* หน้าปรับขอบ: รูปเต็มพร้อมจุดลากสี่มุม · คืน { src, quad, mode } หรือ null เมื่อยกเลิก */
+function cropUi(src, quad, mode){
+  return new Promise(done => {
+    const dlg = $('crop'), st = $('cropSt'), cv = $('cropC'), hs = [...st.querySelectorAll('.h')];
+    let q = quad.map(p => p.slice()), box = { x:0, y:0, w:1, h:1 }, fin = false;
+    CROPPING = true; $('cropMode').value = mode;
+    const lay = () => { const W = st.clientWidth, H = st.clientHeight, pad = 26, s = Math.min((W - pad * 2) / src.width, (H - pad * 2) / src.height);
+      box = { w:src.width * s, h:src.height * s }; box.x = (W - box.w) / 2; box.y = (H - box.h) / 2;
+      cv.width = Math.max(1, Math.round(box.w * (window.devicePixelRatio > 1 ? 2 : 1))); cv.height = Math.max(1, Math.round(box.h * (window.devicePixelRatio > 1 ? 2 : 1)));
+      cv.style.cssText = `left:${box.x}px;top:${box.y}px;width:${box.w}px;height:${box.h}px`; cv.getContext('2d').drawImage(src, 0, 0, cv.width, cv.height); draw(); };
+    const draw = () => { hs.forEach((h, i) => { h.style.left = box.x + q[i][0] * box.w + 'px'; h.style.top = box.y + q[i][1] * box.h + 'px'; });
+      $('cropP').setAttribute('points', q.map(p => (box.x + p[0] * box.w) + ',' + (box.y + p[1] * box.h)).join(' ')); };
+    hs.forEach((h, i) => { h.onpointerdown = e => { e.preventDefault(); try { h.setPointerCapture(e.pointerId); } catch (x) {}
+      h.onpointermove = m => { const r = st.getBoundingClientRect(); q[i] = [Math.min(1, Math.max(0, (m.clientX - r.left - box.x) / box.w)), Math.min(1, Math.max(0, (m.clientY - r.top - box.y) / box.h))]; draw(); };
+      h.onpointerup = h.onpointercancel = () => { h.onpointermove = null; }; }; });
+    const end = v => { if (fin) return; fin = true; CROPPING = false; removeEventListener('resize', lay); dlg.onclose = null; if (dlg.open) dlg.close(); done(v); };
+    $('cropRot').onclick = () => { src = RcptScan.rotate(src); q = RcptScan.suggest(src); lay(); };
+    $('cropAll').onclick = () => { q = [[0, 0], [1, 0], [1, 1], [0, 1]]; draw(); };
+    $('cropX').onclick = () => end(null); dlg.onclose = () => end(null);
+    $('cropOk').onclick = () => { $('cropOk').disabled = true; $('cropOk').textContent = 'กำลังปรับรูป…';
+      setTimeout(() => { $('cropOk').disabled = false; $('cropOk').textContent = 'ใช้รูปนี้'; end({ src, quad:q, mode:$('cropMode').value }); }, 30); };
+    addEventListener('resize', lay);
+    dlg.showModal(); requestAnimationFrame(lay);
   });
+}
+/* ไฟล์ที่จะอัปโหลด: PDF ที่เลือกมา · รูปเดียว = JPEG · หลายรูป = PDF หน้าละรูป (pdf-lib ที่ติดมากับเว็บ ไม่โหลดจากภายนอก) */
+async function compose(){
+  if (FILE) return FILE;
+  if (PAGES.length === 1) return { name:'receipt.jpg', mime:'image/jpeg', b64: await b64(PAGES[0].blob) };
+  await lib(PDFLIB_SRC, () => window.PDFLib);
+  const doc = await PDFLib.PDFDocument.create();
+  for (const p of PAGES){ const img = await doc.embedJpg(await p.blob.arrayBuffer()), k = 0.48;       // 150 จุดต่อนิ้ว
+    doc.addPage([img.width * k, img.height * k]).drawImage(img, { x:0, y:0, width:img.width * k, height:img.height * k }); }
+  const bytes = await doc.save();
+  if (bytes.length > RCPT_LIMIT) throw new Error('ไฟล์รวมใหญ่เกิน 8 MB — ลดจำนวนรูปแล้วบันทึกใหม่');
+  return { name:'receipt-' + PAGES.length + 'p.pdf', mime:'application/pdf', b64: await b64(new Blob([bytes], { type:'application/pdf' })) };
+}
+/* แสดงไฟล์ใบเสร็จ: รูปแสดงตรง ๆ · PDF วาดทุกหน้าต่อกันด้วย pdf.js (iframe บนมือถือเห็นแค่หน้าแรก) วาดไม่ได้จึงใช้ iframe */
+async function paintFile(el, f, alt){
+  if (!/pdf/.test(f.mime)){ el.innerHTML = `<img src="${f.url}" alt="${esc(alt)}">`; return; }
+  try {
+    await lib(PDFJS_SRC, () => window.pdfjsLib); pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
+    const pdf = await pdfjsLib.getDocument(f.url).promise, wrap = document.createElement('div'); wrap.className = 'fpages';
+    for (let i = 1; i <= pdf.numPages; i++){ const pg = await pdf.getPage(i), vp = pg.getViewport({ scale:Math.min(2, 1400 / pg.getViewport({ scale:1 }).width) });
+      const c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height; c.setAttribute('role', 'img'); c.setAttribute('aria-label', (alt || 'ใบเสร็จ') + ' หน้า ' + i + '/' + pdf.numPages);
+      await pg.render({ canvasContext:c.getContext('2d'), viewport:vp }).promise; wrap.appendChild(c); }
+    el.replaceChildren(wrap);
+  } catch (e) { el.innerHTML = `<iframe src="${f.url}" title="${esc(alt || 'ใบเสร็จ')}"></iframe>`; }
+}
+/* ใบที่ยังกรอกไม่ครบของทุกเดือน — เดือนอื่นมองไม่เห็นจากรายการของเดือนที่เลือก จึงบอกไว้เหนือรายการ */
+async function loadTodo(){
+  const box = $('todoNote'), uid = A.user?.uid, target = TARGET; box.classList.add('hide');
+  try {
+    const q = await A.db.collection('receipts').where('uid', '==', TARGET).where('status', '==', 'draft').get();
+    if (uid !== A.user?.uid || target !== TARGET) return;
+    const by = {}; q.docs.map(d => d.data()).filter(isTodo).forEach(r => by[r.month] = (by[r.month] || 0) + 1);
+    const ms = Object.keys(by).sort(); if (!ms.length) return;
+    box.innerHTML = 'ใบเสร็จที่ยังกรอกไม่ครบ: ' + ms.map(m => m === $('month').value ? `<b>เดือนนี้ที่เลือก ${by[m]} ใบ</b>` : `<a href="#" data-tm="${esc(m)}">${esc(m)} · ${by[m]} ใบ</a>`).join(' · ')
+      + ' — กด "กรอกต่อ" ให้ครบแล้วส่งให้ FA ตรวจ ใบที่ยังไม่ครบเบิกไม่ได้ ระบบเตือนทาง LINE 3 วันก่อนสิ้นเดือนและวันสิ้นเดือน';
+    box.querySelectorAll('[data-tm]').forEach(a => a.onclick = e => { e.preventDefault(); $('month').value = a.dataset.tm; $('month').onchange(); });
+    box.classList.remove('hide');
+  } catch (e) { /* อ่านไม่ได้ก็ไม่แสดง รายการของเดือนยังบอกรายใบอยู่ */ }
 }
 
 async function save(send){
@@ -548,21 +777,23 @@ async function save(send){
     amount:Math.round(Number($('amount').value) * 100) / 100, vat:$('vat').checked ? 'in7' : 'none', note:$('note').value.trim(),
     cur:$('cur').value, amountFx:Math.round(Number($('amountFx').value) * 100) / 100
   };
-  const miss = [];
-  if (!EDIT && !FILE) miss.push('รูปใบเสร็จ');
-  if (!d.date) miss.push('วันที่'); if (!d.vendor) miss.push('ร้าน/ผู้ขาย'); if (!d.desc) miss.push('รายการ');
-  if (!d.catId) miss.push('หมวด'); if (!(d.amount > 0)) miss.push(d.cur === 'THB' ? 'ยอดเงิน' : 'เงินบาทที่จ่ายจริง');
-  if (d.cur !== 'THB' && !(d.amountFx > 0)) miss.push('ยอดตามใบเสร็จ (' + d.cur + ')');
+  const todo = missing(d), hasFile = PAGES.length || FILE;
   if (d.cur === 'THB') delete d.amountFx;
-  if (miss.length){ msg.className = 'msg bad'; msg.textContent = 'ยังขาด: ' + miss.join(' · '); return; }
+  if (CROPPING){ msg.className = 'msg bad'; msg.textContent = 'ปรับขอบรูปให้เสร็จก่อน'; return; }
+  if (!EDIT && !hasFile){ msg.className = 'msg bad'; msg.textContent = 'ยังไม่มีรูปใบเสร็จ — กด "ถ่ายรูป" ก่อน'; return; }
+  /* ส่งให้ FA ต้องครบ · บันทึกเฉย ๆ ไม่ครบก็ได้ เก็บเป็นร่างที่ติดป้ายว่ายังขาดช่องใด (todo) กลับมากรอกต่อทีหลัง */
+  if (send && todo.length){ msg.className = 'msg bad'; msg.textContent = 'ยังขาด: ' + todo.map(k => NEED[k]).join(' · ') + ' — กรอกให้ครบก่อนส่ง หรือกด "บันทึก" เก็บไว้ก่อน'; marks(true); return; }
   if (d.vendorTaxId && !/^(\d{10}|\d{13})$/.test(d.vendorTaxId)){ msg.className = 'msg bad'; msg.textContent = 'เลขผู้เสียภาษีต้องเป็น 13 หลัก (หรือ 10 หลัก)'; return; }
   if (d.vat === 'in7' && !d.vendorTaxId){ msg.className = 'msg bad'; msg.textContent = 'ใบกำกับภาษีต้องมีเลขผู้เสียภาษีของผู้ขาย'; return; }
-  const month = d.date.slice(0, 7);
-  btns.forEach(b => b.disabled = true); msg.className = 'msg'; msg.textContent = FILE ? 'กำลังอัปโหลดไฟล์…' : 'กำลังบันทึก…';
+  const month = d.date ? d.date.slice(0, 7) : (EDIT && EDIT.month) || $('month').value;
+  const loose = doc => { todo.forEach(k => delete doc[k]); if (todo.length) doc.todo = todo; else delete doc.todo; return doc; };
+  btns.forEach(b => b.disabled = true); msg.className = 'msg'; msg.textContent = hasFile ? 'กำลังเตรียมและอัปโหลดไฟล์…' : 'กำลังบันทึก…';
   let up = null;
   try {
-    if (FILE){
-      const r = await A.gas('rcptUpload', { b64:FILE.b64, mime:FILE.mime, name:FILE.name, month }, { timeout:90000 });
+    if (hasFile){
+      const F = await compose();
+      if(!current())return;
+      const r = await A.gas('rcptUpload', { b64:F.b64, mime:F.mime, name:F.name, month }, { timeout:120000 });
       if(!current())return;
       if (!r.ok) throw new Error(r.error);
       up = r.result;
@@ -577,7 +808,7 @@ async function save(send){
       doc.month = month; doc.catName = CATN[d.catId] || ''; doc.status = 'draft'; doc.updatedAt = TS();
       if (d.cur === 'THB') delete doc.amountFx;
       if (up) doc.file = { id:up.fileId, name:up.name, mime:up.mime, size:up.size };
-      ['vendorTaxId','docNo','note'].forEach(k => { if (!doc[k]) delete doc[k]; });
+      ['vendorTaxId','docNo','note'].forEach(k => { if (!doc[k]) delete doc[k]; }); loose(doc);
       ref = A.db.collection('receipts').doc(EDIT.id);
       await ref.set(doc);
       if (up && EDIT.file && EDIT.file.id) A.gas('rcptDel', { fileId:EDIT.file.id }).catch(() => {});
@@ -587,12 +818,13 @@ async function save(send){
         file:{ id:up.fileId, name:up.name, mime:up.mime, size:up.size }, createdAt:TS() });
       if (send) doc.submittedAt = TS();
       if (!mine()){ doc.byUid = A.user.uid; doc.byName = A.myName(); }
-      ['vendorTaxId','docNo','note'].forEach(k => { if (!doc[k]) delete doc[k]; });
+      ['vendorTaxId','docNo','note'].forEach(k => { if (!doc[k]) delete doc[k]; }); loose(doc);
       ref = await A.db.collection('receipts').add(doc);
     }
     if (send) notifyFa([Object.assign({ id:ref.id }, doc)]);
     if (month !== $('month').value) $('month').value = month;
     closeForm(); load(); loadReview();
+    const mm = $('mineMsg'); mm.className = todo.length ? 'msg bad' : 'msg ok'; mm.textContent = todo.length ? 'บันทึกเป็นร่างแล้ว — ยังขาด: ' + todo.map(k => NEED[k]).join(' · ') : send ? 'บันทึกและส่งให้ FA ตรวจแล้ว' : 'บันทึกแล้ว'; $('mineBulk').classList.remove('hide');
   } catch (e) {
     // บันทึกไม่สำเร็จหลังอัปโหลดแล้ว — ทิ้งไฟล์ที่เพิ่งขึ้นไป ไม่ให้ค้างเป็นไฟล์กำพร้า
     if (up && !EDIT) A.gas('rcptDel', { fileId:up.fileId }).catch(() => {});
@@ -618,15 +850,56 @@ async function free(r){
   } catch (e) { alert('ปลดไม่ได้ — ใบเบิก ' + (r.claimTrk || '') + ' ยังอยู่ระหว่างอนุมัติหรืออนุมัติแล้ว'); }
 }
 
+/* ═════════ พรีวิวใบเสร็จ — จอกว้างเปิดแผงด้านขวาของรายการ จอแคบเปิดเป็นหน้าต่าง ═════════ */
+const wide = () => matchMedia('(min-width:1100px)').matches;
+const pvKey = id => id + '|' + (ROWS.find(x => x.id === id)?.file?.id || '');   // เปลี่ยนไฟล์แล้วไม่ใช้ภาพเดิม
+function pvFile(id){
+  const k = pvKey(id);
+  if (!PVF.has(k)) PVF.set(k, rcptFile(id).catch(e => { PVF.delete(k); throw e; }));
+  return PVF.get(k);
+}
+function pvDrop(){ PVF.forEach(p => p.then(f => URL.revokeObjectURL(f.url), () => {})); PVF.clear(); }
+function preview(id){
+  const r = ROWS.find(x => x.id === id); if (!r) return;
+  if (!wide()) return view(id, r);
+  PV = id; pvPaint();
+}
+function pvClose(){
+  PV = ''; $('mineSplit').classList.remove('on'); $('rpv').classList.add('hide'); $('rpvF').replaceChildren(); delete $('rpvF').dataset.id;
+  document.querySelectorAll('#list tr.sel').forEach(t => t.classList.remove('sel'));
+}
+function pvGo(d){ const i = ROWS.findIndex(r => r.id === PV), n = ROWS[i + d]; if (i < 0 || !n) return; PV = n.id; pvPaint();
+  document.querySelector('#list tr.sel')?.scrollIntoView({ block:'nearest' }); }
+async function pvPaint(){
+  const i = ROWS.findIndex(r => r.id === PV), r = ROWS[i]; if (!r) return pvClose();
+  const uid = A.user?.uid, id = PV, same = () => PV === id && uid === A.user?.uid;
+  $('mineSplit').classList.add('on'); $('rpv').classList.remove('hide');
+  document.querySelectorAll('#list tr[data-row]').forEach(t => t.classList.toggle('sel', t.dataset.row === id));
+  $('rpvT').textContent = (r.vendor || 'ยังไม่ระบุร้าน') + ' · ' + money(r.amount) + ' บาท';
+  $('rpvPrev').disabled = !i; $('rpvNext').disabled = i === ROWS.length - 1;
+  const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : '';
+  $('rpvD').innerHTML = `<span class="st ${esc(stOf(r)[0])}">${esc(stOf(r)[1])}</span> <span class="hint" style="margin:0">ใบที่ ${i + 1} จาก ${ROWS.length}</span>
+    <dl>${row('วันที่', esc(dmy(r.date)))}${row('เลขที่', esc(r.docNo))}${row('เลขผู้เสียภาษี', esc(r.vendorTaxId))}${row('รายการ', esc(r.desc))}${row('หมวด', esc(r.catName || CATN[r.catId] || ''))}${
+      r.cur && r.cur !== 'THB' ? row('ยอดตามใบเสร็จ', esc(r.cur + ' ' + money(r.amountFx))) : ''}${row('VAT', r.vat === 'in7' ? 'รวม VAT 7% แล้ว' : '')}${row('หมายเหตุ', esc(r.note))}${
+      (r.status === 'returned' || r.status === 'draft') ? row('เหตุผลที่ส่งกลับ', esc(r.reviewNote)) : ''}</dl>`;
+  const key = pvKey(id);
+  if ($('rpvF').dataset.id !== key){ $('rpvF').dataset.id = key; $('rpvF').innerHTML = '<p class="msg" style="padding:16px">กำลังโหลดใบเสร็จ…</p>'; }
+  else if ($('rpvF').querySelector('img,iframe')) return;
+  let f = null, err = '';
+  try { f = await pvFile(id); } catch (e) { err = e.message || e; }
+  if (!same()) return;
+  if (f) await paintFile($('rpvF'), f, 'ใบเสร็จ ' + (r.vendor || '')); else $('rpvF').innerHTML = '<p class="msg bad" style="padding:16px">เปิดไฟล์ไม่ได้ — ' + esc(err) + '</p>';
+  $('rpvF').scrollTop = 0;
+}
 async function view(id, r){
   const uid=A.user?.uid,current=()=>uid===A.user?.uid;
   $('dlgT').textContent = r ? r.vendor + ' · ' + money(r.amount) + ' บาท' : '';
   $('dlgB').innerHTML = '<p class="msg">กำลังโหลด…</p>';
   $('dlg').showModal();
   try {
-    const f = await rvFile(id);
+    const f = await pvFile(id);
     if(!current())return;
-    $('dlgB').innerHTML = /pdf/.test(f.mime) ? `<iframe src="${f.url}"></iframe>` : `<img src="${f.url}" alt="">`;
+    await paintFile($('dlgB'), f, '');
   } catch (e) { if(!current())return;$('dlgB').innerHTML = '<p class="msg bad">เปิดไฟล์ไม่ได้ — ' + esc(e.message || e) + '</p>'; }
 }
 
@@ -769,11 +1042,14 @@ async function reviewAct(act, one){
 /* ═════════ ตรวจทีละใบ — รูปใหญ่ด้านซ้าย ข้อมูลและปุ่มด้านขวา ผ่านหรือส่งกลับแล้วไปใบถัดไปเอง ═════════ */
 let RV = [], RVI = 0, RVBUSY = false;
 const RVF = new Map();
-function rvFile(id){
-  if (!RVF.has(id)) RVF.set(id, A.gas('rcptGet', { id }, { timeout:60000 }).then(x => {
+function rcptFile(id){
+  return A.gas('rcptGet', { id }, { timeout:60000 }).then(x => {
     if (!x.ok) throw new Error(x.error);
     return { mime:x.result.mime, url:URL.createObjectURL(new Blob([Uint8Array.from(atob(x.result.b64), c => c.charCodeAt(0))], { type:x.result.mime })) };
-  }).catch(e => { RVF.delete(id); throw e; }));
+  });
+}
+function rvFile(id){
+  if (!RVF.has(id)) RVF.set(id, rcptFile(id).catch(e => { RVF.delete(id); throw e; }));
   return RVF.get(id);
 }
 /* ใบที่อาจเบิกซ้ำ — ร้านเดียวกันยอดเดียวกัน และเลขที่ใบเสร็จหรือวันที่ตรงกัน (เทียบกับทุกใบที่ผู้ตรวจอ่านได้) */
@@ -802,11 +1078,10 @@ async function rvPaint(){
     ${ownRow(r) ? '<p class="hint">ใบของคุณเองหรือใบที่คุณบันทึกแทน ต้องให้คนอื่นตรวจ</p>' : ''}`;
   $('rvOk').disabled = !can || r.status !== 'review'; $('rvRet').disabled = !can;
   $('rvF').innerHTML = '<p class="msg" style="padding:16px">กำลังโหลดใบเสร็จ…</p>';
-  let html;
-  try { const f = await rvFile(r.id); html = /pdf/.test(f.mime) ? `<iframe src="${f.url}" title="ใบเสร็จ"></iframe>` : `<img src="${f.url}" alt="ใบเสร็จ ${esc(r.vendor)}">`; }
-  catch (e) { html = '<p class="msg bad" style="padding:16px">เปิดไฟล์ไม่ได้ — ' + esc(e.message || e) + '</p>'; }
+  let f = null, err = '';
+  try { f = await rvFile(r.id); } catch (e) { err = e.message || e; }
   if (RV[RVI] !== r || !$('rv').open) return;
-  $('rvF').innerHTML = html;
+  if (f) await paintFile($('rvF'), f, 'ใบเสร็จ ' + (r.vendor || '')); else $('rvF').innerHTML = '<p class="msg bad" style="padding:16px">เปิดไฟล์ไม่ได้ — ' + esc(err) + '</p>';
   if (RV[RVI + 1]) rvFile(RV[RVI + 1].id).catch(() => {});   // ใบถัดไปโหลดรอไว้
 }
 async function rvAct(act){
