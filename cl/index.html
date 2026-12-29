@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="th"><head>
-<meta name="d0507-build" content="40d31cf3c6aa"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
+<meta name="d0507-build" content="9197fe25615a"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>เช็กลิสต์ — D-0507 Flight Training</title>
 <link rel="stylesheet" href="../assets/app.css?v=a5c4e056">
@@ -84,28 +84,62 @@
 .clprog.done .n{color:var(--green-600)}
 .clkeep{font-size:12px;color:var(--g-500);margin:4px 0 0}
 
-/* ข้อที่มีรายการย่อยให้ดู (เช่นรายการตรวจการบรรยาย) — ช่องติ๊กใหญ่ทางซ้าย ชื่อข้อ แล้วรายการย่อยใต้ชื่อ */
-.clitem.rich{grid-template-columns:56px 1fr;align-items:stretch;border-radius:12px}
-.clitem.rich .a{order:-1;border-left:0;border-right:1px solid var(--border-light);padding:0;
-  justify-content:center;align-items:flex-start;padding-top:14px;background:var(--g-50)}
-.clitem.rich .a .bx{width:28px;height:28px;border-radius:8px;border:2px solid var(--g-400);background:#fff;
-  display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;line-height:1}
-.clitem.rich .a.on{background:var(--green-600)}
-.clitem.rich .a.on .bx{border-color:#fff;background:transparent}
-.clitem.rich .a.on .bx::before{content:"✓"}
-.clitem.rich .t{padding:12px;align-self:start}
-.clitem.rich .cat{display:block;font-size:11.5px;color:var(--g-500);margin-bottom:2px}
-.clitem.rich .nm{display:block;font-size:15.5px;font-weight:600;line-height:1.35}
-.clitem.rich ul{margin:6px 0 0;padding:0 0 0 18px;font-size:13.5px;line-height:1.45;color:var(--fg-2);list-style:disc}
-.clitem.rich li{margin:2px 0;list-style:disc}
-.clitem.rich:has(.a.on) .nm{color:var(--green-600)}
-.clitem.rich:has(.a.on) ul{color:var(--g-400)}
-.clsec.l{text-align:left;font-size:13px;padding:8px 12px;border-radius:8px;display:flex;gap:12px;
-  justify-content:space-between;align-items:center;margin-top:20px}
+/* ข้อที่มีคำอธิบาย (เช่นรายการตรวจการบรรยาย) — เห็นเฉพาะชื่อข้อ เรียงหลายคอลัมน์ให้พอดีจอ iPad / คอมพิวเตอร์
+   แตะ 1 ครั้ง (หรือชี้เมาส์) = ดูคำอธิบายในช่องขวา · แตะ 2 ครั้ง = ทำเครื่องหมาย พื้นเขียว · แตะ 2 ครั้งอีกที = ยกเลิก */
+.ck .clband{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;padding:8px 14px;border-radius:10px 10px 0 0}
+.ck .clband h1{font-size:17px;margin:0}
+.ck .clband .o{display:none}
+.ck .clband .en{font-size:12px}
+.ck .clmeta{display:flex;flex-wrap:wrap;gap:0 18px;padding:4px 14px;border-radius:0 0 10px 10px}
+.ck .clmeta > div{display:flex;gap:6px;align-items:baseline;padding:0;border:0}
+.ck .clmeta span{display:inline;font-size:11px}
+.ck .clmeta b{font-size:12px}
+.ck .clnote{margin:8px 0 0;font-size:12.5px}
+.ck .clbar{margin:8px 0 0;gap:6px}
+.ck .clbar .cnt{display:none}
+.ck .clbar .obtn{flex:0 0 auto;min-height:34px;padding:0 12px;font-size:12.5px}
+.ck .clprog{margin-top:8px;padding:4px 12px;border-radius:10px}
+.ck .clprog button{min-height:32px}
+.ck .clkeep{display:none}
+.ckbody{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start;margin-top:10px}
+.ck .cllist{margin:0;columns:220px auto;column-gap:12px}
+.cks{break-inside:avoid;margin:0 0 8px}
+#wrap .clitem.rich{display:block;margin:0 0 2px;border-radius:6px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#wrap .clitem.rich .ckr{display:flex;align-items:center;gap:8px;min-height:30px;padding:2px 8px}
+#wrap .clitem.rich .a{flex:0 0 16px;width:16px;height:16px;min-width:0;min-height:0;padding:0;margin:0;box-sizing:border-box;border:1.5px solid var(--g-400);border-radius:50%;
+  background:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;color:#fff}
+#wrap .clitem.rich .a.on{background:transparent;border-color:#fff}
+#wrap .clitem.rich .a.on::before{content:"✓"}
+#wrap .clitem.rich .a:hover,.clitem.rich .a.on:hover{background:inherit}
+#wrap .clitem.rich .nm{font-size:13px;font-weight:500;line-height:1.25}
+#wrap .clitem.rich:has(.a.on){background:var(--green-600);border-color:var(--green-600)}
+#wrap .clitem.rich:has(.a.on) .nm{color:#fff}
+#wrap .clitem.rich.sel{outline:2px solid var(--sky-500);outline-offset:1px}
+#wrap .clitem.rich.hov:not(:has(.a.on)){background:var(--sky-100)}
+#wrap .clitem.rich .dt{display:none;padding:2px 12px 10px 36px;font-size:13px;line-height:1.45;color:var(--fg-2);background:var(--surface);cursor:default}
+.dtc{display:block;font-size:11.5px;color:var(--g-500)}
+.dtn{display:block;font-size:15px;font-weight:600;margin:2px 0 6px;color:var(--fg-1)}
+.dt ul,.ckinfo ul{margin:0;padding:0 0 0 18px;list-style:disc}
+.dt li,.ckinfo li{margin:3px 0;list-style:disc}
+.ckinfo{position:sticky;top:calc(var(--cl-top,8px) + 52px);border:1px solid var(--border-light);border-radius:10px;background:var(--surface);
+  padding:12px 14px;font-size:13.5px;line-height:1.5;color:var(--fg-2);min-height:150px}
+.ckinfo .how{font-size:12.5px;color:var(--g-500);margin:0}
+.ckinfo .st{display:inline-block;margin-top:10px;font-size:12px;font-weight:600;color:var(--g-500)}
+.ckinfo .st.on{color:var(--green-600)}
+.ckhow{font-size:12.5px;color:var(--g-500);margin:8px 0 0}
+@media(pointer:coarse){ #wrap .clitem.rich .ckr{min-height:40px} #wrap .clitem.rich .nm{font-size:14px} }
+@media(max-width:899px){
+  .ckbody{grid-template-columns:minmax(0,1fr)} .ckinfo{display:none}
+  #wrap .clitem.rich.sel .dt{display:block}
+  #wrap .clitem.rich .dt .dtn{display:none}
+  #wrap .clitem.rich.sel:has(.a.on) .dt{border-radius:0 0 5px 5px}
+}
+.clsec.l{text-align:left;font-size:12px;padding:4px 8px;border-radius:6px;display:flex;gap:8px;
+  justify-content:space-between;align-items:center;margin:0 0 4px}
 .clsec .sc{font-family:var(--font-mono);font-size:12px;font-weight:600;white-space:nowrap;opacity:.85}
 .clsec .sc.ok{opacity:1;color:#9FE3B4}
 @media(max-width:720px){
-  .clbar .obtn{flex:1 1 calc(50% - 8px);min-height:44px}
+  #wrap:not(.ck) .clbar .obtn{flex:1 1 calc(50% - 8px);min-height:44px}
   .clbar .cnt{display:none}
   .clmeta{grid-template-columns:1fr 1fr}
   .clitem:not(.rich){grid-template-columns:1fr minmax(104px,42%)}
@@ -310,6 +344,8 @@ function paint(){
   const RICH = rows.some(r => r.d && r.d.length);      // มีรายการย่อยให้ดู → แสดงแบบการ์ด ช่องติ๊กซ้าย
   let secNo = -1; rows.forEach(r => { if (r.sec) secNo++; r.s = secNo; });
   const note = C.note && (A.L ? A.L(C.note) : C.note.th);
+  const HOW = A.L({ th: 'แตะ 1 ครั้ง (หรือชี้เมาส์) ดูคำอธิบาย · แตะ 2 ครั้ง ทำเครื่องหมายว่าทำแล้ว · แตะ 2 ครั้งอีกทีเพื่อยกเลิก',
+                    en: 'Tap once (or hover) for details · double-tap to mark done · double-tap again to undo' });
 
   document.getElementById('wrap').innerHTML = `
     <div class="clband">
@@ -356,14 +392,15 @@ function paint(){
       <button type="button" id="pnext"></button></div>
     <p class="clkeep" id="keep"></p>` : ''}
 
+    ${RICH ? `<p class="ckhow">${A.esc(HOW)}</p><div class="ckbody">` : ''}
     <div class="cllist ${!RICH&&(C.layout==='two'||C.layout==='three')?'two':''}">
-      ${rows.map(r => r.sec
-        ? `<h3 class="clsec${r.warn?' warn':''}${RICH?' l':''}"><span>${A.esc(r.t||'')}</span><span class="sc" data-sec="${r.s}"></span></h3>`
+      ${rows.map((r, n) => r.sec
+        ? `${RICH && n ? '</section>' : ''}${RICH ? '<section class="cks">' : ''}<h3 class="clsec${r.warn?' warn':''}${RICH?' l':''}"><span>${A.esc(r.t||'')}</span><span class="sc" data-sec="${r.s}"></span></h3>`
         : RICH && (r.a||'').trim()
         ? `<div class="clitem rich" data-sec="${r.s}">
-        <div class="a" data-k="${A.esc(r.k)}" role="button" tabindex="0" aria-pressed="false"
-             aria-label="${A.esc(r.t||'')}"><span class="bx"></span></div>
-        <div class="t">${r.cat ? `<span class="cat">${A.esc(r.cat)}</span>` : ''}<span class="nm">${A.esc(r.t||'')}</span>
+        <div class="ckr"><span class="a" data-k="${A.esc(r.k)}" role="button" tabindex="0" aria-pressed="false"
+             aria-label="${A.esc(r.t||'')}"></span><span class="nm">${A.esc(r.t||'')}</span></div>
+        <div class="dt">${r.cat ? `<span class="dtc">${A.esc(r.cat)}</span>` : ''}<span class="dtn">${A.esc(r.t||'')}</span>
           ${(r.d||[]).length ? `<ul>${r.d.map(x => `<li>${A.esc(x)}</li>`).join('')}</ul>` : ''}</div>
       </div>`
         : `<div class="clitem${r.sub?' sub':''}" data-sec="${r.s}">
@@ -372,10 +409,12 @@ function paint(){
           ? `<div class="a" data-k="${A.esc(r.k)}" role="button" tabindex="0"
              aria-pressed="false"><span>${A.esc(r.a)}</span><span class="tick">✓</span></div>`
           : '<div class="a none"></div>'}
-      </div>`).join('')}
+      </div>`).join('')}${RICH ? '</section>' : ''}
     </div>
+    ${RICH ? '<aside class="ckinfo" id="info" aria-live="polite"></aside></div>' : ''}
 
 `;
+  document.getElementById('wrap').classList.toggle('ck', RICH);
 
   /* ติ๊กบนจอแล้วสั่งพิมพ์ ต้องได้กระดาษที่ติ๊กตามนั้น — ประกอบใหม่ก่อนพิมพ์เสมอ
      ยังไม่ได้ติ๊กก็ได้ ☐ ว่างไว้ให้กาด้วยปากกา ซึ่งเป็นวิธีที่ใช้จริงในห้องนักบิน */
@@ -478,13 +517,33 @@ function paint(){
   };
   const set = (el, v) => { el.classList.toggle('on', v); el.setAttribute('aria-pressed', v); };
   /* แตะที่ใดก็ได้ในแถว — ช่องขวาอย่างเดียวแคบเกินไปสำหรับนิ้ว */
+  const info = document.getElementById('info'); let SEL = null, LAST = { el: null, t: 0 };
+  const show = row => { if (!info) return;
+    const r = row || SEL;
+    info.innerHTML = r ? r.querySelector('.dt').innerHTML + `<span class="st${r.querySelector('.a.on') ? ' on' : ''}">${
+        A.esc(r.querySelector('.a.on') ? A.L({ th: '✓ ทำแล้ว — แตะ 2 ครั้งเพื่อยกเลิก', en: '✓ Done — double-tap to undo' })
+                                      : A.L({ th: 'ยังไม่ได้ทำ — แตะ 2 ครั้งเพื่อทำเครื่องหมาย', en: 'Not done — double-tap to mark' }))}</span>`
+      : `<p class="how">${A.esc(HOW)}</p>`; };
+  const pick = row => { if (SEL && SEL !== row) SEL.classList.remove('sel'); SEL = row; if (row) row.classList.add('sel'); show(); };
   document.querySelectorAll('.clitem').forEach(row => {
     const el = row.querySelector('.a[data-k]'); if (!el) return;
-    const flip = () => { set(el, !el.classList.contains('on')); store(); cnt(); };
-    row.addEventListener('click', e => { if (!e.target.closest('a')) flip(); });
-    el.addEventListener('keydown', e => {
-      if (e.key===' '||e.key==='Enter'){ e.preventDefault(); flip(); } });
+    const flip = () => { set(el, !el.classList.contains('on')); store(); cnt(); show(); };
+    if (!row.classList.contains('rich')) {        // เช็กลิสต์แบบแถวซ้าย-ขวา: แตะครั้งเดียวทั้งแถว
+      row.addEventListener('click', e => { if (!e.target.closest('a')) flip(); });
+      el.addEventListener('keydown', e => { if (e.key===' '||e.key==='Enter'){ e.preventDefault(); flip(); } });
+      return;
+    }
+    /* แตะ 1 ครั้ง = เลือกและดูคำอธิบาย · แตะซ้ำที่ข้อเดิมภายใน 0.45 วินาที = ทำเครื่องหมาย/ยกเลิก
+       นับเองแทน dblclick เพราะ Safari บน iPad ไม่ส่ง dblclick ให้สม่ำเสมอ (touch-action กันการซูม) */
+    row.querySelector('.ckr').addEventListener('click', () => { const now = Date.now();
+      if (LAST.el === row && now - LAST.t < 450) { LAST = { el: null, t: 0 }; pick(row); flip(); }
+      else { LAST = { el: row, t: now }; pick(SEL === row && innerWidth < 900 ? null : row); } });
+    row.addEventListener('mouseenter', () => { if (matchMedia('(hover:hover)').matches) { row.classList.add('hov'); show(row); } });
+    row.addEventListener('mouseleave', () => { row.classList.remove('hov'); show(); });
+    el.addEventListener('focus', () => pick(row));
+    el.addEventListener('keydown', e => { if (e.key === ' ') { e.preventDefault(); flip(); } if (e.key === 'Enter') { e.preventDefault(); pick(row); } });
   });
+  show();
   /* แถบบนของแอปติดขอบจออยู่แล้ว แถบความคืบหน้าต้องติดใต้มัน ไม่ใช่ซ่อนอยู่ข้างหลัง */
   const pin = () => { const tb = document.querySelector('.topbar'), st = tb && getComputedStyle(tb).position;
     document.documentElement.style.setProperty('--cl-top', ((st === 'sticky' || st === 'fixed') ? Math.round(tb.getBoundingClientRect().height) + 8 : 8) + 'px'); };
@@ -497,6 +556,7 @@ function paint(){
     const nx = els().find(e => !e.classList.contains('on'));
     (nx ? nx.closest('.clitem') : document.getElementById('prReport')).scrollIntoView({ behavior: 'smooth', block: 'center' });
     if (nx) nx.focus({ preventScroll: true });
+    if (nx && nx.closest('.rich')) pick(nx.closest('.rich'));
   });
   document.getElementById('reset').addEventListener('click', () => {
     if (document.querySelectorAll('.clitem .a.on').length > 3 &&
