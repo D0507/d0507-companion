@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="th"><head>
-<meta name="d0507-build" content="f4748866da64"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../../";</script><meta charset="UTF-8">
+<meta name="d0507-build" content="add611608f4c"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../../";</script><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>สร้างเช็กลิสต์ — D-0507 Flight Training</title>
 <meta name="robots" content="noindex">
@@ -386,7 +386,9 @@ document.getElementById('save').addEventListener('click', async () => {
       { t:(it.t||'').trim(), a: it.sec ? '' : (it.a||'').trim(),
         sub: it.sec ? [] : (it.sub||[]).filter(s=>(s.t||'').trim()||(s.a||'').trim())
                         .map(s=>({t:(s.t||'').trim(), a:(s.a||'').trim()})) },
-      it.sec ? { sec:true, warn:!!it.warn } : {})),
+      it.sec ? { sec:true, warn:!!it.warn } : {},
+      /* ช่องที่หน้านี้ยังไม่มีให้แก้ (หมวดย่อย · รายการย่อยของ BCK) ต้องไม่หายตอนบันทึก */
+      !it.sec && it.cat ? { cat: it.cat } : {}, !it.sec && (it.d||[]).length ? { d: it.d } : {})),
     updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
     updatedBy: (A.user && A.user.email) || '',
   };

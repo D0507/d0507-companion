@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="th"><head>
-<meta name="d0507-build" content="e71e20f30b70"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
+<meta name="d0507-build" content="40d31cf3c6aa"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>เช็กลิสต์ — D-0507 Flight Training</title>
 <link rel="stylesheet" href="../assets/app.css?v=a5c4e056">
@@ -65,8 +65,55 @@
 .clrep .msg.ok{color:var(--green-600)}
 .clrep .msg.bad{color:var(--red-600)}
 
+/* แตะได้ทั้งแถว ไม่ใช่เฉพาะช่องขวา — บนโทรศัพท์ช่องขวาแคบเกินนิ้ว */
+.clitem{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.clitem:has(.a.none){cursor:default}
+.clitem:active:not(:has(.a.none)){background:var(--sky-100)}
+.clnote{font-size:13px;color:var(--fg-2);line-height:1.5;margin:12px 0 0}
+
+/* แถบความคืบหน้า — ติดขอบบนขณะเลื่อน บอกว่าเหลือกี่ข้อ และพาไปข้อถัดไปที่ยังไม่ทำ */
+.clprog{position:sticky;top:var(--cl-top,0px);z-index:5;display:flex;align-items:center;gap:12px;margin:12px 0 0;
+  padding:8px 12px;background:var(--surface);border:1px solid var(--border-light);border-radius:12px;
+  box-shadow:0 2px 8px rgba(16,32,56,.08)}
+.clprog .n{font-family:var(--font-mono);font-size:14px;font-weight:600;white-space:nowrap}
+.clprog .bar{flex:1;height:8px;border-radius:4px;background:var(--g-100,#eef1f5);overflow:hidden}
+.clprog .bar i{display:block;height:100%;width:0;background:var(--green-600);transition:width .15s}
+.clprog button{min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--border-med);
+  background:var(--surface);font:inherit;font-size:13px;font-weight:600;color:var(--fg-1);white-space:nowrap;cursor:pointer}
+.clprog.done{border-color:var(--green-600)}
+.clprog.done .n{color:var(--green-600)}
+.clkeep{font-size:12px;color:var(--g-500);margin:4px 0 0}
+
+/* ข้อที่มีรายการย่อยให้ดู (เช่นรายการตรวจการบรรยาย) — ช่องติ๊กใหญ่ทางซ้าย ชื่อข้อ แล้วรายการย่อยใต้ชื่อ */
+.clitem.rich{grid-template-columns:56px 1fr;align-items:stretch;border-radius:12px}
+.clitem.rich .a{order:-1;border-left:0;border-right:1px solid var(--border-light);padding:0;
+  justify-content:center;align-items:flex-start;padding-top:14px;background:var(--g-50)}
+.clitem.rich .a .bx{width:28px;height:28px;border-radius:8px;border:2px solid var(--g-400);background:#fff;
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;line-height:1}
+.clitem.rich .a.on{background:var(--green-600)}
+.clitem.rich .a.on .bx{border-color:#fff;background:transparent}
+.clitem.rich .a.on .bx::before{content:"✓"}
+.clitem.rich .t{padding:12px;align-self:start}
+.clitem.rich .cat{display:block;font-size:11.5px;color:var(--g-500);margin-bottom:2px}
+.clitem.rich .nm{display:block;font-size:15.5px;font-weight:600;line-height:1.35}
+.clitem.rich ul{margin:6px 0 0;padding:0 0 0 18px;font-size:13.5px;line-height:1.45;color:var(--fg-2);list-style:disc}
+.clitem.rich li{margin:2px 0;list-style:disc}
+.clitem.rich:has(.a.on) .nm{color:var(--green-600)}
+.clitem.rich:has(.a.on) ul{color:var(--g-400)}
+.clsec.l{text-align:left;font-size:13px;padding:8px 12px;border-radius:8px;display:flex;gap:12px;
+  justify-content:space-between;align-items:center;margin-top:20px}
+.clsec .sc{font-family:var(--font-mono);font-size:12px;font-weight:600;white-space:nowrap;opacity:.85}
+.clsec .sc.ok{opacity:1;color:#9FE3B4}
+@media(max-width:720px){
+  .clbar .obtn{flex:1 1 calc(50% - 8px);min-height:44px}
+  .clbar .cnt{display:none}
+  .clmeta{grid-template-columns:1fr 1fr}
+  .clitem:not(.rich){grid-template-columns:1fr minmax(104px,42%)}
+  .clitem .a{min-height:48px}
+}
+
 /* การพิมพ์ใช้แม่แบบร่วม .prdoc ใน app.css — ที่นี่เหลือเฉพาะการซ่อนของบนจอ */
-@media print{ .clbar,.clrep{display:none !important} }
+@media print{ .clbar,.clrep,.clprog,.clkeep,.clnote{display:none !important} }
 </style>
 <link rel="stylesheet" href="../assets/contrast.css?v=418e7246"><script defer src="../assets/sidebar-compact.js?v=1e186422"></script><link rel="stylesheet" href="../assets/tailwind.css?v=1c0afc92"><meta name="d0507-counts" data-fill="36" data-pub="9"><link rel="stylesheet" href="../assets/workspace.css?v=23ccd5ea"><link rel="stylesheet" href="../assets/tabs-consistent.css?v=d60d7ec3"><link rel="stylesheet" href="../assets/look.css?v=f2aaeed2"><link rel="stylesheet" href="../assets/apple-look.css?v=5d5db581"><link rel="stylesheet" href="../assets/phone-form.css?v=4a3efba1"><link rel="stylesheet" href="../assets/quick-sign.css?v=30287559"></head><body>
 <div class="topbar ws-top">
@@ -188,7 +235,8 @@ function buildPrint(rows, mode, meta){
     if (!(r.a || '').trim())
       return `<p class="full">${A.esc(r.t || '')}</p>`;
     return `<div class="ln${r.sub ? ' sub' : ''}"><span class="t">${A.esc(r.t || '')}</span>
-      <span class="d"></span><span class="a">${A.esc(r.a)}</span>${box(r)}</div>`;
+      <span class="d"></span><span class="a">${A.esc(r.a)}</span>${box(r)}</div>${(r.d||[]).length
+        ? `<p style="margin:0 0 3pt 0;font-size:7.5pt;line-height:1.3;color:#444">${A.esc(r.d.join('  ·  '))}</p>` : ''}`;
   };
 
   /* ข้อหลักกับข้อย่อยของมันต้องอยู่คอลัมน์เดียวกัน ไม่งั้นคนอ่านเจอ
@@ -254,11 +302,14 @@ function buildPrint(rows, mode, meta){
 function paint(){
   const rows = [];
   (C.items||[]).forEach((it,i) => {
-    rows.push({ t:it.t, a:it.a, sub:false, sec:!!it.sec, warn:!!it.warn, k:'i'+i });
+    rows.push({ t:it.t, a:it.a, sub:false, sec:!!it.sec, warn:!!it.warn, k:'i'+i, cat:it.cat||'', d:it.d||[] });
     (it.sub||[]).forEach((s,si) => rows.push({ t:s.t, a:s.a, sub:true, k:'i'+i+'s'+si }));
   });
   // หัวข้อไม่ใช่รายการที่ต้องทำ ไม่นับรวมในตัวเลข "ทำแล้ว x จาก y"
   const total = rows.filter(r => !r.sec && (r.a||'').trim()).length;
+  const RICH = rows.some(r => r.d && r.d.length);      // มีรายการย่อยให้ดู → แสดงแบบการ์ด ช่องติ๊กซ้าย
+  let secNo = -1; rows.forEach(r => { if (r.sec) secNo++; r.s = secNo; });
+  const note = C.note && (A.L ? A.L(C.note) : C.note.th);
 
   document.getElementById('wrap').innerHTML = `
     <div class="clband">
@@ -273,6 +324,7 @@ function paint(){
       <div><span>วันที่มีผล</span><b>${A.esc(dmy(C.eff))}</b></div>
     </div>
 
+    ${note ? `<p class="clnote">${A.esc(note)}</p>` : ''}
     <div class="clbar">
       <button class="obtn" id="prReport">พิมพ์รายงาน</button>
       <button class="obtn sec" id="prBlank">พิมพ์กระดาษเปล่า</button>
@@ -294,15 +346,27 @@ function paint(){
       <label class="wide">หมายเหตุ<input id="rNote" autocomplete="off"></label>
       <div class="a">
         <button class="obtn" id="rGo">พิมพ์และบันทึกลง Drive</button>
+        <button class="obtn sec" id="rSave">บันทึกลง Drive ไม่พิมพ์</button>
         <button class="obtn sec" id="rCancel">ยกเลิก</button>
         <span class="msg" id="rMsg"></span>
       </div>
     </div>
 
-    <div class="cllist ${C.layout==='two'||C.layout==='three'?'two':''}">
+    ${total ? `<div class="clprog" id="prog"><span class="n" id="pn"></span><span class="bar"><i id="pb"></i></span>
+      <button type="button" id="pnext"></button></div>
+    <p class="clkeep" id="keep"></p>` : ''}
+
+    <div class="cllist ${!RICH&&(C.layout==='two'||C.layout==='three')?'two':''}">
       ${rows.map(r => r.sec
-        ? `<h3 class="clsec${r.warn?' warn':''}">${A.esc(r.t||'')}</h3>`
-        : `<div class="clitem${r.sub?' sub':''}">
+        ? `<h3 class="clsec${r.warn?' warn':''}${RICH?' l':''}"><span>${A.esc(r.t||'')}</span><span class="sc" data-sec="${r.s}"></span></h3>`
+        : RICH && (r.a||'').trim()
+        ? `<div class="clitem rich" data-sec="${r.s}">
+        <div class="a" data-k="${A.esc(r.k)}" role="button" tabindex="0" aria-pressed="false"
+             aria-label="${A.esc(r.t||'')}"><span class="bx"></span></div>
+        <div class="t">${r.cat ? `<span class="cat">${A.esc(r.cat)}</span>` : ''}<span class="nm">${A.esc(r.t||'')}</span>
+          ${(r.d||[]).length ? `<ul>${r.d.map(x => `<li>${A.esc(x)}</li>`).join('')}</ul>` : ''}</div>
+      </div>`
+        : `<div class="clitem${r.sub?' sub':''}" data-sec="${r.s}">
         <div class="t">${A.esc(r.t||'')}</div>
         ${(r.a||'').trim()
           ? `<div class="a" data-k="${A.esc(r.k)}" role="button" tabindex="0"
@@ -348,7 +412,7 @@ function paint(){
   });
   document.getElementById('rCancel').addEventListener('click', () => { rep.hidden = true; msg.textContent=''; });
 
-  document.getElementById('rGo').addEventListener('click', async () => {
+  const report = async printIt => {
     if (!val('rBy') || !val('rDate')) {
       msg.className = 'msg bad'; msg.textContent = 'ต้องมีชื่อผู้ทำและวันที่'; return;
     }
@@ -357,10 +421,11 @@ function paint(){
 
     /* พิมพ์ก่อน เก็บทีหลัง — คนกดปุ่มนี้ต้องการกระดาษ ถ้า Drive ล่ม
        ก็ยังต้องได้แผ่นออกมา และได้รู้ว่าสำเนายังไม่ถูกเก็บ */
-    goPrint('report', meta);
+    if (printIt) goPrint('report', meta); else { MODE = 'report'; META = meta; build(); }
+    const did = printIt ? 'พิมพ์แล้ว แต่' : '';
 
     if (!A.user) { msg.className='msg bad';
-      msg.textContent = 'พิมพ์แล้ว แต่ยังไม่ได้เก็บสำเนา — ต้องเข้าสู่ระบบก่อน'; return; }
+      msg.textContent = did + 'ยังไม่ได้เก็บสำเนา — ต้องเข้าสู่ระบบก่อน'; return; }
     msg.className = 'msg'; msg.textContent = 'กำลังเก็บสำเนาลง Drive…';
     const r = await A.gas('checklistReport', {
       doc: C.doc || ID, code: C.code || '', issue: C.issue || '01', rev: C.rev || '00',
@@ -378,28 +443,66 @@ function paint(){
         (r.result.sheetUrl ? ` · <a href="${A.esc(r.result.sheetUrl)}" target="_blank" rel="noopener">ทะเบียนรายงาน</a>` : '');
     } else {
       msg.className = 'msg bad';
-      msg.textContent = 'พิมพ์แล้ว แต่เก็บสำเนาไม่สำเร็จ: ' + (r.error || 'ไม่ทราบสาเหตุ');
+      msg.textContent = did + 'เก็บสำเนาไม่สำเร็จ: ' + (r.error || 'ไม่ทราบสาเหตุ');
     }
-  });
+  };
+  document.getElementById('rGo').addEventListener('click', () => report(true));
+  document.getElementById('rSave').addEventListener('click', () => report(false));
 
+  /* เครื่องหมายเก็บไว้ในเครื่องนี้ 12 ชั่วโมง — บนโทรศัพท์ สลับไปแอปอื่นแล้วกลับมา หน้ามักโหลดใหม่
+     ถ้าไม่เก็บ ติ๊กไปครึ่งใบแล้วหายหมด · ไม่ได้ส่งเข้าระบบ ไม่ใช่บันทึก (บันทึกคือ "พิมพ์รายงาน") */
+  const KEY = 'd0507-cl:' + ID + ':' + (C.code || '') + ':' + (C.rev || ''), KEEP_H = 12;
+  const els = () => [...document.querySelectorAll('.clitem .a[data-k]')];
+  const store = () => { try {
+      const on = els().filter(e => e.classList.contains('on')).map(e => e.dataset.k);
+      if (on.length) localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), on })); else localStorage.removeItem(KEY);
+    } catch (e) {} };
   const cnt = () => {
     const on = document.querySelectorAll('.clitem .a.on').length;
     document.getElementById('cnt').textContent = total ? `ทำแล้ว ${on} จาก ${total}` : '';
+    if (!total) return;
+    document.getElementById('pn').textContent = on + ' / ' + total;
+    document.getElementById('pb').style.width = (100 * on / total) + '%';
+    document.getElementById('prog').classList.toggle('done', on === total);
+    document.getElementById('pnext').textContent = on === total
+      ? A.L({ th: 'ครบทุกข้อ ✓', en: 'All done ✓' }) : A.L({ th: 'ข้อถัดไป ↓', en: 'Next ↓' });
+    document.querySelectorAll('.clsec .sc').forEach(sc => {
+      const all = [...document.querySelectorAll('.clitem[data-sec="' + sc.dataset.sec + '"] .a[data-k]')];
+      const n = all.filter(e => e.classList.contains('on')).length;
+      sc.textContent = all.length ? n + '/' + all.length + (n === all.length ? ' ✓' : '') : '';
+      sc.classList.toggle('ok', !!all.length && n === all.length);
+    });
+    document.getElementById('keep').textContent = on
+      ? A.L({ th: 'เครื่องหมายเก็บไว้ในเครื่องนี้ ' + KEEP_H + ' ชั่วโมง ยังไม่ได้ส่งเข้าระบบ — จะเก็บเป็นหลักฐานให้กด "พิมพ์รายงาน"',
+              en: 'Ticks are kept on this device for ' + KEEP_H + ' hours and are not sent anywhere — use "Print report" to keep a record' }) : '';
   };
-  /* แตะช่องขวาเพื่อทำเครื่องหมาย — ไม่ได้บันทึกที่ไหน เป็นเครื่องช่วยจำระหว่างทำงาน
-     เท่านั้น รีเฟรชหน้าก็หาย ตั้งใจให้เป็นแบบนี้: เช็กลิสต์ใบนี้ไม่ใช่บันทึกที่ต้อง
-     เก็บเป็นหลักฐาน ถ้าจะเก็บผลต้องทำเป็นฟอร์มที่มีคนลงนาม */
-  document.querySelectorAll('.clitem .a').forEach(el => {
-    const flip = () => { el.classList.toggle('on');
-      el.setAttribute('aria-pressed', el.classList.contains('on')); cnt(); };
-    el.addEventListener('click', flip);
+  const set = (el, v) => { el.classList.toggle('on', v); el.setAttribute('aria-pressed', v); };
+  /* แตะที่ใดก็ได้ในแถว — ช่องขวาอย่างเดียวแคบเกินไปสำหรับนิ้ว */
+  document.querySelectorAll('.clitem').forEach(row => {
+    const el = row.querySelector('.a[data-k]'); if (!el) return;
+    const flip = () => { set(el, !el.classList.contains('on')); store(); cnt(); };
+    row.addEventListener('click', e => { if (!e.target.closest('a')) flip(); });
     el.addEventListener('keydown', e => {
       if (e.key===' '||e.key==='Enter'){ e.preventDefault(); flip(); } });
   });
+  /* แถบบนของแอปติดขอบจออยู่แล้ว แถบความคืบหน้าต้องติดใต้มัน ไม่ใช่ซ่อนอยู่ข้างหลัง */
+  const pin = () => { const tb = document.querySelector('.topbar'), st = tb && getComputedStyle(tb).position;
+    document.documentElement.style.setProperty('--cl-top', ((st === 'sticky' || st === 'fixed') ? Math.round(tb.getBoundingClientRect().height) + 8 : 8) + 'px'); };
+  pin(); addEventListener('resize', pin);
+  try { const sv = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (sv && Date.now() - sv.t < KEEP_H * 3600000) els().forEach(e => { if (sv.on.indexOf(e.dataset.k) >= 0) set(e, true); });
+    else localStorage.removeItem(KEY);
+  } catch (e) {}
+  if (total) document.getElementById('pnext').addEventListener('click', () => {
+    const nx = els().find(e => !e.classList.contains('on'));
+    (nx ? nx.closest('.clitem') : document.getElementById('prReport')).scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (nx) nx.focus({ preventScroll: true });
+  });
   document.getElementById('reset').addEventListener('click', () => {
-    document.querySelectorAll('.clitem .a.on').forEach(el => {
-      el.classList.remove('on'); el.setAttribute('aria-pressed','false'); });
-    cnt();
+    if (document.querySelectorAll('.clitem .a.on').length > 3 &&
+        !confirm(A.L({ th: 'ล้างเครื่องหมายทั้งหมด?', en: 'Clear every tick?' }))) return;
+    els().forEach(el => set(el, false));
+    store(); cnt();
   });
   cnt();
   document.title = ((C.title&&C.title.th) || C.doc || 'เช็กลิสต์') + ' — D-0507 Flight Training';
