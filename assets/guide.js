@@ -270,16 +270,17 @@
       { title: T('ลงนาม / อนุมัติ', 'Sign / approve'), body: p(esc(L(T('หน้านี้แสดงใบที่ส่งถึงคุณ อ่านสิ่งที่ผู้ส่งกรอก แล้วกรอกส่วนของคุณ', 'This page shows a record sent to you. Read what was entered, then complete your part.')))) },
       { sel: ['.fk-mine:not(.ok)', '.fk-mine'], title: T('ส่วนของคุณ', 'Your part'), body: p(esc(L(T('ช่องกรอบเหลืองคือช่องที่ขั้นของคุณต้องกรอก ช่องของคนอื่นแก้ไม่ได้', 'Yellow-framed fields belong to your step. Other people\'s fields are read-only.')))) },
       { sel: ['.fk-side-col', '.fk-side-bar'], title: T('เอกสารแนบ', 'Attachments'), body: p(esc(L(T('เปิดดูไฟล์ที่ผู้ส่งแนบมาได้จากกล่องนี้ โดยไม่ต้องออกจากหน้า', 'Open the sender\'s attachments here without leaving the page.')))) },
-      { sel: '#okap', title: T('อนุมัติหรือส่งต่อ', 'Approve or pass on'), body: p(esc(L(T('กดเมื่อกรอกครบ ระบบบอกก่อนยืนยันว่าใบจะไปต่อที่ใคร ถ้าไม่อนุมัติหรือส่งกลับให้แก้ ต้องใส่เหตุผล', 'Press when complete. Before confirming you are told who gets it next. Rejecting or returning needs a reason.')))) }
+      { sel: ['.q-act', '.acts', '#ap'], title: T('อนุมัติหรือส่งต่อ', 'Approve or pass on'), body: p(esc(L(T('กดเมื่อกรอกครบ ระบบบอกก่อนยืนยันว่าใบจะไปต่อที่ใคร ถ้าไม่อนุมัติหรือส่งกลับให้แก้ ต้องใส่เหตุผล', 'Press when complete. Before confirming you are told who gets it next. Rejecting or returning needs a reason.')))) }
     ], { id: 'p.approve', name: L(T('ครั้งแรกกับหน้านี้', 'First time on this page')) });
   }
   function rcptGuide(force) {
     if (!force && seen('p.receipts')) return;
+    const tabs = [...D.querySelectorAll('#tabs button')].filter(vis).length;
     return run([
       { title: T('ใบเสร็จและใบเบิก', 'Receipts and claims'), body: p(esc(L(T('บันทึกใบเสร็จทีละใบระหว่างเดือน ส่งให้ฝ่ายการเงินตรวจ ใบที่ผ่านแล้วจึงนำไปเบิกในใบเบิกรายเดือน', 'Record receipts through the month and send them for finance review. Approved receipts go on the monthly claim.')))) },
       { sel: '#addBtn', title: T('เพิ่มใบเสร็จ', 'Add a receipt'), body: p(esc(L(T('ถ่ายรูปหรือเลือกไฟล์ ระบบอ่านวันที่ ร้าน และยอดเงินให้ ตรวจแล้วบันทึก', 'Photograph or choose a file. The date, vendor and amount are read for you. Check, then save.')))) },
-      { sel: '#tabs', title: T('แท็บของหน้านี้', 'Tabs on this page'), body: p(esc(L(T('แต่ละแท็บคืองานคนละขั้น คุณเห็นเฉพาะแท็บที่เกี่ยวกับหน้าที่ของคุณ', 'Each tab is one stage of the work. You only see the tabs for your duties.')))) },
-      { sel: '#sendSel', title: T('ส่งให้ FA ตรวจ', 'Send for review'), body: p(esc(L(T('เลือกใบที่กรอกครบแล้วกดส่ง ใบที่ถูกส่งกลับจะมีเหตุผลบอก', 'Select completed receipts and send. A returned receipt comes back with a reason.')))) }
+      { sel: tabs > 1 ? '#tabs' : '#gd-no-such', title: T('แท็บของหน้านี้', 'Tabs on this page'), body: p(esc(L(T('แต่ละแท็บคืองานคนละขั้น คุณเห็นเฉพาะแท็บที่เกี่ยวกับหน้าที่ของคุณ', 'Each tab is one stage of the work. You only see the tabs for your duties.')))) },
+      { sel: () => { const b = D.querySelector('#sendSel'); if (vis(b)) return b; const l = D.querySelector('#list'); if (!vis(l)) return null; if (l.getBoundingClientRect().height <= innerHeight * .45) return l; return [...l.querySelectorAll('tbody tr, #list > * > *, #list > *')].find(e => vis(e) && e.getBoundingClientRect().height > 30 && e.getBoundingClientRect().height <= innerHeight * .45) || null; }, title: T('ส่งให้ FA ตรวจ', 'Send for review'), body: p(esc(L(T('ใบที่บันทึกแล้วอยู่ในรายการนี้ เลือกใบที่กรอกครบแล้วกดส่งให้ FA ตรวจ ใบที่ถูกส่งกลับจะมีเหตุผลบอก', 'Saved receipts are listed here. Select completed ones and send them for review. A returned receipt comes back with a reason.')))) }
     ], { id: 'p.receipts', name: L(T('ครั้งแรกกับหน้านี้', 'First time on this page')) });
   }
   function news() {
@@ -291,7 +292,7 @@
   const PAGE = [
     [/^fill\//, () => !!D.querySelector('#send') && !!D.querySelector('#form .fk-f'), formGuide],
     [/^cl\//, () => !!D.querySelector('.cllist .a[data-k]'), clGuide],
-    [/^approve\//, () => !!D.querySelector('#okap'), approveGuide],
+    [/^approve\//, () => vis(D.querySelector('#ap')), approveGuide],
     [/^receipts\//, () => vis(D.querySelector('#addBtn')), rcptGuide]
   ];
   const pageOf = () => PAGE.find(x => x[0].test(rel()));
