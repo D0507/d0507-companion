@@ -1,9 +1,9 @@
 <!DOCTYPE html><html lang="th"><head>
-<meta name="d0507-build" content="0153a81cbbd4"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../../";</script><meta charset="UTF-8">
+<meta name="d0507-build" content="d17bae7f9d2b"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../../";</script><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ตั้งค่าระบบ — D-0507 Flight Training</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="../../assets/app.css?v=a5c4e056">
+<link rel="stylesheet" href="../../assets/app.css?v=2f7b182d">
 <style>
 .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 16px}
 .msg{font-size:12.5px;color:var(--g-500)}
@@ -1156,6 +1156,17 @@ const PAY_DEF = { logSheet:'1N-gJ3koYT2OiN1V0NWH4-jOifcIwT5IKlFB3D8DkJRs', logTa
   // ภารกิจ = เจ้าของเครื่อง (ตรงกับ MRF_DEFAULT ใน gas/Mrf.gs) · ตัวแรกเป็นภารกิจหลัก รับทะเบียนที่ไม่อยู่ในรายการใด
   missions:[{ code:'D0507', name:'D-0507 (เครื่องของโรงเรียน)', regs:['HS-VVD'] }, { code:'BSC', name:'BSC (เครื่องลูกค้าที่ฝากดูแล)', regs:['HS-BSC'] }] };
 const MIS_K = [['flt','ค่าบิน / ชม.'],['trv','ค่าเดินทาง / ครั้ง'],['alw','เบี้ยเลี้ยง / วัน'],['day','ค่าแรง / วัน']];
+/* แบบการจ่ายที่ผู้ดูแลตั้งเพิ่ม (config/mrf.payItems) — หน่วยนับเลือกจากรายการนี้เท่านั้น ระบบจึงรู้ว่าจะนับอะไรจากตารางเวลา
+   ตรงกับ FormKit.fns.mrfMission · แบบในตัว: flt (รายชั่วโมงบิน) และ day (ค่าแรงรายวัน) */
+const PAY_UNITS = [['fltHour','ต่อชั่วโมงบิน'],['workHour','ต่อชั่วโมงภาคพื้น / ทำงาน'],['workDay','ต่อวันที่ทำงาน'],['stay','ต่อครั้งที่มาประจำ (เหมือนค่าเดินทาง)'],['month','ต่อเดือน (ครั้งเดียวต่อใบ)']];
+const payUnit = u => (PAY_UNITS.find(x => x[0] === u) || ['', u || '?'])[1];
+const payOnOf = r => r.payOn || { flt: r.payType !== 'daily', day: r.payType === 'daily' };
+function payItemRow(it){ const esc = A.esc; it = it || {};
+  return `<tr><td><input data-pi="code" value="${esc(it.code || '')}" placeholder="เช่น CHK" style="width:90px;text-transform:uppercase"></td>
+    <td><input data-pi="name" value="${esc(it.name || '')}" placeholder="เช่น ค่าตรวจ Check ride" style="min-width:170px"></td>
+    <td><input data-pi="nameEn" value="${esc(it.nameEn || '')}" placeholder="Check ride fee" style="min-width:150px"></td>
+    <td><select data-pi="unit">${PAY_UNITS.map(u => `<option value="${u[0]}"${it.unit === u[0] ? ' selected' : ''}>${u[1]}</option>`).join('')}</select></td>
+    <td><button type="button" class="fb" data-pidel>เอาออก</button></td></tr>`; }
 async function pay(){
   const L = document.getElementById('payList'), esc = A.esc;
   L.innerHTML = '<p class="hint">กำลังโหลด…</p>';
@@ -1174,20 +1185,33 @@ async function pay(){
       <label style="grid-column:1/-1">ไฟล์ Flight Logs (id ของ Google Sheet)<input id="pc_sheet" value="${esc(C.logSheet)}"></label>
       <label style="grid-column:1/-1">ภารกิจ (เจ้าของเครื่อง) — บรรทัดละภารกิจ: <code>รหัส | ชื่อ | ทะเบียน, ทะเบียน</code> · บรรทัดแรกเป็นภารกิจหลัก รับทะเบียนที่ไม่อยู่ในรายการใด
         <textarea id="pc_mis" rows="3" style="width:100%;font-family:var(--font-mono,monospace);font-size:13px">${esc(C.missions.map(m => m.code + ' | ' + (m.name || '') + ' | ' + (m.regs || []).join(', ')).join('\n'))}</textarea></label>
+      <div style="grid-column:1/-1" id="pc_items"><b style="font-size:13px">แบบการจ่ายเพิ่มเติม</b>
+        <div class="hint" style="margin:2px 0 6px">นอกจาก "รายชั่วโมงบิน" และ "ค่าแรงรายวัน" ที่มีอยู่แล้ว · ตั้งชื่อและเลือกหน่วยนับ แล้วไปติ๊กให้รายคนพร้อมใส่อัตราแยกภารกิจในตารางด้านล่าง · บนกระดาษรวมอยู่ในแถว Other pay พร้อมรายละเอียดท้ายเอกสาร</div>
+        <table class="reg" style="width:auto"><thead><tr><th>รหัส</th><th>ชื่อ (ไทย)</th><th>ชื่อบนเอกสาร (อังกฤษ)</th><th>หน่วยนับ</th><th></th></tr></thead><tbody id="pc_itb">${
+          (C.payItems || []).map(payItemRow).join('')}</tbody></table>
+        <button class="fb" id="pc_iadd" type="button" style="margin-top:6px">+ เพิ่มแบบการจ่าย</button></div>
     </div><div class="acts" style="margin-top:10px"><button class="obtn" id="pc_save" type="button">บันทึกกติกา</button><span id="pc_msg" class="hint"></span></div></details>`;
+  document.getElementById('pc_iadd').onclick = () => { document.getElementById('pc_itb').insertAdjacentHTML('beforeend', payItemRow({})); };
+  document.getElementById('pc_itb').onclick = ev => { const b = ev.target.closest('[data-pidel]'); if (b) b.closest('tr').remove(); };
   document.getElementById('pc_save').onclick = async () => {
+    const payItems = [...document.querySelectorAll('#pc_itb tr')].map(tr => ({ code: tr.querySelector('[data-pi="code"]').value.trim().toUpperCase().replace(/[^A-Z0-9_]/g, ''),
+      name: tr.querySelector('[data-pi="name"]').value.trim(), nameEn: tr.querySelector('[data-pi="nameEn"]').value.trim(), unit: tr.querySelector('[data-pi="unit"]').value }))
+      .filter(x => x.code || x.name);
+    if (payItems.some(x => !x.code || !x.name || !x.unit)) { pc_msg.textContent = 'แบบการจ่ายต้องมีรหัส ชื่อ และหน่วยนับครบทุกแถว'; return; }
+    if (payItems.some((x, i) => payItems.findIndex(y => y.code === x.code) !== i)) { pc_msg.textContent = 'รหัสแบบการจ่ายซ้ำกัน'; return; }
     const missions = pc_mis.value.split('\n').map(l => l.split('|').map(x => x.trim())).filter(a => a[0])
       .map(a => ({ code:a[0].toUpperCase().replace(/[^A-Z0-9_-]/g, ''), name:a[1] || a[0], regs:(a[2] || '').split(',').map(x => x.trim().toUpperCase()).filter(Boolean) }));
     if (!missions.length || missions.some(m => !m.code)) { pc_msg.textContent = 'ภารกิจต้องมีรหัสอย่างน้อยหนึ่งบรรทัด'; return; }
-    const v = { preMin:+pc_pre.value, postMin:+pc_post.value, fullDayHrs:+pc_full.value, gapDays:+pc_gap.value, logSheet:pc_sheet.value.trim(), logTab:C.logTab, missions };
+    const v = { preMin:+pc_pre.value, postMin:+pc_post.value, fullDayHrs:+pc_full.value, gapDays:+pc_gap.value, logSheet:pc_sheet.value.trim(), logTab:C.logTab, missions, payItems };
     try { await A.db.collection('config').doc('mrf').set(v, { merge:true });
-          adminLog('payCfg', null, JSON.stringify(v)); pc_msg.textContent = 'บันทึกแล้ว'; } catch(e){ pc_msg.textContent = 'บันทึกไม่ได้: ' + (e.code||e.message); }
+          adminLog('payCfg', null, JSON.stringify(v)); pc_msg.textContent = 'บันทึกแล้ว'; pay(); } catch(e){ pc_msg.textContent = 'บันทึกไม่ได้: ' + (e.code||e.message); }
   };
   const staff = USERS.filter(u => u.active !== false && (u.roles || []).some(r => A.STAFF_ROLES.includes(r)))
     .sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
   const num = v => v === null || v === undefined ? '' : v;
   L.innerHTML = `<label class="ws-pay-search">ค้นหาผู้ใช้งาน / อีเมล<input id="paySearch" type="search" placeholder="พิมพ์ชื่อเพื่อหาอัตรา"></label><div class="twrap"><table class="reg"><thead><tr><th>ชื่อ</th><th>ชื่อใน Flight Log</th><th>ค่าบิน<br>บาท/ชม.</th><th>ภาคพื้น/SIM<br>บาท/ชม.</th>
       <th>ที่พักเหมา<br>บาท/คืน</th><th>Per diem</th><th>Per diem<br>บาท/วัน</th><th></th></tr></thead><tbody>${staff.map(u => { const r = rates[u.uid] || {}, M = r.mis || {};
+      const ON = payOnOf(r), IT = C.payItems || [];
       return `<tr data-pu="${esc(u.uid)}"><td><b>${esc(u.name || u.email || u.uid)}</b>${r.updatedByName ? `<div class="hint" style="margin:0">แก้ล่าสุด ${esc(r.updatedByName)}</div>` : ''}</td>
         <td><input data-f="aliases" value="${esc((r.aliases || []).join(', '))}" placeholder="เช่น Atcha Chartdhummarugsa" style="min-width:180px"></td>
         <td><input data-f="fltRate" type="number" value="${esc(num(r.fltRate))}" style="width:90px"></td>
@@ -1200,13 +1224,18 @@ async function pay(){
         <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:6px;font-size:13px">
           <b>อัตราแยกตามภารกิจ</b>
           <label><input type="checkbox" data-f="misOn"${r.mis ? ' checked' : ''}> ใช้</label>
-          <label>จ่ายแบบ <select data-f="payType"><option value="hourly"${r.payType !== 'daily' ? ' selected' : ''}>รายชั่วโมงบิน (นักบิน/ครู)</option><option value="daily"${r.payType === 'daily' ? ' selected' : ''}>ค่าแรงรายวัน (Flt Ops / ช่าง)</option></select></label>
+          <span data-pon style="display:inline-flex;gap:10px;flex-wrap:wrap;align-items:center">จ่ายแบบ (เลือกได้หลายแบบ)
+            <label><input type="checkbox" data-on="flt"${ON.flt ? ' checked' : ''}> รายชั่วโมงบิน (นักบิน/ครู)</label>
+            <label><input type="checkbox" data-on="day"${ON.day ? ' checked' : ''}> ค่าแรงรายวัน (Flt Ops / ช่าง)</label>${
+            IT.map(it => `<label title="${esc(payUnit(it.unit))}"><input type="checkbox" data-on="${esc(it.code)}"${ON[it.code] ? ' checked' : ''}> ${esc(it.name)}</label>`).join('')}</span>
           <label><input type="checkbox" data-f="trvReturn"${r.trvReturn ? ' checked' : ''}> จ่ายค่าเดินทางขากลับด้วย</label>
         </div>
-        <table class="reg" data-mg style="width:auto${r.mis ? '' : ';display:none'}"><thead><tr><th>ภารกิจ</th>${MIS_K.map(k => `<th>${k[1]}</th>`).join('')}</tr></thead><tbody>${
+        <table class="reg" data-mg style="width:auto${r.mis ? '' : ';display:none'}"><thead><tr><th>ภารกิจ</th>${MIS_K.map(k => `<th>${k[1]}</th>`).join('')}${IT.map(it => `<th>${esc(it.name)}<br><span style="font-weight:400">${esc(payUnit(it.unit))}</span></th>`).join('')}</tr></thead><tbody>${
           C.missions.map(m => `<tr><td><b>${esc(m.code)}</b><div class="hint" style="margin:0">${esc((m.regs || []).join(', ') || 'ทะเบียนอื่นทั้งหมด')}</div></td>${
-            MIS_K.map(k => `<td><input type="number" min="0" data-mis="${esc(m.code)}" data-mk="${k[0]}" value="${esc(num((M[m.code] || {})[k[0]] ?? (m.code === C.missions[0].code && k[0] === 'flt' ? r.fltRate : '')))}" style="width:90px"></td>`).join('')}</tr>`).join('')}
-        </tbody></table></details></td></tr>`; }).join('')}</tbody></table></div>
+            MIS_K.map(k => `<td><input type="number" min="0" data-mis="${esc(m.code)}" data-mk="${k[0]}" value="${esc(num((M[m.code] || {})[k[0]] ?? (m.code === C.missions[0].code && k[0] === 'flt' ? r.fltRate : '')))}" style="width:90px"></td>`).join('')}${
+            IT.map(it => `<td><input type="number" min="0" data-mis="${esc(m.code)}" data-mk="${esc(it.code)}" value="${esc(num((M[m.code] || {})[it.code]))}" style="width:90px"></td>`).join('')}</tr>`).join('')}
+        </tbody></table>
+        <div class="hint" style="margin:4px 0 0">ติ๊กทั้งรายชั่วโมงบินและค่าแรงรายวัน (ครูที่ทำ Flt Ops ด้วย): ค่าแรงรายวันจ่ายเฉพาะวันที่ผู้เบิกลงแถวประเภท DUTY ในตารางเวลา และวันนั้นถ้าบินด้วยได้ค่าบินเพิ่ม · ติ๊กค่าแรงรายวันอย่างเดียว: จ่ายทุกวันที่มีแถวในตาราง</div></details></td></tr>`; }).join('')}</tbody></table></div>
     <p class="hint">อัตราแยกตามภารกิจ: วันที่มีหลายภารกิจ ค่าเดินทาง เบี้ยเลี้ยง และค่าแรงรายวันจ่ายครั้งเดียวตามอัตราที่สูงกว่า และคิดกับภารกิจนั้น (อัตราเท่ากันคิดกับภารกิจหลัก) · ค่าเดินทางจ่ายวันแรกของแต่ละช่วงที่มาประจำ ขากลับจ่ายวันสุดท้ายถ้าติ๊กไว้ · ทุกรายการแบบเหมาจ่ายถูกหัก ณ ที่จ่าย 3%</p>`;
   const labels=['ชื่อ','ชื่อใน Flight Log','ค่าบิน / ชม.','ภาคพื้น / SIM','ที่พัก / คืน','สิทธิ์ Per diem','Per diem / วัน','บันทึก'];
   L.querySelectorAll('[data-pu]').forEach(tr=>[...tr.children].forEach((td,i)=>td.dataset.label=labels[i]));
@@ -1227,6 +1256,8 @@ async function pay(){
     const g = f => tr.querySelector(`[data-f="${f}"]`), n = f => { const v = g(f).value.trim(); return v === '' ? null : Number(v); };
     const before = rates[uid] || {};
     const pm = L.querySelector(`[data-pm="${uid}"]`), pf = f => pm.querySelector(`[data-f="${f}"]`);
+    const payOn = {}; pm.querySelectorAll('[data-on]').forEach(c => { if (c.checked) payOn[c.dataset.on] = true; });
+    if (pf('misOn').checked && !Object.keys(payOn).length) { L.querySelector(`[data-pmsg="${uid}"]`).textContent = ' เลือกแบบการจ่ายอย่างน้อยหนึ่งแบบ'; return; }
     let mis = null;
     if (pf('misOn').checked) {
       mis = {}; let bad = false;
@@ -1236,7 +1267,7 @@ async function pay(){
       if (bad) { L.querySelector(`[data-pmsg="${uid}"]`).textContent = ' อัตราภารกิจไม่ถูกต้อง'; return; }
     }
     const v = { aliases: g('aliases').value.split(',').map(x => x.trim()).filter(Boolean), fltRate: n('fltRate'), gndRate: n('gndRate'),
-      mis, payType: pf('payType').value, trvReturn: pf('trvReturn').checked,
+      mis, payOn, payType: payOn.day && !payOn.flt ? 'daily' : 'hourly', trvReturn: pf('trvReturn').checked,
       accomRate: n('accomRate'), perDiem: g('perDiem').checked, perDiemRate: n('perDiemRate'), name: u.name || '',
       updatedByUid: A.user.uid, updatedByName: A.myName() || A.user.email || '', updatedAt: firebase.firestore.FieldValue.serverTimestamp() };
     if ([v.fltRate, v.gndRate, v.accomRate, v.perDiemRate].some(x => x !== null && (isNaN(x) || x < 0))) { L.querySelector(`[data-pmsg="${uid}"]`).textContent = ' ตัวเลขไม่ถูกต้อง'; return; }
@@ -1245,6 +1276,7 @@ async function pay(){
       rates[uid] = v;
       const keys = ['fltRate','gndRate','accomRate','perDiem','perDiemRate','payType','trvReturn'], ch = keys.filter(k => String(before[k] ?? '') !== String(v[k] ?? ''))
         .map(k => k + ' ' + (before[k] ?? '—') + ' → ' + (v[k] ?? '—'));
+      if (JSON.stringify(payOnOf(before)) !== JSON.stringify(payOnOf(v))) ch.push('แบบการจ่าย → ' + Object.keys(payOn).join(' + '));
       if (JSON.stringify(before.mis || null) !== JSON.stringify(v.mis)) ch.push('อัตราภารกิจ → ' + (v.mis ? JSON.stringify(v.mis) : 'ไม่ใช้'));
       if (String((before.aliases||[]).join(',')) !== v.aliases.join(',')) ch.push('ชื่อใน Flight Log → ' + (v.aliases.join(', ') || '—'));
       adminLog('pay', { uid, name: u.name, email: u.email }, ch.join(' · ') || 'ไม่เปลี่ยน');

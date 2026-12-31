@@ -373,12 +373,7 @@
    "Pay Basis": "{{payBasis}}",
    "Return Trip Paid": "{{trvRetTxt}}",
    "TOTAL PAY — Section 3  (subtotal by mission + ground / simulator)": "{{payTotal}}",
-   "TOTAL — Section 4  (accommodation + per diem + expenses)": "{{reimburse}}",
-   "A.  Pay subject to 3% withholding tax  —  Section 3 + flat accommodation + per diem + receipts paid as income": "{{whtBase}}",
-   "B.  Receipted expenses  —  not subject to withholding tax": "{{noWht}}",
-   "C.  TOTAL CLAIM  (A + B)": "{{totalIncome}}",
-   "D.  Withholding tax 3%  (A × 3%)": "{{whtAmt}}",
-   "E.  NET PAYMENT  (C − D)": "{{afterTax}}"
+   "TOTAL — Section 4  (accommodation + per diem + expenses)": "{{reimburse}}"
   },
   "rowFill": {
    "TOTAL HOURS": [
@@ -472,6 +467,36 @@
     "{{apvName}}",
     "{{sig_apvSign}}",
     "{{apvDate}}"
+   ],
+   "A.  Pay subject to 3% withholding tax": [
+    "",
+    "{{whtBase}}"
+   ],
+   "B.  Receipted expenses — not withheld": [
+    "",
+    "{{noWht}}"
+   ],
+   "C.  TOTAL CLAIM": [
+    "",
+    "{{totalIncome}}"
+   ],
+   "D.  Withholding tax 3%": [
+    "",
+    "{{whtAmt}}"
+   ],
+   "E.  NET PAYMENT": [
+    "",
+    "{{afterTax}}"
+   ],
+   "Other pay (set by the administrator)": [
+    "",
+    "",
+    "",
+    "{{m1Oth}}",
+    "",
+    "",
+    "{{m2Oth}}",
+    "{{mOth}}"
    ]
   },
   "_why_rowFill_dup": "token ตัวเดียววางได้ที่เดียว — ชั่วโมงภาคพื้นพิมพ์ทั้งแถว TOTAL HOURS และตารางภาคพื้น ชื่อผู้เบิกพิมพ์ทั้งส่วนที่ 1 และแถวลงนาม จึงมีคีย์คู่ขนาน gndHours2 / empName2 (compute copy)",

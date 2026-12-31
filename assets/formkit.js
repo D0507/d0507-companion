@@ -789,7 +789,9 @@
         const head = (f.head || []).map((h, j) => `<th${j ? ' class="n"' : ''}>${esc(L(h, this.lang))}</th>`).join('');
         const rows = (f.rows || []).filter(r => evalCond(r.showIf, ctx)).map(r => {
           const cells = (this.lang === 'en' && r.cellsEn) ? r.cellsEn : (r.cells || []);
-          return `<tr class="${esc(r.cls || '')}"><th>${esc(L(r.label, this.lang))}</th>${cells.map(c => {
+          /* from = บรรทัดเล็กใต้ป้าย บอกว่าตัวเลขของแถวมาจากส่วนไหน (เติมค่าได้เหมือนในช่อง) */
+          const from = r.from ? `<small class="fk-from">${esc(fillText(L(r.from, this.lang), ctx))}</small>` : '';
+          return `<tr class="${esc(r.cls || '')}"><th>${esc(L(r.label, this.lang))}${from}</th>${cells.map(c => {
             const lines = String(c || '').split('\n').map(x => fillText(x, ctx));
             if (!c || (zero(lines[0]) && !r.cls)) return '<td class="n z">–</td>';
             return `<td class="n"><b>${esc(lines[0])}</b>${lines.slice(1).map(x => `<small>${esc(x)}</small>`).join('')}</td>`;
@@ -2101,17 +2103,30 @@
     const base = (C && C.base) || 'D0507';
     const mis = (C && C.missions) || [{ code: 'D0507' }, { code: 'BSC' }];
     const second = (mis.find(m => m.code !== base) || { code: 'BSC' }).code;
-    const z = { misOn: !!C, m1Code: base, m2Code: second, mFlt: 0, mTrv: 0, mAlw: 0, mDay: 0, misPay: 0, misTot: 0, fltPay: 0, misNote: '',
-      payBasis: C && C.payType === 'daily' ? 'Daily wage' : 'Hourly', trvRetTxt: '' };
+    /* แบบการจ่าย (31 DEC 2026) — เลือกได้หลายแบบต่อคน: payOn = { flt, day, <รหัสแบบที่ผู้ดูแลตั้ง>: true }
+       ไม่มี payOn = ข้อมูลรุ่นเดิม (payType hourly / daily) คิดเหมือนเดิมทุกอย่าง
+       ถือทั้ง flt และ day (ครูที่ทำ Flt Ops ด้วย): ค่าแรงรายวันจ่ายเฉพาะวันที่มีแถวประเภท DUTY
+       และวันนั้นถ้าบินด้วยได้ค่าบินรายชั่วโมงเพิ่ม (ผู้ควบคุมเอกสารกำหนด) · ชั่วโมงของแถว DUTY ไม่คิดอัตราภาคพื้น/SIM
+       แบบที่ผู้ดูแลตั้ง (C.items: code · name · unit) หน่วยนับ fltHour · workHour · workDay · stay · month */
+    const on = !C ? { flt: true } : (C.payOn || { flt: true, day: C.payType === 'daily' });
+    const dutyOnly = !!(C && C.payOn && on.flt && on.day);
+    const isDuty = r => /duty/i.test(String(r.type || ''));
+    const items = ((C && C.items) || []).filter(it => it && it.code && on[it.code]);
+    const z = { misOn: !!C, m1Code: base, m2Code: second, mFlt: 0, mTrv: 0, mAlw: 0, mDay: 0, mOth: 0, m1Oth: 0, m2Oth: 0, othOn: items.length > 0, othTxt: '',
+      misPay: 0, misTot: 0, fltPay: 0, misNote: '', gndPayN: 0,
+      payBasis: [on.flt && 'Hourly (flight)', on.day && 'Daily wage'].concat(items.map(it => it.nameEn || it.name || it.code)).filter(Boolean).join(' + ') || '—',
+      trvRetTxt: '' };
     ['m1', 'm2'].forEach(p => ['Flt', 'Trv', 'Alw', 'Day'].forEach(k => { z[p + k + 'N'] = 0; z[p + k + 'R'] = 0; z[p + k] = 0; }));
     z.m1Sub = 0; z.m2Sub = 0;
     const rows = (d.sheet || []).filter(r => r && (hrs(r.flt) > 0 || hrs(r.gnd) > 0));
+    z.gndPayN = r2(rows.reduce((a, r) => a + (on.day && isDuty(r) ? 0 : hrs(r.gnd)), 0));
 
     if (!C) {
       /* อัตราเดียว (ผู้ดูแลยังไม่ได้ตั้งอัตราแยกภารกิจ) — ชั่วโมงบินทั้งหมดอยู่คอลัมน์ D0507 ด้วย fltRate */
       const h = r2(rows.reduce((a, r) => a + hrs(r.flt), 0)), rt = Number(d.fltRate) || 0;
       z.m1FltN = h; z.m1FltR = rt; z.m1Flt = r2(h * rt);
       z.fltPay = z.m1Flt; z.m1Sub = z.m1Flt; z.misTot = z.m1Flt;
+      z.gndPayN = r2(rows.reduce((a, r) => a + hrs(r.gnd), 0));
       return z;
     }
 
@@ -2128,20 +2143,21 @@
       return base;
     };
     const rate = (m, k) => Number((R[m] || {})[k]) || 0;
-    const fl = {}, days = {}, warn = [];
+    const fl = {}, wk = {}, days = {}, duty = {}, warn = [];
     rows.forEach(r => {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(String(r.date || ''))) { warn.push('row without a date not counted for travel / allowance'); return; }
       const m = misOf(r);
-      fl[m] = (fl[m] || 0) + hrs(r.flt);
+      fl[m] = (fl[m] || 0) + hrs(r.flt); wk[m] = (wk[m] || 0) + hrs(r.gnd);
       (days[r.date] = days[r.date] || []).indexOf(m) < 0 && days[r.date].push(m);
+      if (isDuty(r)) (duty[r.date] = duty[r.date] || []).indexOf(m) < 0 && duty[r.date].push(m);
     });
     const dates = Object.keys(days).sort();
     // รายการรายวัน: อัตราสูงสุดของภารกิจในวันนั้น คิดกับภารกิจนั้น · เท่ากัน → ภารกิจหลัก
     const pick = (ms, k) => { let best = null;
       ms.forEach(m => { const v = rate(m, k); if (!best || v > best.v || (v === best.v && m === base)) best = { m, v }; });
       return best; };
-    const by = {}; const B = m => (by[m] = by[m] || { flt: 0, fltN: 0, trv: 0, trvN: 0, alw: 0, alwN: 0, day: 0, dayN: 0 });
-    Object.keys(fl).forEach(m => { B(m).fltN = fl[m]; B(m).flt = r2(fl[m] * rate(m, 'flt')); });
+    const by = {}; const B = m => (by[m] = by[m] || { flt: 0, fltN: 0, trv: 0, trvN: 0, alw: 0, alwN: 0, day: 0, dayN: 0, oth: 0 });
+    Object.keys(fl).forEach(m => { B(m).fltN = fl[m]; B(m).flt = on.flt ? r2(fl[m] * rate(m, 'flt')) : 0; });
     const dn = y => Math.round(Date.UTC(+y.slice(0, 4), +y.slice(5, 7) - 1, +y.slice(8, 10)) / 864e5);
     const gap = C.gapDays == null ? 2 : Number(C.gapDays), trips = [];
     const ret = d.trvRet === true || (d.trvRet !== false && !!C.trvReturn);
@@ -2156,10 +2172,24 @@
     trips.forEach(t => { const p = pick(days[t.d], 'trv'); if (p.v > 0) { B(p.m).trv += p.v; B(p.m).trvN++; tLines.push(t.d.slice(8) + ' ' + t.leg + ' ' + p.m); } });
     dates.forEach(dt => {
       const a = pick(days[dt], 'alw'); if (a.v > 0) { B(a.m).alw += a.v; B(a.m).alwN++; }
-      if (C.payType === 'daily') { const w = pick(days[dt], 'day'); if (w.v > 0) { B(w.m).day += w.v; B(w.m).dayN++; } }
+      const dm = on.day ? (dutyOnly ? duty[dt] : days[dt]) : null;
+      if (dm && dm.length) { const w = pick(dm, 'day'); if (w.v > 0) { B(w.m).day += w.v; B(w.m).dayN++; } }
       if (days[dt].length > 1) mixed.push(dt.slice(8) + ' ' + days[dt].join('+') + ' → ' + a.m);
     });
-    Object.keys(fl).forEach(m => { if (fl[m] > 0 && !rate(m, 'flt') && C.payType !== 'daily') warn.push('no flight rate for ' + m); });
+    Object.keys(fl).forEach(m => { if (fl[m] > 0 && !rate(m, 'flt') && on.flt) warn.push('no flight rate for ' + m); });
+    if (dutyOnly && rate(base, 'day') + rate(second, 'day') > 0 && !Object.keys(duty).length && rows.length) warn.push('no DUTY row — daily wage is paid only on days with a row of type DUTY');
+    // แบบการจ่ายที่ผู้ดูแลตั้ง — คิดตามหน่วยนับ ยอดเข้า by[m].oth และบอกที่มาทีละบรรทัดใน othTxt
+    const n2o = v => r2(v).toLocaleString('en-US', { minimumFractionDigits: 2 }), oLines = [];
+    const addO = (it, m, n, rt) => { const v = r2(n * rt); if (!(v > 0)) return; B(m).oth = r2(B(m).oth + v);
+      oLines.push((it.nameEn || it.name || it.code) + ' — ' + m + ': ' + r2(n) + ' × ' + n2o(rt) + ' = ' + n2o(v)); };
+    items.forEach(it => { const k = it.code, cnt = {};
+      if (it.unit === 'fltHour') Object.keys(fl).forEach(m => addO(it, m, fl[m], rate(m, k)));
+      else if (it.unit === 'workHour') Object.keys(wk).forEach(m => addO(it, m, wk[m], rate(m, k)));
+      else if (it.unit === 'workDay') { dates.forEach(dt => { const p = pick(days[dt], k); if (p.v > 0) cnt[p.m] = (cnt[p.m] || 0) + 1; }); Object.keys(cnt).forEach(m => addO(it, m, cnt[m], rate(m, k))); }
+      else if (it.unit === 'stay') { trips.forEach(t => { const p = pick(days[t.d], k); if (p.v > 0) cnt[p.m] = (cnt[p.m] || 0) + 1; }); Object.keys(cnt).forEach(m => addO(it, m, cnt[m], rate(m, k))); }
+      else if (it.unit === 'month') { if (dates.length) { const p = pick(codes, k); if (p && p.v > 0) addO(it, p.m, 1, p.v); } }
+      else warn.push('unknown unit for pay type ' + k);
+    });
 
     [['m1', base], ['m2', second]].forEach(([p, m]) => {
       const x = by[m] || B(m);
@@ -2167,19 +2197,22 @@
       z[p + 'TrvN'] = x.trvN; z[p + 'TrvR'] = rate(m, 'trv'); z[p + 'Trv'] = r2(x.trv);
       z[p + 'AlwN'] = x.alwN; z[p + 'AlwR'] = rate(m, 'alw'); z[p + 'Alw'] = r2(x.alw);
       z[p + 'DayN'] = x.dayN; z[p + 'DayR'] = rate(m, 'day'); z[p + 'Day'] = r2(x.day);
-      z[p + 'Sub'] = r2(x.flt + x.trv + x.alw + x.day);
+      z[p + 'Oth'] = r2(x.oth);
+      z[p + 'Sub'] = r2(x.flt + x.trv + x.alw + x.day + x.oth);
     });
     const sum = k => r2(Object.keys(by).reduce((s, m) => s + by[m][k], 0));
     z.fltPay = sum('flt'); z.mFlt = z.fltPay; z.mTrv = sum('trv'); z.mAlw = sum('alw'); z.mDay = sum('day');
-    z.misPay = r2(z.mTrv + z.mAlw + z.mDay); z.misTot = r2(z.fltPay + z.misPay);
+    z.mOth = sum('oth'); z.othTxt = oLines.join(' · ');
+    z.misPay = r2(z.mTrv + z.mAlw + z.mDay + z.mOth); z.misTot = r2(z.fltPay + z.misPay);
     z.trvRetTxt = ret ? 'Yes' : 'No';
-    const extra = Object.keys(by).filter(m => m !== base && m !== second && (by[m].flt + by[m].trv + by[m].alw + by[m].day) > 0);
+    const extra = Object.keys(by).filter(m => m !== base && m !== second && (by[m].flt + by[m].trv + by[m].alw + by[m].day + by[m].oth) > 0);
     const n2 = v => r2(v).toLocaleString('en-US', { minimumFractionDigits: 2 });
     z.misNote = []
       .concat(tLines.length ? ['Travel paid: ' + tLines.join(', ')] : [])
       .concat(mixed.length ? ['Days with more than one mission (paid once at the higher rate, charged to): ' + mixed.join(', ')] : [])
       .concat(extra.map(m => 'Other mission ' + m + ' (no column on the form, included in Total): '
-        + n2(by[m].flt + by[m].trv + by[m].alw + by[m].day) + ' Baht'))
+        + n2(by[m].flt + by[m].trv + by[m].alw + by[m].day + by[m].oth) + ' Baht'))
+      .concat(oLines.length ? ['Other pay: ' + oLines.join('; ')] : [])
       .concat(warn.length ? ['Check: ' + warn.filter((w, i) => warn.indexOf(w) === i).join('; ')] : []).join('\n');
     return z;
   };

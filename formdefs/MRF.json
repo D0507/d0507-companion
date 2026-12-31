@@ -56,7 +56,8 @@
   "rRc",
   "rMis",
   "rDay",
-  "rTrvLock"
+  "rTrvLock",
+  "rGndOff"
  ],
  "parties": [
   {
@@ -408,6 +409,26 @@
         "{m1Day:$}\n{m1DayN} days × {m1DayR:n}",
         "{m2Day:$}\n{m2DayN} days × {m2DayR:n}",
         "{mDay:$}"
+       ],
+       "from": {
+        "th": "ถือทั้งรายชั่วโมงบินและรายวัน: จ่ายเฉพาะวันที่มีแถวประเภท DUTY",
+        "en": "Hourly and daily together: paid only on days with a row of type DUTY"
+       }
+      },
+      {
+       "label": {
+        "th": "แบบการจ่ายอื่น",
+        "en": "Other pay"
+       },
+       "showIf": "othOn == true",
+       "from": {
+        "th": "{othTxt}",
+        "en": "{othTxt}"
+       },
+       "cells": [
+        "{m1Oth:$}",
+        "{m2Oth:$}",
+        "{mOth:$}"
        ]
       },
       {
@@ -434,12 +455,12 @@
        },
        "showIf": "rDay != true",
        "cells": [
-        "{gndPay:$}\n{gndHours} ชม. × {gndRate:n}",
+        "{gndPay:$}\n{gndPayN} ชม. × {gndRate:n}",
         "",
         "{gndPay:$}"
        ],
        "cellsEn": [
-        "{gndPay:$}\n{gndHours} h × {gndRate:n}",
+        "{gndPay:$}\n{gndPayN} h × {gndRate:n}",
         "",
         "{gndPay:$}"
        ]
@@ -494,8 +515,8 @@
       "th": "ผู้ดูแลตั้งไว้ = เติมให้และล็อก · ยังไม่ตั้ง = กรอกเอง",
       "en": "Set by the administrator = filled and locked · not set = type it"
      },
-     "reqIf": "rDay != true",
-     "showIf": "rDay != true"
+     "reqIf": "rGndOff != true",
+     "showIf": "rGndOff != true"
     },
     {
      "k": "trvRet",
@@ -775,8 +796,8 @@
      "type": "grid",
      "head": [
       {
-       "th": "",
-       "en": ""
+       "th": "รายการ · มาจากส่วนไหน",
+       "en": "Item · where it comes from"
       },
       {
        "th": "บาท",
@@ -786,21 +807,29 @@
      "rows": [
       {
        "label": {
-        "th": "A. ถูกหัก ณ ที่จ่าย 3% — ค่าตอบแทน ที่พักเหมาจ่าย per diem ใบเสร็จที่รับเป็นรายได้",
-        "en": "A. Subject to 3% withholding — pay, flat accommodation, per diem, receipts paid as income"
+        "th": "A. ส่วนที่ถูกหัก ณ ที่จ่าย 3%",
+        "en": "A. Subject to 3% withholding tax"
        },
        "cells": [
         "{whtBase:$}"
-       ]
+       ],
+       "from": {
+        "th": "ส่วนที่ 3 รวมค่าตอบแทน {payTotal:$} + ส่วนที่ 4 ที่พักเหมาจ่าย {accomFlat:$} + per diem {perDiemTotal:$} + ใบเสร็จที่รับเป็นรายได้ {rcptIncome:$}",
+        "en": "Section 3 total pay {payTotal:$} + Section 4 flat-rate accommodation {accomFlat:$} + per diem {perDiemTotal:$} + receipts paid as income {rcptIncome:$}"
+       }
       },
       {
        "label": {
-        "th": "B. ค่าใช้จ่ายตามใบเสร็จ — ไม่หัก",
+        "th": "B. ค่าใช้จ่ายตามใบเสร็จ — ไม่หัก ณ ที่จ่าย",
         "en": "B. Receipted expenses — not withheld"
        },
        "cells": [
         "{noWht:$}"
-       ]
+       ],
+       "from": {
+        "th": "ส่วนที่ 4 ที่พักตามจริง {accomActual:$} + รวมรายการค่าใช้จ่าย {expTotal:$} − ใบเสร็จที่รับเป็นรายได้ {rcptIncome:$}",
+        "en": "Section 4 actual accommodation {accomActual:$} + total expenses {expTotal:$} − receipts paid as income {rcptIncome:$}"
+       }
       },
       {
        "label": {
@@ -810,26 +839,38 @@
        "cls": "sub",
        "cells": [
         "{totalIncome:$}"
-       ]
+       ],
+       "from": {
+        "th": "เท่ากับ ส่วนที่ 3 รวม {payTotal:$} + ส่วนที่ 4 รวม {reimburse:$}",
+        "en": "Equals Section 3 total {payTotal:$} + Section 4 total {reimburse:$}"
+       }
       },
       {
        "label": {
-        "th": "D. ภาษีหัก ณ ที่จ่าย 3% (A × 3%)",
-        "en": "D. Withholding tax 3% (A × 3%)"
+        "th": "D. ภาษีหัก ณ ที่จ่าย 3%",
+        "en": "D. Withholding tax 3%"
        },
        "cells": [
         "{whtAmt:$}"
-       ]
+       ],
+       "from": {
+        "th": "บรรทัด A × 3%",
+        "en": "Line A × 3%"
+       }
       },
       {
        "label": {
-        "th": "E. รับสุทธิ (C − D)",
-        "en": "E. Net payment (C − D)"
+        "th": "E. รับสุทธิ",
+        "en": "E. Net payment"
        },
        "cls": "tot",
        "cells": [
         "{afterTax:$}"
-       ]
+       ],
+       "from": {
+        "th": "บรรทัด C − บรรทัด D",
+        "en": "Line C − line D"
+       }
       }
      ]
     },
@@ -1025,14 +1066,15 @@
    "op": "mul",
    "of": [
     "gndRate",
-    "gndHours"
+    "gndPayN"
    ],
-   "round": 2
+   "round": 2,
+   "_why": "gndPayN (จาก mrfMission) = ชั่วโมงภาคพื้น/SIM ที่คิดเงิน — ไม่รวมแถวประเภท DUTY ของคนที่ได้ค่าแรงรายวัน"
   },
   {
    "k": "gndHours2",
    "op": "copy",
-   "of": "gndHours",
+   "of": "gndPayN",
    "_why": "ชั่วโมงภาคพื้นพิมพ์สองที่บนกระดาษ (แถว TOTAL HOURS และตารางภาคพื้น) — token ตัวเดียววางได้ที่เดียว"
   },
   {

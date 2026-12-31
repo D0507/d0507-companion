@@ -1051,6 +1051,7 @@ input.fk-score:focus{outline:2px solid var(--sky-500);outline-offset:1px}
 .fk-grid td.n b{font-weight:600}
 .fk-grid td.n small{display:block;font-size:11px;color:var(--g-500);margin-top:1px}
 .fk-grid td.z{color:var(--g-300)}
+.fk-grid tbody th small.fk-from{display:block;font-size:11.5px;font-weight:400;color:var(--g-500);margin-top:2px;line-height:1.45}
 .fk-grid tr.sub th,.fk-grid tr.sub td{background:var(--sky-100);border-top:1px solid var(--sky-200)}
 .fk-grid tr.tot th,.fk-grid tr.tot td{background:var(--sky-100);border-top:2px solid var(--sky-500);font-size:14px}
 .fk-grid tr.tot td.n b{font-weight:600}
