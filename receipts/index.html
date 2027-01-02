@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="th"><head>
-<meta name="d0507-build" content="5ae6b97f11dc"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
+<meta name="d0507-build" content="db7fd8dd6dd7"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ใบเสร็จของฉัน — D-0507 Flight Training</title>
 <meta name="robots" content="noindex">
@@ -69,6 +69,7 @@ pre.pl{font-size:11.5px;background:var(--g-50);border:1px solid var(--border-lig
 @media(max-width:760px){.rvb{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.rvd{border-left:0;border-top:1px solid var(--border-light);max-height:46dvh}}
 .sum button{background:var(--surface);border:1px solid var(--border-light);border-radius:8px;padding:8px 12px;text-align:left;cursor:pointer;font:inherit}
 .sum button span{display:block}
+.sum button:hover{border-color:var(--navy-900)} #span6.on{background:var(--navy-900);color:#fff;border-color:var(--navy-900)}
 .brk{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:4px 16px;margin:4px 0 8px;font-size:13px} .brk span{color:var(--g-500);display:block;font-size:12px}
 #dlg{max-width:min(920px,96vw);width:96vw;border:0;border-radius:12px;padding:0}
 #dlg .hd{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--border-light)}
@@ -168,6 +169,7 @@ pre.pl{font-size:11.5px;background:var(--g-50);border:1px solid var(--border-lig
       <div id="vMine">
       <div class="bar">
         <label>เดือน<br><input type="month" id="month"></label>
+        <button type="button" class="big sec" id="span6" aria-pressed="false" title="แสดงใบเสร็จย้อนหลัง 6 เดือนรวมกัน — ช่วงเดียวกับที่ใบเบิกรวมให้">รวมย้อนหลัง 6 เดือน</button>
         <label id="whoWrap" class="hide">ของ<br><select id="who"></select></label>
         <button type="button" class="big pri" id="addBtn">+ เพิ่มใบเสร็จ</button>
         <a class="big sec" id="mrfLink" href="../fill/?c=MRF">ทำใบเบิกจ่าย →</a>
@@ -399,6 +401,7 @@ async function boot(){
     $('who').value = TARGET;
   }
   $('month').onchange = () => { pvClose(); pvDrop(); load(); };
+  $('span6').onclick = () => { SPAN6 = !SPAN6; sessionStorage.setItem('d0507.rcpt.span6', SPAN6 ? '1' : '0'); FILTER = ''; pvClose(); pvDrop(); load(); };
   $('who').onchange = () => { TARGET = $('who').value; closeForm(); pvClose(); pvDrop(); load(); };
   $('rpvX').onclick = pvClose; $('rpvPrev').onclick = () => pvGo(-1); $('rpvNext').onclick = () => pvGo(1);
   $('rpvBig').onclick = () => { const r = ROWS.find(x => x.id === PV); if (r) view(r.id, r); };
@@ -456,7 +459,10 @@ function showTab(t){ tabsBar();
 function targetName(){ return mine() ? A.myName() : uname(TARGET); }
 
 /* ═════════ ใบเสร็จของฉัน ═════════ */
-async function load(){
+let SPAN6 = sessionStorage.getItem('d0507.rcpt.span6') === '1';
+function span6Cut(){ const d = new Date(A.businessDate() + 'T12:00:00Z'); d.setUTCMonth(d.getUTCMonth() - 6); return d.toISOString().slice(0, 10); }
+function span6Ui(){ const b = $('span6'); b.setAttribute('aria-pressed', SPAN6); b.classList.toggle('on', SPAN6); b.textContent = SPAN6 ? '✓ รวมย้อนหลัง 6 เดือน' : 'รวมย้อนหลัง 6 เดือน'; $('month').disabled = SPAN6; }
+async function load(){ span6Ui();
   const generation=++RECEIPT_LOAD,uid=A.user?.uid,target=TARGET,m=$('month').value,current=()=>generation===RECEIPT_LOAD&&uid===A.user?.uid&&target===TARGET;
   $('addBtn').classList.toggle('hide', !canEdit());
   $('mrfLink').classList.toggle('hide', !canEdit());
@@ -467,9 +473,12 @@ async function load(){
     : 'ดูใบเสร็จของ ' + targetName() + ' (อ่านอย่างเดียว)');
   $('list').innerHTML = '<div class="empty">กำลังโหลด…</div>';
   try {
-    const q = await A.db.collection('receipts').where('uid', '==', TARGET).where('month', '==', m).get();
+    /* SPAN6: ใบเสร็จย้อนหลัง 6 เดือนรวมกัน (ช่วงเดียวกับที่ใบเบิกรวมให้) ใหม่อยู่บน · ปกติ: เฉพาะเดือนที่เลือก */
+    const base = A.db.collection('receipts').where('uid', '==', TARGET), q = await (SPAN6 ? base : base.where('month', '==', m)).get();
     if(!current())return;
-    ROWS = q.docs.map(d => Object.assign({ id:d.id }, d.data())).sort((a, b) => ((a.date || '9') + (a.vendor || '')).localeCompare((b.date || '9') + (b.vendor || '')));
+    const cut = span6Cut(), key = r => (r.date || '9') + (r.vendor || '');
+    ROWS = q.docs.map(d => Object.assign({ id:d.id }, d.data())).filter(r => !SPAN6 || (r.date ? r.date >= cut : (r.month || '') >= cut.slice(0, 7)))
+      .sort((a, b) => SPAN6 ? key(b).localeCompare(key(a)) : key(a).localeCompare(key(b)));
   } catch (e) {
     if(!current())return;
     $('list').innerHTML = `<div class="empty">อ่านใบเสร็จไม่ได้ — ${esc(e.message || e)}</div>`; return;
@@ -506,9 +515,10 @@ function render(){
   sumUi();
   const drafts = ROWS.filter(r => r.status === 'draft' && !isTodo(r));
   $('mineBulk').classList.toggle('hide', !canEdit() || !drafts.length);
-  if (!ROWS.length){ $('list').innerHTML = '<div class="empty">ยังไม่มีใบเสร็จในเดือนนี้</div>'; pvClose(); return; }
+  const WHEN = SPAN6 ? 'ในช่วง 6 เดือนย้อนหลัง' : 'ในเดือนนี้';
+  if (!ROWS.length){ $('list').innerHTML = '<div class="empty">ยังไม่มีใบเสร็จ' + WHEN + (SPAN6 ? '' : ' — <button type="button" class="itadd" id="go6">ดูรวมย้อนหลัง 6 เดือน</button>') + '</div>'; if ($('go6')) $('go6').onclick = () => $('span6').click(); pvClose(); return; }
   const SHOW = FILTER ? ROWS.filter(GROUPS[FILTER].f) : ROWS;
-  if (!SHOW.length){ $('list').innerHTML = `<div class="empty">ไม่มีใบเสร็จ "${esc(GROUPS[FILTER].n)}" ในเดือนนี้ — <button type="button" class="itadd" id="fltOff">ดูทั้งหมด</button></div>`; $('fltOff').onclick = () => { FILTER = ''; render(); }; pvClose(); return; }
+  if (!SHOW.length){ $('list').innerHTML = `<div class="empty">ไม่มีใบเสร็จ "${esc(GROUPS[FILTER].n)}" ${WHEN} — <button type="button" class="itadd" id="fltOff">ดูทั้งหมด</button>${SPAN6 ? '' : ' · <button type="button" class="itadd" id="go6">ดูรวมย้อนหลัง 6 เดือน</button>'}</div>`; $('fltOff').onclick = () => { FILTER = ''; render(); }; if ($('go6')) $('go6').onclick = () => { const f = FILTER; $('span6').click(); FILTER = f; }; pvClose(); return; }
   $('list').innerHTML = `<div class="twrap"><table class="ml"><thead><tr><th class="ck"></th>
       <th>วันที่</th><th>ร้าน / ผู้ขาย</th><th>รายการ / หมวด</th><th style="text-align:right">บาท</th><th>สถานะ</th><th></th></tr></thead><tbody>${
     SHOW.map(r => `<tr data-row="${esc(r.id)}" tabindex="0" title="คลิกเพื่อดูใบเสร็จ"><td class="ck">${canEdit() && r.status === 'draft' && !isTodo(r) ? `<input type="checkbox" data-mk="${esc(r.id)}" checked>` : ''}</td>${infoCells(r)}
@@ -544,7 +554,7 @@ function sumUi(){
   const amt = a => a.reduce((x, r) => x + Number(r.amount || 0), 0), all = ALLROWS;
   const box = (k, name, rows, note) => `<button type="button" data-flt="${k}" class="${FILTER === k ? 'on' : ''}" aria-pressed="${FILTER === k}"><span>${esc(name)}</span><b>${rows.length} ใบ · ${money(amt(rows))}</b>${note ? `<small>${esc(note)}</small>` : ''}</button>`;
   const ok = ROWS.filter(GROUPS.ok.f), inClaim = ok.filter(r => r.status !== 'ok').length;
-  $('sum').innerHTML = box('', 'บันทึกแล้วทั้งหมด', ROWS)
+  $('sum').innerHTML = box('', SPAN6 ? 'บันทึกแล้วทั้งหมด · 6 เดือน' : 'บันทึกแล้วทั้งหมด', ROWS, 'กดกล่องเพื่อดูรายการ')
     + box('draft', GROUPS.draft.n, ROWS.filter(GROUPS.draft.f), ROWS.some(isTodo) ? 'ยังกรอกไม่ครบ ' + ROWS.filter(isTodo).length + ' ใบ' : '')
     + box('review', GROUPS.review.n, ROWS.filter(GROUPS.review.f))
     + box('ok', GROUPS.ok.n, ok, ok.length ? 'รอเข้าใบเบิก ' + (ok.length - inClaim) + ' · อยู่ในใบเบิกแล้ว ' + inClaim : '')
@@ -929,7 +939,7 @@ async function save(send){
       ref = await A.db.collection('receipts').add(doc);
     }
     if (send) notifyFa([Object.assign({ id:ref.id }, doc)]);
-    if (month !== $('month').value) $('month').value = month;
+    if (!SPAN6 && month !== $('month').value) $('month').value = month;
     closeForm(); load(); loadReview();
     const mm = $('mineMsg'); mm.className = todo.length ? 'msg bad' : 'msg ok'; mm.textContent = todo.length ? 'บันทึกเป็นร่างแล้ว — ยังขาด: ' + todo.map(k => NEED[k]).join(' · ') : send ? 'บันทึกและส่งให้ FA ตรวจแล้ว' : 'บันทึกแล้ว'; $('mineBulk').classList.remove('hide');
   } catch (e) {
