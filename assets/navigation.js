@@ -63,7 +63,7 @@
         ['ตรวจใบเสร็จ', 'receipts/?tab=review', 'finance', 'การเงิน (FA)'],
         ['อนุมัติเบิกจ่าย', 'receipts/?tab=summary', 'finance', 'การเงิน (FA)'],
         ['ลง FlowAccount', 'receipts/?tab=fa', 'finance', 'การเงิน (FA)'],
-        ['กำหนดค่าตอบแทน', 'admin/setup/#pay', 'pay', 'การเงิน (FA)'],
+        ['Finance setup', 'admin/setup/#pay', 'pay', 'การเงิน (FA)'],
       ],
     },
     {

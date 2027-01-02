@@ -205,6 +205,41 @@ function parse(raw, today) {
   return out;
 }
 
-const api = { open, suggest, quadOf, warp, rotate, parse, taxOk, full:FULL };
+/* ตรวจเบื้องต้นว่าใบเสร็จออกในนามบริษัทถูกต้องไหม — เทียบข้อความที่อ่านได้กับชื่อ เลขผู้เสียภาษี และที่อยู่ที่ผู้ดูแลตั้งไว้
+   ตัดช่องว่างและเครื่องหมายออกก่อนเทียบ (ตัวอ่านคืนช่องว่างไม่แน่นอน) · ที่อยู่เทียบทีละส่วนตามที่พิมพ์คั่นด้วยช่องว่างหรือจุลภาค
+   ผลเป็นคำเตือนให้คนดูใบเสร็จประกอบ ไม่ได้ตัดสินแทน: ตัวอ่านอ่านผิดได้ และใบเสร็จอย่างย่อไม่มีชื่อผู้ซื้อ
+   คืน null เมื่อยังไม่ได้ตั้งข้อมูลบริษัท หรือข้อความสั้นเกินจะตรวจ */
+const bNorm = s => thaiDigits(String(s || '')).replace(/\u0E4D\u0E32/g, '\u0E33').toLowerCase().replace(/[\s.,;:()\[\]\-\/\\'"_|]+/g, '');
+/* คำนำหน้าส่วนของที่อยู่และตัวย่อที่ใบเสร็จมักพิมพ์ — "หมู่ 4" บนทะเบียน อาจเป็น "ม.4" หรือ "หมู่ที่ 4" บนใบเสร็จ */
+const B_PRE = [['หมู่ที่', ['หมู่ที่', 'หมู่', 'ม']], ['หมู่', ['หมู่ที่', 'หมู่', 'ม']], ['ตำบล', ['ตำบล', 'ต']], ['แขวง', ['แขวง']], ['อำเภอ', ['อำเภอ', 'อ']], ['เขต', ['เขต']],
+  ['จังหวัด', ['จังหวัด', 'จ']], ['ถนน', ['ถนน', 'ถ']], ['ซอย', ['ซอย', 'ซ']], ['เลขที่', ['เลขที่', '']]];
+function bParts(addr) {
+  const raw = String(addr || '').split(/[\s,]+/).map(x => x.trim()).filter(Boolean), out = [];
+  for (let i = 0; i < raw.length; i++) { let t = raw[i];
+    if (B_PRE.some(p => bNorm(t) === bNorm(p[0])) && raw[i + 1]) t += raw[++i];      // "หมู่" "4" → "หมู่4"
+    if (bNorm(t).length >= 2) out.push(t); }
+  return out;
+}
+function bHas(text, part) {
+  const n = bNorm(part), pre = B_PRE.find(p => n.startsWith(bNorm(p[0])) && n.length > bNorm(p[0]).length);
+  if (text.includes(n)) return true;
+  if (/^กรุงเทพ/.test(n)) return /กรุงเทพ|กทม|bangkok/.test(text);
+  if (!pre) return false;
+  const rest = n.slice(bNorm(pre[0]).length);
+  return pre[1].some(v => v && text.includes(v + rest)) || (rest.length >= 6 && text.includes(rest));      // ชื่อสั้นและเลขหมู่ต้องมีคำนำหน้า ไม่งั้นเลข 4 หรือคำสั้น ๆ ที่ใดในใบก็นับว่าตรง
+}
+function bName(n) { return bNorm(n).replace(/^บริษัท/, '').replace(/(จำกัด|มหาชน)+$/, '').replace(/(company|co)?(limited|ltd)$/, ''); }
+function buyerCheck(raw, co) {
+  co = co || {}; const tax = String(co.taxId || '').replace(/\D/g, ''), names = [co.name, co.nameEn].map(bName).filter(n => n.length >= 4), parts = bParts(co.addr);
+  if (!tax && !names.length && !parts.length) return null;
+  const text = bNorm(raw); if (text.length < 20) return null;
+  const miss = [], hitP = parts.filter(t => { const ok = bHas(text, t); if (!ok) miss.push(t.slice(0, 40)); return ok; }).length;
+  const out = { tax: !!tax && text.includes(tax), name: names.some(n => text.includes(n)), hit: hitP, all: parts.length, miss: miss.slice(0, 8) };
+  const full = (!tax || out.tax) && (!names.length || out.name) && hitP === parts.length;
+  out.v = full ? 'ok' : (!out.tax && !out.name && hitP < Math.max(parts.length, 1)) ? 'none' : 'part';      // ไม่มีทั้งชื่อและเลข = ใบนี้ไม่ได้ออกในนามบริษัท ส่วนของที่อยู่ที่บังเอิญตรงไม่นับ
+  return out;
+}
+
+const api = { open, suggest, quadOf, warp, rotate, parse, taxOk, buyerCheck, full:FULL };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.RcptScan = api;
 })(typeof window !== 'undefined' ? window : globalThis);

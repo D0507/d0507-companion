@@ -152,6 +152,10 @@
      "label": {
       "th": "ธนาคารและเลขที่บัญชี",
       "en": "Bank Name & Account No."
+     },
+     "hint": {
+      "th": "กรอกครั้งแรกครั้งเดียว ระบบจำไว้และเติมให้ในใบถัดไป · เปลี่ยนบัญชีแจ้งการเงิน (FA)",
+      "en": "Enter it once; it is remembered and filled in on later claims · to change it, tell Finance (FA)"
      }
     },
     {

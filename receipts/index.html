@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="th"><head>
-<meta name="d0507-build" content="125c49cbd808"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
+<meta name="d0507-build" content="e3da18fe5dfb"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ใบเสร็จของฉัน — D-0507 Flight Training</title>
 <meta name="robots" content="noindex">
@@ -119,6 +119,16 @@ pre.pl{font-size:11.5px;background:var(--g-50);border:1px solid var(--border-lig
   .split.on #rpv{display:flex;flex-direction:column;position:sticky;top:72px;height:calc(100dvh - 96px);min-height:320px;border:1px solid var(--border-light);border-radius:8px;background:var(--surface);overflow:hidden}
   #list tbody tr{cursor:pointer} #list tbody tr:hover td{background:var(--g-50)}
 }
+.sum button.on{border-color:var(--navy-900);box-shadow:inset 0 0 0 1px var(--navy-900)} .sum button b{white-space:nowrap} .sum button small{display:block;font-size:11.5px;color:var(--g-500);margin-top:2px}
+.sumall{font-size:12.5px;color:var(--g-500);margin:-6px 0 12px}
+#list tbody tr{cursor:pointer}
+.its{display:grid;gap:6px;margin-top:6px} .its .it{display:grid;grid-template-columns:minmax(0,1fr) 120px 40px;gap:6px;align-items:center}
+.its .it input{min-height:38px;border-radius:8px;border:1px solid var(--border-med);padding:0 10px;font:inherit;font-size:14px;min-width:0;width:100%;box-sizing:border-box} .its .it input[data-ia]{text-align:right}
+.its .it button,.itadd{min-height:38px;border-radius:8px;border:1px solid var(--border-med);background:var(--surface);color:var(--navy-900);font:600 13px var(--font-sans);cursor:pointer;padding:0 12px}
+.itsum{font-size:12.5px;color:var(--g-500);margin:6px 0 0} .itsum.bad{color:#92400e}
+.bchk{margin-top:8px;padding:8px 12px;border-radius:8px;font-size:13px;line-height:1.5;background:var(--g-50);border:1px solid var(--border-light)} .bchk.ok{background:#ecfdf3;border-color:#abefc6;color:#067647} .bchk.part,.bchk.none{background:var(--amber-100,#fef3c7);border-color:#fde68a;color:#92400e}
+.bchk b{font-weight:600} ul.itl{margin:2px 0 0;padding-left:18px} ul.itl li{margin:0}
+#dlgD{padding:8px 16px;border-top:1px solid var(--border-light);font-size:13px;max-height:38dvh;overflow:auto} #dlgD dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:4px 0 0} #dlgD dt{color:var(--g-500)} #dlgD dd{margin:0;overflow-wrap:anywhere}
 #list tbody tr.sel td{background:var(--sky-100,#e6f1fa)} #list tbody tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--navy-900)}
 #rpv .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 8px 8px 12px;border-bottom:1px solid var(--border-light);font-size:13.5px}
 #rpv .hd b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -183,12 +193,19 @@ pre.pl{font-size:11.5px;background:var(--g-50);border:1px solid var(--border-lig
             <div class="pv" id="pv"></div>
             <p class="msg" id="fileMsg" role="status" style="margin:4px 0 0"></p>
             <div class="ocr hide" id="ocrBox" role="status"></div>
+            <div class="bchk hide" id="buyerBox" role="status"></div>
           </div>
           <label>วันที่ในใบเสร็จ <span class="rq">*</span><input id="date" type="date"></label>
           <label>ร้าน / ผู้ขาย <span class="rq">*</span><input id="vendor" maxlength="200" autocomplete="off"></label>
           <label>เลขผู้เสียภาษีของผู้ขาย<input id="taxId" inputmode="numeric" maxlength="13" placeholder="13 หลัก (ถ้ามีใบกำกับภาษี)"></label>
           <label>เลขที่ใบเสร็จ / ใบกำกับภาษี<input id="docNo" maxlength="60" autocomplete="off"></label>
           <label class="full">รายการ <span class="rq">*</span><input id="desc" maxlength="300" autocomplete="off" placeholder="เช่น ค่าที่พัก 2 คืน · ค่าน้ำมันรถไปสนามบิน"></label>
+          <div class="full" id="itemsBox">
+            <b style="font-size:13px">แยกรายการในใบเสร็จ</b> <span class="hint" style="margin:0">— ไม่บังคับ · ใช้เมื่อใบเดียวมีหลายอย่าง ใส่ชื่อและยอดของแต่ละอย่าง</span>
+            <div class="its" id="its"></div>
+            <button type="button" class="itadd" id="itAdd" style="margin-top:6px">+ เพิ่มรายการย่อย</button>
+            <p class="itsum" id="itSum"></p>
+          </div>
           <label>หมวดค่าใช้จ่าย <span class="rq">*</span><select id="cat"></select></label>
           <label>สกุลเงินในใบเสร็จ<select id="cur"><option value="THB">บาท (THB)</option><option value="USD">USD</option><option value="EUR">EUR</option>
             <option value="SGD">SGD</option><option value="GBP">GBP</option><option value="JPY">JPY</option><option value="AUD">AUD</option><option value="CNY">CNY</option></select></label>
@@ -206,7 +223,8 @@ pre.pl{font-size:11.5px;background:var(--g-50);border:1px solid var(--border-lig
       </section>
 
       <div id="todoNote" class="why todo hide" style="margin:0 0 8px"></div>
-      <div class="sum" id="sum"></div>
+      <div class="sum" id="sum" role="group" aria-label="ภาพรวมใบเสร็จของเดือนนี้"></div>
+      <p class="sumall" id="sumAll"></p>
       <div class="bulk hide" id="mineBulk">
         <span id="mineSel">เลือก 0 ใบ</span>
         <button type="button" class="pri" id="sendSel" disabled>ส่งให้ FA ตรวจ</button>
@@ -282,11 +300,11 @@ pre.pl{font-size:11.5px;background:var(--g-50);border:1px solid var(--border-lig
   <div class="cropft"><button type="button" class="big sec" id="cropRot" title="หมุนรูป 90°">หมุน</button><button type="button" class="big sec" id="cropAll">ทั้งรูป</button>
     <select id="cropMode" aria-label="ลักษณะภาพ"><option value="bw">ขาวดำคมชัด</option><option value="color">สีเดิม</option></select>
     <button type="button" class="big pri" id="cropOk">ใช้รูปนี้</button></div></dialog>
-<dialog id="dlg"><div class="hd"><b id="dlgT"></b><button type="button" class="big sec" id="dlgX">ปิด</button></div><div class="bd" id="dlgB"></div></dialog>
+<dialog id="dlg"><div class="hd"><b id="dlgT"></b><button type="button" class="big sec" id="dlgX">ปิด</button></div><div class="bd" id="dlgB"></div><div id="dlgD"></div></dialog>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
-<script src="../assets/app.js?v=6006cbcf"></script><script src="../assets/workspace-model.js?v=add1f751"></script><script src="../assets/publication-model.js?v=8df0929f"></script><script src="../assets/record-model.js?v=4ecbca78"></script><script src="../assets/navigation.js?v=a1a434b0"></script><script src="../assets/workspace.js?v=d7489ad8"></script><script src="../assets/guide.js?v=8ec34b49"></script>
+<script src="../assets/app.js?v=6006cbcf"></script><script src="../assets/workspace-model.js?v=add1f751"></script><script src="../assets/publication-model.js?v=8df0929f"></script><script src="../assets/record-model.js?v=4ecbca78"></script><script src="../assets/navigation.js?v=79015a3d"></script><script src="../assets/workspace.js?v=d7489ad8"></script><script src="../assets/guide.js?v=8ec34b49"></script>
 <script>D0507.GAS_URL='https://script.google.com/macros/s/AKfycby7rFFVxd92wPImX4m8pv8nHqTrK3Iq0O32A34844DAg1rP8N3RfgKEyGvAUkQu-NXd/exec';</script>
 <script>
 "use strict";
@@ -315,7 +333,7 @@ const isTodo = r => r.status === 'draft' && Array.isArray(r.todo) && r.todo.leng
 const stOf = r => r.status === 'ok' && r.pay === 'income' ? ['income','รับเป็นรายได้ · หัก 3%'] : isTodo(r) ? ['todo','ร่าง — ยังกรอกไม่ครบ'] : (ST[r.status] || [r.status, r.status]);
 let RECEIPT_OWNER=null, RECEIPT_LOAD=0, RECEIPT_REVIEW=0, RECEIPT_FA=0, RECEIPT_BOOT=0;
 let ROWS = [], EDIT = null, FILE = null, TARGET = '', USERS = [], TAB = 'mine', RROWS = [], AROWS = [], CLAIMS = [], CLAIMS_ERR = '', CTASKS = {}, RECV = [], DASH = null, FROWS = [], SUBS = {};
-let PV = '';
+let PV = '', FILTER = '', ALLROWS = null, ITEMS = [], BUYER = null, COMPANY = null, COMPANY_GOT = false;
 const PVF = new Map();
 let PAGES = [], CROPPING = false, AUTO = {}, OCRERR = '';
 const TOUCHED = new Set(), AUTOSET = new Set();
@@ -394,6 +412,8 @@ async function boot(){
   $('file').onchange = e => { const f = [...e.target.files]; e.target.value = ''; pick(f); };
   ['date','vendor','taxId','docNo','amount','desc','cat','amountFx','vat','cur'].forEach(id => ['input','change'].forEach(ev => $(id).addEventListener(ev, () => { TOUCHED.add(id); delete AUTO[id]; marks(); })));
   $('dlgX').onclick = () => $('dlg').close();
+  $('itAdd').onclick = () => { ITEMS = itemsRead(true); if (ITEMS.length < 20) ITEMS.push({ t:'', a:'' }); itemsUi(true); };
+  $('amount').addEventListener('input', itemsSum);
   $('cur').onchange = curUi;
   $('sendSel').onclick = sendSelected;
   document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
@@ -453,7 +473,7 @@ async function load(){
     if(!current())return;
     $('list').innerHTML = `<div class="empty">อ่านใบเสร็จไม่ได้ — ${esc(e.message || e)}</div>`; return;
   }
-  render(); loadTodo();
+  render(); loadTodo(); loadAll(uid, target); loadCompany();
   // ลิงก์จาก LINE เปิดใบที่ถูกส่งกลับให้เลย — ครั้งเดียวต่อการเปิดหน้า
   const want = EDIT_LINK && ROWS.find(r => r.id === EDIT_LINK); EDIT_LINK = '';
   if (want && (want.status === 'returned' || isTodo(want)) && canEdit()) openForm(want);
@@ -470,7 +490,7 @@ function statusCell(r){
 function infoCells(r){
   return `<td>${esc(dmy(r.date))}</td>
     <td>${esc(r.vendor || '—')}${r.vendorTaxId ? `<br><span class="hint" style="margin:0">${esc(r.vendorTaxId)}</span>` : ''}${r.docNo ? `<br><span class="hint" style="margin:0">เลขที่ ${esc(r.docNo)}</span>` : ''}</td>
-    <td>${esc(r.desc || '—')}${isTodo(r) ? `<div class="why todo">ยังกรอกไม่ครบ: ${esc(r.todo.map(k => NEED[k] || k).join(' · '))}</div>` : ''}${r.byName ? `<br><span class="hint" style="margin:0">บันทึกแทนโดย ${esc(r.byName)}</span>` : ''}${r.note ? `<br><span class="hint" style="margin:0">${esc(r.note)}</span>` : ''}${
+    <td>${esc(r.desc || '—')}${itemsOf(r).length ? `<br><span class="hint" style="margin:0">แยก ${itemsOf(r).length} รายการ</span>` : ''}${r.buyerChk && r.buyerChk.v !== 'ok' ? `<div class="why todo">ข้อมูลบริษัท: ${esc(BV[r.buyerChk.v] || '')}</div>` : ''}${isTodo(r) ? `<div class="why todo">ยังกรอกไม่ครบ: ${esc(r.todo.map(k => NEED[k] || k).join(' · '))}</div>` : ''}${r.byName ? `<br><span class="hint" style="margin:0">บันทึกแทนโดย ${esc(r.byName)}</span>` : ''}${r.note ? `<br><span class="hint" style="margin:0">${esc(r.note)}</span>` : ''}${
       r.status === 'returned' && r.reviewNote ? `<div class="why">↩ ${esc(r.reviewedByName || 'FA')}: ${esc(r.reviewNote)}</div>` : ''}${
       r.status === 'draft' && r.reviewNote ? `<div class="why">เหตุผลที่ส่งกลับครั้งก่อน: ${esc(r.reviewNote)}</div>` : ''}${
       r.pay === 'income' ? '<div class="why inc">รับเป็นรายได้ — รวมในฐานหัก ณ ที่จ่าย 3% ของใบเบิก</div>' : ''}<br><span class="hint" style="margin:0">หมวด: ${esc(r.catName || CATN[r.catId] || '')}</span></td>
@@ -481,16 +501,15 @@ function render(){
   const sum = f => ROWS.filter(f).reduce((a, r) => a + Number(r.amount || 0), 0);
   const n = f => ROWS.filter(f).length;
   const isOk = r => r.status === 'ok', wait = r => r.status === 'draft' || r.status === 'review' || r.status === 'returned';
-  $('sum').innerHTML = `<div><span>ใบเสร็จทั้งหมด</span><b>${ROWS.length} · ${money(sum(() => true))}</b></div>
-    <div><span>ผ่านแล้ว รอเข้าใบเบิก</span><b>${n(isOk)} · ${money(sum(isOk))}</b></div>
-    <div><span>ร่าง / รอตรวจ / ส่งกลับ</span><b>${n(r => r.status === 'draft')} / ${n(r => r.status === 'review')} / ${n(r => r.status === 'returned')}</b></div>
-    <div><span>อยู่ในใบเบิก / ลงบัญชีแล้ว</span><b>${n(r => r.status === 'claimed') + n(r => r.status === 'posted')}</b></div>`;
+  sumUi();
   const drafts = ROWS.filter(r => r.status === 'draft' && !isTodo(r));
   $('mineBulk').classList.toggle('hide', !canEdit() || !drafts.length);
   if (!ROWS.length){ $('list').innerHTML = '<div class="empty">ยังไม่มีใบเสร็จในเดือนนี้</div>'; pvClose(); return; }
+  const SHOW = FILTER ? ROWS.filter(GROUPS[FILTER].f) : ROWS;
+  if (!SHOW.length){ $('list').innerHTML = `<div class="empty">ไม่มีใบเสร็จ "${esc(GROUPS[FILTER].n)}" ในเดือนนี้ — <button type="button" class="itadd" id="fltOff">ดูทั้งหมด</button></div>`; $('fltOff').onclick = () => { FILTER = ''; render(); }; pvClose(); return; }
   $('list').innerHTML = `<div class="twrap"><table class="ml"><thead><tr><th class="ck"></th>
       <th>วันที่</th><th>ร้าน / ผู้ขาย</th><th>รายการ / หมวด</th><th style="text-align:right">บาท</th><th>สถานะ</th><th></th></tr></thead><tbody>${
-    ROWS.map(r => `<tr data-row="${esc(r.id)}"><td class="ck">${canEdit() && r.status === 'draft' && !isTodo(r) ? `<input type="checkbox" data-mk="${esc(r.id)}" checked>` : ''}</td>${infoCells(r)}
+    SHOW.map(r => `<tr data-row="${esc(r.id)}" tabindex="0" title="คลิกเพื่อดูใบเสร็จ"><td class="ck">${canEdit() && r.status === 'draft' && !isTodo(r) ? `<input type="checkbox" data-mk="${esc(r.id)}" checked>` : ''}</td>${infoCells(r)}
         <td>${statusCell(r)}</td>
         <td><div class="acts2"><button type="button" data-view="${esc(r.id)}">ดูใบเสร็จ</button>${
           canEdit() && r.status === 'draft' ? `${isTodo(r) ? `<button type="button" data-edit="${esc(r.id)}">กรอกต่อ</button>` : `<button type="button" data-send="${esc(r.id)}">ส่งตรวจ</button><button type="button" data-edit="${esc(r.id)}">แก้</button>`}<button type="button" data-del="${esc(r.id)}">ลบ</button>` : ''}${
@@ -500,7 +519,8 @@ function render(){
     </tbody></table></div>`;
   const byId = id => ROWS.find(r => r.id === id);
   document.querySelectorAll('#list [data-view]').forEach(b => b.onclick = () => preview(b.dataset.view));
-  document.querySelectorAll('#list tr[data-row]').forEach(tr => tr.onclick = e => { if (wide() && !e.target.closest('button,input,a,summary,label,select')) preview(tr.dataset.row); });
+  document.querySelectorAll('#list tr[data-row]').forEach(tr => { tr.onclick = e => { if (!e.target.closest('button,input,a,summary,label,select')) preview(tr.dataset.row); };
+    tr.onkeydown = e => { if (e.key === 'Enter' && e.target === tr) preview(tr.dataset.row); }; });
   document.querySelectorAll('#list [data-edit]').forEach(b => b.onclick = () => openForm(byId(b.dataset.edit)));
   document.querySelectorAll('#list [data-del]').forEach(b => b.onclick = () => del(byId(b.dataset.del)));
   document.querySelectorAll('#list [data-free]').forEach(b => b.onclick = () => free(byId(b.dataset.free)));
@@ -509,7 +529,86 @@ function render(){
   document.querySelectorAll('#list [data-inc]').forEach(b => b.onclick = () => asIncome(byId(b.dataset.inc)));
   document.querySelectorAll('#list [data-mk]').forEach(c => c.onchange = selMine);
   selMine();
-  if (PV && ROWS.some(r => r.id === PV)) pvPaint(); else pvClose();
+  if (PV && SHOW.some(r => r.id === PV)) pvPaint(); else pvClose();
+}
+/* ภาพรวมของผู้เบิก — กดกล่องเพื่อกรองรายการ · ตัวเลขใหญ่เป็นของเดือนที่เลือก บรรทัดล่างรวมทุกเดือน */
+const GROUPS = {
+  draft:    { n:'บันทึกแล้ว ยังไม่ส่ง', f:r => r.status === 'draft' },
+  review:   { n:'ส่งแล้ว รอ FA ตรวจ',   f:r => r.status === 'review' },
+  returned: { n:'ส่งกลับให้แก้',         f:r => r.status === 'returned' },
+  ok:       { n:'อนุมัติแล้ว',           f:r => r.status === 'ok' || r.status === 'claimed' || r.status === 'posted' }
+};
+function sumUi(){
+  const amt = a => a.reduce((x, r) => x + Number(r.amount || 0), 0), all = ALLROWS;
+  const box = (k, name, rows, note) => `<button type="button" data-flt="${k}" class="${FILTER === k ? 'on' : ''}" aria-pressed="${FILTER === k}"><span>${esc(name)}</span><b>${rows.length} ใบ · ${money(amt(rows))}</b>${note ? `<small>${esc(note)}</small>` : ''}</button>`;
+  const ok = ROWS.filter(GROUPS.ok.f), inClaim = ok.filter(r => r.status !== 'ok').length;
+  $('sum').innerHTML = box('', 'บันทึกแล้วทั้งหมด', ROWS)
+    + box('draft', GROUPS.draft.n, ROWS.filter(GROUPS.draft.f), ROWS.some(isTodo) ? 'ยังกรอกไม่ครบ ' + ROWS.filter(isTodo).length + ' ใบ' : '')
+    + box('review', GROUPS.review.n, ROWS.filter(GROUPS.review.f))
+    + box('ok', GROUPS.ok.n, ok, ok.length ? 'รอเข้าใบเบิก ' + (ok.length - inClaim) + ' · อยู่ในใบเบิกแล้ว ' + inClaim : '')
+    + (ROWS.some(GROUPS.returned.f) || FILTER === 'returned' ? box('returned', GROUPS.returned.n, ROWS.filter(GROUPS.returned.f)) : '');
+  document.querySelectorAll('#sum [data-flt]').forEach(b => b.onclick = () => { FILTER = FILTER === b.dataset.flt ? '' : b.dataset.flt; render(); });
+  $('sumAll').textContent = all ? 'รวมทุกเดือน: บันทึกแล้ว ' + all.length + ' ใบ · ยังไม่ส่ง ' + all.filter(GROUPS.draft.f).length + ' · รอ FA ตรวจ ' + all.filter(GROUPS.review.f).length
+    + ' · อนุมัติแล้ว ' + all.filter(GROUPS.ok.f).length + ' (' + money(amt(all.filter(GROUPS.ok.f))) + ' บาท)' + (all.some(GROUPS.returned.f) ? ' · ส่งกลับให้แก้ ' + all.filter(GROUPS.returned.f).length : '') : '';
+}
+async function loadAll(uid, target){
+  ALLROWS = null;
+  try { const q = await A.db.collection('receipts').where('uid', '==', target).get();
+    if (uid !== A.user?.uid || target !== TARGET) return;
+    ALLROWS = q.docs.map(d => d.data()); sumUi(); } catch (e) { /* อ่านรวมทุกเดือนไม่ได้ — กล่องของเดือนนี้ยังใช้ได้ */ }
+}
+/* ชื่อ เลขผู้เสียภาษี และที่อยู่บริษัทที่ตั้งไว้ที่ Finance setup (finance/company) — ใช้ตรวจเบื้องต้นกับข้อความที่อ่านจากใบเสร็จ */
+async function loadCompany(){
+  if (COMPANY_GOT) return; COMPANY_GOT = true;
+  try { const c = await A.db.collection('finance').doc('company').get(); COMPANY = c.exists ? c.data() : null; } catch (e) { COMPANY_GOT = false; }
+}
+/* ═════════ รายการย่อย · ผลตรวจข้อมูลบริษัท ═════════ */
+const itemsOf = r => Array.isArray(r && r.items) ? r.items.filter(x => x && x.t) : [];
+function itemsRead(keepEmpty){
+  const rows = [...document.querySelectorAll('#its .it')].map(d => ({ t:d.querySelector('[data-it]').value.trim().slice(0, 120), a:d.querySelector('[data-ia]').value }));
+  return keepEmpty ? rows : rows.filter(x => x.t).map(x => { const a = Math.round(Number(x.a) * 100) / 100; return a > 0 ? { t:x.t, a } : { t:x.t }; });
+}
+function itemsUi(focusLast){
+  $('its').innerHTML = ITEMS.map((x, i) => `<div class="it"><input data-it maxlength="120" placeholder="รายการที่ ${i + 1}" value="${esc(x.t || '')}" aria-label="ชื่อรายการที่ ${i + 1}">
+    <input data-ia type="number" min="0" step="0.01" inputmode="decimal" placeholder="บาท" value="${esc(x.a == null ? '' : x.a)}" aria-label="ยอดของรายการที่ ${i + 1}">
+    <button type="button" data-ix="${i}" aria-label="เอารายการที่ ${i + 1} ออก">✕</button></div>`).join('');
+  document.querySelectorAll('#its [data-ix]').forEach(b => b.onclick = () => { ITEMS = itemsRead(true); ITEMS.splice(Number(b.dataset.ix), 1); itemsUi(); });
+  document.querySelectorAll('#its input').forEach(el => el.oninput = itemsSum);
+  $('itAdd').classList.toggle('hide', ITEMS.length >= 20);
+  if (focusLast) document.querySelector('#its .it:last-child [data-it]')?.focus();
+  itemsSum();
+}
+function itemsSum(){
+  const it = itemsRead(), el = $('itSum'); el.className = 'itsum';
+  if (!it.length){ el.textContent = ''; return; }
+  /* ชื่อรายการรวม (ช่อง "รายการ") ตามรายการย่อย ตราบที่ผู้ใช้ยังไม่ได้พิมพ์ช่องนั้นเอง */
+  if (!TOUCHED.has('desc') && (!$('desc').value || AUTOSET.has('desc'))){ $('desc').value = it.map(x => x.t).join(' · ').slice(0, 300); AUTOSET.add('desc'); }
+  const total = Math.round(it.reduce((s, x) => s + (x.a || 0), 0) * 100) / 100, amt = Math.round(Number($('cur').value === 'THB' ? $('amount').value : $('amountFx').value) * 100) / 100;
+  const priced = it.filter(x => x.a > 0).length;
+  if (!priced){ el.textContent = it.length + ' รายการ'; return; }
+  const diff = amt > 0 ? Math.round((amt - total) * 100) / 100 : 0;
+  el.textContent = it.length + ' รายการ · รวม ' + money(total) + (amt > 0 ? (diff === 0 ? ' — ตรงกับยอดรวมตามใบเสร็จ' : ' — ต่างจากยอดรวมตามใบเสร็จ ' + money(Math.abs(diff)) + (diff > 0 ? ' (ยังแยกไม่ครบ หรือมี VAT/ค่าบริการ)' : ' (เกินยอดรวม)')) : '');
+  if (diff) el.classList.add('bad');
+}
+const BV = { ok:'ตรงกับข้อมูลบริษัท', part:'พบข้อมูลบริษัทไม่ครบ', none:'ไม่พบชื่อหรือที่อยู่บริษัท' };
+function buyerText(b){
+  if (!b) return '';
+  const yn = v => v ? 'พบ' : 'ไม่พบ';
+  return (b.v === 'ok' ? 'ชื่อ เลขผู้เสียภาษี และที่อยู่บริษัทบนใบเสร็จตรงกับที่ตั้งไว้'
+    : b.v === 'none' ? 'ไม่พบชื่อ เลขผู้เสียภาษี หรือที่อยู่บริษัทบนใบเสร็จ — ใบเสร็จอย่างย่อมักไม่ระบุผู้ซื้อ แต่ใบกำกับภาษีเต็มรูปต้องออกในนามบริษัท'
+    : 'ชื่อบริษัท: ' + yn(b.name) + ' · เลขผู้เสียภาษีของบริษัท: ' + yn(b.tax) + (b.all ? ' · ที่อยู่ตรง ' + b.hit + ' จาก ' + b.all + ' ส่วน' : '')
+      + (b.miss && b.miss.length ? ' · ไม่พบ: ' + b.miss.join(' ') : ''));
+}
+function buyerUi(){
+  const box = $('buyerBox'), b = BUYER || (EDIT && !PAGES.length && EDIT.buyerChk) || null;
+  box.className = 'bchk' + (b ? ' ' + b.v : ' hide');
+  box.innerHTML = b ? '<b>ตรวจข้อมูลบริษัทเบื้องต้น:</b> ' + esc(buyerText(b)) + '<br><span style="opacity:.85">ตรวจจากข้อความที่ระบบอ่านได้ อาจอ่านผิด — ดูใบเสร็จประกอบ</span>' : '';
+}
+/* แถวเพิ่มในรายละเอียดของใบเสร็จ (พรีวิว · หน้าต่างดูใบเสร็จ · การ์ดตรวจของ FA) */
+function extraRows(r){
+  const it = itemsOf(r), b = r.buyerChk;
+  return (it.length ? `<dt>แยกรายการ</dt><dd><ul class="itl">${it.map(x => `<li>${esc(x.t)}${x.a > 0 ? ' — ' + money(x.a) : ''}</li>`).join('')}</ul></dd>` : '')
+    + (b ? `<dt>ข้อมูลบริษัท</dt><dd><span class="bchk ${esc(b.v)}" style="display:inline-block;margin:0;padding:2px 8px">${esc(BV[b.v] || '')}</span>${b.v === 'ok' ? '' : '<br>' + esc(buyerText(b))}</dd>` : '');
 }
 function selMine(){
   const n = document.querySelectorAll('#list [data-mk]:checked').length;
@@ -572,6 +671,7 @@ function openForm(r){
   $('vat').checked = !!(r && r.vat === 'in7'); $('note').value = r ? (r.note || '') : '';
   $('cur').value = r && r.cur ? r.cur : 'THB'; $('amountFx').value = r && r.amountFx ? r.amountFx : ''; curUi();
   $('pv').innerHTML = r ? '<span class="msg">ไฟล์เดิม: ' + esc(r.file && r.file.name || '') + ' — ถ่ายหรือเลือกใหม่ถ้าต้องการเปลี่ยน</span>' : '';
+  ITEMS = itemsOf(r).map(x => ({ t:x.t, a:x.a == null ? '' : x.a })); BUYER = null; itemsUi(); buyerUi();
   $('fileMsg').textContent = ''; $('saveMsg').textContent = ''; pagesUi(); marks();
   $('pform').classList.remove('hide');
   $('pform').scrollIntoView({ behavior:'smooth', block:'start' });
@@ -656,13 +756,16 @@ function applyOcr(){
   const got = [];
   if (window.RcptScan && PAGES.some(p => p.text)){
     const r = RcptScan.parse(PAGES.map(p => p.text).join('\n'), new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10));
+    const all = PAGES.map(p => p.text).join('\n');
+    BUYER = COMPANY ? RcptScan.buyerCheck(all, COMPANY) : null;
+    if (COMPANY && r.vendorTaxId && r.vendorTaxId === String(COMPANY.taxId || '').replace(/\D/g, '')) r.vendorTaxId = null;   // เลขของบริษัทเราเอง ไม่ใช่ของผู้ขาย
     for (const k in OCR_EL){ const id = OCR_EL[k], el = $(id);
       if (r[k] == null || TOUCHED.has(id) || (el.value && !AUTOSET.has(id))) continue;       // ไม่ทับค่าที่ผู้ใช้พิมพ์ หรือค่าเดิมของใบที่กำลังแก้
       el.value = r[k]; AUTOSET.add(id); AUTO[id] = r.sure[k] ? 'auto' : 'chk'; }
     if (r.vat && !TOUCHED.has('vat') && $('taxId').value){ $('vat').checked = true; AUTOSET.add('vat'); }
     OCRNOTE = r.notes;
-  }
-  ocrUi(); marks();
+  } else BUYER = null;
+  ocrUi(); marks(); buyerUi();
 }
 let OCRNOTE = [];
 function ocrUi(){
@@ -777,7 +880,8 @@ async function save(send){
     amount:Math.round(Number($('amount').value) * 100) / 100, vat:$('vat').checked ? 'in7' : 'none', note:$('note').value.trim(),
     cur:$('cur').value, amountFx:Math.round(Number($('amountFx').value) * 100) / 100
   };
-  const todo = missing(d), hasFile = PAGES.length || FILE;
+  const todo = missing(d), hasFile = PAGES.length || FILE, items = itemsRead();
+  const extra = doc => { if (items.length) doc.items = items; else delete doc.items; if (PAGES.length){ if (BUYER) doc.buyerChk = BUYER; else delete doc.buyerChk; } return doc; };
   if (d.cur === 'THB') delete d.amountFx;
   if (CROPPING){ msg.className = 'msg bad'; msg.textContent = 'ปรับขอบรูปให้เสร็จก่อน'; return; }
   if (!EDIT && !hasFile){ msg.className = 'msg bad'; msg.textContent = 'ยังไม่มีรูปใบเสร็จ — กด "ถ่ายรูป" ก่อน'; return; }
@@ -808,7 +912,7 @@ async function save(send){
       doc.month = month; doc.catName = CATN[d.catId] || ''; doc.status = 'draft'; doc.updatedAt = TS();
       if (d.cur === 'THB') delete doc.amountFx;
       if (up) doc.file = { id:up.fileId, name:up.name, mime:up.mime, size:up.size };
-      ['vendorTaxId','docNo','note'].forEach(k => { if (!doc[k]) delete doc[k]; }); loose(doc);
+      ['vendorTaxId','docNo','note'].forEach(k => { if (!doc[k]) delete doc[k]; }); loose(doc); extra(doc);
       ref = A.db.collection('receipts').doc(EDIT.id);
       await ref.set(doc);
       if (up && EDIT.file && EDIT.file.id) A.gas('rcptDel', { fileId:EDIT.file.id }).catch(() => {});
@@ -818,7 +922,7 @@ async function save(send){
         file:{ id:up.fileId, name:up.name, mime:up.mime, size:up.size }, createdAt:TS() });
       if (send) doc.submittedAt = TS();
       if (!mine()){ doc.byUid = A.user.uid; doc.byName = A.myName(); }
-      ['vendorTaxId','docNo','note'].forEach(k => { if (!doc[k]) delete doc[k]; }); loose(doc);
+      ['vendorTaxId','docNo','note'].forEach(k => { if (!doc[k]) delete doc[k]; }); loose(doc); extra(doc);
       ref = await A.db.collection('receipts').add(doc);
     }
     if (send) notifyFa([Object.assign({ id:ref.id }, doc)]);
@@ -879,7 +983,7 @@ async function pvPaint(){
   $('rpvPrev').disabled = !i; $('rpvNext').disabled = i === ROWS.length - 1;
   const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : '';
   $('rpvD').innerHTML = `<span class="st ${esc(stOf(r)[0])}">${esc(stOf(r)[1])}</span> <span class="hint" style="margin:0">ใบที่ ${i + 1} จาก ${ROWS.length}</span>
-    <dl>${row('วันที่', esc(dmy(r.date)))}${row('เลขที่', esc(r.docNo))}${row('เลขผู้เสียภาษี', esc(r.vendorTaxId))}${row('รายการ', esc(r.desc))}${row('หมวด', esc(r.catName || CATN[r.catId] || ''))}${
+    <dl>${row('วันที่', esc(dmy(r.date)))}${row('เลขที่', esc(r.docNo))}${row('เลขผู้เสียภาษี', esc(r.vendorTaxId))}${row('รายการ', esc(r.desc))}${extraRows(r)}${row('หมวด', esc(r.catName || CATN[r.catId] || ''))}${
       r.cur && r.cur !== 'THB' ? row('ยอดตามใบเสร็จ', esc(r.cur + ' ' + money(r.amountFx))) : ''}${row('VAT', r.vat === 'in7' ? 'รวม VAT 7% แล้ว' : '')}${row('หมายเหตุ', esc(r.note))}${
       (r.status === 'returned' || r.status === 'draft') ? row('เหตุผลที่ส่งกลับ', esc(r.reviewNote)) : ''}</dl>`;
   const key = pvKey(id);
@@ -895,6 +999,9 @@ async function view(id, r){
   const uid=A.user?.uid,current=()=>uid===A.user?.uid;
   $('dlgT').textContent = r ? r.vendor + ' · ' + money(r.amount) + ' บาท' : '';
   $('dlgB').innerHTML = '<p class="msg">กำลังโหลด…</p>';
+  { const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : '';
+    $('dlgD').innerHTML = r ? `<span class="st ${esc(stOf(r)[0])}">${esc(stOf(r)[1])}</span><dl>${row('วันที่', esc(dmy(r.date)))}${row('เลขที่', esc(r.docNo))}${row('เลขผู้เสียภาษี', esc(r.vendorTaxId))}${row('รายการ', esc(r.desc))}${extraRows(r)}${row('หมวด', esc(r.catName || CATN[r.catId] || ''))}${row('หมายเหตุ', esc(r.note))}${
+      (r.status === 'returned' || r.status === 'draft') ? row('เหตุผลที่ส่งกลับ', esc(r.reviewNote)) : ''}</dl>` : ''; }
   $('dlg').showModal();
   try {
     const f = await pvFile(id);
@@ -1073,7 +1180,7 @@ async function rvPaint(){
   const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : '';
   $('rvD').innerHTML = `<div class="rvamt">${money(r.amount)} บาท</div>${statusCell(r)}
     ${twins.length ? `<div class="why" role="alert">อาจเป็นใบซ้ำ: ${twins.map(x => esc(uname(x.uid) + ' · ' + dmy(x.date) + ' · ' + (ST[x.status] || ['', x.status])[1] + (x.claimTrk ? ' · ' + x.claimTrk : ''))).join('<br>')}</div>` : ''}
-    <dl>${row('ร้าน', esc(r.vendor))}${row('วันที่', esc(dmy(r.date)))}${row('เลขที่', esc(r.docNo))}${row('เลขผู้เสียภาษี', esc(r.vendorTaxId))}${row('รายการ', esc(r.desc))}${row('หมวด', esc(r.catName))}
+    <dl>${row('ร้าน', esc(r.vendor))}${row('วันที่', esc(dmy(r.date)))}${row('เลขที่', esc(r.docNo))}${row('เลขผู้เสียภาษี', esc(r.vendorTaxId))}${row('รายการ', esc(r.desc))}${extraRows(r)}${row('หมวด', esc(r.catName))}
       ${row('VAT', r.vat === 'in7' ? 'รวม VAT 7% แล้ว' : '')}${r.cur && r.cur !== 'THB' ? row('ยอดตามใบเสร็จ', esc(r.cur + ' ' + money(r.amountFx))) : ''}${row('เบิกในเดือน', esc(r.month))}${row('บันทึกแทนโดย', esc(r.byName))}${row('หมายเหตุ', esc(r.note))}${row('เหตุผลที่เคยส่งกลับ', esc(r.reviewNote))}</dl>
     ${ownRow(r) ? '<p class="hint">ใบของคุณเองหรือใบที่คุณบันทึกแทน ต้องให้คนอื่นตรวจ</p>' : ''}`;
   $('rvOk').disabled = !can || r.status !== 'review'; $('rvRet').disabled = !can;
