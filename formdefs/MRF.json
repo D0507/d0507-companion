@@ -828,8 +828,8 @@
       }
      ],
      "hint": {
-      "th": "ใบเสร็จที่ FA ตรวจผ่านถูกเติมให้ใบละแถว (R1, R2 …) · กระดาษมี 5 แถว PDF เพิ่มให้",
-      "en": "FA-verified receipts are added one per row (R1, R2 …) · the paper has 5 rows, the PDF adds more"
+      "th": "ใบเสร็จที่บันทึกไว้ถูกเติมให้เองแถวละใบ รวมใบที่ FA ยังไม่ได้ตรวจ (ส่งตรวจไปพร้อมใบเบิก) — ไม่เบิกใบไหนรอบนี้ให้ลบแถวนั้น ใบเสร็จยังอยู่และรอบหน้าเติมมาให้อีก · ค่าใช้จ่ายที่ไม่มีใบเสร็จ เพิ่มแถวแล้วกรอกเอง",
+      "en": "Your recorded receipts are added one per row, including ones FA has not verified yet (they go to FA with this claim). Delete a row to leave that receipt for a later claim. For an expense without a receipt, add a row and type it in."
      }
     },
     {
