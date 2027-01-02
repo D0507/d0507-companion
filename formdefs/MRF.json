@@ -99,7 +99,7 @@
      "k": "guide",
      "type": "static",
      "text": {
-      "th": "① เลือกเดือนที่เบิก  ② กด \"ดึงข้อมูลเดือนนี้\" — ระบบเติมตารางเวลา อัตรา และใบเสร็จที่ FA ตรวจผ่านให้  ③ ตรวจทีละแท็บ เพิ่มแถวงานที่ไม่ได้อยู่ใน Flight Log  ④ ลงนามในแท็บสุดท้ายแล้วส่ง",
+      "th": "① เลือกเดือนที่เบิก  ② กด \"ดึงข้อมูลเดือนนี้\" — ระบบเติมตารางเวลา อัตรา และใบเสร็จที่ยังไม่ได้เบิกให้ (ติ๊กออกใบที่ยังไม่เบิกรอบนี้ได้ · ใบที่ FA ยังไม่ตรวจส่งตรวจไปพร้อมใบเบิก)  ③ ตรวจทีละแท็บ เพิ่มแถวงานที่ไม่ได้อยู่ใน Flight Log  ④ ลงนามในแท็บสุดท้ายแล้วส่ง",
       "en": "① Choose the month  ② Press \"Fetch this month\" — the timesheet, your rates and FA-verified receipts are filled in  ③ Check each tab and add work not in the Flight Log  ④ Sign on the last tab and submit"
      }
     },

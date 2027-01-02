@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="th"><head>
-<meta name="d0507-build" content="5488361c8472"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
+<meta name="d0507-build" content="5ae6b97f11dc"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../";</script><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ใบเสร็จของฉัน — D-0507 Flight Training</title>
 <meta name="robots" content="noindex">
@@ -152,7 +152,7 @@ pre.pl{font-size:11.5px;background:var(--g-50);border:1px solid var(--border-lig
     <div class="greet">
       <div><p class="eyebrow"><span>แบบเบิกค่าใช้จ่ายรายเดือน</span> · <span>D-0507-MRF-001 · SECTION 4</span></p>
         <h1>บันทึกใบเสร็จ</h1>
-        <p class="sub">เก็บใบเสร็จทีละใบระหว่างเดือน ส่งให้ FA ตรวจ แล้วสิ้นเดือนกด "ดึงใบเสร็จของเดือนนี้" ในใบเบิก · ใบเสร็จที่ผ่านการตรวจไม่ถูกหักภาษี ณ ที่จ่าย 3%</p></div>
+        <p class="sub">เก็บใบเสร็จทีละใบระหว่างเดือน · กด "ทำใบเบิกจ่าย" เมื่อไร ระบบรวมใบเสร็จที่ยังไม่ได้เบิกให้เอง (ย้อนหลังไม่เกิน 6 เดือน) ใบที่ FA ยังไม่ได้ตรวจถูกส่งตรวจไปพร้อมใบเบิก · ใบเสร็จที่ผ่านการตรวจไม่ถูกหักภาษี ณ ที่จ่าย 3%</p>
     </div>
     <div id="gate"></div>
     <div id="app" class="hide">
@@ -173,7 +173,7 @@ pre.pl{font-size:11.5px;background:var(--g-50);border:1px solid var(--border-lig
         <a class="big sec" id="mrfLink" href="../fill/?c=MRF">ทำใบเบิกจ่าย →</a>
       </div>
       <div id="proxyNote" class="fk-gate info hide" style="margin-bottom:12px"><span></span></div>
-      <p class="hint" style="margin:0 0 10px">ขั้นตอน: บันทึกใบเสร็จ → <b>ส่งให้ FA ตรวจ</b> → FA ตรวจผ่าน (เบิกได้) หรือส่งกลับพร้อมเหตุผล → สิ้นเดือนดึงใบที่ผ่านแล้วเข้าใบเบิก · ใบที่ถูกส่งกลับ แก้แล้วส่งใหม่ หรือเลือกรับเป็นรายได้ (หัก ณ ที่จ่าย 3%)</p>
+      <p class="hint" style="margin:0 0 10px">ขั้นตอน: บันทึกใบเสร็จ → <b>ส่งให้ FA ตรวจ</b> (หรือกด "ทำใบเบิกจ่าย" เลย ใบที่ยังไม่ตรวจถูกส่งตรวจไปพร้อมใบเบิก) → FA ตรวจผ่าน (เบิกได้) หรือส่งกลับพร้อมเหตุผล → สิ้นเดือนดึงใบที่ผ่านแล้วเข้าใบเบิก · ใบที่ถูกส่งกลับ แก้แล้วส่งใหม่ หรือเลือกรับเป็นรายได้ (หัก ณ ที่จ่าย 3%)</p>
 
       <!-- ── เพิ่ม / แก้ใบเสร็จ ── -->
       <section id="pform" class="card hide">
@@ -392,7 +392,7 @@ async function boot(){
   if(!current())return;
   if(!isReader()&&TARGET!==uid)TARGET=uid;
   if (isReader()){
-    $('whoWrap').classList.remove('hide');
+    $('whoWrap').classList.toggle('hide', !(isProxy() || TARGET !== uid));      // ผู้ใช้ทั่วไปเห็นแค่ของตัวเอง — ตัวเลือกเจ้าของมีเฉพาะ FA/ผู้ดูแล หรือเมื่อเปิดจากลิงก์ของใบเบิก
     const me = A.user.uid;
     $('who').innerHTML = `<option value="${esc(me)}">ตัวเอง — ${esc(A.myName())}</option>` +
       USERS.filter(u => u.id !== me).map(u => `<option value="${esc(u.id)}"${u.id === TARGET ? ' selected' : ''}>${esc(u.name)}</option>`).join('');
@@ -428,7 +428,7 @@ async function boot(){
   loadReview();
   if (isProxy()) loadFa();
   if (isProxy()) loadClaims();
-  $('tabs').querySelector('[data-tab="summary"]').classList.toggle('hide', !isProxy());
+  $('tabs').querySelector('[data-tab="summary"]').classList.toggle('hide', !isProxy()); tabsBar();
   ['sMonth','sWho','sStat'].forEach(id => $(id).onchange = renderSummary);
   $('sCsv').onclick = summaryCsv;
   $('rOne').onclick = () => openReview(reviewRows().filter(r => r.status === 'review' && !ownRow(r)));
@@ -437,7 +437,8 @@ async function boot(){
   const t = Q.get('tab'); if (t === 'review' || (['fa', 'summary', 'dash'].includes(t) && isProxy())) showTab(t);
 }
 
-function showTab(t){
+function tabsBar(){ $('tabs').classList.toggle('hide', [...document.querySelectorAll('#tabs button')].filter(b => !b.classList.contains('hide')).length < 2); }      // มีแท็บเดียว ไม่ต้องมีแถบแท็บ
+function showTab(t){ tabsBar();
   TAB = t;
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
   $('vMine').classList.toggle('hide', t !== 'mine');
@@ -483,6 +484,7 @@ function statusCell(r){
   const s = stOf(r);
   return `<span class="st ${esc(s[0])}">${esc(s[1])}</span>${
     r.status === 'review' && r.reviewerName ? `<br><span class="hint" style="margin:0">ผู้ตรวจ: ${esc(r.reviewerName)}</span>` : ''}${
+    r.status === 'review' && r.claimId ? `<br><span class="hint" style="margin:0">ส่งตรวจพร้อมใบเบิก</span>` : ''}${
     (r.status === 'ok' || r.status === 'claimed' || r.status === 'posted') && r.reviewedByName ? `<br><span class="hint" style="margin:0">ตรวจโดย ${esc(r.reviewedByName)}</span>` : ''}${
     r.claimTrk ? `<br><span class="hint mono" style="margin:0">${esc(r.claimTrk)}</span>` : ''}${
     r.faSerial ? `<br><span class="hint mono" style="margin:0">${esc(r.faSerial)}</span>` : ''}`;
@@ -513,7 +515,7 @@ function render(){
         <td>${statusCell(r)}</td>
         <td><div class="acts2"><button type="button" data-view="${esc(r.id)}">ดูใบเสร็จ</button>${
           canEdit() && r.status === 'draft' ? `${isTodo(r) ? `<button type="button" data-edit="${esc(r.id)}">กรอกต่อ</button>` : `<button type="button" data-send="${esc(r.id)}">ส่งตรวจ</button><button type="button" data-edit="${esc(r.id)}">แก้</button>`}<button type="button" data-del="${esc(r.id)}">ลบ</button>` : ''}${
-          canEdit() && r.status === 'review' ? `<button type="button" data-back="${esc(r.id)}" title="ถอนกลับมาแก้ก่อน FA ตรวจ">ถอนกลับ</button>` : ''}${
+          canEdit() && r.status === 'review' && !r.claimId ? `<button type="button" data-back="${esc(r.id)}" title="ถอนกลับมาแก้ก่อน FA ตรวจ">ถอนกลับ</button>` : ''}${
           canEdit() && r.status === 'returned' ? `<button type="button" data-edit="${esc(r.id)}">แก้แล้วส่งใหม่</button><button type="button" data-inc="${esc(r.id)}">รับเป็นรายได้ (หัก 3%)</button><button type="button" data-del="${esc(r.id)}">ลบ</button>` : ''}${
           canEdit() && r.status === 'claimed' ? `<button type="button" data-free="${esc(r.id)}" title="ใช้เมื่อใบเบิกไม่อนุมัติหรือส่งไม่สำเร็จ">ปลดจากใบเบิก</button>` : ''}</div></td></tr>`).join('')}
     </tbody></table></div>`;
@@ -654,6 +656,7 @@ async function asIncome(r){
     '• ใบเสร็จนี้ไม่ต้องแก้และไม่ต้องให้ FA ตรวจซ้ำ\n• เปลี่ยนกลับไม่ได้ — ถ้าจะเบิกตามใบเสร็จให้กดยกเลิกแล้วแก้ใบเสร็จ')) return;
   try {
     await A.db.collection('receipts').doc(r.id).update({ status:'ok', pay:'income', incomeAt:TS() });
+    if (r.claimId) await A.db.collection('receipts').doc(r.id).update({ status:'claimed', claimId:r.claimId, claimTrk:r.claimTrk || '', claimedAt:TS() }).catch(() => {});      // ยังผูกกับใบเบิกเดิม — เข้าใบเบิกนั้นต่อ
     if (r.reviewedBy) A.notify([r.reviewedBy], { title:'ผู้เบิกเลือกรับเป็นรายได้ — ' + r.vendor,
       body:uname(r.uid) + ' · ' + money(r.amount) + ' บาท · หัก ณ ที่จ่าย 3% ในใบเบิก', link:'../receipts/?tab=review', kind:'receipt', ref:r.id });
     load(); loadReview();
@@ -1035,7 +1038,7 @@ async function loadReview(){
   OPEN_RC = '';
   const todo = RROWS.filter(r => r.status === 'review' && !ownRow(r) && (isProxy() || r.reviewerUid === A.user.uid)).length;
   const tb = $('tabs').querySelector('[data-tab="review"]');
-  tb.classList.toggle('hide', !isProxy() && !RROWS.length);
+  tb.classList.toggle('hide', !isProxy() && !RROWS.length); tabsBar();
   $('revCnt').textContent = todo; $('revCnt').classList.toggle('hide', !todo);
   $('rHint').textContent = isProxy()
     ? 'เลือกหลายใบแล้วกดผ่าน / ส่งกลับ / มอบให้ผู้อื่นตรวจ ได้ในครั้งเดียว · ใบของคุณเองหรือใบที่คุณบันทึกแทน ต้องให้คนอื่นตรวจ'
@@ -1095,8 +1098,9 @@ async function reviewAct(act, one){
   const me = A.user.uid, myName = A.myName(), msg = $('rMsg');
   let patch, done, notifyOwner = true, why = '';
   if (act === 'ok'){
-    if (!one && !confirm('ผ่าน ' + s.length + ' ใบ (' + money(s.reduce((a, r) => a + Number(r.amount || 0), 0)) + ' บาท) — ผู้เบิกดึงเข้าใบเบิกได้ ?')) return;
-    patch = () => ({ status:'ok', pay:'reimb', reviewedBy:me, reviewedByName:myName, reviewedAt:TS(), reviewNote:DEL(), incomeAt:DEL() });
+    if (!one && !confirm('ผ่าน ' + s.length + ' ใบ (' + money(s.reduce((a, r) => a + Number(r.amount || 0), 0)) + ' บาท) ?')) return;
+    /* ใบที่ส่งตรวจมาพร้อมใบเบิก (มี claimId) ผ่านแล้วเข้าใบเบิกนั้นทันที ไม่ต้องให้ผู้เบิกดึงอีก */
+    patch = r => ({ status:r.claimId && r.status === 'review' ? 'claimed' : 'ok', pay:'reimb', reviewedBy:me, reviewedByName:myName, reviewedAt:TS(), reviewNote:DEL(), incomeAt:DEL() });
     done = 'ผ่านแล้ว';
   } else if (act === 'ret'){
     why = await ask('ส่งกลับให้แก้ ' + s.length + ' ใบ',
@@ -1125,7 +1129,7 @@ async function reviewAct(act, one){
   }
   if(me!==A.user?.uid)return;
   msg.className = 'msg'; msg.textContent = 'กำลังบันทึก…';
-  const res = await Promise.allSettled(s.map(r => A.db.collection('receipts').doc(r.id).update(patch())));
+  const res = await Promise.allSettled(s.map(r => A.db.collection('receipts').doc(r.id).update(patch(r))));
   if(me!==A.user?.uid)return;
   const okRows = s.filter((r, i) => res[i].status === 'fulfilled');
   msg.className = okRows.length === s.length ? 'msg ok' : 'msg bad';
@@ -1136,7 +1140,7 @@ async function reviewAct(act, one){
       const g = by[uid], tot = g.reduce((a, r) => a + Number(r.amount || 0), 0);
       const months = [...new Set(g.map(r => r.month))];
       A.notify([uid], act === 'ok'
-        ? { title:'ใบเสร็จผ่านการตรวจ ' + g.length + ' ใบ — เบิกได้', body:'รวม ' + money(tot) + ' บาท · ดึงเข้าใบเบิก (MRF) ได้แล้ว',
+        ? { title:'ใบเสร็จผ่านการตรวจ ' + g.length + ' ใบ — เบิกได้', body:'รวม ' + money(tot) + ' บาท · ' + (g.every(r => r.claimId) ? 'เข้าใบเบิก ' + [...new Set(g.map(r => r.claimTrk))].join(', ') + ' แล้ว' : 'ระบบรวมเข้าใบเบิก (MRF) ให้เมื่อทำใบเบิก'),
             link:'../receipts/?m=' + months[0], kind:'receipt', ref:g[0].id }
         : { title:'ใบเสร็จถูกส่งกลับให้แก้ ' + g.length + ' ใบ', body:why,
             link:'../receipts/?m=' + months[0], kind:'receipt', ref:g[0].id });
@@ -1181,7 +1185,7 @@ async function rvPaint(){
   $('rvD').innerHTML = `<div class="rvamt">${money(r.amount)} บาท</div>${statusCell(r)}
     ${twins.length ? `<div class="why" role="alert">อาจเป็นใบซ้ำ: ${twins.map(x => esc(uname(x.uid) + ' · ' + dmy(x.date) + ' · ' + (ST[x.status] || ['', x.status])[1] + (x.claimTrk ? ' · ' + x.claimTrk : ''))).join('<br>')}</div>` : ''}
     <dl>${row('ร้าน', esc(r.vendor))}${row('วันที่', esc(dmy(r.date)))}${row('เลขที่', esc(r.docNo))}${row('เลขผู้เสียภาษี', esc(r.vendorTaxId))}${row('รายการ', esc(r.desc))}${extraRows(r)}${row('หมวด', esc(r.catName))}
-      ${row('VAT', r.vat === 'in7' ? 'รวม VAT 7% แล้ว' : '')}${r.cur && r.cur !== 'THB' ? row('ยอดตามใบเสร็จ', esc(r.cur + ' ' + money(r.amountFx))) : ''}${row('เบิกในเดือน', esc(r.month))}${row('บันทึกแทนโดย', esc(r.byName))}${row('หมายเหตุ', esc(r.note))}${row('เหตุผลที่เคยส่งกลับ', esc(r.reviewNote))}</dl>
+      ${row('VAT', r.vat === 'in7' ? 'รวม VAT 7% แล้ว' : '')}${r.cur && r.cur !== 'THB' ? row('ยอดตามใบเสร็จ', esc(r.cur + ' ' + money(r.amountFx))) : ''}${row('เบิกในเดือน', esc(r.month))}${row('ใบเบิก', r.claimTrk ? esc(r.claimTrk) + (r.status === 'review' ? ' — ส่งตรวจมาพร้อมใบเบิก ผ่านแล้วเข้าใบเบิกนี้ทันที' : '') : '')}${row('บันทึกแทนโดย', esc(r.byName))}${row('หมายเหตุ', esc(r.note))}${row('เหตุผลที่เคยส่งกลับ', esc(r.reviewNote))}</dl>
     ${ownRow(r) ? '<p class="hint">ใบของคุณเองหรือใบที่คุณบันทึกแทน ต้องให้คนอื่นตรวจ</p>' : ''}`;
   $('rvOk').disabled = !can || r.status !== 'review'; $('rvRet').disabled = !can;
   $('rvF').innerHTML = '<p class="msg" style="padding:16px">กำลังโหลดใบเสร็จ…</p>';
