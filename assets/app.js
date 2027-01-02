@@ -608,6 +608,13 @@
   /* อัตราค่าตอบแทน — ผู้ถือตำแหน่ง FA และผู้ดูแลระบบ */
   /* ใบเบิก (MRF) ที่ฉันส่งเองหรือเป็นคนรับเงิน อนุมัติเองไม่ได้ — firestore.rules กันซ้ำ */
   A.ownClaim = s => !!(A.user && s && s.formCode === 'MRF' && (s.submitterUid === A.user.uid || s.forUid === A.user.uid || (!s.submitterUid && s.fromUid === A.user.uid && !(s.step > 2))));
+  /* ธนาคารของบัญชีรับเงิน (ใบเบิก MRF · Finance setup) — รหัสต้องตรงกับตัวเลือกของช่อง bankCode ใน formdefs/MRF.json */
+  A.BANKS = [["KTB", "กรุงไทย", "Krungthai Bank"], ["KBANK", "กสิกรไทย", "Kasikornbank"], ["SCB", "ไทยพาณิชย์", "Siam Commercial Bank"], ["BBL", "กรุงเทพ", "Bangkok Bank"], ["BAY", "กรุงศรีอยุธยา", "Bank of Ayudhya (Krungsri)"], ["TTB", "ทหารไทยธนชาต", "TMBThanachart Bank"], ["GSB", "ออมสิน", "Government Savings Bank"], ["KKP", "เกียรตินาคินภัทร", "Kiatnakin Phatra Bank"], ["LHBANK", "แลนด์ แอนด์ เฮ้าส์", "Land and Houses Bank"], ["UOB", "ยูโอบี", "United Overseas Bank (Thai)"], ["CIMB", "ซีไอเอ็มบี ไทย", "CIMB Thai Bank"], ["TISCO", "ทิสโก้", "TISCO Bank"], ["BAAC", "ธ.ก.ส.", "Bank for Agriculture and Agricultural Co-operatives"], ["GHB", "อาคารสงเคราะห์", "Government Housing Bank"], ["OTHER", "อื่น ๆ (พิมพ์ชื่อธนาคารในช่องชื่อบัญชี)", "Other (name the bank in the account name box)"]];
+  A.bankText = function (code, no, holder) {      // ข้อความเดียวที่พิมพ์ในช่อง Bank Name & Account No. ของกระดาษ
+    const b = A.BANKS.find(x => x[0] === code), n = String(no || '').replace(/\D/g, '');
+    if (!b && !n) return '';
+    return [b && b[0] !== 'OTHER' ? b[2] + ' (' + b[0] + ')' : '', n, String(holder || '').trim() ? '· ' + String(holder).trim() : ''].filter(Boolean).join(' ').slice(0, 200);
+  };
   A.canPay = () => A.isAdmin() || A.isStaff() && A.myPositions().indexOf('FA') >= 0;
   A.roleBase = r => (A.customRoles[r] && A.customRoles[r].base) || r;
   A.viewRoles = function (u) {

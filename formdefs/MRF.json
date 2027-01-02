@@ -145,17 +145,150 @@
      }
     },
     {
-     "k": "bank",
+     "k": "bankCode",
+     "type": "select",
+     "menu": true,
+     "req": true,
+     "half": true,
+     "noPaper": true,
+     "label": {
+      "th": "ธนาคารที่รับเงิน",
+      "en": "Bank"
+     },
+     "opt": [
+      {
+       "v": "KTB",
+       "n": {
+        "th": "กรุงไทย (KTB)",
+        "en": "Krungthai Bank (KTB)"
+       }
+      },
+      {
+       "v": "KBANK",
+       "n": {
+        "th": "กสิกรไทย (KBANK)",
+        "en": "Kasikornbank (KBANK)"
+       }
+      },
+      {
+       "v": "SCB",
+       "n": {
+        "th": "ไทยพาณิชย์ (SCB)",
+        "en": "Siam Commercial Bank (SCB)"
+       }
+      },
+      {
+       "v": "BBL",
+       "n": {
+        "th": "กรุงเทพ (BBL)",
+        "en": "Bangkok Bank (BBL)"
+       }
+      },
+      {
+       "v": "BAY",
+       "n": {
+        "th": "กรุงศรีอยุธยา (BAY)",
+        "en": "Bank of Ayudhya (Krungsri) (BAY)"
+       }
+      },
+      {
+       "v": "TTB",
+       "n": {
+        "th": "ทหารไทยธนชาต (TTB)",
+        "en": "TMBThanachart Bank (TTB)"
+       }
+      },
+      {
+       "v": "GSB",
+       "n": {
+        "th": "ออมสิน (GSB)",
+        "en": "Government Savings Bank (GSB)"
+       }
+      },
+      {
+       "v": "KKP",
+       "n": {
+        "th": "เกียรตินาคินภัทร (KKP)",
+        "en": "Kiatnakin Phatra Bank (KKP)"
+       }
+      },
+      {
+       "v": "LHBANK",
+       "n": {
+        "th": "แลนด์ แอนด์ เฮ้าส์ (LHBANK)",
+        "en": "Land and Houses Bank (LHBANK)"
+       }
+      },
+      {
+       "v": "UOB",
+       "n": {
+        "th": "ยูโอบี (UOB)",
+        "en": "United Overseas Bank (Thai) (UOB)"
+       }
+      },
+      {
+       "v": "CIMB",
+       "n": {
+        "th": "ซีไอเอ็มบี ไทย (CIMB)",
+        "en": "CIMB Thai Bank (CIMB)"
+       }
+      },
+      {
+       "v": "TISCO",
+       "n": {
+        "th": "ทิสโก้ (TISCO)",
+        "en": "TISCO Bank (TISCO)"
+       }
+      },
+      {
+       "v": "BAAC",
+       "n": {
+        "th": "ธ.ก.ส. (BAAC)",
+        "en": "Bank for Agriculture and Agricultural Co-operatives (BAAC)"
+       }
+      },
+      {
+       "v": "GHB",
+       "n": {
+        "th": "อาคารสงเคราะห์ (GHB)",
+        "en": "Government Housing Bank (GHB)"
+       }
+      },
+      {
+       "v": "OTHER",
+       "n": {
+        "th": "อื่น ๆ (พิมพ์ชื่อธนาคารในช่องชื่อบัญชี)",
+        "en": "Other (name the bank in the account name box)"
+       }
+      }
+     ],
+     "hint": {
+      "th": "ระบบจำบัญชีไว้และเติมให้ในใบถัดไป · จะเปลี่ยนบัญชี เลือกและกรอกใหม่ได้เลย ระบบจำค่าใหม่และแจ้งการเงิน (FA)",
+      "en": "The account is remembered and filled in on later claims · to change it, choose and type the new one; it is remembered and Finance (FA) is told"
+     }
+    },
+    {
+     "k": "bankNo",
      "type": "text",
      "req": true,
-     "half": false,
+     "half": true,
+     "noPaper": true,
+     "pattern": "(?:[0-9][ -]?){10,15}",
+     "ph": "0000000000",
      "label": {
-      "th": "ธนาคารและเลขที่บัญชี",
-      "en": "Bank Name & Account No."
-     },
-     "hint": {
-      "th": "กรอกครั้งแรกครั้งเดียว ระบบจำไว้และเติมให้ในใบถัดไป · เปลี่ยนบัญชีแจ้งการเงิน (FA)",
-      "en": "Enter it once; it is remembered and filled in on later claims · to change it, tell Finance (FA)"
+      "th": "เลขที่บัญชี (10–15 หลัก)",
+      "en": "Account No. (10–15 digits)"
+     }
+    },
+    {
+     "k": "bankHolder",
+     "type": "text",
+     "req": false,
+     "half": false,
+     "noPaper": true,
+     "label": {
+      "th": "ชื่อบัญชี (ไม่บังคับ)",
+      "en": "Account name (optional)"
      }
     },
     {
@@ -1004,6 +1137,15 @@
   }
  ],
  "compute": [
+  {
+   "k": "bankJoin",
+   "op": "fn",
+   "fn": "mrfBank",
+   "_why": "รวมธนาคาร เลขบัญชี ชื่อบัญชี เป็นข้อความเดียวของช่อง Bank Name & Account No. บนกระดาษ ({{bank}}) — กระดาษไม่เปลี่ยน · 02 JAN 2027",
+   "out": [
+    "bank"
+   ]
+  },
   {
    "k": "fltHours",
    "op": "sumCol",

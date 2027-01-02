@@ -2077,6 +2077,12 @@
        และคิดกับภารกิจที่อัตราสูงกว่า อีกภารกิจไม่จ่าย (ผู้ควบคุมเอกสารกำหนด 27 NOV 2026) · อัตราเท่ากัน คิดกับภารกิจหลัก
      ข้อมูลอัตราและภารกิจ (misCfg) มาจากปุ่มดึง Flight Log — ไม่มี = ไม่ใช้วิธีนี้ ใบคิดแบบเดิม */
   FormKit.fns = {};
+  /* MRF: ธนาคาร + เลขบัญชี + ชื่อบัญชี (สามช่องบนจอ) → ข้อความเดียวของช่อง Bank Name & Account No. บนกระดาษ
+     ใบเก่าที่มีแต่ข้อความเดิม (bank) และยังไม่ได้เลือกธนาคาร คงข้อความเดิม */
+  FormKit.fns.mrfBank = function (d) {
+    const A = (typeof D0507 !== 'undefined' && D0507) || {}, t = A.bankText ? A.bankText(d.bankCode, d.bankNo, d.bankHolder) : '';
+    return { bank: t || (d.bankCode || d.bankNo ? '' : String(d.bank || '')) };
+  };
   /* FRAE Rev 02 (IM-DRM-304-C · DRF-20261216-JVBY) — ช่วงคะแนน เงื่อนไข NO-GO กติกาบินเดี่ยว และการตัดสินใจที่ขัดกับเกณฑ์ */
   FormKit.fns.fraeResult = function (d) {
     if (d.formRev !== undefined && Number(d.formRev) < 2) return {};   // ใบของ Rev ก่อนใช้เกณฑ์เดิมใน gates

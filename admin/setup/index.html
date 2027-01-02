@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="th"><head>
-<meta name="d0507-build" content="4f7a05e95224"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../../";</script><meta charset="UTF-8">
+<meta name="d0507-build" content="6daa6ee838c3"><script>window.D0507_ENV={"mode":"companion","projectId":"d0507-forms"};</script><script>window.BASE="../../";</script><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ตั้งค่าระบบ — D-0507 Flight Training</title>
 <meta name="robots" content="noindex">
@@ -245,15 +245,22 @@ section[data-pane].off{display:none}
         <div class="sh"><h2>ตั้งค่าการเงินและการเบิกจ่าย</h2><span class="en">D-0507-MRF-001</span>
           <span class="rt"><button type="button" class="fb" id="payRel">โหลดใหม่</button></span></div>
         <style>#finCo label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--g-700,#374151)}
-          #finCo input,#finCo textarea,#finAcct [data-fab],#finAcctQ{width:100%;box-sizing:border-box;min-height:38px;border:1px solid var(--border-med);border-radius:8px;padding:6px 10px;font:inherit;font-size:14px;background:var(--surface,#fff)}
-          #finAcct td{vertical-align:middle}</style>
-        <p class="hint" style="margin:0 0 10px">สำหรับการเงิน (FA) และผู้ดูแลระบบ ·
-          <button type="button" class="fb" data-fin-go="finCoBox">ข้อมูลบริษัท</button>
-          <button type="button" class="fb" data-fin-go="finRates">อัตราค่าตอบแทน</button>
-          <button type="button" class="fb" data-fin-go="finAcctBox">ผู้เบิกและบัญชีรับเงิน</button></p>
-        <div class="card" id="finCoBox" style="padding:12px 14px;margin-bottom:16px"><h3 style="margin:0 0 4px">ข้อมูลบริษัท</h3>
+          #finCo input,#finCo textarea,#finAcct [data-fab],#finAcct [data-fah],#finAcctQ{width:100%;box-sizing:border-box;min-height:38px;border:1px solid var(--border-med);border-radius:8px;padding:6px 10px;font:inherit;font-size:14px;background:var(--surface,#fff)}
+          #finAcct td{vertical-align:middle} #finAcct select{min-height:38px;border:1px solid var(--border-med);border-radius:8px;padding:0 8px;font:inherit;font-size:14px;background:var(--surface,#fff);max-width:190px}
+          .fin-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:0 0 16px}
+          .fin-tabs button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 14px;border:1px solid var(--border-med);border-radius:12px;background:var(--surface,#fff);color:var(--navy-900);font:inherit;cursor:pointer;text-align:left}
+          .fin-tabs button b{font-weight:600;font-size:15px} .fin-tabs button small{font-size:12.5px;color:var(--g-500)}
+          .fin-tabs button[aria-selected="true"]{border-color:var(--navy-900);box-shadow:inset 0 0 0 1px var(--navy-900)} [data-fin-pane][hidden]{display:none!important}</style>
+        <p class="hint" style="margin:0 0 8px">สำหรับการเงิน (FA) และผู้ดูแลระบบ · เลือกหัวข้อที่จะตั้งค่า</p>
+        <div class="fin-tabs" role="tablist" aria-label="หัวข้อของ Finance setup">
+          <button type="button" role="tab" aria-selected="false" data-fin-tab="co"><b>ข้อมูลบริษัท</b><small id="finCoStat">—</small></button>
+          <button type="button" role="tab" aria-selected="false" data-fin-tab="rates"><b>อัตราค่าตอบแทน</b><small id="finRateStat">—</small></button>
+          <button type="button" role="tab" aria-selected="false" data-fin-tab="acct"><b>ผู้เบิกและบัญชีรับเงิน</b><small id="finAcctStat">—</small></button>
+        </div>
+        <div class="card" id="finCoBox" data-fin-pane="co" hidden style="padding:12px 14px;margin-bottom:16px"><h3 style="margin:0 0 4px">ข้อมูลบริษัท</h3>
           <p class="hint" style="margin:0 0 8px">ใช้ตรวจใบเสร็จเบื้องต้น — หน้าบันทึกใบเสร็จเทียบข้อความที่อ่านจากรูปกับค่าชุดนี้ แล้วบอกผู้เบิกและ FA ว่าใบเสร็จออกในนามบริษัทถูกต้องไหม · กรอกตามหนังสือรับรองบริษัท / ภ.พ.20 · เว้นว่างทั้งหมด = ไม่ตรวจ</p>
           <div id="finCo">—</div></div>
+        <div id="finRatesBox" data-fin-pane="rates" hidden>
         <h3 id="finRates" style="margin:0 0 6px">อัตราค่าตอบแทน</h3>
         <details class="ws-reference"><summary>วิธีตั้งอัตราและสิทธิ์การเข้าถึง</summary>        <p class="hint" style="margin-bottom:12px">ใช้กับแบบเบิกค่าใช้จ่ายรายเดือน — ผู้เบิกกดดึงตารางเวลาจาก Flight Log แล้วระบบเติมอัตราของคนนั้นให้และล็อกไว้ ·
           เว้นว่าง = ผู้เบิกกรอกเอง · ที่พัก: ว่าง = เบิกตามจริง ใส่ตัวเลข = เหมาต่อคืน · <b>ชื่อใน Flight Log</b> ใส่ชื่อที่สะกดต่างจากโปรไฟล์ (คั่นด้วย ,) ระบบจับคู่ Pilot 1 / Pilot 2 ด้วยชื่อเหล่านี้ ·
@@ -261,8 +268,9 @@ section[data-pane].off{display:none}
         <div id="payCfg" style="margin-bottom:14px"></div>
         <div id="payList">—</div>
         <div id="payNames" style="margin-top:16px"></div>
-        <div id="finAcctBox" style="margin-top:22px"><h3 style="margin:0 0 4px">ผู้เบิกและบัญชีรับเงิน</h3>
-          <p class="hint" style="margin:0 0 8px">บัญชีที่บริษัทโอนเงินเบิกจ่ายให้แต่ละคน · ผู้เบิกกรอกในใบเบิกใบแรก ระบบจำไว้และเติมให้ในใบถัดไป · <b>ผู้เบิกเปลี่ยนเองไม่ได้</b> เปลี่ยนที่นี่หลังยืนยันกับเจ้าตัว · เห็นได้เฉพาะเจ้าตัว FA และผู้ดูแลระบบ</p>
+        </div>
+        <div id="finAcctBox" data-fin-pane="acct" hidden><h3 style="margin:0 0 4px">ผู้เบิกและบัญชีรับเงิน</h3>
+          <p class="hint" style="margin:0 0 8px">บัญชีที่บริษัทโอนเงินเบิกจ่ายให้แต่ละคน · ผู้เบิกกรอกในใบเบิก ระบบจำไว้และเติมให้ในใบถัดไป · ผู้เบิกเปลี่ยนเองได้โดยกรอกเลขใหม่ในใบเบิก (FA ได้รับแจ้งเตือน) · FA แก้ที่นี่ได้ด้วย · เห็นได้เฉพาะเจ้าตัว FA และผู้ดูแลระบบ</p>
           <div id="finAcct">—</div></div>
       </section>
 
@@ -442,7 +450,7 @@ section[data-pane].off{display:none}
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
-<script src="../../assets/app.js?v=6006cbcf"></script><script src="../../assets/workspace-model.js?v=add1f751"></script><script src="../../assets/publication-model.js?v=8df0929f"></script><script src="../../assets/record-model.js?v=4ecbca78"></script><script src="../../assets/navigation.js?v=79015a3d"></script><script src="../../assets/workspace.js?v=d7489ad8"></script><script src="../../assets/guide.js?v=8ec34b49"></script>
+<script src="../../assets/app.js?v=dcc5f9fe"></script><script src="../../assets/workspace-model.js?v=add1f751"></script><script src="../../assets/publication-model.js?v=8df0929f"></script><script src="../../assets/record-model.js?v=4ecbca78"></script><script src="../../assets/navigation.js?v=79015a3d"></script><script src="../../assets/workspace.js?v=d7489ad8"></script><script src="../../assets/guide.js?v=8ec34b49"></script>
 <script src="../../assets/admin-setup.js?v=7f216db7"></script><script>D0507.GAS_URL='https://script.google.com/macros/s/AKfycby7rFFVxd92wPImX4m8pv8nHqTrK3Iq0O32A34844DAg1rP8N3RfgKEyGvAUkQu-NXd/exec';</script>
 <script>
 "use strict";
@@ -1226,6 +1234,7 @@ async function pay(){
   const staff = USERS.filter(u => u.active !== false && (u.roles || []).some(r => A.STAFF_ROLES.includes(r)))
     .sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
   const num = v => v === null || v === undefined ? '' : v;
+  document.getElementById('finRateStat').textContent = 'ตั้งอัตราแล้ว ' + staff.filter(u => rates[u.uid]).length + ' จาก ' + staff.length + ' คน';
   L.innerHTML = `<label class="ws-pay-search">ค้นหาผู้ใช้งาน / อีเมล<input id="paySearch" type="search" placeholder="พิมพ์ชื่อเพื่อหาอัตรา"></label><div class="twrap"><table class="reg"><thead><tr><th>ชื่อ</th><th>ชื่อใน Flight Log</th><th>ค่าบิน<br>บาท/ชม.</th><th>ภาคพื้น/SIM<br>บาท/ชม.</th>
       <th>ที่พักเหมา<br>บาท/คืน</th><th>Per diem</th><th>Per diem<br>บาท/วัน</th><th></th></tr></thead><tbody>${staff.map(u => { const r = rates[u.uid] || {}, M = r.mis || {};
       const ON = payOnOf(r), IT = C.payItems || [];
@@ -1315,7 +1324,12 @@ async function pay(){
   };
 }
 document.getElementById('payRel') && document.getElementById('payRel').addEventListener('click', pay);
-document.querySelectorAll('[data-fin-go]').forEach(b => b.onclick = () => document.getElementById(b.dataset.finGo).scrollIntoView({ behavior:'smooth', block:'start' }));
+/* หน้าแรกของ Finance setup เห็นแค่สามหัวข้อพร้อมสถานะย่อ — กดหัวข้อจึงแสดงเนื้อหาของหัวข้อนั้น (กดซ้ำ = ปิด) */
+function finTab(name){
+  document.querySelectorAll('[data-fin-tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.finTab === name)));
+  document.querySelectorAll('[data-fin-pane]').forEach(p => { p.hidden = p.dataset.finPane !== name; });
+}
+document.querySelectorAll('[data-fin-tab]').forEach(b => b.onclick = () => finTab(b.getAttribute('aria-selected') === 'true' ? '' : b.dataset.finTab));
 /* ═════════ Finance setup — ข้อมูลบริษัท (finance/company) · บัญชีรับเงินของผู้เบิก (payAccounts/<uid>) ═════════ */
 const FIN_TS = () => firebase.firestore.FieldValue.serverTimestamp();
 const finWhen = v => { try { return D0507WorkspaceModel.displayDate(v, true); } catch (e) { return ''; } };
@@ -1323,13 +1337,16 @@ async function finCompany(){
   const H = document.getElementById('finCo'), esc = A.esc; let c = {};
   try { const d = await A.db.collection('finance').doc('company').get(); c = d.exists ? d.data() : {}; }
   catch (e) { H.innerHTML = `<p class="hint">อ่านไม่ได้: ${esc(e.code || e.message)}</p>`; return; }
+  document.getElementById('finCoStat').textContent = c.name || c.taxId ? (c.name || c.taxId) + (c.addr || c.addrEn ? '' : ' · ยังไม่มีที่อยู่') : 'ยังไม่ได้ตั้งค่า';
   H.innerHTML = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
       <label>ชื่อบริษัท (ไทย)<input id="finCoName" maxlength="200" value="${esc(c.name || '')}"></label>
       <label>ชื่อบริษัท (อังกฤษ)<input id="finCoNameEn" maxlength="200" value="${esc(c.nameEn || '')}"></label>
       <label>เลขประจำตัวผู้เสียภาษี 13 หลัก<input id="finCoTax" inputmode="numeric" maxlength="17" value="${esc(c.taxId || '')}"></label>
       <label>สำนักงานใหญ่ / สาขา<input id="finCoBranch" maxlength="60" placeholder="เช่น สำนักงานใหญ่" value="${esc(c.branch || '')}"></label>
-      <label style="grid-column:1/-1">ที่อยู่ตามทะเบียน — คั่นแต่ละส่วนด้วยช่องว่าง (เลขที่ หมู่ ถนน ตำบล อำเภอ จังหวัด รหัสไปรษณีย์) ระบบเทียบทีละส่วน
+      <label style="grid-column:1/-1">ที่อยู่ตามทะเบียน (ไทย) — คั่นแต่ละส่วนด้วยช่องว่าง (เลขที่ หมู่ ถนน ตำบล อำเภอ จังหวัด รหัสไปรษณีย์) ระบบเทียบทีละส่วน · พิมพ์เต็มหรือย่อก็ได้ (ถนน/ถ. · ตำบล/ต. · อำเภอ/อ. · จังหวัด/จ. · หมู่/ม.) ใบเสร็จพิมพ์อีกแบบก็นับว่าตรง
         <textarea id="finCoAddr" rows="2" maxlength="400" style="width:100%">${esc(c.addr || '')}</textarea></label>
+      <label style="grid-column:1/-1">ที่อยู่ภาษาอังกฤษ — คั่นแต่ละส่วนด้วยจุลภาค เช่น 99/9 Moo 4, Sukhumvit Road, Bang Phli Yai, Bang Phli, Samut Prakan 10540 · ใช้กับใบเสร็จภาษาอังกฤษ (Rd./Road · Moo/M. · Sub-district/Tambon · District/Amphoe นับว่าตรงกัน)
+        <textarea id="finCoAddrEn" rows="2" maxlength="400" style="width:100%">${esc(c.addrEn || '')}</textarea></label>
       <label>โทรศัพท์<input id="finCoTel" maxlength="60" value="${esc(c.tel || '')}"></label>
       <label>อีเมลสำหรับรับใบกำกับภาษี<input id="finCoMail" type="email" maxlength="120" value="${esc(c.email || '')}"></label>
     </div>
@@ -1337,10 +1354,10 @@ async function finCompany(){
       <span id="finCoMsg" class="hint">${c.updatedByName ? 'แก้ล่าสุด ' + esc(c.updatedByName) + ' · ' + esc(finWhen(c.updatedAt)) : 'ยังไม่ได้ตั้งค่า'}</span></div>`;
   document.getElementById('finCoSave').onclick = async () => {
     const g = id => document.getElementById(id).value.trim(), msg = document.getElementById('finCoMsg');
-    const v = { name:g('finCoName'), nameEn:g('finCoNameEn'), taxId:g('finCoTax').replace(/\D/g, ''), branch:g('finCoBranch'), addr:g('finCoAddr').replace(/\s+/g, ' '), tel:g('finCoTel'), email:g('finCoMail') };
+    const v = { name:g('finCoName'), nameEn:g('finCoNameEn'), taxId:g('finCoTax').replace(/\D/g, ''), branch:g('finCoBranch'), addr:g('finCoAddr').replace(/\s+/g, ' '), addrEn:g('finCoAddrEn').replace(/\s+/g, ' '), tel:g('finCoTel'), email:g('finCoMail') };
     if (v.taxId && !/^\d{13}$/.test(v.taxId)) { msg.textContent = 'เลขประจำตัวผู้เสียภาษีของบริษัทต้องเป็น 13 หลัก'; return; }
     try { await A.db.collection('finance').doc('company').set(Object.assign(v, { updatedAt:FIN_TS(), updatedBy:A.user.uid, updatedByName:A.myName() }));
-      adminLog('finCompany', null, [v.name, v.taxId, v.addr].filter(Boolean).join(' · ') || 'ล้างค่า'); msg.textContent = 'บันทึกแล้ว'; }
+      adminLog('finCompany', null, [v.name, v.taxId, v.addr].filter(Boolean).join(' · ') || 'ล้างค่า'); msg.textContent = 'บันทึกแล้ว'; document.getElementById('finCoStat').textContent = v.name || v.taxId || 'ยังไม่ได้ตั้งค่า'; }
     catch (e) { msg.textContent = 'บันทึกไม่ได้: ' + (e.code || e.message); }
   };
 }
@@ -1350,20 +1367,24 @@ async function finAccounts(){
   try { (await A.db.collection('payAccounts').get()).docs.forEach(d => { acc[d.id] = d.data(); }); }
   catch (e) { H.innerHTML = `<p class="hint">อ่านไม่ได้: ${esc(e.code || e.message)}</p>`; return; }
   const staff = USERS.filter(u => u.active !== false && (u.roles || []).some(r => A.STAFF_ROLES.includes(r))).sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
-  const have = staff.filter(u => acc[u.uid]).length;
+  const have = staff.filter(u => acc[u.uid]).length, opts = code => '<option value="">— เลือกธนาคาร —</option>' + A.BANKS.map(b => `<option value="${b[0]}"${b[0] === code ? ' selected' : ''}>${esc(b[0] === 'OTHER' ? 'อื่น ๆ' : b[0] + ' · ' + b[1])}</option>`).join('');
+  document.getElementById('finAcctStat').textContent = 'มีบัญชีแล้ว ' + have + ' จาก ' + staff.length + ' คน';
   H.innerHTML = `<p class="hint" style="margin:0 0 6px">มีบัญชีแล้ว ${have} จาก ${staff.length} คน</p><label class="ws-pay-search">ค้นหาผู้เบิก<input id="finAcctQ" type="search" placeholder="พิมพ์ชื่อหรืออีเมล"></label>
-    <div class="twrap"><table class="reg"><thead><tr><th>ผู้เบิก</th><th>ธนาคารและเลขที่บัญชี</th><th>บันทึกโดย</th><th></th></tr></thead><tbody>${staff.map(u => { const a = acc[u.uid] || {};
+    <div class="twrap"><table class="reg"><thead><tr><th>ผู้เบิก</th><th>ธนาคาร</th><th>เลขที่บัญชี</th><th>ชื่อบัญชี (ไม่บังคับ)</th><th>บันทึกโดย</th><th></th></tr></thead><tbody>${staff.map(u => { const a = acc[u.uid] || {};
       return `<tr data-fa="${esc(u.uid)}"><td><b>${esc(u.name || u.email || u.uid)}</b><div class="hint" style="margin:0">${esc(u.email || '')}</div></td>
-        <td><input data-fab maxlength="200" value="${esc(a.bank || '')}" placeholder="ยังไม่มี — เช่น กสิกรไทย 000-0-00000-0 ชื่อบัญชี" style="min-width:260px;width:100%"></td>
+        <td><select data-fac aria-label="ธนาคาร">${opts(a.bankCode || '')}</select></td>
+        <td><input data-fab inputmode="numeric" maxlength="20" value="${esc(a.bankNo || '')}" placeholder="10–15 หลัก" aria-label="เลขที่บัญชี" style="min-width:150px">${a.bank && !a.bankNo ? `<div class="hint" style="margin:2px 0 0">ค่าเดิม: ${esc(a.bank)}</div>` : ''}</td>
+        <td><input data-fah maxlength="120" value="${esc(a.bankHolder || '')}" aria-label="ชื่อบัญชี" style="min-width:150px"></td>
         <td class="hint" style="margin:0">${a.bank ? esc(a.updatedBy === u.uid ? 'เจ้าตัว (จากใบเบิก)' : a.updatedByName || '') + '<br>' + esc(finWhen(a.updatedAt)) : '—'}</td>
         <td><button type="button" class="fb" data-fas>บันทึก</button> ${a.bank ? '<button type="button" class="fb" data-fad>ลบ</button>' : ''}<span class="hint" data-fam style="margin:0"></span></td></tr>`; }).join('')}</tbody></table></div>`;
   H.querySelector('#finAcctQ').oninput = ev => { const q = ev.target.value.trim().toLocaleLowerCase(); staff.forEach(u => { H.querySelector(`[data-fa="${u.uid}"]`).hidden = !(u.name + ' ' + u.email).toLocaleLowerCase().includes(q); }); };
   H.querySelectorAll('[data-fa]').forEach(tr => { const uid = tr.dataset.fa, u = staff.find(x => x.uid === uid), msg = tr.querySelector('[data-fam]'), before = (acc[uid] || {}).bank || '';
-    tr.querySelector('[data-fas]').onclick = async () => { const bank = tr.querySelector('[data-fab]').value.trim();
-      if (!bank) { msg.textContent = 'ยังไม่ได้กรอก — ถ้าจะเอาออกกด "ลบ"'; return; } if (bank === before) { msg.textContent = 'ไม่เปลี่ยน'; return; }
-      if (before && !confirm('เปลี่ยนบัญชีรับเงินของ ' + (u.name || '') + '?\n\nเดิม: ' + before + '\nใหม่: ' + bank + '\n\nยืนยันกับเจ้าตัวแล้วใช่ไหม — ใบเบิกใบถัดไปจะเติมบัญชีใหม่นี้')) return;
-      try { await A.db.collection('payAccounts').doc(uid).set({ bank, updatedAt:FIN_TS(), updatedBy:A.user.uid, updatedByName:A.myName() });
-        adminLog('payAcct', { uid, name:u.name, email:u.email }, (before ? 'เปลี่ยนบัญชีรับเงิน ' + finMask(before) + ' → ' : 'ตั้งบัญชีรับเงิน ') + finMask(bank)); finAccounts(); }
+    tr.querySelector('[data-fas]').onclick = async () => { const code = tr.querySelector('[data-fac]').value, no = tr.querySelector('[data-fab]').value.replace(/\D/g, ''), holder = tr.querySelector('[data-fah]').value.trim(), bank = A.bankText(code, no, holder);
+      if (!code) { msg.textContent = 'ยังไม่ได้เลือกธนาคาร'; return; } if (!/^\d{10,15}$/.test(no)) { msg.textContent = 'เลขที่บัญชีต้องเป็นตัวเลข 10–15 หลัก'; return; }
+      if (code === 'OTHER' && !holder) { msg.textContent = 'ธนาคารอื่น ๆ — พิมพ์ชื่อธนาคารในช่องชื่อบัญชี'; return; } if (bank === before) { msg.textContent = 'ไม่เปลี่ยน'; return; }
+      if (before && !confirm('เปลี่ยนบัญชีรับเงินของ ' + (u.name || '') + '?\n\nเดิม: ' + before + '\nใหม่: ' + bank + '\n\nใบเบิกใบถัดไปจะเติมบัญชีใหม่นี้')) return;
+      try { await A.db.collection('payAccounts').doc(uid).set(Object.assign({ bank, bankCode:code, bankNo:no, updatedAt:FIN_TS(), updatedBy:A.user.uid, updatedByName:A.myName() }, holder ? { bankHolder:holder } : {}));
+        adminLog('payAcct', { uid, name:u.name, email:u.email }, (before ? 'เปลี่ยนบัญชีรับเงิน ' + finMask(before) + ' → ' : 'ตั้งบัญชีรับเงิน ') + code + ' ' + finMask(no)); finAccounts(); }
       catch (e) { msg.textContent = 'บันทึกไม่ได้: ' + (e.code || e.message); } };
     const del = tr.querySelector('[data-fad]'); if (del) del.onclick = async () => { if (!confirm('ลบบัญชีรับเงินของ ' + (u.name || '') + '?\n\nผู้เบิกจะต้องกรอกใหม่ในใบเบิกใบถัดไป')) return;
       try { await A.db.collection('payAccounts').doc(uid).delete(); adminLog('payAcct', { uid, name:u.name, email:u.email }, 'ลบบัญชีรับเงิน ' + finMask(before)); finAccounts(); }
